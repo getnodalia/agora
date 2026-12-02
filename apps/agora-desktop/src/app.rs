@@ -81,6 +81,12 @@ pub struct Main {
     pub focus_search: bool,
     /// Things to tell the person, shown as toasts.
     pub notices: Vec<String>,
+    /// The account was just deleted: the app signs out and forgets this computer.
+    pub account_deleted: bool,
+    /// The call fills the whole window (and the screen), with nothing else around it.
+    pub call_fullscreen: bool,
+    /// Whether the window was last told to be full screen, so the command goes out on change only.
+    pub window_fullscreen: bool,
 }
 
 /// What the right-hand panel shows.
@@ -89,6 +95,10 @@ pub enum Panel {
     Details,
     Thread,
     Search,
+    /// The open channel's pinned messages.
+    Pins,
+    /// The messages this person saved for later.
+    Saved,
 }
 
 /// Something a screen asked for.
@@ -139,6 +149,12 @@ pub enum Action {
     OpenThread(MessageId),
     ClosePanel,
     React(MessageId, String),
+    /// Pin a message to its channel, or take its pin off.
+    SetPinned(MessageId, bool),
+    /// Save a message for later, or take it off the saved list.
+    SetSaved(MessageId, bool),
+    OpenPins,
+    OpenSaved,
     SaveEdit(MessageId, String),
     Delete(MessageId),
     OpenDirect(UserId),
@@ -158,6 +174,15 @@ pub enum Action {
         hours: u32,
     },
     UpdateTopic(ChannelId, String),
+    /// Archive a channel (read-only, kept) or bring it back.
+    SetArchived(ChannelId, bool),
+    RenameWorkspace(WorkspaceId, String),
+    SetMemberRole(WorkspaceId, UserId, Role),
+    /// Remove a member from a workspace; removing yourself is leaving it.
+    RemoveMember(WorkspaceId, UserId),
+    UpdateProfile(String),
+    /// Show the call over the whole screen, or go back to the conversation.
+    ToggleCallFullscreen,
     Search,
     OpenResult(Message),
     TogglePanel,
@@ -628,6 +653,9 @@ impl App {
             organization_generation: 0,
             search: String::new(),
             results: None,
+            account_deleted: false,
+            call_fullscreen: false,
+            window_fullscreen: false,
             panel: Panel::Details,
             hovered: None,
             last_typing: 0.0,
@@ -752,8 +780,14 @@ impl App {
                 };
                 let result = main.handle(&self.net, other, now, self.settings.notifications);
                 let notices = std::mem::take(&mut main.notices);
+                let deleted = std::mem::take(&mut main.account_deleted);
                 for text in notices {
                     self.toast(text, now);
+                }
+                if deleted {
+                    self.log_out(true);
+                    self.toast(tr("Your account was deleted."), now);
+                    return;
                 }
                 if let Err(e) = result {
                     if e.is_unauthenticated() {
@@ -882,6 +916,38 @@ impl Main {
                 }
                 self.select_workspace(net, id);
             }
+            Reply::Administered(workspace, left, result) => {
+                self.workspace_pending(false);
+                result?;
+                let Some(id) = workspace else {
+                    // A channel was archived or brought back: the server tells everyone, and
+                    // this refetch makes it show here too.
+                    if let Some(ws) = self.model.workspace {
+                        self.load_channels(net, ws);
+                    }
+                    return Ok(());
+                };
+                if left {
+                    self.dialog = None;
+                    self.model.remove_workspace(id);
+                }
+                let client = self.client.clone();
+                net.run(async move { Reply::Workspaces(client.workspaces().await) });
+                if !left {
+                    self.load_members(net, id);
+                }
+            }
+            Reply::ProfileUpdated(result) => {
+                if let Some(dialogs::Dialog::Profile { pending, .. }) = &mut self.dialog {
+                    *pending = false;
+                }
+                let me = result?;
+                self.dialog = None;
+                self.model.me = me;
+                if let Some(ws) = self.model.workspace {
+                    self.load_members(net, ws);
+                }
+            }
             Reply::WorkspaceDeleted(id, result) => {
                 if let Err(e) = result {
                     if let Some(dialogs::Dialog::DeleteWorkspace { pending, .. }) = &mut self.dialog
@@ -949,6 +1015,7 @@ impl Main {
                     if d.answer(reply) {
                         d.act(net, &self.client, crate::security::SecurityAction::Load);
                     }
+                    self.account_deleted |= d.deleted;
                 }
             }
             Reply::Organizations(generation, result) => {
@@ -1075,6 +1142,14 @@ impl Main {
             }
             Reply::Thread(result) => self.model.set_thread(result?),
             Reply::Reacted(id, result) => self.model.set_reactions(id, result?),
+            Reply::Pins(channel, result) => {
+                self.model.pins.insert(channel, result?);
+            }
+            Reply::Saved(ws, result) => {
+                if self.model.workspace == Some(ws) {
+                    self.model.saved = result?;
+                }
+            }
             Reply::Edited(result) => self.model.replace_message(result?),
             Reply::Invite(result) => {
                 let invite = result?;
@@ -1131,6 +1206,13 @@ impl Main {
             }
             RealtimeEvent::Event(event) => {
                 self.call_event(net, &event, now);
+                if let ServerEvent::PinsChanged { channel_id } = &event {
+                    if self.model.channel == Some(*channel_id) {
+                        self.load_pins(net, *channel_id);
+                    } else {
+                        self.model.pins.remove(channel_id);
+                    }
+                }
                 #[cfg(target_os = "linux")]
                 if notifications
                     && matches!(&event, ServerEvent::MessageCreated { message } if self.model.should_notify(message))
@@ -1311,6 +1393,7 @@ impl Main {
                     net.run(async move { Reply::Workspaces(client.workspaces().await) });
                 }
                 Effect::RefreshChannels(ws) => self.load_channels(net, ws),
+                Effect::RefreshMembers(ws) => self.load_members(net, ws),
                 Effect::MarkRead(channel, message) => {
                     let client = self.client.clone();
                     net.run(async move { Reply::Done(client.mark_read(channel, message).await) });
@@ -1328,6 +1411,20 @@ impl Main {
     fn load_channels(&self, net: &Net, ws: WorkspaceId) {
         let client = self.client.clone();
         net.run(async move { Reply::Channels(ws, client.channels(ws).await) });
+    }
+
+    /// Grey out the workspace dialog while a change is on its way.
+    fn workspace_pending(&mut self, on: bool) {
+        match &mut self.dialog {
+            Some(dialogs::Dialog::Workspace {
+                pending, remove, ..
+            }) => {
+                *pending = on;
+                *remove = None;
+            }
+            Some(dialogs::Dialog::LeaveWorkspace { pending, .. }) => *pending = on,
+            _ => {}
+        }
     }
 
     fn load_members(&self, net: &Net, ws: WorkspaceId) {
@@ -1353,6 +1450,16 @@ impl Main {
         });
     }
 
+    fn load_pins(&self, net: &Net, channel: ChannelId) {
+        let secure = self.secure.clone();
+        net.run(async move { net::pins(&secure, channel).await });
+    }
+
+    fn load_saved(&self, net: &Net, ws: WorkspaceId) {
+        let secure = self.secure.clone();
+        net.run(async move { net::saved(&secure, ws).await });
+    }
+
     fn load_thread(&self, net: &Net, root: MessageId) {
         let secure = self.secure.clone();
         net.run(async move { Reply::Thread(net::thread(&secure, root).await) });
@@ -1365,12 +1472,14 @@ impl Main {
         self.model.workspace = Some(ws);
         self.model.channel = None;
         self.model.thread = None;
+        self.model.saved.clear();
         self.results = None;
         if self.panel != Panel::Details {
             self.panel = Panel::Details;
         }
         self.load_channels(net, ws);
         self.load_members(net, ws);
+        self.load_saved(net, ws);
     }
 
     pub fn select_channel(&mut self, net: &Net, id: ChannelId) {
@@ -1396,6 +1505,7 @@ impl Main {
             net.run(async move { Reply::Receipts(id, client.receipts(id).await) });
             let client = self.client.clone();
             net.run(async move { Reply::Notices(id, client.notices(id).await) });
+            self.load_pins(net, id);
         }
         if let Some(ws) = self.model.workspace {
             if !self.model.members.contains_key(&ws) {
@@ -1877,6 +1987,46 @@ impl Main {
                 let client = self.client.clone();
                 net.run(async move { Reply::Reacted(id, client.react(id, &emoji).await) });
             }
+            Action::SetPinned(id, pinned) => {
+                let client = self.client.clone();
+                net.run(async move {
+                    Reply::Done(if pinned {
+                        client.pin_message(id).await
+                    } else {
+                        client.unpin_message(id).await
+                    })
+                });
+            }
+            Action::SetSaved(id, saved) => {
+                let Some(ws) = self.model.workspace else {
+                    return;
+                };
+                let client = self.client.clone();
+                let secure = self.secure.clone();
+                net.run(async move {
+                    let done = if saved {
+                        client.save_message(id).await
+                    } else {
+                        client.unsave_message(id).await
+                    };
+                    match done {
+                        Ok(()) => net::saved(&secure, ws).await,
+                        Err(e) => Reply::Done(Err(e)),
+                    }
+                });
+            }
+            Action::OpenPins => {
+                self.panel = Panel::Pins;
+                if let Some(channel) = self.model.channel {
+                    self.load_pins(net, channel);
+                }
+            }
+            Action::OpenSaved => {
+                self.panel = Panel::Saved;
+                if let Some(ws) = self.model.workspace {
+                    self.load_saved(net, ws);
+                }
+            }
             Action::SaveEdit(id, body) => {
                 self.dialog = None;
                 let Some(message) = self.find_message(id) else {
@@ -1955,6 +2105,57 @@ impl Main {
                     Reply::Invite(result)
                 });
             }
+            Action::SetArchived(id, archived) => {
+                let client = self.client.clone();
+                let request = agora_protocol::UpdateChannelRequest {
+                    archived: Some(archived),
+                    ..Default::default()
+                };
+                net.run(async move {
+                    Reply::Administered(
+                        None,
+                        false,
+                        client.update_channel(id, &request).await.map(|_| ()),
+                    )
+                });
+            }
+            Action::RenameWorkspace(id, name) => {
+                self.workspace_pending(true);
+                let client = self.client.clone();
+                net.run(async move {
+                    Reply::Administered(
+                        Some(id),
+                        false,
+                        client.rename_workspace(id, &name).await.map(|_| ()),
+                    )
+                });
+            }
+            Action::SetMemberRole(id, user, role) => {
+                self.workspace_pending(true);
+                let client = self.client.clone();
+                net.run(async move {
+                    Reply::Administered(
+                        Some(id),
+                        false,
+                        client.set_member_role(id, user, role).await,
+                    )
+                });
+            }
+            Action::RemoveMember(id, user) => {
+                self.workspace_pending(true);
+                let leaving = user == self.model.me.id;
+                let client = self.client.clone();
+                net.run(async move {
+                    Reply::Administered(Some(id), leaving, client.remove_member(id, user).await)
+                });
+            }
+            Action::UpdateProfile(name) => {
+                if let Some(dialogs::Dialog::Profile { pending, .. }) = &mut self.dialog {
+                    *pending = true;
+                }
+                let client = self.client.clone();
+                net.run(async move { Reply::ProfileUpdated(client.update_profile(&name).await) });
+            }
             Action::UpdateTopic(id, topic) => {
                 self.dialog = None;
                 let client = self.client.clone();
@@ -2026,6 +2227,9 @@ impl Main {
                     call.set_muted(!call.muted());
                     self.announce_call_state();
                 }
+            }
+            Action::ToggleCallFullscreen => {
+                self.call_fullscreen = !self.call_fullscreen && self.call.is_some();
             }
             Action::ToggleCamera => {
                 if let Some(call) = &mut self.call {

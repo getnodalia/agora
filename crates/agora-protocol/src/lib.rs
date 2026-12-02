@@ -380,6 +380,27 @@ pub struct CreateWorkspaceRequest {
     pub name: String,
 }
 
+/// `PATCH /workspaces/{id}`: rename a workspace (owners and admins).
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct UpdateWorkspaceRequest {
+    pub name: String,
+}
+
+/// `PUT /workspaces/{id}/members/{user}`: change someone's role.
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct SetMemberRoleRequest {
+    pub role: Role,
+}
+
+/// `POST /me/delete`: delete the caller's account. Messages stay, shown as from a deleted
+/// account; everything else about the person goes.
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct DeleteAccountRequest {
+    pub password: String,
+    /// The account's username, typed as the confirmation.
+    pub username: String,
+}
+
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Member {
     pub user: User,
@@ -733,6 +754,22 @@ pub struct SearchResults {
     pub messages: Vec<Message>,
 }
 
+/// A message pinned to a channel.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Pin {
+    pub message: Message,
+    /// Who pinned it; empty when that person's account is gone.
+    #[serde(default)]
+    pub pinned_by: Option<UserId>,
+    pub pinned_at: Timestamp,
+}
+
+/// `GET /channels/{id}/pins`: the channel's pinned messages, newest pin first.
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
+pub struct PinList {
+    pub pins: Vec<Pin>,
+}
+
 // ---------------------------------------------------------------------------------------------
 // Real time
 
@@ -800,6 +837,15 @@ pub enum ServerEvent {
         channel_id: ChannelId,
         message_id: MessageId,
         reactions: Vec<Reaction>,
+    },
+    /// A workspace was renamed, or someone's role changed or someone left or was removed:
+    /// refetch it, its members and its channels.
+    WorkspaceChanged {
+        workspace_id: WorkspaceId,
+    },
+    /// A message was pinned to a channel or unpinned from it: refetch its pins.
+    PinsChanged {
+        channel_id: ChannelId,
     },
     /// A channel was created, renamed, archived or gained members: refetch it.
     ChannelChanged {

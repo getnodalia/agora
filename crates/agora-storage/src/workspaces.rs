@@ -108,6 +108,67 @@ impl Store {
         Ok(done.rows_affected() > 0)
     }
 
+    /// Rename a workspace. Returns whether it exists.
+    pub async fn rename_workspace(&self, id: WorkspaceId, name: &str) -> Result<bool> {
+        let done = sqlx::query("UPDATE workspaces SET name = ? WHERE id = ?")
+            .bind(name)
+            .bind(id.0)
+            .execute(&self.pool)
+            .await?;
+        Ok(done.rows_affected() > 0)
+    }
+
+    /// Change a member's role. Returns whether they are a member.
+    pub async fn set_member_role(
+        &self,
+        workspace: WorkspaceId,
+        user: UserId,
+        role: Role,
+    ) -> Result<bool> {
+        let done = sqlx::query(
+            "UPDATE workspace_members SET role = ? WHERE workspace_id = ? AND user_id = ?",
+        )
+        .bind(role.as_str())
+        .bind(workspace.0)
+        .bind(user.0)
+        .execute(&self.pool)
+        .await?;
+        Ok(done.rows_affected() > 0)
+    }
+
+    /// How many owners a workspace has.
+    pub async fn owner_count(&self, workspace: WorkspaceId) -> Result<i64> {
+        Ok(sqlx::query_scalar(
+            "SELECT COUNT(*) FROM workspace_members WHERE workspace_id = ? AND role = 'owner'",
+        )
+        .bind(workspace.0)
+        .fetch_one(&self.pool)
+        .await?)
+    }
+
+    /// Take someone out of a workspace and every conversation in it, direct ones too: their
+    /// devices leave each conversation's encryption group the next time anyone catches it up.
+    /// Returns whether they were a member.
+    pub async fn remove_member(&self, workspace: WorkspaceId, user: UserId) -> Result<bool> {
+        let mut tx = self.pool.begin().await?;
+        sqlx::query(
+            "DELETE FROM channel_members WHERE user_id = ?
+             AND channel_id IN (SELECT id FROM channels WHERE workspace_id = ?)",
+        )
+        .bind(user.0)
+        .bind(workspace.0)
+        .execute(&mut *tx)
+        .await?;
+        let done =
+            sqlx::query("DELETE FROM workspace_members WHERE workspace_id = ? AND user_id = ?")
+                .bind(workspace.0)
+                .bind(user.0)
+                .execute(&mut *tx)
+                .await?;
+        tx.commit().await?;
+        Ok(done.rows_affected() > 0)
+    }
+
     pub async fn workspaces_of(&self, user: UserId) -> Result<Vec<Workspace>> {
         let rows = sqlx::query(
             "SELECT w.id, w.name, w.created_at, m.role FROM workspaces w

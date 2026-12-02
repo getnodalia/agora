@@ -10,7 +10,7 @@ use agora_client::{Client, ClientError, Realtime, RealtimeEvent, Secure};
 use agora_core::{ChannelId, MessageId, OrganizationId, WorkspaceId};
 use agora_e2e::Leaf;
 use agora_protocol::{
-    Channel, GitHubEvent, Invite, Member, Message, MessagePage, Organization, Reaction,
+    Channel, GitHubEvent, Invite, Member, Message, MessagePage, Organization, Pin, Reaction,
     SearchResults, ServerEvent, ServerInfo, SessionResponse, Thread, User, Workspace,
 };
 
@@ -28,6 +28,10 @@ pub enum Reply {
     WorkspaceOpened(Result<Workspace>),
     /// A workspace was deleted by its owner (this person), or refusing to.
     WorkspaceDeleted(WorkspaceId, Result<()>),
+    /// A rename, role change, removal or archive finished: the workspace it was for (none for a
+    /// channel), whether this person left, and how it went.
+    Administered(Option<WorkspaceId>, bool, Result<()>),
+    ProfileUpdated(Result<User>),
     Channels(WorkspaceId, Result<Vec<Channel>>),
     /// A channel was created, joined or opened as a conversation: select it.
     ChannelOpened(Result<Channel>),
@@ -67,6 +71,10 @@ pub enum Reply {
     FileSaved(String, Result<bool>),
     Thread(Result<Thread>),
     Reacted(MessageId, Result<Vec<Reaction>>),
+    /// A channel's pinned messages, their text decrypted.
+    Pins(ChannelId, Result<Vec<Pin>>),
+    /// The messages saved in a workspace, their text decrypted.
+    Saved(WorkspaceId, Result<Vec<Message>>),
     Edited(Result<Message>),
     Invite(Result<Invite>),
     Search(String, Result<SearchResults>),
@@ -239,6 +247,42 @@ pub async fn thread(secure: &Secure, root: MessageId) -> Result<Thread> {
     secure.fill_one(&mut thread.root).await;
     secure.fill(&mut thread.replies).await;
     Ok(thread)
+}
+
+/// A channel's pinned messages with their text decrypted.
+pub async fn pins(secure: &Secure, channel: ChannelId) -> Reply {
+    let result = async {
+        let mut list = secure.client().pins(channel).await?;
+        if let Err(e) = secure.sync(channel).await {
+            tracing::warn!(error = %e, "could not catch up with a conversation's encryption");
+        }
+        let mut messages: Vec<Message> = list.pins.iter().map(|p| p.message.clone()).collect();
+        secure.fill(&mut messages).await;
+        for (pin, message) in list.pins.iter_mut().zip(messages) {
+            pin.message = message;
+        }
+        Ok(list.pins)
+    }
+    .await;
+    Reply::Pins(channel, result)
+}
+
+/// The messages saved in a workspace, with their text decrypted.
+pub async fn saved(secure: &Secure, ws: WorkspaceId) -> Reply {
+    let result = async {
+        let mut messages = secure.client().saved(ws).await?.messages;
+        let channels: std::collections::BTreeSet<ChannelId> =
+            messages.iter().map(|m| m.channel_id).collect();
+        for channel in channels {
+            if let Err(e) = secure.sync(channel).await {
+                tracing::warn!(error = %e, "could not catch up with a conversation's encryption");
+            }
+        }
+        secure.fill(&mut messages).await;
+        Ok(messages)
+    }
+    .await;
+    Reply::Saved(ws, result)
 }
 
 /// Catch a conversation up: its devices, and those that joined since the last catch-up.

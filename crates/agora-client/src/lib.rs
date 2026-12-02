@@ -556,6 +556,54 @@ impl Client {
 
     /// Delete a workspace and everything in it. Only its owner may, and `name` must be the
     /// workspace's exact name: the server refuses a mistyped confirmation.
+    pub async fn rename_workspace(&self, id: WorkspaceId, name: &str) -> Result<Workspace> {
+        self.send(
+            Method::PATCH,
+            self.url(&format!("/workspaces/{id}"))?,
+            Some(&UpdateWorkspaceRequest {
+                name: name.to_owned(),
+            }),
+        )
+        .await
+    }
+
+    pub async fn set_member_role(
+        &self,
+        ws: WorkspaceId,
+        user: UserId,
+        role: agora_core::Role,
+    ) -> Result<()> {
+        self.send::<_, ()>(
+            Method::PUT,
+            self.url(&format!("/workspaces/{ws}/members/{user}"))?,
+            Some(&SetMemberRoleRequest { role }),
+        )
+        .await
+    }
+
+    /// Remove a member, or leave the workspace when `user` is the caller.
+    pub async fn remove_member(&self, ws: WorkspaceId, user: UserId) -> Result<()> {
+        self.send::<(), _>(
+            Method::DELETE,
+            self.url(&format!("/workspaces/{ws}/members/{user}"))?,
+            None,
+        )
+        .await
+    }
+
+    /// Delete the caller's account.
+    pub async fn delete_account(&self, password: &str, username: &str) -> Result<()> {
+        self.send::<_, ()>(
+            Method::POST,
+            self.url("/me/delete")?,
+            Some(&DeleteAccountRequest {
+                password: password.to_owned(),
+                username: username.to_owned(),
+            }),
+        )
+        .await
+    }
+
     pub async fn delete_workspace(&self, id: WorkspaceId, name: &str) -> Result<()> {
         let mut url = self.url(&format!("/workspaces/{id}"))?;
         url.query_pairs_mut().append_pair("confirm", name);
@@ -738,6 +786,48 @@ impl Client {
             &ReactRequest {
                 emoji: emoji.to_owned(),
             },
+        )
+        .await
+    }
+
+    /// A channel's pinned messages, newest pin first. The text is still sealed.
+    pub async fn pins(&self, id: ChannelId) -> Result<PinList> {
+        self.get(&format!("/channels/{id}/pins")).await
+    }
+
+    pub async fn pin_message(&self, id: MessageId) -> Result<()> {
+        self.send::<(), _>(Method::PUT, self.url(&format!("/messages/{id}/pin"))?, None)
+            .await
+    }
+
+    pub async fn unpin_message(&self, id: MessageId) -> Result<()> {
+        self.send::<(), _>(
+            Method::DELETE,
+            self.url(&format!("/messages/{id}/pin"))?,
+            None,
+        )
+        .await
+    }
+
+    /// The messages the caller saved in a workspace, most recently saved first.
+    pub async fn saved(&self, ws: WorkspaceId) -> Result<SearchResults> {
+        self.get(&format!("/workspaces/{ws}/saved")).await
+    }
+
+    pub async fn save_message(&self, id: MessageId) -> Result<()> {
+        self.send::<(), _>(
+            Method::PUT,
+            self.url(&format!("/messages/{id}/save"))?,
+            None,
+        )
+        .await
+    }
+
+    pub async fn unsave_message(&self, id: MessageId) -> Result<()> {
+        self.send::<(), _>(
+            Method::DELETE,
+            self.url(&format!("/messages/{id}/save"))?,
+            None,
         )
         .await
     }

@@ -126,6 +126,43 @@ impl Store {
             .await?)
     }
 
+    /// Delete an account. The row stays so the messages the person wrote keep their place, but it
+    /// is emptied: the username is freed (`deleted-<id>` takes its place), the name and password
+    /// go, and so do the sessions, devices, memberships, two-step verification, recovery key,
+    /// reactions, saved messages and integrations. Returns the ids of the sessions it ended.
+    pub async fn delete_account(&self, user: UserId) -> Result<Vec<i64>> {
+        let mut tx = self.pool.begin().await?;
+        let sessions: Vec<i64> =
+            sqlx::query_scalar("DELETE FROM sessions WHERE user_id = ? RETURNING id")
+                .bind(user.0)
+                .fetch_all(&mut *tx)
+                .await?;
+        for sql in [
+            "DELETE FROM devices WHERE user_id = ?",
+            "DELETE FROM channel_members WHERE user_id = ?",
+            "DELETE FROM workspace_members WHERE user_id = ?",
+            "DELETE FROM organization_members WHERE user_id = ?",
+            "DELETE FROM mfa_totp WHERE user_id = ?",
+            "DELETE FROM reactions WHERE user_id = ?",
+            "DELETE FROM mentions WHERE user_id = ?",
+            "DELETE FROM saved_messages WHERE user_id = ?",
+            "DELETE FROM integrations WHERE created_by = ?",
+            "DELETE FROM recovery_keys WHERE user_id = ?",
+            "DELETE FROM reset_codes WHERE user_id = ?",
+        ] {
+            sqlx::query(sql).bind(user.0).execute(&mut *tx).await?;
+        }
+        sqlx::query(
+            "UPDATE users SET username = 'deleted-' || id, display_name = 'Deleted account',
+             password_hash = '!' WHERE id = ?",
+        )
+        .bind(user.0)
+        .execute(&mut *tx)
+        .await?;
+        tx.commit().await?;
+        Ok(sessions)
+    }
+
     pub async fn set_display_name(&self, id: UserId, display_name: &str) -> Result<()> {
         sqlx::query("UPDATE users SET display_name = ? WHERE id = ?")
             .bind(display_name)

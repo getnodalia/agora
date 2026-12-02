@@ -36,6 +36,10 @@ pub enum Stage {
     KeyPassword,
     /// A recovery key, shown once.
     Key(String),
+    /// Asking the password before the other sessions are signed out.
+    OtherSessions,
+    /// Asking the password and the username before the account is deleted.
+    DeleteAccount,
 }
 
 #[derive(Clone, Debug, Default)]
@@ -47,8 +51,12 @@ pub struct SecurityDialog {
     pub password: String,
     pub new_password: String,
     pub code: String,
+    /// The username typed to confirm deleting the account.
+    pub username: String,
     pub pending: bool,
     pub error: Option<String>,
+    /// The account was deleted: the app signs out and forgets this computer.
+    pub deleted: bool,
 }
 
 /// What the dialog asked for.
@@ -62,6 +70,8 @@ pub enum SecurityAction {
     ChangePassword,
     NewKey,
     RemoveDevice(String),
+    SignOutOthers,
+    DeleteAccount,
     Stage(Stage),
 }
 
@@ -73,6 +83,8 @@ pub enum SecurityReply {
     Codes(Result<Vec<String>>),
     Key(Result<String>),
     Done(Result<()>),
+    /// The account was deleted, or refused.
+    Deleted(Result<()>),
 }
 
 impl SecurityDialog {
@@ -83,6 +95,7 @@ impl SecurityDialog {
             self.password.clear();
             self.new_password.clear();
             self.code.clear();
+            self.username.clear();
             self.error = None;
             return;
         }
@@ -95,6 +108,7 @@ impl SecurityDialog {
         let password = std::mem::take(&mut self.password);
         let new_password = std::mem::take(&mut self.new_password);
         let code = std::mem::take(&mut self.code);
+        let username = std::mem::take(&mut self.username);
         match action {
             SecurityAction::Load => net.run(async move {
                 let result = async {
@@ -138,6 +152,16 @@ impl SecurityDialog {
             SecurityAction::RemoveDevice(key) => net.run(async move {
                 Reply::Security(SecurityReply::Done(client.remove_device(&key).await))
             }),
+            SecurityAction::SignOutOthers => net.run(async move {
+                Reply::Security(SecurityReply::Done(
+                    client.revoke_other_sessions(&password).await,
+                ))
+            }),
+            SecurityAction::DeleteAccount => net.run(async move {
+                Reply::Security(SecurityReply::Deleted(
+                    client.delete_account(&password, username.trim()).await,
+                ))
+            }),
             SecurityAction::Stage(_) => {}
         }
     }
@@ -168,7 +192,12 @@ impl SecurityDialog {
                 self.stage = Stage::Overview;
                 true
             }
+            SecurityReply::Deleted(Ok(())) => {
+                self.deleted = true;
+                false
+            }
             SecurityReply::Loaded(Err(e))
+            | SecurityReply::Deleted(Err(e))
             | SecurityReply::Setup(Err(e))
             | SecurityReply::Codes(Err(e))
             | SecurityReply::Key(Err(e))
@@ -317,6 +346,74 @@ pub fn show(ui: &mut Ui, look: &Look, dialog: &mut SecurityDialog, actions: &mut
             if let Some(key) = remove {
                 act(SecurityAction::RemoveDevice(key));
             }
+            ui.add_space(12.0);
+            heading(ui, look, tr("Sessions"));
+            note(
+                ui,
+                look,
+                tr("Signs out every other computer and phone where this account is open. This computer stays signed in."),
+            );
+            if cr::secondary_button(ui, look, tr("Sign out other sessions"), !dialog.pending)
+                .clicked()
+            {
+                act(SecurityAction::Stage(Stage::OtherSessions));
+            }
+            ui.add_space(12.0);
+            heading(ui, look, tr("Delete account"));
+            note(
+                ui,
+                look,
+                tr("Removes you from every workspace and ends every session. Messages you wrote stay, shown as from a deleted account. This cannot be undone."),
+            );
+            if crate::widgets::danger_button(ui, look, tr("Delete my account…"), !dialog.pending)
+                .clicked()
+            {
+                act(SecurityAction::Stage(Stage::DeleteAccount));
+            }
+        }
+        Stage::OtherSessions => {
+            note(
+                ui,
+                look,
+                tr("Enter your password to sign out every other session."),
+            );
+            label(ui, look, tr("Password"));
+            let enter = field(ui, look, &mut dialog.password, Input::Secret);
+            let ready = !dialog.password.is_empty() && !dialog.pending;
+            if footer(ui, look, tr("Sign out other sessions"), ready, &mut act) || (enter && ready)
+            {
+                act(SecurityAction::SignOutOthers);
+            }
+        }
+        Stage::DeleteAccount => {
+            note(
+                ui,
+                look,
+                tr("Enter your password, and type your username to confirm. Workspaces you are the only owner of must be handed over or deleted first."),
+            );
+            label(ui, look, tr("Password"));
+            field(ui, look, &mut dialog.password, Input::Secret);
+            label(ui, look, tr("Your username"));
+            let enter = field(ui, look, &mut dialog.username, Input::Plain);
+            let ready = !dialog.password.is_empty()
+                && !dialog.username.trim().is_empty()
+                && !dialog.pending;
+            ui.add_space(12.0);
+            ui.allocate_ui_with_layout(
+                vec2(ui.available_width(), 32.0),
+                Layout::right_to_left(Align::Center),
+                |ui| {
+                    if crate::widgets::danger_button(ui, look, tr("Delete account"), ready)
+                        .clicked()
+                        || (enter && ready)
+                    {
+                        act(SecurityAction::DeleteAccount);
+                    }
+                    if cr::secondary_button(ui, look, tr("Back"), true).clicked() {
+                        act(SecurityAction::Stage(Stage::Overview));
+                    }
+                },
+            );
         }
         Stage::SetupPassword => {
             note(ui, look, tr("Enter your password to continue."));

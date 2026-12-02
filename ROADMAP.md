@@ -41,9 +41,16 @@ Where Ágora is and what comes next. Only what is under "Done" exists; everythin
   letters, with unread counts and a "Join" entry for channels you are not in yet.
 - `@` completion in the composer, and an emoji picker in the composer and in reactions.
 
-## Next: usable by a small team
+## Done in 0.6.0
 
-- Pinned messages and channel bookmarks, and saved ("later") messages.
+- Pinned messages per channel (up to 50) and saved ("later") messages per person (up to 500). The
+  server stores ids only; each device decrypts the text.
+- Workspace administration in the app: rename, change roles, remove people, leave, and archive or
+  bring back channels.
+- Account settings: display name, sign out other sessions, delete account.
+- Video calls can fill the whole screen.
+
+## Next: usable by a small team
 
 - Call polish: screen sharing, noise suppression, echo cancellation, a better video codec than JPEG
   and a ringing signal for direct messages.
@@ -52,8 +59,6 @@ Where Ágora is and what comes next. Only what is under "Done" exists; everythin
 - Native notifications on macOS and Windows, and unread indicators on the app icon. Linux has an
   opt-in generic notification for live messages; desktop integration still needs platform testing.
 - Image previews in messages, and files stored outside the database.
-- Account settings: change password and display name, sign out other sessions, delete account.
-- Workspace administration in the app: roles, removing people, archiving channels.
 
 ## Later
 

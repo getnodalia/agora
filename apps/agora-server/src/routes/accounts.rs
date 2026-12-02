@@ -299,3 +299,80 @@ pub async fn update_me(
         ..auth.user
     }))
 }
+
+/// `POST /me/delete`: delete the caller's account after the password and the username are typed
+/// again. A person who owns a workspace or an organization must hand it over or delete it
+/// first, since nobody else could run it.
+pub async fn delete_me(
+    State(state): State<AppState>,
+    auth: Auth,
+    Json(req): Json<agora_protocol::DeleteAccountRequest>,
+) -> AppResult<StatusCode> {
+    if !state.limiter.allow(
+        &format!("reauth:{}", auth.user.id),
+        state.config.limits.auth_per_minute,
+    ) {
+        return Err(AppError::rate_limited());
+    }
+    let wrong = || {
+        AppError::new(
+            StatusCode::UNAUTHORIZED,
+            ErrorCode::Unauthenticated,
+            "authentication failed",
+        )
+    };
+    if req.password.chars().count() > agora_core::limits::PASSWORD_MAX {
+        return Err(wrong());
+    }
+    let (_, hash) = state
+        .store
+        .user_credentials(&auth.user.username)
+        .await?
+        .ok_or_else(wrong)?;
+    if !auth::verify_password(req.password, hash).await {
+        return Err(wrong());
+    }
+    if req.username.trim() != auth.user.username {
+        return Err(AppError::invalid(
+            "type your username exactly to confirm deleting the account",
+        ));
+    }
+    let workspaces = state.store.workspaces_of(auth.user.id).await?;
+    for w in workspaces
+        .iter()
+        .filter(|w| w.role == agora_core::Role::Owner)
+    {
+        if state.store.owner_count(w.id).await? <= 1 {
+            return Err(AppError::forbidden(
+                "you own a workspace: make someone else an owner, or delete the workspace, first",
+            ));
+        }
+    }
+    if state
+        .store
+        .organizations_of(auth.user.id)
+        .await?
+        .iter()
+        .any(|o| o.role == agora_core::Role::Owner)
+    {
+        return Err(AppError::forbidden(
+            "you own an organization: it has to be handled before the account can go",
+        ));
+    }
+    let mut audience = Vec::new();
+    for w in &workspaces {
+        audience.extend(state.store.workspace_member_ids(w.id).await?);
+    }
+    let sessions = state.store.delete_account(auth.user.id).await?;
+    for id in sessions {
+        state.hub.close_session(id);
+    }
+    for w in &workspaces {
+        state.hub.send(
+            &audience,
+            &agora_protocol::ServerEvent::WorkspaceChanged { workspace_id: w.id },
+        );
+    }
+    tracing::info!(user = %auth.user.id, "account deleted");
+    Ok(StatusCode::NO_CONTENT)
+}
