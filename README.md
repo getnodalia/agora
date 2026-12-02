@@ -75,6 +75,14 @@ stores only ciphertext.
     <td><sub><b>Mentions</b>: typing <code>@</code> offers the people of the workspace; Up and Down choose, Enter or Tab complete.</sub></td>
   </tr>
   <tr>
+    <td width="50%"><img src="docs/screenshots/pins.png" alt="The pinned messages of a channel in the side panel, with the pin and bookmark buttons in the channel header"></td>
+    <td width="50%"><img src="docs/screenshots/workspace-admin.png" alt="The Manage this workspace window with the workspace name and each person's role"></td>
+  </tr>
+  <tr>
+    <td><sub><b>Pinned messages</b>: pin what the channel should not lose; saved messages sit behind the bookmark.</sub></td>
+    <td><sub><b>Administration</b>: rename the workspace, change roles and remove people from the app.</sub></td>
+  </tr>
+  <tr>
     <td colspan="2"><img src="docs/screenshots/integrations.png" alt="Notices from a Hito project between the messages of a channel, marked as not end-to-end encrypted"><br><sub><b>Integrations</b>: a Hito project posts its milestones and finished tasks to the team's channel.</sub></td>
   </tr>
   <tr>
@@ -116,6 +124,11 @@ stores only ciphertext.
 - **`@` completion** in the composer: the people of the workspace whose username or name starts
   with what you typed, chosen with the keyboard or the mouse.
 - **Emoji picker** in the composer and in reactions, in groups, besides the quick reactions.
+- **Pinned and saved messages**: pin up to 50 per channel for everyone, and save your own for
+  later across channels. The server keeps only the ids; the text stays encrypted.
+- **Administration in the app**: rename a workspace, change roles, remove people, archive channels,
+  change your name, sign out other sessions or delete your account.
+- **Full screen video calls**, with every picture as large as the screen allows.
 - **Unread counts and mentions** per channel and workspace, with a "New messages" line.
 - **Search** in the messages you can read, on your own device.
 - **Desktop app**: three panes (workspaces and channels, the conversation, a details/thread/search

@@ -56,6 +56,7 @@ pub fn router() -> Router<AppState> {
         .route("/auth/mfa/disable", post(mfa::disable))
         .route("/auth/mfa/recovery-codes", post(mfa::recovery_codes))
         .route("/me", get(accounts::me).patch(accounts::update_me))
+        .route("/me/delete", post(accounts::delete_me))
         .route("/devices", get(e2e::own_devices))
         .route("/devices/remove", post(e2e::remove_device))
         .route("/devices/me", put(e2e::register_device))
@@ -80,7 +81,9 @@ pub fn router() -> Router<AppState> {
         .route("/workspaces/join", post(workspaces::join))
         .route(
             "/workspaces/{id}",
-            get(workspaces::get_one).delete(workspaces::delete),
+            get(workspaces::get_one)
+                .patch(workspaces::rename)
+                .delete(workspaces::delete),
         )
         .route(
             "/workspaces/{id}/icon",
@@ -90,6 +93,10 @@ pub fn router() -> Router<AppState> {
                 .layer(DefaultBodyLimit::max(workspaces::ICON_MAX_BYTES)),
         )
         .route("/workspaces/{id}/members", get(workspaces::members))
+        .route(
+            "/workspaces/{id}/members/{user}",
+            put(workspaces::set_role).delete(workspaces::remove_member),
+        )
         .route(
             "/workspaces/{id}/integrations/github/events",
             get(github::events),
@@ -141,6 +148,16 @@ pub fn router() -> Router<AppState> {
         )
         .route("/messages/{id}/thread", get(messages::thread))
         .route("/messages/{id}/reactions", post(messages::react))
+        .route(
+            "/messages/{id}/pin",
+            put(messages::pin).delete(messages::unpin),
+        )
+        .route(
+            "/messages/{id}/save",
+            put(messages::save).delete(messages::unsave),
+        )
+        .route("/channels/{id}/pins", get(messages::pins))
+        .route("/workspaces/{id}/saved", get(messages::saved))
 }
 
 /// The caller's role in a workspace. Not being a member is "not found": a stranger learns

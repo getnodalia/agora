@@ -41,6 +41,14 @@ Authenticated requests carry `Authorization: Bearer <token>`. Errors are
 | `GET /files/{id}` | The encrypted bytes of a file, for anyone who can read its channel |
 | `GET /channels/{id}/messages?before=&after=&limit=` | History, oldest first, top-level messages only |
 | `POST /channels/{id}/messages` | `{ciphertext, mentions, client_nonce, thread_root_id?}`, `body` empty; a repeated nonce returns the stored message |
+| `GET /channels/{id}/pins` | `{pins: [{message, pinned_by, pinned_at}]}`, newest pin first |
+| `PUT /messages/{id}/pin`, `DELETE …` | Pin a message to its channel (anyone who can post, at most 50) or unpin it |
+| `GET /workspaces/{id}/saved` | The caller's saved messages in this workspace, newest first |
+| `PUT /messages/{id}/save`, `DELETE …` | Save a message for later (private to the caller, at most 500) or remove it |
+| `PATCH /workspaces/{id}` | `{name}`: rename (admins) |
+| `PUT /workspaces/{id}/members/{user}` | `{role}`: change a role. Owners change any; admins only between member and guest. Not your own |
+| `DELETE /workspaces/{id}/members/{user}` | Remove a member (owners any, admins members and guests) or leave (yourself; the last owner cannot). Removed people leave the workspace's conversations |
+| `POST /me/delete` | `{password, username}`: delete the account (not while the only owner of a workspace or owner of an organization). Messages stay, shown as from a deleted account |
 | `PATCH /messages/{id}`, `DELETE …` | Edit (author, `{ciphertext, mentions}`) or delete (author or moderator) |
 | `GET /messages/{id}/thread` | A root message and its replies |
 | `POST /messages/{id}/reactions` | `{emoji}`: toggle the caller's reaction |
@@ -81,7 +89,7 @@ and for calls `call_join {channel_id, audio, video}`, `call_update {channel_id, 
 `call_leave {channel_id}`.
 
 Server events: `ready {user}`, `error {code, message}`, `message_created`, `message_updated`,
-`message_deleted`, `reactions_changed`, `channel_changed`, `channel_removed`, `member_joined`,
+`message_deleted`, `reactions_changed`, `pins_changed {channel_id}` (refetch the pins), `workspace_changed {workspace_id}` (a rename, a role or a member left: refetch), `channel_changed`, `channel_removed`, `member_joined`,
 `read_marker`, `receipt` (a member received or read more of a conversation), `integration_notice`, `typing`, `presence`, `mls_changed` (a conversation's group moved: catch up),
 `call_changed {channel_id, participants}` (who is in a channel's call; empty means it ended; sent
 to everyone who can read the channel, and after `ready` for every call going on) and `call_left

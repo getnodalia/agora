@@ -26,3 +26,7 @@ pub const WORKSPACE_MEMBERS_MAX: u32 = 10_000;
 pub const SEARCH_QUERY_MAX: usize = 200;
 /// The largest file anyone can share, in bytes before encryption; a server may allow less.
 pub const FILE_MAX_BYTES: u64 = 512 * 1024 * 1024;
+/// Messages one channel can have pinned.
+pub const PINS_PER_CHANNEL_MAX: i64 = 50;
+/// Messages one person can have saved.
+pub const SAVED_PER_USER_MAX: i64 = 500;

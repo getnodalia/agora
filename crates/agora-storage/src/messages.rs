@@ -9,7 +9,7 @@ use sqlx::{QueryBuilder, Row, Sqlite};
 
 use crate::{rows, Result, Store, StoreError};
 
-const MESSAGE_SELECT: &str = "
+pub(crate) const MESSAGE_SELECT: &str = "
     SELECT m.id, m.channel_id, m.thread_root_id, m.body, m.client_nonce, m.created_at, m.edited_at,
            m.deleted_at, m.reply_count, m.last_reply_at, m.encrypted,
            (SELECT MAX(l.seq) FROM mls_log l WHERE l.message_id = m.id) AS content_seq,
@@ -19,7 +19,7 @@ const MESSAGE_SELECT: &str = "
 /// Reactions listed per emoji: at most this many user ids.
 const REACTION_USERS_MAX: usize = 50;
 
-fn message(r: &SqliteRow) -> Result<Message> {
+pub(crate) fn message(r: &SqliteRow) -> Result<Message> {
     let deleted = r.try_get::<Option<i64>, _>("deleted_at")?.is_some();
     Ok(Message {
         id: MessageId(r.try_get("id")?),
@@ -322,6 +322,14 @@ impl Store {
             .bind(id.0)
             .execute(&mut *tx)
             .await?;
+        sqlx::query("DELETE FROM pinned_messages WHERE message_id = ?")
+            .bind(id.0)
+            .execute(&mut *tx)
+            .await?;
+        sqlx::query("DELETE FROM saved_messages WHERE message_id = ?")
+            .bind(id.0)
+            .execute(&mut *tx)
+            .await?;
         // The ciphertext goes too. Its log entries stay, empty, so every device keeps its place.
         sqlx::query("UPDATE mls_log SET data = x'' WHERE message_id = ?")
             .bind(id.0)
@@ -409,7 +417,7 @@ impl Store {
         Ok(out)
     }
 
-    async fn attach_reactions(&self, messages: &mut [Message]) -> Result<()> {
+    pub(crate) async fn attach_reactions(&self, messages: &mut [Message]) -> Result<()> {
         let ids: Vec<MessageId> = messages
             .iter()
             .filter(|m| !m.deleted)

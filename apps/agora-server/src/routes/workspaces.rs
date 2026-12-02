@@ -1,7 +1,7 @@
-use agora_core::{limits, validate, InviteId, Role, WorkspaceId};
+use agora_core::{limits, roles, validate, InviteId, Role, UserId, WorkspaceId};
 use agora_protocol::{
     CreateInviteRequest, CreateWorkspaceRequest, Invite, JoinWorkspaceRequest, Member, ServerEvent,
-    User, Workspace,
+    SetMemberRoleRequest, UpdateWorkspaceRequest, User, Workspace,
 };
 use agora_storage::workspaces::NewInvite;
 use axum::body::Bytes;
@@ -331,4 +331,123 @@ pub async fn join(
     Ok(Json(
         redeem(&state, &auth::token_hash(code), &auth.user).await?,
     ))
+}
+
+/// Tell everyone in a workspace to refetch it, its members and its channels.
+async fn changed(state: &AppState, ws: WorkspaceId, also: &[UserId]) -> AppResult<()> {
+    let mut audience = state.store.workspace_member_ids(ws).await?;
+    audience.extend_from_slice(also);
+    state.hub.send(
+        &audience,
+        &ServerEvent::WorkspaceChanged { workspace_id: ws },
+    );
+    Ok(())
+}
+
+/// `PATCH /workspaces/{id}`: rename it. Owners and admins.
+pub async fn rename(
+    State(state): State<AppState>,
+    auth: Auth,
+    Path(id): Path<i64>,
+    Json(req): Json<UpdateWorkspaceRequest>,
+) -> AppResult<Json<Workspace>> {
+    let ws = WorkspaceId(id);
+    let role = workspace_role(&state, ws, auth.user.id).await?;
+    if !role.is_admin() {
+        return Err(AppError::forbidden(
+            "only owners and admins can rename the workspace",
+        ));
+    }
+    super::check_write(&state, auth.user.id)?;
+    let name = validate::workspace_name(&req.name)?;
+    state.store.rename_workspace(ws, &name).await?;
+    changed(&state, ws, &[]).await?;
+    state
+        .store
+        .workspace(ws, auth.user.id)
+        .await?
+        .map(Json)
+        .ok_or_else(AppError::not_found)
+}
+
+/// `PUT /workspaces/{id}/members/{user}`: change someone's role.
+pub async fn set_role(
+    State(state): State<AppState>,
+    auth: Auth,
+    Path((id, user)): Path<(i64, i64)>,
+    Json(req): Json<SetMemberRoleRequest>,
+) -> AppResult<StatusCode> {
+    let ws = WorkspaceId(id);
+    let target = UserId(user);
+    let role = workspace_role(&state, ws, auth.user.id).await?;
+    if !role.is_admin() {
+        return Err(AppError::forbidden(
+            "only owners and admins can change roles",
+        ));
+    }
+    super::check_write(&state, auth.user.id)?;
+    if target == auth.user.id {
+        return Err(AppError::invalid(
+            "you cannot change your own role: ask another owner, or delete the workspace",
+        ));
+    }
+    let current = state
+        .store
+        .role(ws, target)
+        .await?
+        .ok_or_else(AppError::not_found)?;
+    if !roles::can_set_role(role, current, req.role) {
+        return Err(AppError::forbidden(
+            "you cannot give or take that role: only owners manage admins and owners",
+        ));
+    }
+    if current != req.role && state.store.set_member_role(ws, target, req.role).await? {
+        tracing::info!(
+            workspace = id,
+            by = auth.user.id.0,
+            user,
+            role = req.role.as_str(),
+            "role changed"
+        );
+        changed(&state, ws, &[]).await?;
+    }
+    Ok(StatusCode::NO_CONTENT)
+}
+
+/// `DELETE /workspaces/{id}/members/{user}`: remove someone, or leave (your own id). The last
+/// owner cannot leave: they delete the workspace or make someone else an owner first.
+pub async fn remove_member(
+    State(state): State<AppState>,
+    auth: Auth,
+    Path((id, user)): Path<(i64, i64)>,
+) -> AppResult<StatusCode> {
+    let ws = WorkspaceId(id);
+    let target = UserId(user);
+    let role = workspace_role(&state, ws, auth.user.id).await?;
+    super::check_write(&state, auth.user.id)?;
+    if target == auth.user.id {
+        if role == Role::Owner && state.store.owner_count(ws).await? <= 1 {
+            return Err(AppError::forbidden(
+                "you are the only owner: make someone else an owner or delete the workspace",
+            ));
+        }
+    } else {
+        let current = state
+            .store
+            .role(ws, target)
+            .await?
+            .ok_or_else(AppError::not_found)?;
+        if !roles::can_remove_member(role, current) {
+            return Err(AppError::forbidden("you cannot remove this person"));
+        }
+    }
+    if state.store.remove_member(ws, target).await? {
+        tracing::info!(workspace = id, by = auth.user.id.0, user, "member removed");
+        state.hub.send(
+            &[target],
+            &ServerEvent::WorkspaceRemoved { workspace_id: ws },
+        );
+        changed(&state, ws, &[]).await?;
+    }
+    Ok(StatusCode::NO_CONTENT)
 }

@@ -6,8 +6,8 @@ use std::collections::{HashMap, HashSet};
 
 use agora_core::{ChannelId, ChannelKind, MessageId, UserId, WorkspaceId};
 use agora_protocol::{
-    CallParticipant, Channel, IntegrationNotice, Member, Message, MessagePage, Reaction, Receipt,
-    ServerEvent, Thread, User, Workspace,
+    CallParticipant, Channel, IntegrationNotice, Member, Message, MessagePage, Pin, Reaction,
+    Receipt, ServerEvent, Thread, User, Workspace,
 };
 
 /// A message this client sent that the server has not confirmed yet.
@@ -94,6 +94,7 @@ pub struct Typist {
 pub enum Effect {
     RefreshWorkspaces,
     RefreshChannels(WorkspaceId),
+    RefreshMembers(WorkspaceId),
     MarkRead(ChannelId, MessageId),
     /// Tell the server this device received the channel's messages up to here.
     MarkDelivered(ChannelId, MessageId),
@@ -160,6 +161,10 @@ pub struct Model {
     pub notices: HashMap<ChannelId, Vec<IntegrationNotice>>,
     /// Who is in each conversation's call, for the calls going on.
     pub calls: HashMap<ChannelId, Vec<CallParticipant>>,
+    /// What each channel has pinned, newest pin first, for the channels looked at.
+    pub pins: HashMap<ChannelId, Vec<Pin>>,
+    /// The messages this person saved in the open workspace, most recently saved first.
+    pub saved: Vec<Message>,
 }
 
 /// The most notices kept per conversation.
@@ -186,6 +191,8 @@ impl Model {
             delivered: HashMap::new(),
             notices: HashMap::new(),
             calls: HashMap::new(),
+            pins: HashMap::new(),
+            saved: Vec::new(),
         }
     }
 
@@ -463,8 +470,28 @@ impl Model {
         self.for_each_copy(id, |m| m.reactions = reactions.clone());
     }
 
-    /// Apply `f` to every loaded copy of a message (channel history and thread).
+    /// Whether a message is pinned to its channel.
+    pub fn is_pinned(&self, channel: ChannelId, id: MessageId) -> bool {
+        self.pins
+            .get(&channel)
+            .is_some_and(|pins| pins.iter().any(|p| p.message.id == id))
+    }
+
+    /// Whether this person saved a message.
+    pub fn is_saved(&self, id: MessageId) -> bool {
+        self.saved.iter().any(|m| m.id == id)
+    }
+
+    /// Apply `f` to every loaded copy of a message (channel history, thread, pins and saved).
     fn for_each_copy(&mut self, id: MessageId, mut f: impl FnMut(&mut Message)) {
+        for pin in self.pins.values_mut().flatten() {
+            if pin.message.id == id {
+                f(&mut pin.message);
+            }
+        }
+        if let Some(m) = self.saved.iter_mut().find(|m| m.id == id) {
+            f(m);
+        }
         for conv in self.conversations.values_mut() {
             if let Some(m) = conv.find_mut(id) {
                 f(m);
@@ -512,12 +539,18 @@ impl Model {
                 }) || self
                     .thread
                     .as_ref()
-                    .is_some_and(|t| t.root.id == id || t.replies.iter().any(|r| r.id == id));
+                    .is_some_and(|t| t.root.id == id || t.replies.iter().any(|r| r.id == id))
+                    || self.is_saved(id)
+                    || self.is_pinned(channel, id);
                 if known {
                     self.replace_message(message);
                 }
             }
             ServerEvent::MessageDeleted { message_id, .. } => {
+                for pins in self.pins.values_mut() {
+                    pins.retain(|p| p.message.id != message_id);
+                }
+                self.saved.retain(|m| m.id != message_id);
                 self.for_each_copy(message_id, |m| {
                     m.deleted = true;
                     m.body.clear();
@@ -551,6 +584,13 @@ impl Model {
             ServerEvent::WorkspaceRemoved { workspace_id } => {
                 self.remove_workspace(workspace_id);
                 effects.push(Effect::RefreshWorkspaces);
+            }
+            ServerEvent::WorkspaceChanged { workspace_id } => {
+                // A rename, a role change or a removal: names, roles and the
+                // member list all come from the server.
+                effects.push(Effect::RefreshWorkspaces);
+                effects.push(Effect::RefreshMembers(workspace_id));
+                effects.push(Effect::RefreshChannels(workspace_id));
             }
             ServerEvent::MemberJoined {
                 workspace_id,
@@ -637,6 +677,7 @@ impl Model {
             }
             // The network side already caught the conversation's encryption up.
             ServerEvent::MlsChanged { .. }
+            | ServerEvent::PinsChanged { .. }
             | ServerEvent::Ready { .. }
             | ServerEvent::Error { .. }
             | ServerEvent::Pong => {}

@@ -1,7 +1,7 @@
 use agora_core::{limits, roles, validate, ChannelId, MessageId, UserId, WorkspaceId};
 use agora_e2e::Kind;
 use agora_protocol::{
-    EditMessageRequest, LookupMessagesRequest, Message, MessagePage, PostMessageRequest,
+    EditMessageRequest, LookupMessagesRequest, Message, MessagePage, PinList, PostMessageRequest,
     ReactRequest, SearchResults, ServerEvent, Thread,
 };
 use agora_storage::messages::{Inserted, NewMessage};
@@ -373,4 +373,132 @@ pub async fn lookup(
         .lookup_messages(ws, auth.user.id, role == agora_core::Role::Guest, &req.ids)
         .await?;
     Ok(Json(SearchResults { messages }))
+}
+
+/// `GET /channels/{id}/pins`: the channel's pinned messages.
+pub async fn pins(
+    State(state): State<AppState>,
+    auth: Auth,
+    Path(id): Path<i64>,
+) -> AppResult<Json<PinList>> {
+    let access = channel_access(&state, ChannelId(id), auth.user.id).await?;
+    let pins = state
+        .store
+        .pins(access.channel.id)
+        .await?
+        .into_iter()
+        .map(|p| agora_protocol::Pin {
+            message: p.message,
+            pinned_by: p.pinned_by,
+            pinned_at: p.pinned_at,
+        })
+        .collect();
+    Ok(Json(PinList { pins }))
+}
+
+/// Tell the channel's readers to refetch its pins.
+async fn pins_changed(state: &AppState, channel: &ChannelRow) -> AppResult<()> {
+    let audience = state.store.channel_audience(channel).await?;
+    state.hub.send(
+        &audience,
+        &ServerEvent::PinsChanged {
+            channel_id: channel.id,
+        },
+    );
+    Ok(())
+}
+
+/// `PUT /messages/{id}/pin`: pin a message. Anyone who can post in the channel may.
+pub async fn pin(
+    State(state): State<AppState>,
+    auth: Auth,
+    Path(id): Path<i64>,
+) -> AppResult<StatusCode> {
+    let id = MessageId(id);
+    let (access, _, _, deleted) = message_access(&state, id, auth.user.id).await?;
+    if deleted {
+        return Err(AppError::not_found());
+    }
+    if !access.can_post() {
+        return Err(AppError::forbidden("you cannot pin here"));
+    }
+    check_write(&state, auth.user.id)?;
+    if state.store.pin_count(access.channel.id).await? >= limits::PINS_PER_CHANNEL_MAX {
+        return Err(AppError::invalid(
+            "this channel has too many pinned messages: unpin one first",
+        ));
+    }
+    if state
+        .store
+        .pin_message(access.channel.id, id, auth.user.id, now_ms())
+        .await?
+    {
+        pins_changed(&state, &access.channel).await?;
+    }
+    Ok(StatusCode::NO_CONTENT)
+}
+
+/// `DELETE /messages/{id}/pin`.
+pub async fn unpin(
+    State(state): State<AppState>,
+    auth: Auth,
+    Path(id): Path<i64>,
+) -> AppResult<StatusCode> {
+    let id = MessageId(id);
+    let (access, _, _, _) = message_access(&state, id, auth.user.id).await?;
+    if !access.can_post() {
+        return Err(AppError::forbidden("you cannot unpin here"));
+    }
+    check_write(&state, auth.user.id)?;
+    if state.store.unpin_message(id).await? {
+        pins_changed(&state, &access.channel).await?;
+    }
+    Ok(StatusCode::NO_CONTENT)
+}
+
+/// `GET /workspaces/{id}/saved`: the messages the caller saved to read later.
+pub async fn saved(
+    State(state): State<AppState>,
+    auth: Auth,
+    Path(id): Path<i64>,
+) -> AppResult<Json<SearchResults>> {
+    let ws = WorkspaceId(id);
+    let role = workspace_role(&state, ws, auth.user.id).await?;
+    let messages = state
+        .store
+        .saved_messages(ws, auth.user.id, role == agora_core::Role::Guest, 200)
+        .await?;
+    Ok(Json(SearchResults { messages }))
+}
+
+/// `PUT /messages/{id}/save`: save a message for the caller alone.
+pub async fn save(
+    State(state): State<AppState>,
+    auth: Auth,
+    Path(id): Path<i64>,
+) -> AppResult<StatusCode> {
+    let id = MessageId(id);
+    let (_, _, _, deleted) = message_access(&state, id, auth.user.id).await?;
+    if deleted {
+        return Err(AppError::not_found());
+    }
+    check_write(&state, auth.user.id)?;
+    if state.store.saved_count(auth.user.id).await? >= limits::SAVED_PER_USER_MAX {
+        return Err(AppError::invalid(
+            "you have too many saved messages: remove one first",
+        ));
+    }
+    state.store.save_message(auth.user.id, id, now_ms()).await?;
+    Ok(StatusCode::NO_CONTENT)
+}
+
+/// `DELETE /messages/{id}/save`.
+pub async fn unsave(
+    State(state): State<AppState>,
+    auth: Auth,
+    Path(id): Path<i64>,
+) -> AppResult<StatusCode> {
+    let id = MessageId(id);
+    state.store.unsave_message(auth.user.id, id).await?;
+    Ok(StatusCode::NO_CONTENT)
 }

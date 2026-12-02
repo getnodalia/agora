@@ -2,7 +2,7 @@
 //! conversation, edit a topic or a message, confirm a deletion, Preferences, About and the
 //! keyboard shortcuts. Each has the NDL heading with a round close button.
 
-use agora_core::{ChannelId, MessageId, OrganizationId, Role, WorkspaceId};
+use agora_core::{ChannelId, MessageId, OrganizationId, Role, UserId, WorkspaceId};
 use agora_protocol::{GitHubEvent, Invite, Member, Organization, Workspace};
 use egui::{vec2, Align, Id, Layout, RichText, TextEdit, Ui};
 use nodalia_theme::creator::{self as cr, layout, Look};
@@ -57,6 +57,25 @@ pub enum Dialog {
         typed: String,
         pending: bool,
     },
+    /// Rename a workspace, change roles and remove people. For owners and admins.
+    Workspace {
+        id: WorkspaceId,
+        name: String,
+        pending: bool,
+        /// Someone about to be removed, waiting for the second click.
+        remove: Option<UserId>,
+    },
+    /// Leave a workspace for good: its channels disappear from this person's sidebar.
+    LeaveWorkspace {
+        id: WorkspaceId,
+        name: String,
+        pending: bool,
+    },
+    /// The person's own name, as others see it.
+    Profile {
+        name: String,
+        pending: bool,
+    },
     Invite {
         invite: Option<Invite>,
         uses: u32,
@@ -109,6 +128,9 @@ impl Dialog {
             Dialog::JoinWorkspace { .. } => tr("Join a workspace"),
             Dialog::CreateChannel { .. } => tr("Create a channel"),
             Dialog::DeleteWorkspace { .. } => tr("Delete this workspace?"),
+            Dialog::Workspace { .. } => tr("Manage this workspace"),
+            Dialog::LeaveWorkspace { .. } => tr("Leave this workspace?"),
+            Dialog::Profile { .. } => tr("Your profile"),
             Dialog::Invite { .. } => tr("Invite people"),
             Dialog::NewDirect { .. } => tr("New direct message"),
             Dialog::Topic { .. } => tr("Topic"),
@@ -144,11 +166,13 @@ pub fn show(
     let response = egui::Modal::new(Id::unique("agora-dialog"))
         .frame(frame)
         .show(ctx, |ui| {
-            ui.set_width(if matches!(dialog, Dialog::Integrations(_)) {
-                460.0
-            } else {
-                380.0
-            });
+            ui.set_width(
+                if matches!(dialog, Dialog::Integrations(_) | Dialog::Workspace { .. }) {
+                    460.0
+                } else {
+                    380.0
+                },
+            );
             ui.horizontal(|ui| {
                 ui.label(
                     RichText::new(dialog.title())
@@ -169,7 +193,10 @@ pub fn show(
             ui.add_space(12.0);
             if matches!(
                 dialog,
-                Dialog::Organizations(_) | Dialog::Security(_) | Dialog::Integrations(_)
+                Dialog::Organizations(_)
+                    | Dialog::Security(_)
+                    | Dialog::Integrations(_)
+                    | Dialog::Workspace { .. }
             ) {
                 let max_height = (ctx.content_rect().height() - 140.0).max(120.0);
                 // The body is as tall as it needs, up to the window. egui sizes the scroller from
@@ -583,6 +610,184 @@ fn body(
             });
             if ok && (confirm || enter) {
                 actions.push(Action::DeleteWorkspace(*id, name.clone()));
+            }
+            *close |= cancel;
+        }
+        Dialog::Workspace {
+            id,
+            name,
+            pending,
+            remove,
+        } => {
+            let my_role = main
+                .model
+                .workspaces
+                .iter()
+                .find(|w| w.id == *id)
+                .map_or(Role::Guest, |w| w.role);
+            label(ui, look, tr("Workspace name"));
+            field(ui, look, name, false);
+            let clean = agora_core::validate::workspace_name(name);
+            let current = main
+                .model
+                .workspaces
+                .iter()
+                .find(|w| w.id == *id)
+                .map(|w| w.name.as_str());
+            let changed = clean.as_ref().is_ok_and(|c| Some(c.as_str()) != current);
+            ui.add_space(8.0);
+            ui.allocate_ui_with_layout(
+                vec2(ui.available_width(), 34.0),
+                Layout::right_to_left(Align::Center),
+                |ui| {
+                    if cr::primary_button(ui, look, tr("Rename"), changed && !*pending).clicked() {
+                        actions.push(Action::RenameWorkspace(*id, name.trim().to_owned()));
+                    }
+                },
+            );
+            ui.add_space(8.0);
+            ui.separator();
+            ui.label(
+                RichText::new(tr("People"))
+                    .size(font_size::SMALL)
+                    .strong()
+                    .color(color(p.text_secondary)),
+            );
+            ui.label(
+                RichText::new(tr(
+                    "Owners can change anyone's role. Admins manage members and guests.",
+                ))
+                .size(font_size::CAPTION)
+                .color(color(p.text_tertiary)),
+            );
+            ui.add_space(4.0);
+            let mut members = main.model.members.get(id).cloned().unwrap_or_default();
+            members.sort_by_key(|m| {
+                let rank = match m.role {
+                    Role::Owner => 0,
+                    Role::Admin => 1,
+                    Role::Member => 2,
+                    Role::Guest => 3,
+                };
+                (rank, m.user.display_name.to_lowercase())
+            });
+            for member in members {
+                let me = member.user.id == main.model.me.id;
+                ui.horizontal(|ui| {
+                    avatar(
+                        ui,
+                        look,
+                        member.user.id.0,
+                        &member.user.display_name,
+                        24.0,
+                        Some(main.model.online.contains(&member.user.id)),
+                    );
+                    ui.vertical(|ui| {
+                        ui.spacing_mut().item_spacing.y = 0.0;
+                        ui.label(
+                            RichText::new(&member.user.display_name).color(color(p.text_primary)),
+                        );
+                        ui.label(
+                            RichText::new(format!("@{}", member.user.username))
+                                .size(font_size::CAPTION)
+                                .color(color(p.text_tertiary)),
+                        );
+                    });
+                    ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+                        let can_remove = !me
+                            && !*pending
+                            && agora_core::roles::can_remove_member(my_role, member.role);
+                        if *remove == Some(member.user.id) {
+                            if crate::widgets::danger_button(ui, look, tr("Remove"), true).clicked()
+                            {
+                                actions.push(Action::RemoveMember(*id, member.user.id));
+                            }
+                            if cr::secondary_button(ui, look, tr("Cancel"), true).clicked() {
+                                *remove = None;
+                            }
+                        } else {
+                            if can_remove
+                                && cr::secondary_button(ui, look, tr("Remove…"), true).clicked()
+                            {
+                                *remove = Some(member.user.id);
+                            }
+                            let choices: Vec<Role> =
+                                [Role::Owner, Role::Admin, Role::Member, Role::Guest]
+                                    .into_iter()
+                                    .filter(|to| {
+                                        *to == member.role
+                                            || (!me
+                                                && agora_core::roles::can_set_role(
+                                                    my_role,
+                                                    member.role,
+                                                    *to,
+                                                ))
+                                    })
+                                    .collect();
+                            if choices.len() > 1 && !*pending {
+                                let mut role = member.role;
+                                egui::ComboBox::from_id_salt(("workspace-role", member.user.id.0))
+                                    .selected_text(organization_role_label(role))
+                                    .width(96.0)
+                                    .show_ui(ui, |ui| {
+                                        for choice in &choices {
+                                            ui.selectable_value(
+                                                &mut role,
+                                                *choice,
+                                                organization_role_label(*choice),
+                                            );
+                                        }
+                                    });
+                                if role != member.role {
+                                    actions.push(Action::SetMemberRole(*id, member.user.id, role));
+                                }
+                            } else {
+                                ui.label(
+                                    RichText::new(organization_role_label(member.role))
+                                        .color(color(p.text_secondary)),
+                                );
+                            }
+                        }
+                    });
+                });
+            }
+            if *pending {
+                ui.label(tr("Working…"));
+            }
+        }
+        Dialog::LeaveWorkspace { id, name, pending } => {
+            ui.label(
+                RichText::new(trf(
+                    "You will leave {} and lose access to its channels and messages. You can come back with a new invitation.",
+                    &[name],
+                ))
+                .color(color(p.text_primary)),
+            );
+            ui.add_space(16.0);
+            let (mut confirm, mut cancel) = (false, false);
+            ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+                confirm = crate::widgets::danger_button(ui, look, tr("Leave workspace"), !*pending)
+                    .clicked();
+                cancel = cr::secondary_button(ui, look, tr("Cancel"), true).clicked();
+            });
+            if confirm {
+                actions.push(Action::RemoveMember(*id, main.model.me.id));
+            }
+            *close |= cancel;
+        }
+        Dialog::Profile { name, pending } => {
+            ui.label(
+                RichText::new(tr(
+                    "This is the name other people see next to your messages.",
+                ))
+                .color(color(p.text_secondary)),
+            );
+            label(ui, look, tr("Display name"));
+            field(ui, look, name, true);
+            let ok = !name.trim().is_empty() && name.trim().chars().count() <= 80 && !*pending;
+            let (confirm, cancel) = buttons(ui, look, tr("Save"), ok);
+            if ok && (confirm || enter) {
+                actions.push(Action::UpdateProfile(name.trim().to_owned()));
             }
             *close |= cancel;
         }

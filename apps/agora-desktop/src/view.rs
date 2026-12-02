@@ -41,6 +41,24 @@ pub fn show(ui: &mut Ui, app: &mut App, now: f64) -> Vec<Action> {
         let Screen::Main(main) = screen else {
             return actions;
         };
+        if main.call.is_none() {
+            main.call_fullscreen = false;
+        }
+        // The window follows the call: full screen while the call is, back when it stops.
+        if main.call_fullscreen != main.window_fullscreen {
+            main.window_fullscreen = main.call_fullscreen;
+            ctx.send_viewport_cmd(egui::ViewportCommand::Fullscreen(main.call_fullscreen));
+        }
+        if main.call_fullscreen {
+            let escape = ctx.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Escape));
+            if escape && main.dialog.is_none() {
+                actions.push(Action::ToggleCallFullscreen);
+            }
+            call_stage(ui, main, &look, full, &mut actions);
+            dialogs::show(&ctx, main, settings, &look, &mut actions);
+            toasts(ui, app, &look);
+            return actions;
+        }
         shortcuts(&ctx, main, &mut actions);
 
         let panes = Panes::new(full, panel_open.then_some(ent::layout::DETAIL));
@@ -157,6 +175,12 @@ fn top_bar(
             }
             if ui.button(tr("Check for updates…")).clicked() {
                 actions.push(Action::CheckForUpdates);
+            }
+            if ui.button(tr("Your profile")).clicked() {
+                actions.push(Action::Dialog(Dialog::Profile {
+                    name: main.model.me.display_name.clone(),
+                    pending: false,
+                }));
             }
             if ui.button(tr("Security and devices")).clicked() {
                 actions.push(Action::Security(crate::security::SecurityAction::Load));
@@ -401,11 +425,29 @@ fn workspace_switcher(ui: &mut Ui, model: &Model, look: &Look, actions: &mut Vec
                 code: String::new(),
             }));
         }
+        if let Some(w) = model.current_workspace() {
+            ui.separator();
+            if w.role.can_invite() && ui.button(tr("Manage this workspace…")).clicked() {
+                actions.push(Action::Dialog(Dialog::Workspace {
+                    id: w.id,
+                    name: w.name.clone(),
+                    pending: false,
+                    remove: None,
+                }));
+            }
+            if w.role != agora_core::Role::Owner && ui.button(tr("Leave this workspace…")).clicked()
+            {
+                actions.push(Action::Dialog(Dialog::LeaveWorkspace {
+                    id: w.id,
+                    name: w.name.clone(),
+                    pending: false,
+                }));
+            }
+        }
         if let Some(w) = model
             .current_workspace()
             .filter(|w| w.role == agora_core::Role::Owner)
         {
-            ui.separator();
             let delete = ui.add(egui::Button::new(
                 RichText::new(tr("Delete this workspace…")).color(color(p.status_danger_fg)),
             ));
@@ -539,6 +581,31 @@ fn conversation(ui: &mut Ui, main: &mut Main, look: &Look, now: f64, actions: &m
                     {
                         actions.push(Action::JoinCall(channel.id));
                     }
+                    let saved_open = main.panel == Panel::Saved;
+                    if icon_button(ui, look, "bookmark", tr("Saved messages"), saved_open).clicked()
+                    {
+                        actions.push(if saved_open {
+                            Action::ClosePanel
+                        } else {
+                            Action::OpenSaved
+                        });
+                    }
+                    let pins_open = main.panel == Panel::Pins;
+                    let pin_count = main.model.pins.get(&channel.id).map_or(0, Vec::len);
+                    if icon_button(ui, look, "pin", tr("Pinned messages"), pins_open).clicked() {
+                        actions.push(if pins_open {
+                            Action::ClosePanel
+                        } else {
+                            Action::OpenPins
+                        });
+                    }
+                    if pin_count > 0 {
+                        ui.label(
+                            RichText::new(pin_count.to_string())
+                                .size(font_size::CAPTION)
+                                .color(color(p.text_secondary)),
+                        );
+                    }
                     if !channel.joined && channel.kind == ChannelKind::Public {
                         if cr::primary_button(ui, look, tr("Join channel"), true).clicked() {
                             actions.push(Action::JoinChannel(channel.id));
@@ -552,6 +619,14 @@ fn conversation(ui: &mut Ui, main: &mut Main, look: &Look, now: f64, actions: &m
                             uses: 5,
                             hours: 168,
                         }));
+                    }
+                    if channel.archived {
+                        ui.label(
+                            RichText::new(tr("Archived"))
+                                .size(font_size::SMALL)
+                                .strong()
+                                .color(color(p.status_warning_fg)),
+                        );
                     }
                     if !direct {
                         ui.label(
@@ -591,7 +666,9 @@ fn conversation(ui: &mut Ui, main: &mut Main, look: &Look, now: f64, actions: &m
                 .max_rect(ui.max_rect().shrink2(vec2(16.0, 0.0)))
                 .layout(Layout::bottom_up(Align::Min)),
             |ui| {
-                if channel.joined || channel.kind != ChannelKind::Public {
+                if channel.archived {
+                    signin_hint(ui, look, tr("This channel is archived. It is read-only."));
+                } else if channel.joined || channel.kind != ChannelKind::Public {
                     composer(ui, main, look, channel.id, None, &hint, actions);
                 } else {
                     signin_hint(ui, look, tr("You are not a member of this channel."));
@@ -642,7 +719,7 @@ fn call_bar(
                 ui.set_width(ui.available_width());
                 ui.horizontal_wrapped(|ui| {
                     for person in &people {
-                        call_tile(ui, main, look, channel, person);
+                        call_tile(ui, main, look, channel, person, vec2(168.0, 126.0));
                     }
                 });
                 ui.add_space(6.0);
@@ -680,6 +757,9 @@ fn call_bar(
                         {
                             actions.push(Action::ToggleCamera);
                         }
+                        if icon_button(ui, look, "fullscreen", tr("Full screen"), false).clicked() {
+                            actions.push(Action::ToggleCallFullscreen);
+                        }
                         if cr::secondary_button(ui, look, tr("Leave call"), true).clicked() {
                             actions.push(Action::LeaveCall);
                         }
@@ -706,15 +786,131 @@ fn call_bar(
     );
 }
 
+/// The call over the whole window: every person's picture as large as the screen allows, and
+/// the controls underneath.
+fn call_stage(ui: &mut Ui, main: &mut Main, look: &Look, full: Rect, actions: &mut Vec<Action>) {
+    let p = &look.palette;
+    let Some(channel_id) = main.call.as_ref().map(|c| c.channel) else {
+        return;
+    };
+    let Some(channel) = main.model.channel_info(channel_id).cloned() else {
+        return;
+    };
+    let people = main
+        .model
+        .calls
+        .get(&channel_id)
+        .cloned()
+        .unwrap_or_default();
+    if let Some(call) = main.call.as_mut() {
+        call.refresh_textures(ui.ctx());
+        for problem in call.take_problems() {
+            main.notices.push(device_problem(&problem));
+        }
+        ui.ctx()
+            .request_repaint_after(std::time::Duration::from_millis(100));
+    }
+    ui.painter().rect_filled(full, 0.0, color(p.surface_sunken));
+    let bar_height = 72.0;
+    let gap = 12.0;
+    let area = Rect::from_min_max(
+        full.min + vec2(16.0, 16.0),
+        pos2(full.right() - 16.0, full.bottom() - bar_height - 8.0),
+    );
+    let count = people.len().max(1);
+    let columns = (count as f32).sqrt().ceil().max(1.0) as usize;
+    let rows = count.div_ceil(columns);
+    let cell = vec2(
+        ((area.width() - gap * (columns as f32 - 1.0)) / columns as f32).max(80.0),
+        ((area.height() - gap * (rows as f32 - 1.0)) / rows as f32).max(60.0),
+    );
+    for (i, person) in people.iter().enumerate() {
+        let (row, col) = (i / columns, i % columns);
+        // The last row is centred when it is not full.
+        let in_row = if row + 1 == rows {
+            count - row * columns
+        } else {
+            columns
+        };
+        let row_width = in_row as f32 * cell.x + (in_row as f32 - 1.0) * gap;
+        let left = area.left() + (area.width() - row_width) / 2.0;
+        let at = pos2(
+            left + (col as f32) * (cell.x + gap),
+            area.top() + (row as f32) * (cell.y + gap),
+        );
+        let rect = Rect::from_min_size(at, cell);
+        ui.scope_builder(UiBuilder::new().max_rect(rect), |ui| {
+            call_tile(ui, main, look, &channel, person, cell);
+        });
+    }
+    let bar = Rect::from_center_size(
+        pos2(full.center().x, full.bottom() - bar_height / 2.0 - 4.0),
+        vec2(360.0, 48.0),
+    );
+    ui.scope_builder(
+        UiBuilder::new()
+            .max_rect(bar)
+            .layout(Layout::left_to_right(Align::Center)),
+        |ui| {
+            cr::island(look).inner_margin(8).show(ui, |ui| {
+                ui.horizontal(|ui| {
+                    if let Some(call) = main.call.as_ref() {
+                        let muted = call.muted();
+                        if icon_button(
+                            ui,
+                            look,
+                            if muted { "mute" } else { "microphone" },
+                            if muted {
+                                tr("Turn the microphone on")
+                            } else {
+                                tr("Turn the microphone off")
+                            },
+                            muted,
+                        )
+                        .clicked()
+                        {
+                            actions.push(Action::ToggleMute);
+                        }
+                        let camera = call.camera_on;
+                        if icon_button(
+                            ui,
+                            look,
+                            if camera { "camera" } else { "eye-off" },
+                            if camera {
+                                tr("Turn the camera off")
+                            } else {
+                                tr("Turn the camera on")
+                            },
+                            camera,
+                        )
+                        .clicked()
+                        {
+                            actions.push(Action::ToggleCamera);
+                        }
+                    }
+                    if icon_button(ui, look, "fullscreen-exit", tr("Exit full screen"), true)
+                        .clicked()
+                    {
+                        actions.push(Action::ToggleCallFullscreen);
+                    }
+                    if cr::secondary_button(ui, look, tr("Leave call"), true).clicked() {
+                        actions.push(Action::LeaveCall);
+                    }
+                });
+            });
+        },
+    );
+}
+
 fn call_tile(
     ui: &mut Ui,
     main: &Main,
     look: &Look,
     channel: &Channel,
     person: &agora_protocol::CallParticipant,
+    size: egui::Vec2,
 ) {
     let p = &look.palette;
-    let size = vec2(168.0, 126.0);
     let name = if person.user_id == main.model.me.id {
         main.model.me.display_name.clone()
     } else {
@@ -730,17 +926,18 @@ fn call_tile(
         .and_then(|c| c.textures.get(&person.user_id))
         .filter(|_| person.video);
     if let Some((_, texture)) = texture {
-        let mut picture = ui.new_child(UiBuilder::new().max_rect(rect));
-        picture.add(
+        ui.put(
+            rect,
             egui::Image::new(texture)
                 .fit_to_exact_size(size)
                 .corner_radius(CornerRadius::same(12)),
         );
     } else {
+        let diameter = (size.min_elem() / 3.0).clamp(48.0, 160.0);
         let mut centre = ui.new_child(UiBuilder::new().max_rect(rect.shrink(8.0)));
         centre.vertical_centered(|ui| {
-            ui.add_space(22.0);
-            avatar(ui, look, person.user_id.0, &name, 48.0, None);
+            ui.add_space(((size.y - diameter) / 2.0 - 8.0).max(0.0));
+            avatar(ui, look, person.user_id.0, &name, diameter, None);
         });
     }
     let label = ui.painter().layout_no_wrap(
@@ -1201,7 +1398,7 @@ fn toolbar(
     // Text this device cannot read cannot be edited from it either.
     let mine = message.author.id == main.model.me.id && !unreadable(message);
     let count =
-        1 + usize::from(threads) + usize::from(mine) + usize::from(main.can_delete(message));
+        3 + usize::from(threads) + usize::from(mine) + usize::from(main.can_delete(message));
     let width = count as f32 * 30.0 + 8.0;
     let bar = Rect::from_min_size(
         pos2(rect.right() - width - 16.0, rect.top() - 10.0),
@@ -1237,6 +1434,24 @@ fn toolbar(
             });
             if threads && icon_button(ui, look, "reply", tr("Reply in thread"), false).clicked() {
                 actions.push(Action::OpenThread(message.id));
+            }
+            let pinned = main.model.is_pinned(message.channel_id, message.id);
+            let pin_label = if pinned {
+                tr("Unpin from channel")
+            } else {
+                tr("Pin to channel")
+            };
+            if icon_button(ui, look, "pin", pin_label, pinned).clicked() {
+                actions.push(Action::SetPinned(message.id, !pinned));
+            }
+            let saved = main.model.is_saved(message.id);
+            let save_label = if saved {
+                tr("Remove from saved")
+            } else {
+                tr("Save for later")
+            };
+            if icon_button(ui, look, "bookmark", save_label, saved).clicked() {
+                actions.push(Action::SetSaved(message.id, !saved));
             }
             let text = matches!(
                 agora_core::content::parse(&message.body),
@@ -1771,6 +1986,8 @@ fn context_panel(ui: &mut Ui, main: &mut Main, look: &Look, now: f64, actions: &
     match main.panel {
         Panel::Thread if main.model.thread.is_some() => thread_panel(ui, main, look, now, actions),
         Panel::Search if main.results.is_some() => search_panel(ui, main, look, actions),
+        Panel::Pins => pins_panel(ui, main, look, actions),
+        Panel::Saved => saved_panel(ui, main, look, actions),
         _ => details_panel(ui, main, look, actions),
     }
 }
@@ -1862,55 +2079,125 @@ fn search_panel(ui: &mut Ui, main: &Main, look: &Look, actions: &mut Vec<Action>
                 ui.add_space(14.0);
                 ui.label(RichText::new(format!("“{query}”")).color(color(p.text_secondary)));
             });
-            if results.is_empty() {
-                ui.horizontal(|ui| {
-                    ui.add_space(14.0);
-                    ui.label(RichText::new(tr("No results.")).color(color(p.text_tertiary)));
-                });
-            }
-            for m in results {
-                let where_ = main
-                    .model
-                    .channel_info(m.channel_id)
-                    .map(|c| {
-                        if c.kind == ChannelKind::Direct {
-                            peer_name(c)
-                        } else {
-                            format!("#{}", c.name)
-                        }
-                    })
-                    .unwrap_or_default();
-                let (rect, response) =
-                    ui.allocate_exact_size(vec2(ui.available_width(), 62.0), Sense::click());
-                if response.hovered() {
-                    ui.painter().rect_filled(
-                        rect.shrink2(vec2(6.0, 1.0)),
-                        CornerRadius::same(10),
-                        color(p.control_bg_hover),
-                    );
-                }
-                let mut child =
-                    ui.new_child(UiBuilder::new().max_rect(rect.shrink2(vec2(14.0, 6.0))));
-                child.label(
-                    RichText::new(format!(
-                        "{where_} · {} · {}",
-                        m.author.display_name,
-                        clock(m.created_at)
-                    ))
-                    .size(font_size::CAPTION)
-                    .color(color(p.text_secondary)),
-                );
-                child.add(
-                    egui::Label::new(
-                        RichText::new(preview(&m.body, 140)).color(color(p.text_primary)),
-                    )
-                    .truncate(),
-                );
-                if response.clicked() {
-                    actions.push(Action::OpenResult(m.clone()));
-                }
-            }
+            message_rows(ui, main, look, results, tr("No results."), None, actions);
         });
+}
+
+/// The messages pinned to the open channel.
+fn pins_panel(ui: &mut Ui, main: &Main, look: &Look, actions: &mut Vec<Action>) {
+    panel_header(ui, look, tr("Pinned messages"), true, actions);
+    let messages: Vec<Message> = main
+        .model
+        .channel
+        .and_then(|c| main.model.pins.get(&c))
+        .map(|pins| pins.iter().map(|p| p.message.clone()).collect())
+        .unwrap_or_default();
+    egui::ScrollArea::vertical()
+        .auto_shrink([false, false])
+        .show(ui, |ui| {
+            ui.add_space(6.0);
+            message_rows(
+                ui,
+                main,
+                look,
+                &messages,
+                tr("Nothing is pinned here yet. Pin a message to keep it where everyone can find it."),
+                Some((tr("Unpin"), &|id| Action::SetPinned(id, false))),
+                actions,
+            );
+        });
+}
+
+/// The messages this person saved for later.
+fn saved_panel(ui: &mut Ui, main: &Main, look: &Look, actions: &mut Vec<Action>) {
+    panel_header(ui, look, tr("Saved messages"), true, actions);
+    egui::ScrollArea::vertical()
+        .auto_shrink([false, false])
+        .show(ui, |ui| {
+            ui.add_space(6.0);
+            message_rows(
+                ui,
+                main,
+                look,
+                &main.model.saved,
+                tr("Nothing saved yet. Save a message to find it here, only you can see this list."),
+                Some((tr("Remove"), &|id| Action::SetSaved(id, false))),
+                actions,
+            );
+        });
+}
+
+/// A list of messages with where each one is, shared by search, pins and saved. `remove` adds a
+/// small button to each row.
+fn message_rows(
+    ui: &mut Ui,
+    main: &Main,
+    look: &Look,
+    messages: &[Message],
+    empty: &str,
+    remove: Option<(&str, &dyn Fn(MessageId) -> Action)>,
+    actions: &mut Vec<Action>,
+) {
+    let p = &look.palette;
+    if messages.is_empty() {
+        ui.horizontal(|ui| {
+            ui.add_space(14.0);
+            ui.add(egui::Label::new(RichText::new(empty).color(color(p.text_tertiary))).wrap());
+        });
+    }
+    for m in messages {
+        let where_ = main
+            .model
+            .channel_info(m.channel_id)
+            .map(|c| {
+                if c.kind == ChannelKind::Direct {
+                    peer_name(c)
+                } else {
+                    format!("#{}", c.name)
+                }
+            })
+            .unwrap_or_default();
+        let (rect, response) =
+            ui.allocate_exact_size(vec2(ui.available_width(), 62.0), Sense::click());
+        if response.hovered() {
+            ui.painter().rect_filled(
+                rect.shrink2(vec2(6.0, 1.0)),
+                CornerRadius::same(10),
+                color(p.control_bg_hover),
+            );
+        }
+        let mut child = ui.new_child(UiBuilder::new().max_rect(rect.shrink2(vec2(14.0, 6.0))));
+        child.label(
+            RichText::new(format!(
+                "{where_} · {} · {}",
+                m.author.display_name,
+                clock(m.created_at)
+            ))
+            .size(font_size::CAPTION)
+            .color(color(p.text_secondary)),
+        );
+        child.add(
+            egui::Label::new(RichText::new(preview(&m.body, 140)).color(color(p.text_primary)))
+                .truncate(),
+        );
+        let mut removed = false;
+        if let Some((label, make)) = remove {
+            if response.hovered() {
+                let button = Rect::from_min_size(
+                    pos2(rect.right() - 86.0, rect.top() + 4.0),
+                    vec2(72.0, 22.0),
+                );
+                let mut hover = ui.new_child(UiBuilder::new().max_rect(button));
+                if hover.small_button(label).clicked() {
+                    actions.push(make(m.id));
+                    removed = true;
+                }
+            }
+        }
+        if response.clicked() && !removed {
+            actions.push(Action::OpenResult(m.clone()));
+        }
+    }
 }
 
 fn details_panel(ui: &mut Ui, main: &Main, look: &Look, actions: &mut Vec<Action>) {
@@ -2024,6 +2311,30 @@ fn details_panel(ui: &mut Ui, main: &Main, look: &Look, actions: &mut Vec<Action
                                     .clicked()
                                 {
                                     actions.push(Action::OpenIntegrations(c.id));
+                                }
+                                let can_archive = ws.as_ref().is_some_and(|w| {
+                                    agora_core::roles::can_manage_channel(
+                                        w.role,
+                                        c.kind,
+                                        c.joined,
+                                        c.created_by == Some(main.model.me.id),
+                                    )
+                                });
+                                if can_archive
+                                    && cr::secondary_button_min(
+                                        ui,
+                                        look,
+                                        if c.archived {
+                                            tr("Bring channel back")
+                                        } else {
+                                            tr("Archive channel")
+                                        },
+                                        true,
+                                        width,
+                                    )
+                                    .clicked()
+                                {
+                                    actions.push(Action::SetArchived(c.id, !c.archived));
                                 }
                                 if c.joined
                                     && cr::secondary_button_min(
