@@ -1512,7 +1512,9 @@ fn composer(
 ) {
     let id = Id::unique(("composer", channel.0, thread.map(|t| t.0)));
     let focused = ui.memory(|m| m.has_focus(id));
-    let send_key = focused && ui.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Enter));
+    let send_key = focused
+        && !ui.input(|i| i.modifiers.shift)
+        && ui.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Enter));
     // Files dropped on the window go to the conversation open in the middle.
     let hovering =
         thread.is_none() && main.dialog.is_none() && ui.input(|i| !i.raw.hovered_files.is_empty());
