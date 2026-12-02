@@ -10,6 +10,53 @@ use nodalia_theme::for_egui::color;
 // The pieces every Enterprise app draws the same way come from the suite's module.
 pub use nodalia_theme::enterprise::{avatar, badge, danger_button, icon, icon_button};
 
+/// The face NDL's icon set does not have yet, drawn on the same 24 grid with the same bold
+/// stroke, so the emoji button looks like the buttons beside it. It goes to nodalia-design as
+/// `smile`; this copy goes when the app moves to a version that has it.
+static SMILE: nodalia_theme::icons::Icon = nodalia_theme::icons::Icon {
+    name: "smile",
+    group: "general",
+    body: &[
+        r#"<circle cx="12" cy="12" r="9"/>"#,
+        r#"<path d="M8.25 14.25c.85 1.35 2.1 2 3.75 2s2.9-.65 3.75-2"/>"#,
+        r#"<path d="M9 9.5h.01M15 9.5h.01"/>"#,
+    ],
+    bold: &[],
+    accent: &[],
+};
+
+/// A round icon button like [`icon_button`], for the emoji face.
+pub fn emoji_button(ui: &mut Ui, look: &Look, label: &str, active: bool) -> egui::Response {
+    use nodalia_theme::enterprise::layout;
+    let (rect, response) = ui.allocate_exact_size(
+        egui::vec2(layout::ICON_BUTTON, layout::ICON_BUTTON),
+        egui::Sense::click(),
+    );
+    let p = &look.palette;
+    let fill = if active {
+        color(p.accent_subtle)
+    } else if response.hovered() {
+        color(p.control_bg_hover)
+    } else {
+        egui::Color32::TRANSPARENT
+    };
+    ui.painter()
+        .rect_filled(rect, CornerRadius::same(layout::CONTROL_RADIUS), fill);
+    let ink = if active {
+        color(p.accent_text)
+    } else {
+        color(p.text_secondary)
+    };
+    nodalia_theme::icons::paint(
+        ui.painter(),
+        rect.shrink(6.0),
+        &SMILE,
+        nodalia_theme::icons::Style::bold(ink),
+    );
+    response.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, label));
+    response.on_hover_text(label)
+}
+
 /// A file in a message: its kind, name and size, and a button to save it. True when the person
 /// asked to save it.
 pub fn file_card(ui: &mut Ui, look: &Look, attachment: &agora_core::content::Attachment) -> bool {

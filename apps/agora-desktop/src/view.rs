@@ -1075,10 +1075,26 @@ fn history(
                 } else {
                     trf("This is the start of #{}.", &[&channel.name])
                 };
+                ui.add_space(6.0);
                 ui.horizontal(|ui| {
                     ui.add_space(16.0);
-                    ui.label(RichText::new(start).color(color(p.text_secondary)));
+                    let title = if channel.kind == ChannelKind::Direct {
+                        peer_name(channel)
+                    } else {
+                        format!("# {}", channel.name)
+                    };
+                    ui.vertical(|ui| {
+                        ui.spacing_mut().item_spacing.y = 2.0;
+                        ui.label(
+                            RichText::new(title)
+                                .strong()
+                                .size(font_size::HEADLINE)
+                                .color(color(p.text_primary)),
+                        );
+                        ui.label(RichText::new(start).color(color(p.text_secondary)));
+                    });
                 });
+                ui.add_space(6.0);
                 if messages.is_empty() && pending.is_empty() {
                     ui.horizontal(|ui| {
                         ui.add_space(16.0);
@@ -1131,13 +1147,36 @@ fn message_list(
             last_day = Some(day(at));
         }
     };
-    for message in messages {
+    let mut skip = 0usize;
+    for (at, message) in messages.iter().enumerate() {
+        if skip > 0 {
+            skip -= 1;
+            continue;
+        }
         while let Some(notice) = notices.next_if(|n| n.created_at < message.created_at) {
             separate(ui, notice.created_at);
             notice_item(ui, look, notice);
             previous = None;
         }
         separate(ui, message.created_at);
+        // A run of messages this device holds no key for is one quiet line, not a wall of
+        // identical placeholders.
+        if is_blank(message) {
+            let run = messages
+                .get(at..)
+                .unwrap_or_default()
+                .iter()
+                .take_while(|m| is_blank(m) && first_unread != Some(m.id))
+                .count()
+                .max(1);
+            if first_unread == Some(message.id) {
+                new_messages_line(ui, look);
+            }
+            unreadable_run(ui, look, run);
+            skip = run - 1;
+            previous = None;
+            continue;
+        }
         let unread_line = first_unread == Some(message.id);
         if unread_line {
             new_messages_line(ui, look);
@@ -1265,10 +1304,13 @@ fn message_item(
         ui.add_space(10.0);
         ui.vertical(|ui| {
             ui.set_max_width(ui.available_width() - 16.0);
+            ui.spacing_mut().item_spacing.y = 2.0;
             if !grouped {
                 ui.horizontal(|ui| {
+                    ui.spacing_mut().item_spacing.x = 8.0;
                     ui.label(
                         RichText::new(&message.author.display_name)
+                            .size(font_size::LARGE)
                             .strong()
                             .color(color(p.text_primary)),
                     );
@@ -1383,6 +1425,56 @@ fn status_text(status: crate::model::Status) -> String {
 /// An encrypted message this device holds no key for: sent before it joined the conversation.
 fn unreadable(message: &Message) -> bool {
     message.encrypted && !message.deleted && message.body.is_empty()
+}
+
+/// An unreadable message with nothing on it that would be lost by folding it into a run.
+fn is_blank(message: &Message) -> bool {
+    unreadable(message) && message.reactions.is_empty() && message.reply_count == 0
+}
+
+/// One line for `count` messages sent before this device could read the conversation.
+fn unreadable_run(ui: &mut Ui, look: &Look, count: usize) {
+    let p = &look.palette;
+    ui.add_space(10.0);
+    ui.horizontal(|ui| {
+        ui.add_space(16.0);
+        egui::Frame::NONE
+            .fill(color(p.surface_sunken))
+            .stroke(Stroke::new(1.0, color(p.border_subtle)))
+            .corner_radius(CornerRadius::same(10))
+            .inner_margin(Margin::symmetric(12, 8))
+            .show(ui, |ui| {
+                ui.set_max_width((ui.available_width() - 16.0).min(520.0));
+                ui.horizontal_top(|ui| {
+                    icon(ui, "lock", 16.0, color(p.accent_text));
+                    ui.vertical(|ui| {
+                        ui.spacing_mut().item_spacing.y = 2.0;
+                        let text = if count == 1 {
+                            tr("1 earlier message was encrypted before this device joined.")
+                                .to_string()
+                        } else {
+                            trf(
+                                "{} earlier messages were encrypted before this device joined.",
+                                &[&count.to_string()],
+                            )
+                        };
+                        ui.label(
+                            RichText::new(text)
+                                .strong()
+                                .color(color(p.text_primary)),
+                        );
+                        ui.label(
+                            RichText::new(tr(
+                                "Someone who can read them can share them: Details, then Share earlier messages.",
+                            ))
+                            .size(font_size::SMALL)
+                            .color(color(p.text_secondary)),
+                        );
+                    });
+                });
+            });
+    });
+    ui.add_space(4.0);
 }
 
 fn toolbar(
@@ -1833,7 +1925,7 @@ fn composer(
         }
     }
     let mut send = send_key;
-    let mut frame = cr::field_frame(look).inner_margin(Margin::symmetric(10, 6));
+    let mut frame = cr::field_frame(look).inner_margin(Margin::symmetric(12, 6));
     if hovering {
         frame = frame.stroke(egui::Stroke::new(2.0, color(look.palette.border_focus)));
     }
@@ -1844,13 +1936,16 @@ fn composer(
     };
     frame.show(ui, |ui| {
         ui.horizontal(|ui| {
-            let width = ui.available_width() - 68.0;
+            // Three round buttons and the gaps between them.
+            let width = ui.available_width() - 3.0 * 28.0 - 3.0 * ui.spacing().item_spacing.x;
             let response = ui.add(
                 TextEdit::multiline(draft)
                     .id(id)
                     .frame(egui::Frame::NONE)
                     .hint_text(hint)
                     .desired_rows(1)
+                    .min_size(vec2(width, 28.0))
+                    .align(egui::Align2::LEFT_CENTER)
                     .desired_width(width)
                     .lock_focus(true)
                     .return_key(Some(egui::KeyboardShortcut::new(
@@ -1894,12 +1989,7 @@ fn composer(
                 if icon_button(ui, look, "attach", tr("Send files"), false).clicked() {
                     actions.push(Action::AttachFiles { channel, thread });
                 }
-                let smile = ui.add(
-                    egui::Button::new(RichText::new("🙂").size(16.0))
-                        .frame(false)
-                        .min_size(vec2(30.0, 30.0)),
-                );
-                let smile = smile.on_hover_text(tr("Add an emoji"));
+                let smile = widgets::emoji_button(ui, look, tr("Add an emoji"), false);
                 egui::Popup::menu(&smile).show(|ui| {
                     if let Some(e) = crate::emoji::picker(ui, look) {
                         let at = crate::mention::insert(draft, cursor, &e);
@@ -2200,6 +2290,59 @@ fn message_rows(
     }
 }
 
+/// A small caption above a group in a side island.
+fn group_title(ui: &mut Ui, look: &Look, text: &str, extra: Option<String>) {
+    let p = &look.palette;
+    ui.add_space(18.0);
+    ui.horizontal(|ui| {
+        ui.label(
+            RichText::new(text)
+                .size(font_size::SMALL)
+                .strong()
+                .color(color(p.text_secondary)),
+        );
+        if let Some(extra) = extra {
+            ui.label(
+                RichText::new(extra)
+                    .size(font_size::SMALL)
+                    .color(color(p.text_tertiary)),
+            );
+        }
+    });
+    ui.add_space(4.0);
+}
+
+/// One full-width action in a side island: a bold icon, its name, and a hover fill. `danger`
+/// inks it as a way out.
+fn action_row(ui: &mut Ui, look: &Look, name: &str, label: &str, danger: bool) -> egui::Response {
+    let p = &look.palette;
+    let (rect, response) = ui.allocate_exact_size(vec2(ui.available_width(), 34.0), Sense::click());
+    if response.hovered() {
+        ui.painter()
+            .rect_filled(rect, CornerRadius::same(10), color(p.control_bg_hover));
+    }
+    let ink = if danger {
+        color(p.status_danger_fg)
+    } else {
+        color(p.text_primary)
+    };
+    let mut child = ui.new_child(
+        UiBuilder::new()
+            .max_rect(rect.shrink2(vec2(8.0, 0.0)))
+            .layout(Layout::left_to_right(Align::Center)),
+    );
+    icon(
+        &mut child,
+        name,
+        18.0,
+        if danger { ink } else { color(p.text_secondary) },
+    );
+    child.add_space(8.0);
+    child.label(RichText::new(label).color(ink));
+    response.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, label));
+    response
+}
+
 fn details_panel(ui: &mut Ui, main: &Main, look: &Look, actions: &mut Vec<Action>) {
     let p = &look.palette;
     panel_header(ui, look, tr("Details"), false, actions);
@@ -2208,163 +2351,27 @@ fn details_panel(ui: &mut Ui, main: &Main, look: &Look, actions: &mut Vec<Action
     egui::ScrollArea::vertical()
         .auto_shrink([false, false])
         .show(ui, |ui| {
-            ui.add_space(8.0);
             egui::Frame::NONE
-                .inner_margin(Margin::symmetric(14, 0))
+                .inner_margin(Margin {
+                    left: 14,
+                    right: 14,
+                    top: 14,
+                    bottom: 16,
+                })
                 .show(ui, |ui| {
+                    ui.spacing_mut().item_spacing.y = 3.0;
                     if let Some(c) = &channel {
                         if c.kind != ChannelKind::Direct {
-                            let caption = |ui: &mut Ui, t: &str| {
-                                ui.add_space(6.0);
-                                ui.label(
-                                    RichText::new(t)
-                                        .size(font_size::CAPTION)
-                                        .strong()
-                                        .color(color(p.text_secondary)),
-                                );
-                            };
-                            caption(ui, tr("Channel"));
-                            ui.label(
-                                RichText::new(format!("#{}", c.name))
-                                    .strong()
-                                    .color(color(p.text_primary)),
-                            );
-                            caption(ui, tr("Topic"));
-                            let topic = if c.topic.is_empty() {
-                                "—"
-                            } else {
-                                c.topic.as_str()
-                            };
-                            ui.horizontal_wrapped(|ui| {
-                                ui.label(RichText::new(topic).color(color(p.text_primary)));
-                                let can_edit = ws.as_ref().is_some_and(|w| {
-                                    agora_core::roles::can_manage_channel(
-                                        w.role,
-                                        c.kind,
-                                        c.joined,
-                                        c.created_by == Some(main.model.me.id),
-                                    )
-                                });
-                                if can_edit
-                                    && icon_button(ui, look, "pencil", tr("Edit"), false).clicked()
-                                {
-                                    actions.push(Action::Dialog(Dialog::Topic {
-                                        channel: c.id,
-                                        topic: c.topic.clone(),
-                                    }));
-                                }
-                            });
-                            caption(ui, tr("Who can see it"));
-                            let who = if c.kind == ChannelKind::Private {
-                                tr("invited members only")
-                            } else {
-                                tr("everyone in the workspace")
-                            };
-                            ui.label(RichText::new(who).color(color(p.text_primary)));
-                            caption(ui, tr("Created"));
-                            ui.label(
-                                RichText::new(date(c.created_at)).color(color(p.text_primary)),
-                            );
-                            ui.add_space(10.0);
-                            ui.vertical(|ui| {
-                                let width = ui.available_width();
-                                if ws.as_ref().is_some_and(|w| w.role.can_invite())
-                                    && cr::secondary_button_min(
-                                        ui,
-                                        look,
-                                        tr("Invite people"),
-                                        true,
-                                        width,
-                                    )
-                                    .clicked()
-                                {
-                                    actions.push(Action::Dialog(Dialog::Invite {
-                                        invite: None,
-                                        uses: 5,
-                                        hours: 168,
-                                    }));
-                                }
-                                if c.joined
-                                    && cr::secondary_button_min(
-                                        ui,
-                                        look,
-                                        tr("Share earlier messages"),
-                                        true,
-                                        width,
-                                    )
-                                    .clicked()
-                                {
-                                    actions.push(Action::Dialog(Dialog::ShareHistory {
-                                        channel: c.id,
-                                        count: 50,
-                                    }));
-                                }
-                                if c.joined
-                                    && c.kind != ChannelKind::Direct
-                                    && cr::secondary_button_min(
-                                        ui,
-                                        look,
-                                        tr("Integrations"),
-                                        true,
-                                        width,
-                                    )
-                                    .clicked()
-                                {
-                                    actions.push(Action::OpenIntegrations(c.id));
-                                }
-                                let can_archive = ws.as_ref().is_some_and(|w| {
-                                    agora_core::roles::can_manage_channel(
-                                        w.role,
-                                        c.kind,
-                                        c.joined,
-                                        c.created_by == Some(main.model.me.id),
-                                    )
-                                });
-                                if can_archive
-                                    && cr::secondary_button_min(
-                                        ui,
-                                        look,
-                                        if c.archived {
-                                            tr("Bring channel back")
-                                        } else {
-                                            tr("Archive channel")
-                                        },
-                                        true,
-                                        width,
-                                    )
-                                    .clicked()
-                                {
-                                    actions.push(Action::SetArchived(c.id, !c.archived));
-                                }
-                                if c.joined
-                                    && cr::secondary_button_min(
-                                        ui,
-                                        look,
-                                        tr("Leave channel"),
-                                        true,
-                                        width,
-                                    )
-                                    .clicked()
-                                {
-                                    actions.push(Action::LeaveChannel(c.id));
-                                }
-                            });
+                            channel_card(ui, main, look, c, ws.as_ref(), actions);
                         }
+                        group_title(ui, look, tr("Actions"), None);
+                        channel_actions(ui, main, look, c, ws.as_ref(), actions);
                     }
-                    if let Some(c) = &channel {
-                        encryption(ui, main, look, c.id);
-                    }
-                    ui.add_space(12.0);
-                    ui.label(
-                        RichText::new(tr("People"))
-                            .size(font_size::CAPTION)
-                            .strong()
-                            .color(color(p.text_secondary)),
-                    );
-                    ui.add_space(4.0);
                     let mut members = ws
+                        .as_ref()
                         .and_then(|w| main.model.members.get(&w.id).cloned())
                         .unwrap_or_default();
+                    group_title(ui, look, tr("People"), Some(members.len().to_string()));
                     members.sort_by_key(|m| {
                         (
                             !main.model.online.contains(&m.user.id),
@@ -2374,7 +2381,7 @@ fn details_panel(ui: &mut Ui, main: &Main, look: &Look, actions: &mut Vec<Action
                     for m in members {
                         let online = main.model.online.contains(&m.user.id);
                         let (rect, response) = ui
-                            .allocate_exact_size(vec2(ui.available_width(), 34.0), Sense::click());
+                            .allocate_exact_size(vec2(ui.available_width(), 38.0), Sense::click());
                         if response.hovered() {
                             ui.painter().rect_filled(
                                 rect,
@@ -2392,70 +2399,197 @@ fn details_panel(ui: &mut Ui, main: &Main, look: &Look, actions: &mut Vec<Action
                             look,
                             m.user.id.0,
                             &m.user.display_name,
-                            24.0,
+                            26.0,
                             Some(online),
                         );
                         child.add_space(8.0);
-                        child.label(
-                            RichText::new(&m.user.display_name).color(color(p.text_primary)),
-                        );
-                        child.label(
-                            RichText::new(format!("@{}", m.user.username))
-                                .size(font_size::CAPTION)
-                                .color(color(p.text_tertiary)),
-                        );
+                        child.vertical(|ui| {
+                            ui.spacing_mut().item_spacing.y = 0.0;
+                            ui.label(
+                                RichText::new(&m.user.display_name)
+                                    .strong()
+                                    .color(color(p.text_primary)),
+                            );
+                            ui.label(
+                                RichText::new(format!("@{}", m.user.username))
+                                    .size(font_size::CAPTION)
+                                    .color(color(p.text_tertiary)),
+                            );
+                        });
                         if response.clicked() && m.user.id != main.model.me.id {
                             actions.push(Action::OpenDirect(m.user.id));
                         }
+                    }
+                    if let Some(c) = &channel {
+                        encryption(ui, main, look, c.id);
                     }
                 });
         });
 }
 
-/// Which devices can read the open conversation, with the fingerprints people can compare.
-fn encryption(ui: &mut Ui, main: &Main, look: &Look, channel: ChannelId) {
+/// A small rounded label: a fact about the channel or a device, not something to click.
+fn text_chip(ui: &mut Ui, look: &Look, text: &str) {
     let p = &look.palette;
-    ui.add_space(12.0);
-    ui.horizontal(|ui| {
-        icon(ui, "lock", 14.0, color(p.accent_text));
-        ui.label(
-            RichText::new(tr("Encrypted end to end"))
-                .size(font_size::CAPTION)
-                .strong()
-                .color(color(p.text_secondary)),
-        );
-    });
-    ui.label(
-        RichText::new(tr(
-            "Only these devices can read what is said here. The server cannot. Compare fingerprints in person to be sure.",
-        ))
-        .size(font_size::CAPTION)
-        .color(color(p.text_tertiary)),
-    );
-    ui.add_space(4.0);
-    let fingerprint = |ui: &mut Ui, name: &str, print: &str, this: bool| {
-        ui.horizontal_wrapped(|ui| {
-            let label = if this {
-                trf("{} (this device)", &[name])
-            } else {
-                name.to_string()
-            };
-            ui.label(RichText::new(label).color(color(p.text_primary)));
+    egui::Frame::NONE
+        .fill(color(p.surface_raised))
+        .stroke(Stroke::new(1.0, color(p.border_subtle)))
+        .corner_radius(CornerRadius::same(8))
+        .inner_margin(Margin::symmetric(8, 3))
+        .show(ui, |ui| {
             ui.label(
-                RichText::new(print)
-                    .monospace()
+                RichText::new(text)
                     .size(font_size::CAPTION)
-                    .color(color(p.text_tertiary)),
+                    .color(color(p.text_secondary)),
             );
         });
-    };
-    let mine = main.secure.fingerprint();
-    let devices = main.model.devices.get(&channel);
+}
+
+/// What the channel is: its name, topic and who can see it, in one island card.
+fn channel_card(
+    ui: &mut Ui,
+    main: &Main,
+    look: &Look,
+    c: &Channel,
+    ws: Option<&agora_protocol::Workspace>,
+    actions: &mut Vec<Action>,
+) {
+    let p = &look.palette;
+    egui::Frame::NONE
+        .fill(color(p.surface_sunken))
+        .stroke(Stroke::new(1.0, color(p.border_subtle)))
+        .corner_radius(CornerRadius::same(14))
+        .inner_margin(Margin::same(14))
+        .show(ui, |ui| {
+            ui.set_width(ui.available_width());
+            ui.spacing_mut().item_spacing.y = 4.0;
+            ui.horizontal(|ui| {
+                icon(
+                    ui,
+                    if c.kind == ChannelKind::Private {
+                        "lock"
+                    } else {
+                        "hash"
+                    },
+                    20.0,
+                    color(p.accent_text),
+                );
+                ui.label(
+                    RichText::new(&c.name)
+                        .size(font_size::TITLE)
+                        .strong()
+                        .color(color(p.text_primary)),
+                );
+            });
+            let can_edit = ws.is_some_and(|w| {
+                agora_core::roles::can_manage_channel(
+                    w.role,
+                    c.kind,
+                    c.joined,
+                    c.created_by == Some(main.model.me.id),
+                )
+            });
+            ui.horizontal_wrapped(|ui| {
+                if c.topic.is_empty() {
+                    ui.label(
+                        RichText::new(tr("No topic yet"))
+                            .italics()
+                            .color(color(p.text_tertiary)),
+                    );
+                } else {
+                    ui.label(RichText::new(&c.topic).color(color(p.text_secondary)));
+                }
+                if can_edit && icon_button(ui, look, "pencil", tr("Edit"), false).clicked() {
+                    actions.push(Action::Dialog(Dialog::Topic {
+                        channel: c.id,
+                        topic: c.topic.clone(),
+                    }));
+                }
+            });
+            ui.add_space(4.0);
+            ui.horizontal_wrapped(|ui| {
+                let who = if c.kind == ChannelKind::Private {
+                    tr("Invited members only")
+                } else {
+                    tr("Everyone in the workspace")
+                };
+                text_chip(ui, look, &who);
+                text_chip(ui, look, &trf("Created {}", &[&date(c.created_at)]));
+            });
+        });
+}
+
+/// The things a person can do with the channel, one row each.
+fn channel_actions(
+    ui: &mut Ui,
+    main: &Main,
+    look: &Look,
+    c: &Channel,
+    ws: Option<&agora_protocol::Workspace>,
+    actions: &mut Vec<Action>,
+) {
+    if ws.is_some_and(|w| w.role.can_invite())
+        && c.kind != ChannelKind::Direct
+        && action_row(ui, look, "users", tr("Invite people"), false).clicked()
+    {
+        actions.push(Action::Dialog(Dialog::Invite {
+            invite: None,
+            uses: 5,
+            hours: 168,
+        }));
+    }
+    if c.joined && action_row(ui, look, "share", tr("Share earlier messages"), false).clicked() {
+        actions.push(Action::Dialog(Dialog::ShareHistory {
+            channel: c.id,
+            count: 50,
+        }));
+    }
+    if c.joined
+        && c.kind != ChannelKind::Direct
+        && action_row(ui, look, "link", tr("Integrations"), false).clicked()
+    {
+        actions.push(Action::OpenIntegrations(c.id));
+    }
+    let can_archive = ws.is_some_and(|w| {
+        agora_core::roles::can_manage_channel(
+            w.role,
+            c.kind,
+            c.joined,
+            c.created_by == Some(main.model.me.id),
+        )
+    });
+    if can_archive
+        && action_row(
+            ui,
+            look,
+            "archive",
+            if c.archived {
+                tr("Bring channel back")
+            } else {
+                tr("Archive channel")
+            },
+            false,
+        )
+        .clicked()
+    {
+        actions.push(Action::SetArchived(c.id, !c.archived));
+    }
+    if c.joined && action_row(ui, look, "log-out", tr("Leave channel"), true).clicked() {
+        actions.push(Action::LeaveChannel(c.id));
+    }
+}
+
+/// Which devices can read the open conversation, grouped by person, with the fingerprints people
+/// can compare. Folded away until asked for: it is for checking, not for every day.
+fn encryption(ui: &mut Ui, main: &Main, look: &Look, channel: ChannelId) {
+    let p = &look.palette;
+    let mine = main.secure.fingerprint().to_string();
     let names = main
         .model
         .workspace
         .and_then(|ws| main.model.members.get(&ws));
-    match devices {
+    // (person, fingerprints), in the order people first appear.
+    let mut people: Vec<(String, Vec<String>)> = Vec::new();
+    match main.model.devices.get(&channel) {
         Some(list) if !list.is_empty() => {
             for leaf in list {
                 let print = agora_e2e::fingerprint(&leaf.public_key);
@@ -2465,11 +2599,75 @@ fn encryption(ui: &mut Ui, main: &Main, look: &Look, channel: ChannelId) {
                         || tr("Someone").to_string(),
                         |m| m.user.display_name.clone(),
                     );
-                fingerprint(ui, &name, &print, print == mine);
+                match people.iter_mut().find(|(n, _)| *n == name) {
+                    Some((_, prints)) => prints.push(print),
+                    None => people.push((name, vec![print])),
+                }
             }
         }
-        _ => fingerprint(ui, &main.model.me.display_name, mine, true),
+        _ => people.push((main.model.me.display_name.clone(), vec![mine.clone()])),
     }
+    let devices: usize = people.iter().map(|(_, prints)| prints.len()).sum();
+    group_title(ui, look, tr("Encryption"), None);
+    egui::Frame::NONE
+        .fill(color(p.surface_sunken))
+        .stroke(Stroke::new(1.0, color(p.border_subtle)))
+        .corner_radius(CornerRadius::same(14))
+        .inner_margin(Margin::same(12))
+        .show(ui, |ui| {
+            ui.set_width(ui.available_width());
+            ui.horizontal(|ui| {
+                icon(ui, "shield-check", 18.0, color(p.accent_text));
+                ui.vertical(|ui| {
+                    ui.spacing_mut().item_spacing.y = 1.0;
+                    ui.label(
+                        RichText::new(tr("Encrypted end to end"))
+                            .strong()
+                            .color(color(p.text_primary)),
+                    );
+                    ui.label(
+                        RichText::new(trf(
+                            "{} devices can read this. The server cannot.",
+                            &[&devices.to_string()],
+                        ))
+                        .size(font_size::SMALL)
+                        .color(color(p.text_secondary)),
+                    );
+                });
+            });
+            egui::CollapsingHeader::new(
+                RichText::new(tr("Compare fingerprints"))
+                    .size(font_size::SMALL)
+                    .color(color(p.accent_text)),
+            )
+            .id_salt(("fingerprints", channel.0))
+            .show(ui, |ui| {
+                ui.label(
+                    RichText::new(tr(
+                        "Compare them in person to be sure of who is on the other end.",
+                    ))
+                    .size(font_size::SMALL)
+                    .color(color(p.text_tertiary)),
+                );
+                for (name, prints) in &people {
+                    ui.add_space(8.0);
+                    ui.label(RichText::new(name).strong().color(color(p.text_primary)));
+                    for print in prints {
+                        ui.horizontal(|ui| {
+                            ui.label(
+                                RichText::new(print)
+                                    .monospace()
+                                    .size(font_size::CAPTION)
+                                    .color(color(p.text_secondary)),
+                            );
+                            if *print == mine {
+                                text_chip(ui, look, &tr("This device"));
+                            }
+                        });
+                    }
+                }
+            });
+        });
 }
 
 // --- Toasts and time -------------------------------------------------------------------------------

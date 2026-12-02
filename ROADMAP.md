@@ -50,6 +50,13 @@ Where Ágora is and what comes next. Only what is under "Done" exists; everythin
 - Account settings: display name, sign out other sessions, delete account.
 - Video calls can fill the whole screen.
 
+## Done in 0.7.0
+
+- A calmer interface: the channel opens with its name and a short introduction, earlier messages
+  this device cannot read fold into one notice instead of a wall of padlocks, the composer's emoji
+  button is an NDL icon aligned with the field, and the Details panel groups the channel, its
+  actions, its people and the encryption (devices listed by person, fingerprints one click away).
+
 ## Next: usable by a small team
 
 - Call polish: screen sharing, noise suppression, echo cancellation, a better video codec than JPEG
