@@ -87,6 +87,10 @@ pub enum Dialog {
     Preferences,
     About,
     Shortcuts,
+    Switcher {
+        query: String,
+        selected: usize,
+    },
 }
 
 impl Dialog {
@@ -117,6 +121,7 @@ impl Dialog {
             Dialog::Preferences => tr("Preferences"),
             Dialog::About => tr("About Ágora"),
             Dialog::Shortcuts => tr("Keyboard shortcuts"),
+            Dialog::Switcher { .. } => tr("Quick switcher"),
         }
     }
 }
@@ -762,6 +767,9 @@ fn body(
         Dialog::Preferences => preferences(ui, settings, look, actions),
         Dialog::About => about(ui, look),
         Dialog::Shortcuts => shortcuts(ui, look),
+        Dialog::Switcher { query, selected } => {
+            crate::switcher::show(ui, main, look, query, selected, actions, close)
+        }
     }
 }
 
@@ -889,7 +897,9 @@ fn shortcuts(ui: &mut Ui, look: &Look) {
     let rows = [
         (tr("Send"), "Enter".to_string()),
         (tr("New line"), "Shift+Enter".to_string()),
-        (tr("Search"), format!("{command}+K")),
+        (tr("Quick switcher"), format!("{command}+K")),
+        (tr("Search messages"), format!("{command}+F")),
+        (tr("Complete a mention"), "Tab".to_string()),
         (tr("Move between channels"), "Alt+↑ / Alt+↓".to_string()),
         (tr("Close the thread"), "Esc".to_string()),
         (tr("Preferences"), format!("{command}+,")),

@@ -67,6 +67,14 @@ stores only ciphertext.
     <td colspan="2"><img src="docs/screenshots/files-and-shared-history.png" alt="Someone who joined later reads earlier messages a member shared, and saves an encrypted file"><br><sub><b>Files and shared history</b>: files travel encrypted, and a member can share earlier messages with someone who joined later.</sub></td>
   </tr>
   <tr>
+    <td width="50%"><img src="docs/screenshots/quick-switcher.png" alt="The quick switcher open over a channel, listing channels with their unread counts, direct messages and people"></td>
+    <td width="50%"><img src="docs/screenshots/mentions.png" alt="Typing @ma in the composer offers Marta Iglesias to complete the mention"></td>
+  </tr>
+  <tr>
+    <td><sub><b>Quick switcher</b>: Ctrl+K jumps to a channel, a conversation or a person by typing a few letters.</sub></td>
+    <td><sub><b>Mentions</b>: typing <code>@</code> offers the people of the workspace; Up and Down choose, Enter or Tab complete.</sub></td>
+  </tr>
+  <tr>
     <td colspan="2"><img src="docs/screenshots/integrations.png" alt="Notices from a Hito project between the messages of a channel, marked as not end-to-end encrypted"><br><sub><b>Integrations</b>: a Hito project posts its milestones and finished tasks to the team's channel.</sub></td>
   </tr>
   <tr>
@@ -103,6 +111,11 @@ stores only ciphertext.
   in to your account, which stay the same device when you sign out and back in.
 - **Real time** over an authenticated WebSocket: new messages, edits, reactions, typing, presence,
   read markers across your devices; the client reconnects with backoff and catches up.
+- **Quick switcher** (Ctrl+K): jump to any channel, direct message or person by typing a few
+  letters of the name; channels you have not joined are offered with "Join".
+- **`@` completion** in the composer: the people of the workspace whose username or name starts
+  with what you typed, chosen with the keyboard or the mouse.
+- **Emoji picker** in the composer and in reactions, in groups, besides the quick reactions.
 - **Unread counts and mentions** per channel and workspace, with a "New messages" line.
 - **Search** in the messages you can read, on your own device.
 - **Desktop app**: three panes (workspaces and channels, the conversation, a details/thread/search

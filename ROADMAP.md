@@ -35,7 +35,15 @@ Where Ágora is and what comes next. Only what is under "Done" exists; everythin
   by a server that cannot open the frames. Tested on loopback and without real hardware; audio and
   video devices still need testing on macOS and Windows.
 
+## Done in 0.5.0
+
+- Quick switcher (Ctrl+K and the main menu): channels, direct messages and people by typing a few
+  letters, with unread counts and a "Join" entry for channels you are not in yet.
+- `@` completion in the composer, and an emoji picker in the composer and in reactions.
+
 ## Next: usable by a small team
+
+- Pinned messages and channel bookmarks, and saved ("later") messages.
 
 - Call polish: screen sharing, noise suppression, echo cancellation, a better video codec than JPEG
   and a ringing signal for direct messages.

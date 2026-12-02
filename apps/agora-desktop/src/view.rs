@@ -76,15 +76,22 @@ pub fn show(ui: &mut Ui, app: &mut App, now: f64) -> Vec<Action> {
 }
 
 fn shortcuts(ctx: &egui::Context, main: &mut Main, actions: &mut Vec<Action>) {
-    let (search, prefs, up, down, escape) = ctx.input_mut(|i| {
+    let (switcher, search, prefs, up, down, escape) = ctx.input_mut(|i| {
         (
             i.consume_key(Modifiers::COMMAND, Key::K),
+            i.consume_key(Modifiers::COMMAND, Key::F),
             i.consume_key(Modifiers::COMMAND, Key::Comma),
             i.consume_key(Modifiers::ALT, Key::ArrowUp),
             i.consume_key(Modifiers::ALT, Key::ArrowDown),
             i.key_pressed(Key::Escape),
         )
     });
+    if switcher && main.dialog.is_none() {
+        actions.push(Action::Dialog(Dialog::Switcher {
+            query: String::new(),
+            selected: 0,
+        }));
+    }
     if search {
         main.focus_search = true;
     }
@@ -133,6 +140,12 @@ fn top_bar(
     };
     ent::top_bar(ui, look, mode, ndl, bar, labels, |ui| {
         ent::main_menu(ui, look, tr("Main menu"), |ui| {
+            if ui.button(tr("Quick switcher")).clicked() {
+                actions.push(Action::Dialog(Dialog::Switcher {
+                    query: String::new(),
+                    selected: 0,
+                }));
+            }
             if ui.button(tr("Preferences")).clicked() {
                 actions.push(Action::Dialog(Dialog::Preferences));
             }
@@ -1216,6 +1229,11 @@ fn toolbar(
                         }
                     }
                 });
+                ui.separator();
+                if let Some(emoji) = crate::emoji::picker(ui, look) {
+                    actions.push(Action::React(message.id, emoji));
+                    ui.close();
+                }
             });
             if threads && icon_button(ui, look, "reply", tr("Reply in thread"), false).clicked() {
                 actions.push(Action::OpenThread(message.id));
@@ -1512,7 +1530,64 @@ fn composer(
 ) {
     let id = Id::unique(("composer", channel.0, thread.map(|t| t.0)));
     let focused = ui.memory(|m| m.has_focus(id));
+    let ctx = ui.ctx().clone();
+    // `@name` completion: who matches what is being typed, and the keys that choose one.
+    let cursor = egui::TextEdit::load_state(&ctx, id)
+        .and_then(|s| s.cursor.char_range())
+        .map(|r| usize::from(r.primary.index));
+    let typed = main
+        .drafts
+        .get(&(channel, thread))
+        .zip(cursor)
+        .filter(|_| focused)
+        .and_then(|(draft, c)| crate::mention::fragment(draft, c));
+    let people: Vec<(String, String)> = match &typed {
+        Some((_, fragment)) => main
+            .model
+            .workspace
+            .and_then(|w| main.model.members.get(&w))
+            .map(|list| {
+                list.iter()
+                    .filter(|m| m.user.id != main.model.me.id)
+                    .filter(|m| {
+                        crate::mention::matches(fragment, &m.user.username, &m.user.display_name)
+                    })
+                    .take(crate::mention::MAX_SUGGESTIONS)
+                    .map(|m| (m.user.username.clone(), m.user.display_name.clone()))
+                    .collect()
+            })
+            .unwrap_or_default(),
+        None => Vec::new(),
+    };
+    let choice_id = Id::unique(("mention-choice", id));
+    let mut choice: usize = ui.data(|d| d.get_temp(choice_id)).unwrap_or(0);
+    let mut picked: Option<usize> = None;
+    if !people.is_empty() {
+        let (down, up, accept) = ui.input_mut(|i| {
+            (
+                i.consume_key(Modifiers::NONE, Key::ArrowDown),
+                i.consume_key(Modifiers::NONE, Key::ArrowUp),
+                i.consume_key(Modifiers::NONE, Key::Tab)
+                    || i.consume_key(Modifiers::NONE, Key::Enter),
+            )
+        });
+        if down {
+            choice = (choice + 1) % people.len();
+        }
+        if up {
+            choice = (choice + people.len() - 1) % people.len();
+        }
+        choice = choice.min(people.len() - 1);
+        if accept {
+            picked = Some(choice);
+        }
+    } else {
+        choice = 0;
+    }
+    ui.data_mut(|d| d.insert_temp(choice_id, choice));
     let send_key = focused
+        && people.is_empty()
+        && picked.is_none()
         && !ui.input(|i| i.modifiers.shift)
         && ui.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Enter));
     // Files dropped on the window go to the conversation open in the middle.
@@ -1536,6 +1611,12 @@ fn composer(
         }
     }
     let draft = main.drafts.entry((channel, thread)).or_default();
+    let mut move_cursor: Option<usize> = None;
+    if let (Some(i), Some((at, _)), Some(c)) = (picked, &typed, cursor) {
+        if let Some((username, _)) = people.get(i) {
+            move_cursor = Some(crate::mention::complete(draft, *at, c, username));
+        }
+    }
     let mut send = send_key;
     let mut frame = cr::field_frame(look).inner_margin(Margin::symmetric(10, 6));
     if hovering {
@@ -1565,6 +1646,23 @@ fn composer(
             if response.changed() && !draft.trim().is_empty() {
                 actions.push(Action::Typing { channel, thread });
             }
+            if let Some(at) = move_cursor {
+                set_cursor(&ctx, id, at);
+                response.request_focus();
+            }
+            if !people.is_empty() {
+                let mut clicked = None;
+                mention_popup(ui, look, response.rect, &people, choice, &mut clicked);
+                if let Some(i) = clicked {
+                    if let (Some((at, _)), Some(c), Some((username, _))) =
+                        (&typed, cursor, people.get(i))
+                    {
+                        let end = crate::mention::complete(draft, *at, c, username);
+                        set_cursor(&ctx, id, end);
+                        response.request_focus();
+                    }
+                }
+            }
             let wants_focus = if thread.is_some() {
                 false
             } else {
@@ -1581,12 +1679,90 @@ fn composer(
                 if icon_button(ui, look, "attach", tr("Send files"), false).clicked() {
                     actions.push(Action::AttachFiles { channel, thread });
                 }
+                let smile = ui.add(
+                    egui::Button::new(RichText::new("🙂").size(16.0))
+                        .frame(false)
+                        .min_size(vec2(30.0, 30.0)),
+                );
+                let smile = smile.on_hover_text(tr("Add an emoji"));
+                egui::Popup::menu(&smile).show(|ui| {
+                    if let Some(e) = crate::emoji::picker(ui, look) {
+                        let at = crate::mention::insert(draft, cursor, &e);
+                        set_cursor(&ctx, id, at);
+                        ui.close();
+                    }
+                });
             });
         });
     });
     if send {
         actions.push(Action::Send { channel, thread });
     }
+}
+
+/// Put the text cursor of the field `id` at character `at`.
+fn set_cursor(ctx: &egui::Context, id: Id, at: usize) {
+    if let Some(mut state) = egui::TextEdit::load_state(ctx, id) {
+        let cc = egui::text::CCursor::new(at);
+        state
+            .cursor
+            .set_char_range(Some(egui::text::CCursorRange::one(cc)));
+        state.store(ctx, id);
+    }
+}
+
+/// The people matching an `@name`, above the composer.
+fn mention_popup(
+    ui: &mut Ui,
+    look: &Look,
+    field: Rect,
+    people: &[(String, String)],
+    choice: usize,
+    clicked: &mut Option<usize>,
+) {
+    let p = &look.palette;
+    egui::Area::new(Id::unique("mention-popup"))
+        .order(egui::Order::Foreground)
+        .pivot(egui::Align2::LEFT_BOTTOM)
+        .fixed_pos(pos2(field.left(), field.top() - 8.0))
+        .show(ui.ctx(), |ui| {
+            egui::Frame::NONE
+                .fill(color(p.surface_raised))
+                .stroke(Stroke::new(1.0, color(p.border_default)))
+                .corner_radius(CornerRadius::same(10))
+                .inner_margin(Margin::same(4))
+                .show(ui, |ui| {
+                    ui.set_min_width(240.0);
+                    for (i, (username, name)) in people.iter().enumerate() {
+                        let (rect, response) =
+                            ui.allocate_exact_size(vec2(240.0, 30.0), Sense::click());
+                        if i == choice || response.hovered() {
+                            ui.painter().rect_filled(
+                                rect,
+                                CornerRadius::same(7),
+                                color(p.accent_subtle),
+                            );
+                        }
+                        ui.painter().text(
+                            pos2(rect.left() + 8.0, rect.center().y),
+                            egui::Align2::LEFT_CENTER,
+                            name,
+                            egui::FontId::proportional(font_size::BODY),
+                            color(p.text_primary),
+                        );
+                        ui.painter().text(
+                            pos2(rect.right() - 8.0, rect.center().y),
+                            egui::Align2::RIGHT_CENTER,
+                            format!("@{username}"),
+                            egui::FontId::proportional(font_size::SMALL),
+                            color(p.text_secondary),
+                        );
+                        if response.clicked() {
+                            *clicked = Some(i);
+                        }
+                    }
+                });
+        });
 }
 
 // --- Right panel -------------------------------------------------------------------------------
