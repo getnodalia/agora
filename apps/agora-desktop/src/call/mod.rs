@@ -141,9 +141,12 @@ impl Call {
             self.me,
             self.channel,
         );
+        let encoder = Mutex::new(codec::VideoEncoder::default());
         self.camera = Some(devices::camera(self.report.clone(), move |shot| {
-            let Some(jpeg) =
-                codec::encode_video(&shot.rgb, shot.width, shot.height, codec::VIDEO_WIDTH)
+            let Some(jpeg) = encoder
+                .lock()
+                .unwrap_or_else(PoisonError::into_inner)
+                .encode(&shot.rgb, shot.width, shot.height)
             else {
                 return;
             };

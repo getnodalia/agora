@@ -10,12 +10,23 @@ use agora_core::UserId;
 pub const RATE: u32 = 16_000;
 /// Samples in one audio frame: 20 ms.
 pub const FRAME: usize = 320;
-/// Widest camera frame sent, in pixels.
-pub const VIDEO_WIDTH: u32 = 320;
 /// Camera frames per second.
 pub const VIDEO_FPS: u64 = 10;
-/// JPEG quality of camera frames.
-const JPEG_QUALITY: u8 = 55;
+/// Size and JPEG quality a camera frame may be sent at, best first. A frame goes out at the
+/// first step that fits [`VIDEO_BUDGET`], so a plain wall is sharp and a busy room is not
+/// dropped.
+const LADDER: [(u32, u8); 7] = [
+    (1280, 80),
+    (960, 78),
+    (800, 75),
+    (640, 75),
+    (640, 62),
+    (480, 60),
+    (320, 55),
+];
+/// The most a frame's JPEG may be. A sealed frame must fit [`agora_protocol::media::MAX_PAYLOAD`];
+/// staying well below it also keeps a call light on the server and on a slow connection.
+pub const VIDEO_BUDGET: usize = 44 * 1024;
 /// The most pixels a received frame may have, so a hostile peer cannot make this device
 /// allocate without bound.
 const MAX_PIXELS: u64 = 1920 * 1080;
@@ -192,30 +203,68 @@ pub struct Picture {
     pub rgba: Vec<u8>,
 }
 
-/// Shrink an RGB image to at most `max_width` wide (nearest neighbour; it only has to look
-/// right at call-tile size) and encode it as a JPEG. `None` when the image is empty or the
-/// encoder fails.
-pub fn encode_video(rgb: &[u8], width: u32, height: u32, max_width: u32) -> Option<Vec<u8>> {
+/// Shrink an RGB image to at most `max_width` wide (averaging the pixels it covers, so a
+/// large picture stays smooth) and encode it as a JPEG of the given quality. `None` when the
+/// image is empty or the encoder fails.
+pub fn encode_video(
+    rgb: &[u8],
+    width: u32,
+    height: u32,
+    max_width: u32,
+    quality: u8,
+) -> Option<Vec<u8>> {
     let (w, h) = (width as usize, height as usize);
-    if w == 0 || h == 0 || rgb.len() < w.checked_mul(h)?.checked_mul(3)? {
+    let needed = w.checked_mul(h)?.checked_mul(3)?;
+    if w == 0 || h == 0 || rgb.len() < needed {
         return None;
     }
     let out_w = width.min(max_width).max(1);
     let out_h = (u64::from(height) * u64::from(out_w) / u64::from(width)).max(1) as u32;
-    let mut small = Vec::with_capacity(out_w as usize * out_h as usize * 3);
-    for y in 0..out_h as usize {
-        let sy = y * h / out_h as usize;
-        for x in 0..out_w as usize {
-            let sx = x * w / out_w as usize;
-            let at = (sy * w + sx) * 3;
-            small.extend_from_slice(rgb.get(at..at + 3)?);
-        }
-    }
+    let source = image::RgbImage::from_raw(width, height, rgb.get(..needed)?.to_vec())?;
+    let small = if (out_w, out_h) == (width, height) {
+        source
+    } else {
+        image::imageops::resize(&source, out_w, out_h, image::imageops::FilterType::Triangle)
+    };
     let mut out = Vec::new();
-    image::codecs::jpeg::JpegEncoder::new_with_quality(&mut out, JPEG_QUALITY)
-        .encode(&small, out_w, out_h, image::ExtendedColorType::Rgb8)
+    image::codecs::jpeg::JpegEncoder::new_with_quality(&mut out, quality.clamp(1, 100))
+        .encode(small.as_raw(), out_w, out_h, image::ExtendedColorType::Rgb8)
         .ok()?;
     Some(out)
+}
+
+/// Picks how big and how sharp each camera frame is: the best step of [`LADDER`] whose JPEG
+/// fits [`VIDEO_BUDGET`]. It starts from the step that worked last, tries one better now and
+/// then, and steps down at once when a frame is too big, so most frames take one encoding.
+#[derive(Debug, Default)]
+pub struct VideoEncoder {
+    step: usize,
+    frames: u32,
+}
+
+impl VideoEncoder {
+    /// How many frames pass before a better step is tried again.
+    const RETRY_EVERY: u32 = 30;
+
+    pub fn encode(&mut self, rgb: &[u8], width: u32, height: u32) -> Option<Vec<u8>> {
+        self.frames = self.frames.wrapping_add(1);
+        let mut at = self.step.min(LADDER.len() - 1);
+        if at > 0 && self.frames.is_multiple_of(Self::RETRY_EVERY) {
+            at -= 1;
+        }
+        loop {
+            let (max_width, quality) = *LADDER.get(at)?;
+            let jpeg = encode_video(rgb, width, height, max_width, quality)?;
+            if jpeg.len() <= VIDEO_BUDGET || at + 1 == LADDER.len() {
+                if jpeg.len() > VIDEO_BUDGET {
+                    return None;
+                }
+                self.step = at;
+                return Some(jpeg);
+            }
+            at += 1;
+        }
+    }
 }
 
 /// Decode a received JPEG, refusing anything larger than [`MAX_PIXELS`].
@@ -311,28 +360,63 @@ mod tests {
         assert!(!mixer.voices.contains_key(&ana));
     }
 
-    #[test]
-    fn video_frames_round_trip_and_hostile_ones_are_refused() {
-        let (w, h) = (640u32, 480u32);
+    fn gradient(w: u32, h: u32) -> Vec<u8> {
         let mut rgb = Vec::new();
         for y in 0..h {
             for x in 0..w {
                 rgb.extend_from_slice(&[(x / 3) as u8, (y / 2) as u8, 128]);
             }
         }
-        let jpeg = encode_video(&rgb, w, h, VIDEO_WIDTH).unwrap();
-        assert!(
-            jpeg.len() < agora_protocol::media::MAX_PAYLOAD - 100,
-            "{} bytes",
-            jpeg.len()
-        );
+        rgb
+    }
+
+    #[test]
+    fn video_frames_round_trip_and_hostile_ones_are_refused() {
+        let (w, h) = (640u32, 480u32);
+        let rgb = gradient(w, h);
+        let jpeg = encode_video(&rgb, w, h, 320, 55).unwrap();
+        assert!(jpeg.len() < agora_protocol::media::MAX_PAYLOAD - 100);
         let picture = decode_video(&jpeg).unwrap();
         assert_eq!((picture.width, picture.height), (320, 240));
         assert_eq!(picture.rgba.len(), 320 * 240 * 4);
 
-        assert!(encode_video(&[], 0, 0, 320).is_none());
-        assert!(encode_video(&rgb[..100], w, h, 320).is_none());
+        assert!(encode_video(&[], 0, 0, 320, 55).is_none());
+        assert!(encode_video(&rgb[..100], w, h, 320, 55).is_none());
         assert!(decode_video(b"not a jpeg").is_none());
         assert!(decode_video(&[]).is_none());
+    }
+
+    #[test]
+    fn a_calm_camera_frame_goes_out_at_full_size_not_as_a_thumbnail() {
+        // The expanded call tile is drawn at the size it arrives: 320 pixels wide was what
+        // made it look pixelated.
+        let (w, h) = (1280u32, 720u32);
+        let rgb = gradient(w, h);
+        let jpeg = VideoEncoder::default().encode(&rgb, w, h).unwrap();
+        assert!(jpeg.len() <= VIDEO_BUDGET);
+        let picture = decode_video(&jpeg).unwrap();
+        assert!(picture.width >= 640, "sent {} wide", picture.width);
+    }
+
+    #[test]
+    fn a_noisy_frame_steps_down_to_fit_and_the_encoder_remembers() {
+        let (w, h) = (1280u32, 720u32);
+        // Pseudo-random noise does not compress.
+        let mut seed = 0x1234_5678u32;
+        let rgb: Vec<u8> = (0..w * h * 3)
+            .map(|_| {
+                seed = seed.wrapping_mul(1_664_525).wrapping_add(1_013_904_223);
+                (seed >> 24) as u8
+            })
+            .collect();
+        let mut encoder = VideoEncoder::default();
+        match encoder.encode(&rgb, w, h) {
+            Some(jpeg) => {
+                assert!(jpeg.len() <= VIDEO_BUDGET);
+                assert!(encoder.step > 0, "noise should not fit the best step");
+            }
+            // Nothing fits at the smallest step: the frame is dropped, never oversized.
+            None => assert_eq!(encoder.step, 0),
+        }
     }
 }
