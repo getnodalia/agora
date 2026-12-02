@@ -2512,7 +2512,7 @@ fn channel_card(
                 } else {
                     tr("Everyone in the workspace")
                 };
-                text_chip(ui, look, &who);
+                text_chip(ui, look, who);
                 text_chip(ui, look, &trf("Created {}", &[&date(c.created_at)]));
             });
         });
@@ -2661,7 +2661,7 @@ fn encryption(ui: &mut Ui, main: &Main, look: &Look, channel: ChannelId) {
                                     .color(color(p.text_secondary)),
                             );
                             if *print == mine {
-                                text_chip(ui, look, &tr("This device"));
+                                text_chip(ui, look, tr("This device"));
                             }
                         });
                     }
