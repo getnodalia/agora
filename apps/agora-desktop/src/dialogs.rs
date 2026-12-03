@@ -253,10 +253,23 @@ fn field(ui: &mut Ui, look: &Look, text: &mut String, focus: bool) -> egui::Resp
     response
 }
 
+/// A row of buttons pushed to the right. `with_layout` would hand the row all the height still
+/// available and centre the buttons in it, so a dialog stretched to the window with the buttons
+/// floating mid-way; the row is one button high instead.
+fn button_row<R>(ui: &mut Ui, add: impl FnOnce(&mut Ui) -> R) -> R {
+    let height = ui.spacing().interact_size.y.max(32.0);
+    ui.allocate_ui_with_layout(
+        vec2(ui.available_width(), height),
+        Layout::right_to_left(Align::Center),
+        add,
+    )
+    .inner
+}
+
 fn buttons(ui: &mut Ui, look: &Look, confirm: &str, enabled: bool) -> (bool, bool) {
     ui.add_space(16.0);
     let mut out = (false, false);
-    ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+    button_row(ui, |ui| {
         out.0 = cr::primary_button(ui, look, confirm, enabled).clicked();
         out.1 = cr::secondary_button(ui, look, tr("Cancel"), true).clicked();
     });
@@ -603,7 +616,7 @@ fn body(
             ui.add_space(16.0);
             let mut cancel = false;
             let mut confirm = false;
-            ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+            button_row(ui, |ui| {
                 confirm =
                     crate::widgets::danger_button(ui, look, tr("Delete workspace"), ok).clicked();
                 cancel = cr::secondary_button(ui, look, tr("Cancel"), true).clicked();
@@ -765,7 +778,7 @@ fn body(
             );
             ui.add_space(16.0);
             let (mut confirm, mut cancel) = (false, false);
-            ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+            button_row(ui, |ui| {
                 confirm = crate::widgets::danger_button(ui, look, tr("Leave workspace"), !*pending)
                     .clicked();
                 cancel = cr::secondary_button(ui, look, tr("Cancel"), true).clicked();
@@ -825,7 +838,7 @@ fn body(
                     .color(color(p.text_tertiary)),
                 );
                 ui.add_space(12.0);
-                ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+                button_row(ui, |ui| {
                     if cr::primary_button(ui, look, tr("Close"), true).clicked() {
                         *close = true;
                     }
@@ -943,7 +956,7 @@ fn body(
             );
             ui.add_space(16.0);
             let (mut confirm, mut cancel) = (false, false);
-            ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+            button_row(ui, |ui| {
                 confirm = crate::widgets::danger_button(ui, look, tr("Delete"), true).clicked();
                 cancel = cr::secondary_button(ui, look, tr("Cancel"), true).clicked();
             });

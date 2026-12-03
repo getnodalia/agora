@@ -1425,6 +1425,12 @@ fn message_item(
     let background = ui.painter().add(egui::Shape::Noop);
     let top = ui.cursor().min.y;
     ui.add_space(if grouped { 1.0 } else { 8.0 });
+    // Your own messages carry ticks at the right edge; the text stops before them.
+    let ticks_room = if main.model.status(message).is_some() {
+        28.0
+    } else {
+        0.0
+    };
     ui.horizontal(|ui| {
         ui.add_space(16.0);
         message_gutter(ui, grouped, |ui| {
@@ -1439,7 +1445,7 @@ fn message_item(
         });
         ui.add_space(10.0);
         ui.vertical(|ui| {
-            ui.set_max_width(ui.available_width() - 16.0);
+            ui.set_max_width(ui.available_width() - 16.0 - ticks_room);
             ui.spacing_mut().item_spacing.y = 2.0;
             if !grouped {
                 ui.horizontal(|ui| {
