@@ -79,6 +79,8 @@ pub struct Main {
     last_notification: Option<f64>,
     pub focus_composer: bool,
     pub focus_search: bool,
+    /// What each open conversation's (or thread's) scroll view remembers between frames.
+    pub scroll: HashMap<(ChannelId, Option<MessageId>), crate::scroll::Memo>,
     /// Things to tell the person, shown as toasts.
     pub notices: Vec<String>,
     /// The account was just deleted: the app signs out and forgets this computer.
@@ -662,6 +664,7 @@ impl App {
             #[cfg(target_os = "linux")]
             last_notification: None,
             focus_composer: true,
+            scroll: HashMap::new(),
             focus_search: false,
             notices: Vec::new(),
         }));
@@ -1592,11 +1595,18 @@ impl Main {
         self.post(net, pending);
     }
 
+    /// Keep the view of a conversation on its newest message from the next frame: what this
+    /// person sends is what they want to see.
+    fn follow(&mut self, channel: ChannelId, thread: Option<MessageId>) {
+        self.scroll.entry((channel, thread)).or_default().to_latest = true;
+    }
+
     fn post(&mut self, net: &Net, pending: Pending) {
         let channel = pending.channel;
         let nonce = pending.nonce.clone();
         let body = pending.body.clone();
         let thread = pending.thread_root;
+        self.follow(channel, thread);
         let file = pending.file.clone();
         // Only typed text mentions anyone: a shared history quotes old mentions.
         let typed = matches!(

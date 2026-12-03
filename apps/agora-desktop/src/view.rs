@@ -258,6 +258,7 @@ fn sidebar(ui: &mut Ui, main: &mut Main, look: &Look, actions: &mut Vec<Action>)
             return;
         };
         egui::ScrollArea::vertical()
+            .id_salt(("sidebar", ws.id.0))
             .auto_shrink([false, false])
             .show(ui, |ui| {
                 let (rooms, direct) = main.model.sidebar();
@@ -1050,7 +1051,10 @@ fn history(
         .filter(|x| x.channel == channel.id && x.thread_root.is_none())
         .cloned()
         .collect();
-    egui::ScrollArea::vertical()
+    let key = (channel.id, None);
+    let memo = main.scroll.get(&key).cloned().unwrap_or_default();
+    let ids: Vec<MessageId> = messages.iter().map(|m| m.id).collect();
+    let out = egui::ScrollArea::vertical()
         .id_salt(("history", channel.id.0))
         .auto_shrink([false, false])
         .stick_to_bottom(true)
@@ -1109,11 +1113,117 @@ fn history(
                 messages: &messages,
                 notices: &notices,
                 first_unread,
+                anchor: memo.first.map(|(id, _)| id),
             };
-            message_list(ui, main, look, feed, true, actions);
+            let tops = message_list(ui, main, look, feed, true, actions);
             pending_list(ui, look, &main.model, &pending, actions);
             ui.add_space(8.0);
+            // Older messages arrived above: keep what was being read where it was, instead of
+            // leaving the view on the oldest of them.
+            if crate::scroll::prepended(memo.first.map(|(id, _)| id), &ids) {
+                if let (Some((_, wanted)), Some(now)) = (memo.first, tops.anchor) {
+                    ui.scroll_to_rect_animation(
+                        Rect::from_min_size(
+                            pos2(ui.max_rect().left(), now - wanted),
+                            vec2(1.0, 1.0),
+                        ),
+                        Some(Align::TOP),
+                        egui::style::ScrollAnimation::none(),
+                    );
+                }
+            }
+            // This person just sent something: show it.
+            if memo.to_latest {
+                ui.scroll_to_cursor(Some(Align::BOTTOM));
+            }
+            tops
         });
+    let view = out.inner_rect;
+    let tops = out.inner;
+    let from_bottom = crate::scroll::from_bottom(
+        out.content_size.y,
+        view.height(),
+        out.state.clamped_offset().y,
+    );
+    let mut next = crate::scroll::Memo {
+        to_latest: false,
+        first: match (messages.first(), tops.first) {
+            (Some(m), Some(top)) => Some((m.id, top - view.top())),
+            _ => memo.first,
+        },
+        bottom: if from_bottom < 2.0 {
+            messages.last().map(|m| m.id)
+        } else {
+            memo.bottom
+        },
+        from_bottom,
+    };
+    if next.away() && jump_to_latest(ui, look, view, crate::scroll::unseen(next.bottom, &ids)) {
+        next.to_latest = true;
+        ui.ctx().request_repaint();
+    }
+    main.scroll.insert(key, next);
+}
+
+/// The button over the end of a conversation that someone is reading further up: it says how much
+/// arrived since they left the end, and takes them back to the newest message.
+fn jump_to_latest(ui: &mut Ui, look: &Look, view: Rect, unseen: usize) -> bool {
+    let p = &look.palette;
+    let label = match unseen {
+        0 => tr("Jump to latest").to_string(),
+        1 => tr("1 new message").to_string(),
+        n => trf("{} new messages", &[&n.to_string()]),
+    };
+    let width = 150.0 + if unseen > 0 { 18.0 } else { 0.0 };
+    let rect = Rect::from_center_size(
+        pos2(view.center().x, view.bottom() - 26.0),
+        vec2(width, 32.0),
+    );
+    let mut child = ui.new_child(
+        UiBuilder::new()
+            .max_rect(rect)
+            .layout(Layout::left_to_right(Align::Center)),
+    );
+    let fill = if unseen > 0 {
+        color(p.accent_default)
+    } else {
+        color(p.surface_raised)
+    };
+    let ink = if unseen > 0 {
+        color(p.text_on_accent)
+    } else {
+        color(p.text_primary)
+    };
+    egui::Frame::NONE
+        .fill(fill)
+        .stroke(Stroke::new(1.0, color(p.border_default)))
+        .corner_radius(CornerRadius::same(16))
+        .inner_margin(Margin::symmetric(12, 0))
+        .show(&mut child, |ui| {
+            ui.set_min_size(rect.size() - vec2(24.0, 0.0));
+            ui.spacing_mut().item_spacing.x = 6.0;
+            ui.horizontal_centered(|ui| {
+                icon(ui, "arrow-down", 14.0, ink);
+                ui.add(
+                    egui::Label::new(
+                        RichText::new(label)
+                            .size(font_size::SMALL)
+                            .strong()
+                            .color(ink),
+                    )
+                    .selectable(false),
+                );
+            });
+        });
+    let hit = child.interact(
+        rect,
+        child.scope_id().with("jump-to-latest"),
+        egui::Sense::click(),
+    );
+    if hit.hovered() {
+        child.ctx().set_cursor_icon(egui::CursorIcon::PointingHand);
+    }
+    hit.clicked()
 }
 
 /// What a conversation shows, in time order once drawn.
@@ -1123,6 +1233,15 @@ struct Feed<'a> {
     /// Notices from integrations, drawn between the messages by time.
     notices: &'a [IntegrationNotice],
     first_unread: Option<MessageId>,
+    /// A message whose place on screen the caller wants to know (see [`Tops`]).
+    anchor: Option<MessageId>,
+}
+
+/// Where on screen two messages of a list were drawn: the oldest, and the one asked for.
+#[derive(Default)]
+struct Tops {
+    first: Option<f32>,
+    anchor: Option<f32>,
 }
 
 fn message_list(
@@ -1132,12 +1251,14 @@ fn message_list(
     feed: Feed<'_>,
     threads: bool,
     actions: &mut Vec<Action>,
-) {
+) -> Tops {
     let Feed {
         messages,
         notices,
         first_unread,
+        anchor,
     } = feed;
+    let mut tops = Tops::default();
     let mut previous: Option<&Message> = None;
     let mut last_day: Option<Option<chrono::NaiveDate>> = None;
     let mut notices = notices.iter().peekable();
@@ -1159,6 +1280,12 @@ fn message_list(
             previous = None;
         }
         separate(ui, message.created_at);
+        if at == 0 {
+            tops.first = Some(ui.cursor().min.y);
+        }
+        if anchor == Some(message.id) {
+            tops.anchor = Some(ui.cursor().min.y);
+        }
         // A run of messages this device holds no key for is one quiet line, not a wall of
         // identical placeholders.
         if is_blank(message) {
@@ -1196,6 +1323,7 @@ fn message_list(
         separate(ui, notice.created_at);
         notice_item(ui, look, notice);
     }
+    tops
 }
 
 /// A notice another app posted: its name, a link mark, and that the server can read it.
@@ -2088,6 +2216,8 @@ fn thread_panel(ui: &mut Ui, main: &mut Main, look: &Look, now: f64, actions: &m
         return;
     };
     let channel = thread.root.channel_id;
+    let key = (channel, Some(thread.root.id));
+    let follow = main.scroll.remove(&key).is_some_and(|memo| memo.to_latest);
     let pending: Vec<Pending> = main
         .model
         .pending
@@ -2147,9 +2277,13 @@ fn thread_panel(ui: &mut Ui, main: &mut Main, look: &Look, now: f64, actions: &m
                         messages: &thread.replies,
                         notices: &[],
                         first_unread: None,
+                        anchor: None,
                     };
                     message_list(ui, main, look, feed, false, actions);
                     pending_list(ui, look, &main.model, &pending, actions);
+                    if follow {
+                        ui.scroll_to_cursor(Some(Align::BOTTOM));
+                    }
                 });
         });
     });
@@ -2162,6 +2296,7 @@ fn search_panel(ui: &mut Ui, main: &Main, look: &Look, actions: &mut Vec<Action>
         return;
     };
     egui::ScrollArea::vertical()
+        .id_salt("panel-search")
         .auto_shrink([false, false])
         .show(ui, |ui| {
             ui.add_space(6.0);
@@ -2183,6 +2318,7 @@ fn pins_panel(ui: &mut Ui, main: &Main, look: &Look, actions: &mut Vec<Action>) 
         .map(|pins| pins.iter().map(|p| p.message.clone()).collect())
         .unwrap_or_default();
     egui::ScrollArea::vertical()
+        .id_salt(("panel-pins", main.model.channel.map(|c| c.0)))
         .auto_shrink([false, false])
         .show(ui, |ui| {
             ui.add_space(6.0);
@@ -2202,6 +2338,7 @@ fn pins_panel(ui: &mut Ui, main: &Main, look: &Look, actions: &mut Vec<Action>) 
 fn saved_panel(ui: &mut Ui, main: &Main, look: &Look, actions: &mut Vec<Action>) {
     panel_header(ui, look, tr("Saved messages"), true, actions);
     egui::ScrollArea::vertical()
+        .id_salt("panel-saved")
         .auto_shrink([false, false])
         .show(ui, |ui| {
             ui.add_space(6.0);
@@ -2349,6 +2486,7 @@ fn details_panel(ui: &mut Ui, main: &Main, look: &Look, actions: &mut Vec<Action
     let channel = main.model.current_channel().cloned();
     let ws = main.model.current_workspace().cloned();
     egui::ScrollArea::vertical()
+        .id_salt(("panel-details", channel.as_ref().map(|c| c.id.0)))
         .auto_shrink([false, false])
         .show(ui, |ui| {
             egui::Frame::NONE
