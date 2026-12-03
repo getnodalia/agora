@@ -982,8 +982,13 @@ fn preferences(ui: &mut Ui, settings: &mut Settings, look: &Look, actions: &mut 
     let p = &look.palette;
     let before = settings.clone();
     let heading = |ui: &mut Ui, t: &str| {
-        ui.add_space(10.0);
-        ui.label(RichText::new(t).strong().color(color(p.text_primary)));
+        // The bundled face has no bold, so a section is told from its fields by size and air.
+        ui.add_space(16.0);
+        ui.label(
+            RichText::new(t)
+                .size(font_size::LARGE)
+                .color(color(p.text_primary)),
+        );
     };
     heading(ui, tr("Appearance"));
     label(ui, look, tr("Theme"));

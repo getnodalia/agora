@@ -1369,9 +1369,17 @@ fn notice_item(ui: &mut Ui, look: &Look, notice: &IntegrationNotice) {
                 .show(ui, |ui| {
                     ui.set_width(ui.available_width().min(560.0));
                     if let Some(title) = &notice.title {
-                        ui.label(RichText::new(title).strong().color(color(p.text_primary)));
+                        ui.add(
+                            egui::Label::new(
+                                RichText::new(title).strong().color(color(p.text_primary)),
+                            )
+                            .selectable(true),
+                        );
                     }
-                    ui.label(RichText::new(&notice.text).color(color(p.text_primary)));
+                    ui.add(
+                        egui::Label::new(RichText::new(&notice.text).color(color(p.text_primary)))
+                            .selectable(true),
+                    );
                     if let Some(url) = &notice.url {
                         ui.hyperlink_to(tr("Open"), url);
                     }

@@ -138,7 +138,12 @@ pub fn message_body(ui: &mut Ui, look: &Look, body: &str, me: &str) {
                     .inner_margin(Margin::same(8))
                     .show(ui, |ui| {
                         ui.set_min_width(ui.available_width());
-                        ui.label(RichText::new(code).monospace().color(color(p.text_primary)));
+                        ui.add(
+                            egui::Label::new(
+                                RichText::new(code).monospace().color(color(p.text_primary)),
+                            )
+                            .selectable(true),
+                        );
                     });
             }
         }
@@ -148,7 +153,7 @@ pub fn message_body(ui: &mut Ui, look: &Look, body: &str, me: &str) {
 fn inline_row(ui: &mut Ui, look: &Look, spans: &[Inline], me: &str) {
     if !spans.iter().any(|s| matches!(s, Inline::Link(_))) {
         // One galley for the paragraph, so it wraps like text rather than like a row of labels.
-        ui.label(paragraph(ui, look, spans, me));
+        ui.add(egui::Label::new(paragraph(ui, look, spans, me)).selectable(true));
         return;
     }
     let p = &look.palette;
