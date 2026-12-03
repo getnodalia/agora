@@ -686,7 +686,6 @@ impl Model {
     }
 
     /// Only new messages in joined channels that are not being viewed need an OS alert.
-    #[cfg(any(target_os = "linux", test))]
     pub fn should_notify(&self, message: &Message) -> bool {
         if message.author.id == self.me.id
             || (self.focused && self.channel == Some(message.channel_id))
