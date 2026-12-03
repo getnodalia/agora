@@ -8,10 +8,14 @@
 /// Windows. It is the app id of the packages.
 pub const APP_ID: &str = "dev.danielmiguelt.Agora";
 
-/// Show one notification with `body`, after claiming the platform's identity (once). It blocks
+/// Show one notification with `body`, after trying to claim the platform's identity (once). It blocks
 /// while the system takes it, so it runs off the window thread.
 pub fn show(body: &str) -> Result<(), String> {
-    claim_identity()?;
+    // Without a claimed identity (a binary run outside its bundle, say) the system still shows the
+    // notification, under another app's name, which beats showing none.
+    if let Err(e) = claim_identity() {
+        tracing::warn!(error = %e, "the notification identity {APP_ID} could not be claimed");
+    }
     let mut notification = notify_rust::Notification::new();
     notification.appname("Ágora").summary("Ágora").body(body);
     #[cfg(windows)]
