@@ -155,12 +155,14 @@ a tunnel alone does not make arbitrary direct connections to the server port tru
 
 ## Desktop notifications
 
-On Linux, an opt-in notification can be sent to the local desktop notification service for a new
-message in a joined channel that is not currently visible. The notification contains only a generic
+On Linux, macOS and Windows, an opt-in notification can be sent to the operating system's
+notification service for a new message in a joined channel that is not currently visible. The notification contains only a generic
 message; it does not include the sender, channel or decrypted content. Notifications are limited to
 one every ten seconds. The service and the operating system may retain or display these alerts.
-There is no notification for messages received while the app is closed, and this implementation
-does not yet support notifications on macOS or Windows or a taskbar badge.
+There is no notification for messages received while the app is closed, and there is no taskbar
+badge yet. On Windows the app registers its own application id (a name under
+`HKEY_CURRENT_USER\Software\Classes\AppUserModelId`, which needs no administrator rights) so the
+toast carries Ágora's name.
 
 ## Logs
 

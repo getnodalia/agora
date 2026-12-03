@@ -139,7 +139,7 @@ stores only ciphertext.
   panel), light, dark and high-contrast themes, reduced motion, keyboard shortcuts, Spanish and
   English, NDL window controls on Linux and native ones on macOS and Windows.
 
-Not yet: screen sharing, notifications from the operating system, a web client,
+Not yet: screen sharing, a web client,
 mobile apps, PostgreSQL, federation, verified device identities. See [ROADMAP.md](ROADMAP.md).
 
 ## Download

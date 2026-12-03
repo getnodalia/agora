@@ -80,8 +80,9 @@ Where Ágora is and what comes next. Only what is under "Done" exists; everythin
   and a ringing signal for direct messages.
 - A Windows installer (MSI) and the app's own icon on `agora.exe`.
 - A container image for the server, and server packages for ARM (Raspberry Pi).
-- Native notifications on macOS and Windows, and unread indicators on the app icon. Linux has an
-  opt-in generic notification for live messages; desktop integration still needs platform testing.
+- Unread indicators on the app icon. Linux, macOS and Windows have an opt-in generic notification for
+  live messages; the macOS and Windows ones are checked by tests on those systems' build machines,
+  and nobody has yet watched them appear on a real desktop.
 - Files stored outside the database.
 
 ## Later
