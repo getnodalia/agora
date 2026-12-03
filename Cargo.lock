@@ -198,6 +198,7 @@ dependencies = [
  "eframe",
  "egui",
  "image",
+ "nodalia-global-menu",
  "nodalia-theme",
  "nodalia-update",
  "nokhwa",
@@ -212,7 +213,6 @@ dependencies = [
  "tracing",
  "tracing-subscriber",
  "winreg",
- "zbus 5.19.0",
 ]
 
 [[package]]
@@ -3800,6 +3800,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ee6cda3051665f1fb8d9e08fc35c96d5a244fb1be711a03b71118828afc9a873"
 dependencies = [
  "jni-sys 0.3.1",
+]
+
+[[package]]
+name = "nodalia-global-menu"
+version = "0.1.0-alpha.1"
+source = "git+https://github.com/getnodalia/nodalia-design?rev=fa9f561bd22930a4f75dad023234125e4f8192ae#fa9f561bd22930a4f75dad023234125e4f8192ae"
+dependencies = [
+ "serde",
+ "zbus 5.19.0",
 ]
 
 [[package]]

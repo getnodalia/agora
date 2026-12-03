@@ -47,8 +47,8 @@ notify-rust = "4.19"
 winreg = "0.55"
 
 [target.'cfg(target_os = "linux")'.dependencies]
-# The global menu (com.canonical.dbusmenu), on the zbus the portal file dialogs already use.
-zbus = "5.19"
+# The global menu (src/linux_menu.rs): the shared exporter from nodalia-design.
+nodalia-global-menu = { git = "https://github.com/getnodalia/nodalia-design", rev = "fa9f561bd22930a4f75dad023234125e4f8192ae" }
 
 [lints]
 workspace = true

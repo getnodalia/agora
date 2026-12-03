@@ -348,10 +348,10 @@ impl App {
             return Vec::new();
         };
         menu.update(&items);
-        let chosen: Vec<&'static str> = menu.commands.try_iter().collect();
+        let chosen = menu.commands();
         chosen
             .into_iter()
-            .filter_map(|id| self.menu_action(id))
+            .filter_map(|id| self.menu_action(&id))
             .collect()
     }
 
