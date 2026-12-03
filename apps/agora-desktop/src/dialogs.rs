@@ -253,10 +253,23 @@ fn field(ui: &mut Ui, look: &Look, text: &mut String, focus: bool) -> egui::Resp
     response
 }
 
+/// A row of buttons pushed to the right. `with_layout` would hand the row all the height still
+/// available and centre the buttons in it, so a dialog stretched to the window with the buttons
+/// floating mid-way; the row is one button high instead.
+fn button_row<R>(ui: &mut Ui, add: impl FnOnce(&mut Ui) -> R) -> R {
+    let height = ui.spacing().interact_size.y.max(32.0);
+    ui.allocate_ui_with_layout(
+        vec2(ui.available_width(), height),
+        Layout::right_to_left(Align::Center),
+        add,
+    )
+    .inner
+}
+
 fn buttons(ui: &mut Ui, look: &Look, confirm: &str, enabled: bool) -> (bool, bool) {
     ui.add_space(16.0);
     let mut out = (false, false);
-    ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+    button_row(ui, |ui| {
         out.0 = cr::primary_button(ui, look, confirm, enabled).clicked();
         out.1 = cr::secondary_button(ui, look, tr("Cancel"), true).clicked();
     });
@@ -603,7 +616,7 @@ fn body(
             ui.add_space(16.0);
             let mut cancel = false;
             let mut confirm = false;
-            ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+            button_row(ui, |ui| {
                 confirm =
                     crate::widgets::danger_button(ui, look, tr("Delete workspace"), ok).clicked();
                 cancel = cr::secondary_button(ui, look, tr("Cancel"), true).clicked();
@@ -765,7 +778,7 @@ fn body(
             );
             ui.add_space(16.0);
             let (mut confirm, mut cancel) = (false, false);
-            ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+            button_row(ui, |ui| {
                 confirm = crate::widgets::danger_button(ui, look, tr("Leave workspace"), !*pending)
                     .clicked();
                 cancel = cr::secondary_button(ui, look, tr("Cancel"), true).clicked();
@@ -825,7 +838,7 @@ fn body(
                     .color(color(p.text_tertiary)),
                 );
                 ui.add_space(12.0);
-                ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+                button_row(ui, |ui| {
                     if cr::primary_button(ui, look, tr("Close"), true).clicked() {
                         *close = true;
                     }
@@ -943,7 +956,7 @@ fn body(
             );
             ui.add_space(16.0);
             let (mut confirm, mut cancel) = (false, false);
-            ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+            button_row(ui, |ui| {
                 confirm = crate::widgets::danger_button(ui, look, tr("Delete"), true).clicked();
                 cancel = cr::secondary_button(ui, look, tr("Cancel"), true).clicked();
             });
@@ -982,8 +995,13 @@ fn preferences(ui: &mut Ui, settings: &mut Settings, look: &Look, actions: &mut 
     let p = &look.palette;
     let before = settings.clone();
     let heading = |ui: &mut Ui, t: &str| {
-        ui.add_space(10.0);
-        ui.label(RichText::new(t).strong().color(color(p.text_primary)));
+        // The bundled face has no bold, so a section is told from its fields by size and air.
+        ui.add_space(16.0);
+        ui.label(
+            RichText::new(t)
+                .size(font_size::LARGE)
+                .color(color(p.text_primary)),
+        );
     };
     heading(ui, tr("Appearance"));
     label(ui, look, tr("Theme"));
@@ -1030,15 +1048,12 @@ fn preferences(ui: &mut Ui, settings: &mut Settings, look: &Look, actions: &mut 
         tr("Keep me signed in on this computer"),
     );
     ui.checkbox(&mut settings.context_panel, tr("The details panel"));
-    #[cfg(target_os = "linux")]
-    {
-        heading(ui, tr("Notifications"));
-        ui.checkbox(
-            &mut settings.notifications,
-            tr("Notify me about new messages"),
-        );
-        ui.label(tr("Notifications never include message text or sender."));
-    }
+    heading(ui, tr("Notifications"));
+    ui.checkbox(
+        &mut settings.notifications,
+        tr("Notify me about new messages"),
+    );
+    ui.label(tr("Notifications never include message text or sender."));
     if *settings != before {
         actions.push(Action::SettingsChanged);
     }

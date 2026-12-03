@@ -155,7 +155,7 @@ dependencies = [
 
 [[package]]
 name = "agora-client"
-version = "0.9.1"
+version = "0.10.0"
 dependencies = [
  "aes-gcm",
  "agora-core",
@@ -176,7 +176,7 @@ dependencies = [
 
 [[package]]
 name = "agora-core"
-version = "0.9.1"
+version = "0.10.0"
 dependencies = [
  "serde",
  "serde_json",
@@ -185,7 +185,7 @@ dependencies = [
 
 [[package]]
 name = "agora-desktop"
-version = "0.9.1"
+version = "0.10.0"
 dependencies = [
  "agora-client",
  "agora-core",
@@ -212,11 +212,12 @@ dependencies = [
  "tokio",
  "tracing",
  "tracing-subscriber",
+ "winreg",
 ]
 
 [[package]]
 name = "agora-e2e"
-version = "0.9.1"
+version = "0.10.0"
 dependencies = [
  "aes-gcm",
  "agora-core",
@@ -234,7 +235,7 @@ dependencies = [
 
 [[package]]
 name = "agora-protocol"
-version = "0.9.1"
+version = "0.10.0"
 dependencies = [
  "agora-core",
  "serde",
@@ -243,7 +244,7 @@ dependencies = [
 
 [[package]]
 name = "agora-server"
-version = "0.9.1"
+version = "0.10.0"
 dependencies = [
  "aes",
  "aes-gcm",
@@ -278,7 +279,7 @@ dependencies = [
 
 [[package]]
 name = "agora-storage"
-version = "0.9.1"
+version = "0.10.0"
 dependencies = [
  "agora-core",
  "agora-protocol",
@@ -7596,6 +7597,15 @@ dependencies = [
 
 [[package]]
 name = "windows-sys"
+version = "0.59.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1e38bc4d79ed67fd075bcc251a1c39b32a1776bbe92e5bef1f0bf1f8c531853b"
+dependencies = [
+ "windows-targets 0.52.6",
+]
+
+[[package]]
+name = "windows-sys"
 version = "0.61.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ae137229bcbd6cdf0f7b80a31df61766145077ddf49416a728b02cb3921ff3fc"
@@ -7866,6 +7876,16 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8c3b93199df0ab874cdf0c6a94f0a0dc3423fe41f1cafb62b8bd7b1deb277aef"
 dependencies = [
  "memchr",
+]
+
+[[package]]
+name = "winreg"
+version = "0.55.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "cb5a765337c50e9ec252c2069be9bf91c7df47afb103b642ba3a53bf8101be97"
+dependencies = [
+ "cfg-if 1.0.5",
+ "windows-sys 0.59.0",
 ]
 
 [[package]]

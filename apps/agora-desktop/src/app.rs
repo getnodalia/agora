@@ -75,7 +75,6 @@ pub struct Main {
     /// The message under the pointer, and whether it is in the main list (not the thread panel).
     pub hovered: Option<(MessageId, bool)>,
     pub last_typing: f64,
-    #[cfg(target_os = "linux")]
     last_notification: Option<f64>,
     pub focus_composer: bool,
     pub focus_search: bool,
@@ -242,6 +241,10 @@ impl App {
             app.global_menu = crate::linux_menu::install(&cc.egui_ctx, &app.menu_items());
         }
         app.apply_appearance(&cc.egui_ctx);
+        cc.egui_ctx.on_end_pass(
+            "pressables-show-a-hand",
+            std::sync::Arc::new(|ui| pressables_show_a_hand(ui.ctx())),
+        );
         if let Some(saved) = settings::load_session(app.dir.as_deref()) {
             app.restore(saved);
         } else {
@@ -436,6 +439,15 @@ impl App {
             Theme::Light => for_egui::apply(ctx, &appearance(false)),
             Theme::Dark => for_egui::apply(ctx, &appearance(true)),
         }
+        // Interface text is not selectable: over a label inside a button or a row egui shows the
+        // text cursor and a drag selects the words instead of pressing. Only the text a person
+        // may want to copy (messages, code, details) opts back in with `selectable(true)`.
+        ctx.all_styles_mut(|style| {
+            style.interaction.selectable_labels = false;
+            // Anything that can be pressed shows the pointing hand (text fields keep their own
+            // cursor), so a button, a row and a link all answer a hover the same way.
+            style.visuals.interact_cursor = Some(egui::CursorIcon::PointingHand);
+        });
     }
 
     pub fn toast(&mut self, text: impl Into<String>, now: f64) {
@@ -663,7 +675,6 @@ impl App {
             panel: Panel::Details,
             hovered: None,
             last_typing: 0.0,
-            #[cfg(target_os = "linux")]
             last_notification: None,
             focus_composer: true,
             scroll: HashMap::new(),
@@ -1194,7 +1205,6 @@ impl Main {
                 joined,
             } => self.devices_changed(channel, members, joined),
             Reply::Realtime(event) => self.realtime(net, event, now, notifications),
-            #[cfg(target_os = "linux")]
             Reply::NotificationUnavailable => self
                 .notices
                 .push(tr("The system notification service is unavailable.").to_owned()),
@@ -1205,8 +1215,6 @@ impl Main {
     }
 
     fn realtime(&mut self, net: &Net, event: RealtimeEvent, now: f64, notifications: bool) {
-        #[cfg(not(target_os = "linux"))]
-        let _ = notifications;
         match event {
             RealtimeEvent::Connecting { .. } => {
                 if self.model.connection != Connection::Connected {
@@ -1236,7 +1244,6 @@ impl Main {
                         self.model.pins.remove(channel_id);
                     }
                 }
-                #[cfg(target_os = "linux")]
                 if notifications
                     && matches!(&event, ServerEvent::MessageCreated { message } if self.model.should_notify(message))
                     && self.last_notification.is_none_or(|last| now - last >= 10.0)
@@ -2320,6 +2327,24 @@ impl Main {
                 .model
                 .current_workspace()
                 .is_some_and(|w| w.role.can_moderate())
+    }
+}
+
+/// The cursor over anything that can be pressed is the pointing hand. Most of Ágora's buttons,
+/// rows and chips are drawn by the shared Nodalia widgets, which do not ask for it, so the frame
+/// asks once at its end: when nothing claimed the cursor (text fields, resize edges and links
+/// do) and the pointer is over a widget that senses a click, it becomes the hand.
+fn pressables_show_a_hand(ctx: &egui::Context) {
+    if ctx.output(|o| o.cursor_icon) != egui::CursorIcon::Default {
+        return;
+    }
+    let hovered: Vec<egui::Id> = ctx.interaction_snapshot(|s| s.hovered.iter().copied().collect());
+    let over_pressable = hovered.into_iter().any(|id| {
+        ctx.read_response(id)
+            .is_some_and(|r| r.enabled() && r.sense.senses_click())
+    });
+    if over_pressable {
+        ctx.set_cursor_icon(egui::CursorIcon::PointingHand);
     }
 }
 
