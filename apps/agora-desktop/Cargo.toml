@@ -38,8 +38,15 @@ qrcode = { version = "0.14", default-features = false }
 tracing.workspace = true
 tracing-subscriber.workspace = true
 
-[target.'cfg(target_os = "linux")'.dependencies]
+# The operating system's notification: D-Bus on Linux, the notification centre on macOS and a
+# toast on Windows (notify.rs).
 notify-rust = "4.19"
+
+[target.'cfg(windows)'.dependencies]
+# The application id a Windows toast is shown under is registered for the current user (notify.rs).
+winreg = "0.55"
+
+[target.'cfg(target_os = "linux")'.dependencies]
 # The global menu (com.canonical.dbusmenu), on the zbus the portal file dialogs already use.
 zbus = "5.19"
 

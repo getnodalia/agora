@@ -27,6 +27,7 @@ mod linux_menu;
 mod mention;
 mod model;
 mod net;
+mod notify;
 mod preview;
 mod scroll;
 mod security;

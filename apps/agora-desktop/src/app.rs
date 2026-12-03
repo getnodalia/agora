@@ -75,7 +75,6 @@ pub struct Main {
     /// The message under the pointer, and whether it is in the main list (not the thread panel).
     pub hovered: Option<(MessageId, bool)>,
     pub last_typing: f64,
-    #[cfg(target_os = "linux")]
     last_notification: Option<f64>,
     pub focus_composer: bool,
     pub focus_search: bool,
@@ -663,7 +662,6 @@ impl App {
             panel: Panel::Details,
             hovered: None,
             last_typing: 0.0,
-            #[cfg(target_os = "linux")]
             last_notification: None,
             focus_composer: true,
             scroll: HashMap::new(),
@@ -1194,7 +1192,6 @@ impl Main {
                 joined,
             } => self.devices_changed(channel, members, joined),
             Reply::Realtime(event) => self.realtime(net, event, now, notifications),
-            #[cfg(target_os = "linux")]
             Reply::NotificationUnavailable => self
                 .notices
                 .push(tr("The system notification service is unavailable.").to_owned()),
@@ -1205,8 +1202,6 @@ impl Main {
     }
 
     fn realtime(&mut self, net: &Net, event: RealtimeEvent, now: f64, notifications: bool) {
-        #[cfg(not(target_os = "linux"))]
-        let _ = notifications;
         match event {
             RealtimeEvent::Connecting { .. } => {
                 if self.model.connection != Connection::Connected {
@@ -1236,7 +1231,6 @@ impl Main {
                         self.model.pins.remove(channel_id);
                     }
                 }
-                #[cfg(target_os = "linux")]
                 if notifications
                     && matches!(&event, ServerEvent::MessageCreated { message } if self.model.should_notify(message))
                     && self.last_notification.is_none_or(|last| now - last >= 10.0)
