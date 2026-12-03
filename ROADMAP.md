@@ -63,6 +63,10 @@ Where Ágora is and what comes next. Only what is under "Done" exists; everythin
   messages keeps what you were reading in place, and a "Jump to latest" button (with a count of new
   messages) shows while you read further up. Every side panel keeps its own scroll position.
 
+## Done in 0.8.1
+
+- Lists and side bars stop at their ends: a trackpad no longer stretches them past the top or bottom.
+
 ## Next: usable by a small team
 
 - Call polish: screen sharing, noise suppression, echo cancellation, a better video codec than JPEG
