@@ -434,8 +434,6 @@ impl App {
             Theme::Light => for_egui::apply(ctx, &appearance(false)),
             Theme::Dark => for_egui::apply(ctx, &appearance(true)),
         }
-        // Lists and side bars stop at their ends instead of stretching past them (trackpads).
-        ctx.all_styles_mut(|s| s.spacing.scroll.kinetic.rubber_band = false);
     }
 
     pub fn toast(&mut self, text: impl Into<String>, now: f64) {
