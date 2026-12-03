@@ -21,7 +21,7 @@ agora-e2e.workspace = true
 eframe.workspace = true
 egui.workspace = true
 nodalia-theme.workspace = true
-nodalia-update = { git = "https://github.com/getnodalia/nodalia-design", rev = "8bb4b7dcbf186644ab606b806569c851056cee2c", features = ["egui"] }
+nodalia-update = { git = "https://github.com/getnodalia/nodalia-design", rev = "ab812bf438e0b089d6bf0ef39e7925a4dc9f7b00", features = ["egui"] }
 tokio = { workspace = true, features = ["fs"] }
 serde.workspace = true
 serde_json.workspace = true
