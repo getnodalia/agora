@@ -139,7 +139,7 @@ pub async fn run(config: &Config, auto: bool) -> Result<String, Error> {
 }
 
 /// The newest stable release's tag, from where `releases/latest` redirects.
-async fn latest_tag(client: &reqwest::Client) -> Result<String, Error> {
+pub(crate) async fn latest_tag(client: &reqwest::Client) -> Result<String, Error> {
     let response = client
         .head(format!("https://github.com/{REPO}/releases/latest"))
         .send()
