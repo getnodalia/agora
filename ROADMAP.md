@@ -67,6 +67,13 @@ Where Ágora is and what comes next. Only what is under "Done" exists; everythin
 
 - Lists and side bars stop at their ends: a trackpad no longer stretches them past the top or bottom.
 
+## Done in 0.9.0
+
+- Image previews in messages: a PNG, JPEG, GIF or WebP up to 12 MB shows as a thumbnail in the
+  message once the device has fetched and decrypted it, with its name and size under it; a click
+  saves the original. The bytes are decoded with hard limits on dimensions and memory, off the
+  window thread, and anything that cannot be decoded stays a file card.
+
 ## Next: usable by a small team
 
 - Call polish: screen sharing, noise suppression, echo cancellation, a better video codec than JPEG
@@ -75,7 +82,7 @@ Where Ágora is and what comes next. Only what is under "Done" exists; everythin
 - A container image for the server, and server packages for ARM (Raspberry Pi).
 - Native notifications on macOS and Windows, and unread indicators on the app icon. Linux has an
   opt-in generic notification for live messages; desktop integration still needs platform testing.
-- Image previews in messages, and files stored outside the database.
+- Files stored outside the database.
 
 ## Later
 

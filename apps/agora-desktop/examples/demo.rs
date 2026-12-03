@@ -82,6 +82,47 @@ async fn say(
     Ok(message.id)
 }
 
+/// A quiet dusk: a soft sky, a low sun and three layers of hills, as PNG bytes.
+fn calm_landscape(width: u32, height: u32) -> Result<Vec<u8>> {
+    let mut image = image::RgbImage::new(width, height);
+    let (w, h) = (width as f32, height as f32);
+    let mix = |a: [f32; 3], b: [f32; 3], t: f32| {
+        let t = t.clamp(0.0, 1.0);
+        [
+            a[0] + (b[0] - a[0]) * t,
+            a[1] + (b[1] - a[1]) * t,
+            a[2] + (b[2] - a[2]) * t,
+        ]
+    };
+    for y in 0..height {
+        for x in 0..width {
+            let (fx, fy) = (x as f32 / w, y as f32 / h);
+            let mut rgb = mix([247.0, 214.0, 176.0], [128.0, 150.0, 196.0], fy * 1.4);
+            let sun = ((fx - 0.68).powi(2) * (w / h).powi(2) + (fy - 0.42).powi(2)).sqrt();
+            if sun < 0.09 {
+                rgb = [255.0, 244.0, 224.0];
+            } else if sun < 0.16 {
+                rgb = mix(rgb, [255.0, 236.0, 205.0], (0.16 - sun) / 0.07 * 0.55);
+            }
+            let hills = [
+                (0.62, 0.05, 6.0, 0.0, [118.0, 130.0, 168.0]),
+                (0.72, 0.06, 4.0, 1.3, [86.0, 104.0, 146.0]),
+                (0.84, 0.05, 3.0, 2.6, [52.0, 72.0, 112.0]),
+            ];
+            for (base, amp, freq, phase, tone) in hills {
+                let edge = base + amp * (fx * freq + phase).sin();
+                if fy > edge {
+                    rgb = tone;
+                }
+            }
+            image.put_pixel(x, y, image::Rgb([rgb[0] as u8, rgb[1] as u8, rgb[2] as u8]));
+        }
+    }
+    let mut out = Vec::new();
+    image.write_to(&mut std::io::Cursor::new(&mut out), image::ImageFormat::Png)?;
+    Ok(out)
+}
+
 #[tokio::main]
 async fn main() -> Result<()> {
     let base = std::env::var("AGORA_SERVER").unwrap_or_else(|_| "http://127.0.0.1:7878".into());
@@ -215,6 +256,19 @@ async fn main() -> Result<()> {
     )
     .await?;
     ana.client.react(logo, "👀").await?;
+    // A picture, drawn here so the demo needs no files: it shows as a preview in the message.
+    let picture = calm_landscape(1280, 800)?;
+    luis.secure
+        .send_file(
+            design,
+            "icon-mood.png",
+            "image/png",
+            &picture,
+            "Mood for the icon: calm, warm, a little sun.",
+            &new_nonce(),
+            None,
+        )
+        .await?;
 
     // A direct message.
     let direct = ana.client.open_direct(ws, marta.id).await?.id;

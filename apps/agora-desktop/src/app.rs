@@ -146,6 +146,8 @@ pub enum Action {
     ShareHistory(ChannelId, usize),
     /// Ask where to save a file a message carries, then download and decrypt it there.
     SaveFile(agora_core::content::Attachment),
+    /// Fetch an image attachment and draw it in the message.
+    LoadPreview(agora_core::content::Attachment),
     Retry(String),
     Discard(String),
     OpenThread(MessageId),
@@ -1143,6 +1145,24 @@ impl Main {
                     self.notices.push(trf("Saved {}.", &[&name]));
                 }
             }
+            Reply::PreviewReady(file, result) => {
+                let state = match result {
+                    Ok(thumbnail) => {
+                        let texture = net.ctx().load_texture(
+                            format!("agora-preview-{file}"),
+                            thumbnail.color_image(),
+                            egui::TextureOptions::LINEAR,
+                        );
+                        crate::preview::Preview::Ready(texture, [thumbnail.width, thumbnail.height])
+                    }
+                    Err(e) => {
+                        tracing::debug!("no preview for file {file}: {e}");
+                        crate::preview::Preview::Failed
+                    }
+                };
+                net.ctx()
+                    .data_mut(|d| d.insert_temp(crate::preview::id(file), state));
+            }
             Reply::Thread(result) => self.model.set_thread(result?),
             Reply::Reacted(id, result) => self.model.set_reactions(id, result?),
             Reply::Pins(channel, result) => {
@@ -1959,6 +1979,22 @@ impl Main {
                         Some(target) => save_file(&secure, &attachment, target.path()).await,
                     };
                     Reply::FileSaved(name, result)
+                });
+            }
+            Action::LoadPreview(attachment) => {
+                let secure = self.secure.clone();
+                net.run(async move {
+                    let file = attachment.file;
+                    let result = match secure.open_file(&attachment).await {
+                        Ok(bytes) => tokio::task::spawn_blocking(move || {
+                            crate::preview::thumbnail(&bytes, crate::preview::THUMBNAIL_SIDE)
+                        })
+                        .await
+                        .map_err(|e| e.to_string())
+                        .and_then(|r| r),
+                        Err(e) => Err(e.to_string()),
+                    };
+                    Reply::PreviewReady(file, result)
                 });
             }
             Action::ShareHistory(channel, count) => self.share_history(net, channel, count),

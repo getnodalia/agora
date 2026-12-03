@@ -67,6 +67,9 @@ stores only ciphertext.
     <td colspan="2"><img src="docs/screenshots/files-and-shared-history.png" alt="Someone who joined later reads earlier messages a member shared, and saves an encrypted file"><br><sub><b>Files and shared history</b>: files travel encrypted, and a member can share earlier messages with someone who joined later.</sub></td>
   </tr>
   <tr>
+    <td colspan="2"><img src="docs/screenshots/image-previews.png" alt="A picture sent to a channel shows as a preview in the message, with its name, size and caption"><br><sub><b>Image previews</b>: a picture is decrypted on your device and drawn in the message; a click saves the original.</sub></td>
+  </tr>
+  <tr>
     <td width="50%"><img src="docs/screenshots/quick-switcher.png" alt="The quick switcher open over a channel, listing channels with their unread counts, direct messages and people"></td>
     <td width="50%"><img src="docs/screenshots/mentions.png" alt="Typing @ma in the composer offers Marta Iglesias to complete the mention"></td>
   </tr>
@@ -106,7 +109,8 @@ stores only ciphertext.
   was added; the details panel lists the devices that can read a conversation with their
   fingerprints.
 - **Files of any kind**, encrypted on your device before they leave it: attach them or drop them
-  on the window, and save them from the message. The server keeps bytes it cannot open.
+  on the window, and save them from the message. Pictures show as a preview in the conversation.
+  The server keeps bytes it cannot open.
 - **Earlier messages for newcomers**: someone who joins later cannot read what came before, so a
   member can choose to share the newest messages with everyone in the conversation now.
 - **Sent, delivered and read** ticks on your messages, with who has read them.

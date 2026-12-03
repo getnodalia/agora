@@ -69,6 +69,8 @@ pub enum Reply {
     },
     /// A file was saved (`Ok(true)`), or the person cancelled (`Ok(false)`).
     FileSaved(String, Result<bool>),
+    /// An image's thumbnail, decrypted and shrunk off the UI thread, by the file's id.
+    PreviewReady(i64, std::result::Result<crate::preview::Thumbnail, String>),
     Thread(Result<Thread>),
     Reacted(MessageId, Result<Vec<Reaction>>),
     /// A channel's pinned messages, their text decrypted.
@@ -113,6 +115,10 @@ impl Net {
             rx,
             ctx,
         })
+    }
+
+    pub fn ctx(&self) -> &egui::Context {
+        &self.ctx
     }
 
     /// Run `request` on the runtime; its reply arrives through [`Net::poll`].
