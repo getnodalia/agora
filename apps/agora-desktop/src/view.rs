@@ -1720,6 +1720,64 @@ fn reactions(ui: &mut Ui, look: &Look, message: &Message, me: UserId, actions: &
     });
 }
 
+/// A file in a message. A picture shows as a thumbnail once it has been fetched (it is requested
+/// the first time it is drawn); anything else, and a picture still on its way or that cannot be
+/// decoded, is the file card. Either way the person can save the original.
+fn file_message(
+    ui: &mut Ui,
+    look: &Look,
+    attachment: &agora_core::content::Attachment,
+    actions: &mut Vec<Action>,
+) {
+    use crate::preview::{self, Preview};
+    let state = if preview::wanted(&attachment.mime, attachment.size) {
+        let id = preview::id(attachment.file);
+        let state = ui.data(|d| d.get_temp::<Preview>(id));
+        if state.is_none() {
+            ui.data_mut(|d| d.insert_temp(id, Preview::Loading));
+            actions.push(Action::LoadPreview(attachment.clone()));
+        }
+        state
+    } else {
+        None
+    };
+    if let Some(Preview::Ready(texture, [w, h])) = state {
+        let p = &look.palette;
+        let scale = (360.0 / w as f32).min(270.0 / h as f32).min(1.0);
+        let size = egui::vec2(w as f32 * scale, h as f32 * scale);
+        let response = ui
+            .add(
+                egui::Image::new((texture.id(), size))
+                    .corner_radius(10)
+                    .sense(egui::Sense::click()),
+            )
+            .on_hover_cursor(egui::CursorIcon::PointingHand)
+            .on_hover_text(tr("Save"));
+        response
+            .widget_info(|| egui::WidgetInfo::labeled(egui::Role::Image, true, &attachment.name));
+        ui.horizontal(|ui| {
+            ui.add(
+                egui::Label::new(
+                    RichText::new(&attachment.name)
+                        .size(font_size::CAPTION)
+                        .color(color(p.text_secondary)),
+                )
+                .truncate(),
+            );
+            ui.label(
+                RichText::new(agora_core::content::human_size(attachment.size))
+                    .size(font_size::CAPTION)
+                    .color(color(p.text_tertiary)),
+            );
+        });
+        if response.clicked() {
+            actions.push(Action::SaveFile(attachment.clone()));
+        }
+    } else if widgets::file_card(ui, look, attachment) {
+        actions.push(Action::SaveFile(attachment.clone()));
+    }
+}
+
 /// What a decrypted message carries: text, a file, or earlier messages shared with newcomers.
 fn message_content(ui: &mut Ui, look: &Look, body: &str, me: &str, actions: &mut Vec<Action>) {
     use agora_core::content::{parse, Content};
@@ -1729,9 +1787,7 @@ fn message_content(ui: &mut Ui, look: &Look, body: &str, me: &str, actions: &mut
             attachment,
             caption,
         } => {
-            if widgets::file_card(ui, look, &attachment) {
-                actions.push(Action::SaveFile(attachment.clone()));
-            }
+            file_message(ui, look, &attachment, actions);
             if !caption.is_empty() {
                 widgets::message_body(ui, look, caption, me);
             }
@@ -1798,9 +1854,7 @@ fn message_content(ui: &mut Ui, look: &Look, body: &str, me: &str, actions: &mut
                                 attachment,
                                 caption,
                             } => {
-                                if widgets::file_card(ui, look, &attachment) {
-                                    actions.push(Action::SaveFile(attachment.clone()));
-                                }
+                                file_message(ui, look, &attachment, actions);
                                 if !caption.is_empty() {
                                     widgets::message_body(ui, look, caption, me);
                                 }
