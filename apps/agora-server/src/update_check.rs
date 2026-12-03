@@ -9,7 +9,10 @@ use std::time::Duration;
 
 fn newer_release(tag: &str, current: &str) -> Result<Option<Version>, Box<dyn std::error::Error>> {
     let installed = Version::parse(current)?;
-    let version = Version::parse(tag.strip_prefix('v').ok_or("release tag must begin with v")?)?;
+    let version = Version::parse(
+        tag.strip_prefix('v')
+            .ok_or("release tag must begin with v")?,
+    )?;
     if !version.pre.is_empty() || !version.build.is_empty() {
         return Err("release tag is not a stable version".into());
     }
