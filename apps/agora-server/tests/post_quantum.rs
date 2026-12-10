@@ -156,7 +156,7 @@ async fn the_server_refuses_what_it_cannot_serve() {
     let mut device = agora_e2e::Device::new(ana.user.id).unwrap();
     let (client, session) = server
         .anonymous()
-        .login("ana", "ana-test-password")
+        .login("ana", &format!("{}-test-password", ana.user.username))
         .await
         .unwrap();
     assert_eq!(session.user.id, ana.user.id);
