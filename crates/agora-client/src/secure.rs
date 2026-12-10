@@ -15,10 +15,10 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 use agora_core::{ChannelId, MessageId, UserId, WorkspaceId};
-use agora_e2e::{Device, Entry, Leaf, Outcome};
+use agora_e2e::{Device, Entry, Leaf, Outcome, Suite};
 use agora_protocol::{
-    CommitRequest, EditMessageRequest, ErrorCode, Message, MlsState, PostMessageRequest,
-    SearchResults,
+    CommitRequest, DeviceStatus, EditMessageRequest, ErrorCode, Message, MlsState,
+    PostMessageRequest, SearchResults,
 };
 use base64::engine::general_purpose::STANDARD;
 use base64::Engine;
@@ -65,6 +65,8 @@ pub enum Change {
 struct Inner {
     device: Device,
     path: Option<PathBuf>,
+    /// The server refused hybrid key packages: it predates them. Not saved; asked again next run.
+    hybrid_refused: bool,
 }
 
 impl Inner {
@@ -100,14 +102,28 @@ fn write_private(path: &Path, bytes: &[u8]) -> std::io::Result<()> {
     std::fs::rename(&tmp, path)
 }
 
-/// Keep enough key packages on the server for others to add this device while it is away.
-async fn replenish(client: &Client, inner: &mut Inner, left: u32) -> Result<()> {
-    if left >= KEY_PACKAGES_LOW {
-        return Ok(());
+/// Keep enough key packages on the server for others to add this device while it is away: some
+/// for each suite. A server that predates the hybrid suite refuses its packages; the device then
+/// stops offering them for as long as this process runs and everything else works as before
+/// (conversations simply stay classical).
+async fn replenish(client: &Client, inner: &mut Inner, status: &DeviceStatus) -> Result<()> {
+    if status.key_packages < KEY_PACKAGES_LOW {
+        publish(client, inner, Suite::Classic).await?;
     }
+    if status.key_packages_hybrid < KEY_PACKAGES_LOW && !inner.hybrid_refused {
+        match publish(client, inner, Suite::Hybrid).await {
+            Ok(()) => {}
+            Err(ClientError::Api { status: 400, .. }) => inner.hybrid_refused = true,
+            Err(e) => return Err(e),
+        }
+    }
+    Ok(())
+}
+
+async fn publish(client: &Client, inner: &mut Inner, suite: Suite) -> Result<()> {
     let packages = inner
         .device
-        .key_packages(KEY_PACKAGES_BATCH)
+        .key_packages(suite, KEY_PACKAGES_BATCH)
         .map_err(crypto)?;
     // Save the private halves before the public ones are out.
     inner.save()?;
@@ -151,11 +167,15 @@ impl Secure {
         };
         let fingerprint = device.fingerprint();
         let public_key = STANDARD.encode(device.public_key());
-        let mut inner = Inner { device, path };
+        let mut inner = Inner {
+            device,
+            path,
+            hybrid_refused: false,
+        };
         let status = client
             .register_device(&STANDARD.encode(inner.device.public_key()))
             .await?;
-        replenish(client, &mut inner, status.key_packages).await?;
+        replenish(client, &mut inner, &status).await?;
         inner.save()?;
         Ok(Secure {
             client: client.clone(),
@@ -273,7 +293,7 @@ impl Secure {
                         .client
                         .register_device(&STANDARD.encode(inner.device.public_key()))
                         .await?;
-                    return replenish(&self.client, inner, status.key_packages).await;
+                    return replenish(&self.client, inner, &status).await;
                 }
             }
         }
@@ -286,9 +306,17 @@ impl Secure {
             let state = self.client.mls_state(channel, None).await?;
             match &state.group_info {
                 None => {
+                    // A group is hybrid only if every device that may read it can be added to
+                    // one; any other (an older Ágora, say) keeps the conversation classical.
+                    let suite =
+                        if !state.devices.is_empty() && state.devices.iter().all(|d| d.hybrid) {
+                            Suite::Hybrid
+                        } else {
+                            Suite::Classic
+                        };
                     let info = inner
                         .device
-                        .create(channel, state.last_seq)
+                        .create(channel, state.last_seq, suite)
                         .map_err(crypto)?;
                     match self
                         .client
@@ -386,7 +414,15 @@ impl Secure {
         if missing.is_empty() {
             return Ok(true);
         }
-        let claimed = self.client.claim_key_packages(channel, missing).await?;
+        let suite = inner.device.suite(channel).unwrap_or(Suite::Classic);
+        let claimed = self
+            .client
+            .claim_key_packages(
+                channel,
+                missing,
+                (suite != Suite::Classic).then(|| suite.code()),
+            )
+            .await?;
         let packages: Vec<(Leaf, Vec<u8>)> = claimed
             .iter()
             .filter_map(|c| {

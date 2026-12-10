@@ -337,7 +337,7 @@ async fn strangers_cannot_touch_a_conversations_encryption() {
         )
         .await
         .err(),
-        eva.claim_key_packages(general.id, vec![state.devices[0].public_key.clone()])
+        eva.claim_key_packages(general.id, vec![state.devices[0].public_key.clone()], None)
             .await
             .err(),
         eva.lookup_messages(ws.id, &[]).await.err(),

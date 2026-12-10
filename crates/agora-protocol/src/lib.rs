@@ -604,8 +604,13 @@ pub struct RegisterDeviceRequest {
 /// This session's device as the server sees it.
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct DeviceStatus {
-    /// Key packages left for others to add this device with. Publish more when it runs low.
+    /// Classical key packages left for others to add this device with. Publish more when it runs
+    /// low.
     pub key_packages: u32,
+    /// Post-quantum hybrid key packages left (see `agora_e2e::Suite`). Zero from a server that
+    /// predates them, which is also what a device that cannot make them reports.
+    #[serde(default)]
+    pub key_packages_hybrid: u32,
 }
 
 /// One of your devices: a computer that can read your conversations.
@@ -639,6 +644,10 @@ pub struct PublishKeyPackagesRequest {
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct ClaimKeyPackagesRequest {
     pub devices: Vec<String>,
+    /// The MLS ciphersuite code of the group the devices will join. Absent means the classical
+    /// suite, which is what a client that predates the hybrid one means.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub suite: Option<u16>,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -660,6 +669,10 @@ pub struct Device {
     pub user_id: UserId,
     /// Base64 MLS signing key.
     pub public_key: String,
+    /// Whether this device can join post-quantum hybrid groups: it has published hybrid key
+    /// packages. A group is created hybrid only when every listed device can.
+    #[serde(default)]
+    pub hybrid: bool,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]

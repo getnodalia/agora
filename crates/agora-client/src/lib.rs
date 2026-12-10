@@ -730,15 +730,18 @@ impl Client {
     }
 
     /// Take a key package for each listed device (base64 signing keys) to add it to a
-    /// conversation. Devices without one left are missing from the answer.
+    /// conversation whose group runs `suite` (an MLS ciphersuite code; `None` is the classical
+    /// one, which also keeps the request readable by a server that predates the hybrid suite).
+    /// Devices without one left are missing from the answer.
     pub async fn claim_key_packages(
         &self,
         id: ChannelId,
         devices: Vec<String>,
+        suite: Option<u16>,
     ) -> Result<Vec<ClaimedKeyPackage>> {
         self.post(
             &format!("/channels/{id}/mls/key_packages"),
-            &ClaimKeyPackagesRequest { devices },
+            &ClaimKeyPackagesRequest { devices, suite },
         )
         .await
     }

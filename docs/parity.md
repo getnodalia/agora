@@ -1,6 +1,6 @@
 # Ágora parity matrix
 
-Status: revision 1, 2026-12-09. Audit of Ágora 0.10.1 at commit `926adda`. Maintained in the same
+Status: revision 2, 2026-12-10. Revision 1 audited Ágora 0.10.1 at commit `926adda`; revision 2 adds the post-quantum row (0.12.0). Maintained in the same
 pull request as any capability change.
 
 Levels, never percentages:
@@ -86,6 +86,7 @@ designed, and nothing may weaken the encrypted mode to get these features.
 | Password recovery without email | any | 3 | `tests/password_recovery.rs` | | |
 | Sessions, devices, revoke, close sockets on logout | any | 3 | `tests/mvp.rs`, `tests/mfa.rs` | | |
 | Rate limits | any | 3 | `limiter.rs` | In process memory; per process | Shared limiter for multi-process |
+| Post-quantum hybrid key agreement (ML-KEM-768 + X25519) | Signal (PQXDH), Apple iMessage (PQ3) | 3 | `agora-e2e` tests, `tests/post_quantum.rs` | New conversations only, when every device can; existing conversations stay classical; the MLS suite is an Internet-Draft with provisional code points; device signatures are still Ed25519; the desktop's TLS is classical | Migrate existing groups, ML-DSA signatures, TLS with `X25519MLKEM768` |
 | End-to-end encryption with MLS | none in the references | 3 | `agora-e2e`, `tests/e2e.rs` | A server can add a device unnoticed (fingerprints are listed, not verified); new devices cannot read old history except by member sharing; no independent audit | Verified identities, safety numbers, external review (this is the differentiator to prove) |
 | SSO (OIDC, SAML), SCIM | Slack, Teams | 0 | none | | P2 |
 | Audit log, retention, legal hold, export, DLP | enterprise suites | 0 | none | Retention and DLP by content are incompatible with encrypted mode; metadata retention is possible | Metadata audit log first |

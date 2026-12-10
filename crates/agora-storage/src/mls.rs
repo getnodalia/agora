@@ -191,42 +191,48 @@ impl Store {
         )
     }
 
-    /// Unused key packages a device has published.
-    pub async fn key_package_count(&self, device: &[u8]) -> Result<i64> {
-        Ok(
-            sqlx::query_scalar("SELECT COUNT(*) FROM key_packages WHERE device_key = ?")
-                .bind(device)
-                .fetch_one(&self.pool)
-                .await?,
+    /// Unused key packages of one ciphersuite that a device has published.
+    pub async fn key_package_count(&self, device: &[u8], suite: u16) -> Result<i64> {
+        Ok(sqlx::query_scalar(
+            "SELECT COUNT(*) FROM key_packages WHERE device_key = ? AND suite = ?",
         )
+        .bind(device)
+        .bind(i64::from(suite))
+        .fetch_one(&self.pool)
+        .await?)
     }
 
+    /// Store key packages, each with the ciphersuite code it was built for.
     pub async fn add_key_packages(
         &self,
         device: &[u8],
-        packages: &[Vec<u8>],
+        packages: &[(u16, Vec<u8>)],
         now: Timestamp,
     ) -> Result<()> {
         let mut tx = self.pool.begin().await?;
-        for data in packages {
-            sqlx::query("INSERT INTO key_packages (device_key, data, created_at) VALUES (?, ?, ?)")
-                .bind(device)
-                .bind(data)
-                .bind(now)
-                .execute(&mut *tx)
-                .await?;
+        for (suite, data) in packages {
+            sqlx::query(
+                "INSERT INTO key_packages (device_key, data, created_at, suite) VALUES (?, ?, ?, ?)",
+            )
+            .bind(device)
+            .bind(data)
+            .bind(now)
+            .bind(i64::from(*suite))
+            .execute(&mut *tx)
+            .await?;
         }
         tx.commit().await?;
         Ok(())
     }
 
-    /// Take (and delete) a device's oldest key package.
-    pub async fn claim_key_package(&self, device: &[u8]) -> Result<Option<Vec<u8>>> {
+    /// Take (and delete) a device's oldest key package of one ciphersuite.
+    pub async fn claim_key_package(&self, device: &[u8], suite: u16) -> Result<Option<Vec<u8>>> {
         Ok(sqlx::query_scalar(
-            "DELETE FROM key_packages WHERE id = (SELECT id FROM key_packages WHERE device_key = ? ORDER BY id LIMIT 1)
+            "DELETE FROM key_packages WHERE id = (SELECT id FROM key_packages WHERE device_key = ? AND suite = ? ORDER BY id LIMIT 1)
              RETURNING data",
         )
         .bind(device)
+        .bind(i64::from(suite))
         .fetch_optional(&self.pool)
         .await?)
     }
@@ -460,7 +466,7 @@ mod device_upgrade_tests {
         pool.close().await;
 
         let store = Store::open(&db).await.unwrap();
-        assert_eq!(store.key_package_count(&[0xAA]).await.unwrap(), 1);
+        assert_eq!(store.key_package_count(&[0xAA], 1).await.unwrap(), 1);
         sqlx::query("DELETE FROM sessions WHERE id = 7")
             .execute(store.pool())
             .await
@@ -476,7 +482,7 @@ mod device_upgrade_tests {
             store.remove_device(UserId(1), &[0xAA]).await.unwrap(),
             Some(None)
         );
-        assert_eq!(store.key_package_count(&[0xAA]).await.unwrap(), 0);
+        assert_eq!(store.key_package_count(&[0xAA], 1).await.unwrap(), 0);
         store.close().await;
     }
 }
