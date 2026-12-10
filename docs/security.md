@@ -122,6 +122,24 @@ everything works as before. A group's suite cannot change afterwards (MLS has no
   cannot join. Upgrade every device before relying on hybrid conversations, and the server first
   (an older server refuses hybrid key packages and the new client falls back to classical).
 
+**Noticing a downgrade (0.13.0).** A device remembers, in its device file, that its server once
+accepted its hybrid key packages. If the same server later refuses them, that is not an old
+server (which refused from the start) but one that was rolled back or that someone is standing
+in front of; the app then says so in the conversation's Encryption section and with a notice, and
+the client keeps working classically instead of failing. Each conversation also shows its key
+agreement (post-quantum or classical), and a classical one is flagged when the server reports
+every device that may read it could join a hybrid group. That hint comes from the server, so it
+can be withheld by a dishonest one; it is a prompt to upgrade, not a proof. What this does *not*
+catch: a server that lies from the very first connection of a brand-new device, or one that
+hides hybrid-capable devices from the creator of a group so it is created classical. Those need
+the device list to be verified, which is planned together with safety numbers.
+
+**Requiring it (0.13.0).** `require_post_quantum = true` in `agora.toml` (or
+`AGORA_REQUIRE_POST_QUANTUM=1`) makes the server refuse to start a conversation's group in the
+classical suite, with a message that tells people to update their devices. Conversations that
+already exist are classical and keep working; this only stops new ones from being created
+classical. Turn it on once every device is on 0.12.0 or later.
+
 **What is standard and what is not.** The hybrid suite is in
 [`draft-ietf-mls-pq-ciphersuites`](https://datatracker.ietf.org/doc/draft-ietf-mls-pq-ciphersuites/),
 an Internet-Draft in progress: its code points are still placeholders, and OpenMLS uses

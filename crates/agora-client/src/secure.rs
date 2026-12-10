@@ -10,7 +10,7 @@
 //! When the server answers `stale_epoch` (someone else's commit got in first), the operation
 //! catches up and tries again.
 
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
@@ -62,11 +62,29 @@ pub enum Change {
     Devices { joined: Vec<Leaf>, left: Vec<Leaf> },
 }
 
+/// What a conversation's encryption is and could be, for the person to see.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct ChannelSecurity {
+    /// The group's suite, once this device is in it.
+    pub suite: Option<Suite>,
+    /// The group is classical although the server reports every device that may read it can
+    /// join a hybrid one: it could be moved to post-quantum encryption.
+    pub upgradable: bool,
+    /// The server stopped accepting hybrid key packages after having accepted them (see
+    /// [`Secure::downgraded`]); the whole account is affected, not only this conversation.
+    pub downgraded: bool,
+}
+
 struct Inner {
     device: Device,
     path: Option<PathBuf>,
-    /// The server refused hybrid key packages: it predates them. Not saved; asked again next run.
+    /// The server refused hybrid key packages. Not saved; asked again next run.
     hybrid_refused: bool,
+    /// The refusal is a downgrade: this device's server had accepted hybrid packages before.
+    downgraded: bool,
+    /// Whether every device that may read each conversation had hybrid key packages the last
+    /// time the server listed them.
+    audience_hybrid: HashMap<ChannelId, bool>,
 }
 
 impl Inner {
@@ -105,15 +123,30 @@ fn write_private(path: &Path, bytes: &[u8]) -> std::io::Result<()> {
 /// Keep enough key packages on the server for others to add this device while it is away: some
 /// for each suite. A server that predates the hybrid suite refuses its packages; the device then
 /// stops offering them for as long as this process runs and everything else works as before
-/// (conversations simply stay classical).
+/// (conversations simply stay classical). A server that had accepted them before and now refuses
+/// is different: that is a downgrade (rolled back, or someone in the way), flagged through
+/// [`Secure::downgraded`] so the app can say so rather than leave people believing they are
+/// protected.
 async fn replenish(client: &Client, inner: &mut Inner, status: &DeviceStatus) -> Result<()> {
+    if status.key_packages_hybrid > 0 && !inner.device.hybrid_floor() {
+        inner.device.note_hybrid_accepted();
+        inner.save()?;
+    }
     if status.key_packages < KEY_PACKAGES_LOW {
         publish(client, inner, Suite::Classic).await?;
     }
     if status.key_packages_hybrid < KEY_PACKAGES_LOW && !inner.hybrid_refused {
         match publish(client, inner, Suite::Hybrid).await {
-            Ok(()) => {}
-            Err(ClientError::Api { status: 400, .. }) => inner.hybrid_refused = true,
+            Ok(()) => {
+                if !inner.device.hybrid_floor() {
+                    inner.device.note_hybrid_accepted();
+                    inner.save()?;
+                }
+            }
+            Err(ClientError::Api { status: 400, .. }) => {
+                inner.hybrid_refused = true;
+                inner.downgraded = inner.device.hybrid_floor();
+            }
             Err(e) => return Err(e),
         }
     }
@@ -171,6 +204,8 @@ impl Secure {
             device,
             path,
             hybrid_refused: false,
+            downgraded: false,
+            audience_hybrid: HashMap::new(),
         };
         let status = client
             .register_device(&STANDARD.encode(inner.device.public_key()))
@@ -205,6 +240,25 @@ impl Secure {
     /// This device's fingerprint, for people to compare.
     pub fn fingerprint(&self) -> &str {
         &self.fingerprint
+    }
+
+    /// Whether this device's server accepted its post-quantum key packages before and has
+    /// stopped. Sign of a rolled-back or tampered server: nothing new will be hybrid, and the app
+    /// should say so. A server that never supported them is not a downgrade.
+    pub async fn downgraded(&self) -> bool {
+        self.inner.lock().await.downgraded
+    }
+
+    /// What `channel`'s encryption is and could be (see [`ChannelSecurity`]).
+    pub async fn security(&self, channel: ChannelId) -> ChannelSecurity {
+        let inner = self.inner.lock().await;
+        let suite = inner.device.suite(channel);
+        ChannelSecurity {
+            suite,
+            upgradable: suite == Some(Suite::Classic)
+                && inner.audience_hybrid.get(&channel) == Some(&true),
+            downgraded: inner.downgraded,
+        }
     }
 
     /// The devices in a conversation's group, as this device sees them.
@@ -243,6 +297,10 @@ impl Secure {
             loop {
                 let after = inner.device.last_seq(channel);
                 let state = self.client.mls_state(channel, Some(after)).await?;
+                inner.audience_hybrid.insert(
+                    channel,
+                    !state.devices.is_empty() && state.devices.iter().all(|d| d.hybrid),
+                );
                 let mut removed = false;
                 for e in &state.entries {
                     let entry = Entry {

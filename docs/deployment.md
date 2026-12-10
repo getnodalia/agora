@@ -54,6 +54,7 @@ bind = "127.0.0.1:7878"
 database = "sqlite:///var/lib/agora/agora.db"
 registration = "invite_only"   # subsequent accounts require invitations
 trust_proxy = true             # the proxy below terminates TLS
+# require_post_quantum = true  # refuse new classical conversations (every device on 0.12.0+)
 ```
 
 ## Initialize a new server

@@ -297,6 +297,10 @@ struct ChannelState {
 
 #[derive(Default, Serialize, Deserialize)]
 struct State {
+    /// This device's server has accepted its hybrid key packages at least once. Losing that
+    /// later is a downgrade, not an old server (see [`Device::hybrid_floor`]).
+    #[serde(default)]
+    hybrid_floor: bool,
     channels: BTreeMap<i64, ChannelState>,
     /// What this device has decrypted, by message id. MLS deletes each message key once it is
     /// used, so this is the only copy a device will ever have.
@@ -520,6 +524,19 @@ impl Device {
             }
             _ => Vec::new(),
         }
+    }
+
+    /// Whether this device's server has ever accepted its post-quantum hybrid key packages.
+    /// Saved with the device. A server that predates the hybrid suite refuses them from the
+    /// start; one that accepted them and then refuses is hiding something or has been rolled
+    /// back, and the client must say so instead of quietly staying classical.
+    pub fn hybrid_floor(&self) -> bool {
+        self.state.hybrid_floor
+    }
+
+    /// Record that the server accepted hybrid key packages (see [`Device::hybrid_floor`]).
+    pub fn note_hybrid_accepted(&mut self) {
+        self.state.hybrid_floor = true;
     }
 
     /// The suite of `channel`'s group, if this device is in it.

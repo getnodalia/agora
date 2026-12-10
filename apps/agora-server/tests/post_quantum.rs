@@ -52,6 +52,10 @@ async fn new_conversations_are_hybrid_and_every_device_reads_them() {
     let first = ana.say(general.id, "primero, con ML-KEM").await;
     assert_eq!(suite_of(&ana, general.id).await, Suite::Hybrid);
     assert_eq!(luis.read(first).await.body, "primero, con ML-KEM");
+    // A hybrid conversation is never offered an upgrade, and nothing is flagged.
+    let security = ana.e2e.security(general.id).await;
+    assert_eq!(security.suite, Some(Suite::Hybrid));
+    assert!(!security.upgradable && !security.downgraded);
     assert_eq!(
         luis.e2e.members(general.id).await.len(),
         2,
@@ -181,4 +185,118 @@ async fn the_server_refuses_what_it_cannot_serve() {
         .unwrap();
     assert_eq!((status.key_packages, status.key_packages_hybrid), (1, 200));
     server.stop().await;
+}
+
+#[tokio::test]
+async fn a_server_can_require_post_quantum_conversations() {
+    let server = Server::start_with(
+        agora_server::config::Config {
+            database: "sqlite::memory:".into(),
+            require_post_quantum: true,
+            ..Default::default()
+        },
+        0,
+    )
+    .await;
+    let (ana, luis, ws, general) = team(&server).await;
+
+    // Everyone can be hybrid: it works as usual.
+    let said = ana.say(general.id, "híbrida por política").await;
+    assert_eq!(suite_of(&ana, general.id).await, Suite::Hybrid);
+    assert_eq!(luis.read(said).await.body, "híbrida por política");
+
+    // An older device in the audience would force a classical group, which the server refuses
+    // with a message that says what to do.
+    let (old, _key) = old_device(&server, &luis).await;
+    let dm = ana.open_direct(ws.id, luis.user.id).await.unwrap();
+    let err = ana.e2e.sync(dm.id).await.unwrap_err().to_string();
+    assert!(err.contains("post-quantum"), "{err}");
+    drop(old);
+    server.stop().await;
+}
+
+#[tokio::test]
+async fn a_conversation_that_could_be_hybrid_says_so() {
+    let server = Server::start("sqlite::memory:").await;
+    let (ana, luis, _ws, general) = team(&server).await;
+    let (old, old_key) = old_device(&server, &luis).await;
+
+    ana.say(general.id, "clásica por el dispositivo viejo")
+        .await;
+    let before = ana.e2e.security(general.id).await;
+    assert_eq!(before.suite, Some(Suite::Classic));
+    assert!(!before.upgradable, "an older device is still listed");
+    assert!(!before.downgraded);
+
+    // Once the older device is gone, every device that may read it could be hybrid.
+    luis.client
+        .remove_device(&STANDARD.encode(&old_key))
+        .await
+        .unwrap();
+    ana.e2e.sync(general.id).await.unwrap();
+    let after = ana.e2e.security(general.id).await;
+    assert_eq!(after.suite, Some(Suite::Classic));
+    assert!(after.upgradable);
+
+    let _ = old;
+    server.stop().await;
+}
+
+/// A stand-in server that answers like one that once accepted hybrid key packages and now
+/// refuses them.
+async fn refusing_server() -> String {
+    use axum::routing::{post, put};
+    use axum::{http::StatusCode, Json, Router};
+    let prefix = agora_protocol::API_PREFIX;
+    let app = Router::new()
+        .route(
+            &format!("{prefix}/devices/me"),
+            put(|| async {
+                Json(serde_json::json!({"key_packages": 100, "key_packages_hybrid": 0}))
+            }),
+        )
+        .route(
+            &format!("{prefix}/devices/me/key_packages"),
+            post(|| async {
+                (
+                    StatusCode::BAD_REQUEST,
+                    Json(serde_json::json!({"code": "invalid", "message": "not a valid key package"})),
+                )
+            }),
+        );
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let url = format!("http://{}", listener.local_addr().unwrap());
+    tokio::spawn(async move {
+        axum::serve(listener, app).await.unwrap();
+    });
+    url
+}
+
+async fn open_against_refusing_server(floor: bool) -> bool {
+    let url = refusing_server().await;
+    let client = agora_client::Client::new(agora_client::parse_server_url(&url).unwrap()).unwrap();
+    let user = agora_core::UserId(7);
+    let dir = tempfile::tempdir().unwrap();
+    let path = dir.path().join("device.json");
+    let mut device = blank_device(user);
+    if floor {
+        device.note_hybrid_accepted();
+    }
+    std::fs::write(&path, device.to_bytes().unwrap()).unwrap();
+    let secure = agora_client::Secure::open(&client, user, Some(path))
+        .await
+        .unwrap();
+    secure.downgraded().await
+}
+
+fn blank_device(user: agora_core::UserId) -> agora_e2e::Device {
+    agora_e2e::Device::new(user).unwrap()
+}
+
+#[tokio::test]
+async fn losing_hybrid_support_is_a_downgrade_only_if_it_was_there_before() {
+    // Never accepted: an older server. Everything works, nothing to warn about.
+    assert!(!open_against_refusing_server(false).await);
+    // Accepted before, refused now: say so.
+    assert!(open_against_refusing_server(true).await);
 }

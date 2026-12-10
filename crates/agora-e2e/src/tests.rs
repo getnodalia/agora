@@ -459,3 +459,21 @@ fn a_saved_device_keeps_its_hybrid_group() {
     assert_eq!(again.suite(CH), Some(Suite::Hybrid));
     assert_eq!(again.plaintext(id), Some("guardado"));
 }
+
+#[test]
+fn the_hybrid_floor_is_saved_and_files_from_before_it_still_load() {
+    let mut ana = device(1);
+    assert!(!ana.hybrid_floor());
+    ana.note_hybrid_accepted();
+    let saved = ana.to_bytes().unwrap();
+    assert!(Device::from_bytes(&saved).unwrap().hybrid_floor());
+
+    // A device file written before 0.13.0 has no such field and must open as "never accepted".
+    let mut json: serde_json::Value = serde_json::from_slice(&saved).unwrap();
+    json["state"]
+        .as_object_mut()
+        .unwrap()
+        .remove("hybrid_floor");
+    let old = serde_json::to_vec(&json).unwrap();
+    assert!(!Device::from_bytes(&old).unwrap().hybrid_floor());
+}
