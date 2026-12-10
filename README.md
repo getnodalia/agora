@@ -262,6 +262,8 @@ by [Daniel Miguel Tejedor](https://danielmigueltejedor.com). It belongs to the E
 Language from [nodalia-design](https://github.com/getnodalia/nodalia-design) and Nodalia's
 engineering rules from [getnodalia/foundation](https://github.com/getnodalia/foundation).
 
+The [Nodalia Development Fund](https://getnodalia.com/sponsor/) supports maintenance, testing and distribution across the suite. Sponsorship is voluntary.
+
 ## License and credits
 
 Ágora is dual-licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option.
