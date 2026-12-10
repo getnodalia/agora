@@ -63,12 +63,12 @@ Authenticated requests carry `Authorization: Bearer <token>`. Errors are
 |---|---|
 | `GET /devices` | The caller's devices: `[{public_key, created_at, last_seen_at, this_device, signed_in}]` |
 | `POST /devices/remove` | `{public_key}`: remove one of the caller's devices and sign it out |
-| `PUT /devices/me` | `{public_key}`: this session's device (its MLS signature key) → `{key_packages}` left |
-| `POST /devices/me/key_packages` | `{key_packages}`: publish MLS key packages of this device |
-| `GET /channels/{id}/mls?after=` | The conversation's epoch, latest GroupInfo, the devices that may read it, the log after `after`, and a Welcome waiting for this device |
+| `PUT /devices/me` | `{public_key}`: this session's device (its MLS signature key) → `{key_packages, key_packages_hybrid}` left (classical and post-quantum hybrid) |
+| `POST /devices/me/key_packages` | `{key_packages}`: publish MLS key packages of this device, of either suite (the server reads the suite from each package and keeps a stock of 200 per suite) |
+| `GET /channels/{id}/mls?after=` | The conversation's epoch, latest GroupInfo, the devices that may read it (each with `hybrid`: it can join post-quantum hybrid groups), the log after `after`, and a Welcome waiting for this device |
 | `POST /channels/{id}/mls/group` | `{group_info}`: start the conversation's group at epoch 0 (`409` if it exists) |
 | `POST /channels/{id}/mls/commit` | `{commit, group_info, welcome?, welcome_to}` made at the current epoch → `{seq, epoch}`; `stale_epoch` if another commit came first |
-| `POST /channels/{id}/mls/key_packages` | `{devices}`: claim one key package of each device that may read the conversation |
+| `POST /channels/{id}/mls/key_packages` | `{devices, suite?}`: claim one key package of each device that may read the conversation, for the MLS ciphersuite code `suite` (absent = classical; unknown = 400) |
 
 Binary fields are base64. The server checks group ids, epochs and that a key package belongs to
 the device publishing it, which it can do without any key; it never decrypts. A message or edit

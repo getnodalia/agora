@@ -11,9 +11,12 @@ the text, and neither can whoever gets a copy of its database or backups.
 
 - **Protocol**: Messaging Layer Security (MLS, [RFC 9420](https://www.rfc-editor.org/rfc/rfc9420)),
   through the [OpenMLS](https://github.com/openmls/openmls) library (MIT; its HPKE dependency
-  `hpke-rs` is MPL-2.0, used unmodified), with the ciphersuite
-  `MLS_128_DHKEMX25519_AES128GCM_SHA256_Ed25519`. Nothing in Ágora is a cryptographic algorithm
-  of its own; `crates/agora-e2e` only decides when to create, join, add, remove and encrypt.
+  `hpke-rs` is MPL-2.0, used unmodified), with one of two ciphersuites chosen when a
+  conversation's group is created: the post-quantum hybrid
+  `MLS_128_MLKEM768X25519_AES256GCM_SHA384_Ed25519` or the classical
+  `MLS_128_DHKEMX25519_AES128GCM_SHA256_Ed25519` (see [Post-quantum cryptography](#post-quantum-cryptography)).
+  Nothing in Ágora is a cryptographic algorithm of its own; `crates/agora-e2e` only decides when
+  to create, join, add, remove and encrypt.
 - **One group per conversation**, one member per device. A device is a session: signing in on a
   laptop adds a new device with its own keys, and logging out removes it at the next message.
   Handshake and application messages are encrypted (`PURE_CIPHERTEXT`).
@@ -86,6 +89,48 @@ End-to-end encryption hides the text, not the rest:
 - **A compromised device.** Whoever controls a device reads what it reads, including its device
   file.
 - **No independent audit** of Ágora's use of MLS yet.
+- **Conversations created before 0.12.0 are classical** (X25519 key agreement). See
+  [Post-quantum cryptography](#post-quantum-cryptography).
+
+## Post-quantum cryptography
+
+The threat is **harvest now, decrypt later**: someone records ciphertext today (a server's
+database, a backup, traffic) and opens it once a large quantum computer can break elliptic-curve
+key agreement. Ágora stores every message and file forever as ciphertext on the server, so that
+is the case that matters. State as of version 0.12.0:
+
+| What | Algorithm | Quantum-safe? | Notes |
+|---|---|---|---|
+| Message and file keys, call keys (MLS key agreement) | **ML-KEM-768 + X25519 hybrid** in new conversations; X25519 alone in older ones | Hybrid: yes. Classical: no | Hybrid means an attacker must break both. |
+| Message, file and call encryption | AES-256-GCM (hybrid suite), AES-128-GCM (classical suite) | Yes (AES-256) / acceptable margin (AES-128) | Grover's algorithm only halves symmetric key strength. |
+| Device signatures (MLS) | Ed25519 | **No** | A future quantum computer could forge a device's signature then, but cannot decrypt anything recorded earlier. Authenticity needs an attacker with a quantum computer *at the time of the attack*, so it is the less urgent half. ML-DSA suites exist in the draft and in OpenMLS; moving to them is planned. |
+| Passwords | Argon2id | Yes | Memory-hard hash. |
+| Session tokens, invitation codes | Random 256-bit, stored as SHA-256 | Yes | |
+| Two-step verification | HMAC-SHA1 (RFC 6238), secret sealed with AES-256-GCM | Yes | |
+| Transport (client to server) | TLS 1.3 at the reverse proxy | **Depends on the proxy and on the client** | The desktop app's TLS library (rustls with `ring`) offers classical key exchange only. A proxy that supports `X25519MLKEM768` (Cloudflare's edge does) does not help until the client offers it too. Everything sensitive is end-to-end encrypted inside TLS, so a broken TLS exposes metadata (see above) and session tokens, not message text. |
+
+**How the hybrid suite is chosen.** Each device publishes key packages for both suites (the
+server keeps them apart and counts them separately). When a conversation's group is first
+created, the creating device asks the server which devices may read it, and creates a **hybrid**
+group only if every one of them has hybrid key packages; otherwise the group is classical and
+everything works as before. A group's suite cannot change afterwards (MLS has no way to), so:
+
+- **Existing conversations stay classical** until they are migrated; this release does not
+  migrate them. The ciphertext already stored for them is protected by X25519 only. Migrating
+  needs a new group per conversation with the history re-sealed, and is the next step.
+- **An older client cannot join a hybrid conversation.** It does not know the suite and says it
+  cannot join. Upgrade every device before relying on hybrid conversations, and the server first
+  (an older server refuses hybrid key packages and the new client falls back to classical).
+
+**What is standard and what is not.** The hybrid suite is in
+[`draft-ietf-mls-pq-ciphersuites`](https://datatracker.ietf.org/doc/draft-ietf-mls-pq-ciphersuites/),
+an Internet-Draft in progress: its code points are still placeholders, and OpenMLS uses
+provisional values (0x004E here). The suite is spoken only between Ágora clients, so a later
+renumbering would need a migration, not an interoperability fix. The primitives are
+[ML-KEM](https://csrc.nist.gov/pubs/fips/203/final) (FIPS 203) through RustCrypto's `ml-kem`
+crate and X25519, both inside `hpke-rs` as OpenMLS uses them; Ágora implements none of them.
+There is no independent audit of these crates' post-quantum code, and OpenMLS offers a
+`libcrux` provider (formally verified ML-KEM) that Ágora may move to.
 
 ## What Ágora is not
 
