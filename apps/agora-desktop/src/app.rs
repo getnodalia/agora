@@ -1203,7 +1203,12 @@ impl Main {
                 channel,
                 members,
                 joined,
-            } => self.devices_changed(channel, members, joined),
+                security,
+            } => {
+                self.note_downgrade(security.downgraded);
+                self.model.security.insert(channel, security);
+                self.devices_changed(channel, members, joined);
+            }
             Reply::Realtime(event) => self.realtime(net, event, now, notifications),
             Reply::NotificationUnavailable => self
                 .notices
@@ -1686,6 +1691,18 @@ impl Main {
         ids.sort_by_key(|id| id.0);
         ids.dedup();
         ids
+    }
+
+    /// Tell the person once per session that the server stopped accepting post-quantum keys it
+    /// used to accept: new conversations would silently be classical otherwise.
+    fn note_downgrade(&mut self, downgraded: bool) {
+        if downgraded && !self.model.downgrade_noted {
+            self.model.downgrade_noted = true;
+            self.notices.push(
+                tr("This server stopped accepting post-quantum keys it accepted before. New conversations will not be protected until it is fixed.")
+                    .to_owned(),
+            );
+        }
     }
 
     /// A conversation's devices changed. A device of someone else's that joins the conversation

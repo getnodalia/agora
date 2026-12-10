@@ -16,7 +16,7 @@ use serde::Serialize;
 use url::Url;
 
 pub use realtime::{connect, MediaSender, Realtime, RealtimeEvent};
-pub use secure::Secure;
+pub use secure::{ChannelSecurity, Secure};
 
 #[derive(Debug, thiserror::Error)]
 pub enum ClientError {

@@ -153,6 +153,10 @@ pub struct Model {
     pub focused: bool,
     /// The devices that can read each conversation, as this device's encryption group sees them.
     pub devices: HashMap<ChannelId, Vec<agora_e2e::Leaf>>,
+    /// What each conversation's encryption is and could be.
+    pub security: HashMap<ChannelId, agora_client::ChannelSecurity>,
+    /// The post-quantum downgrade warning has been shown this session.
+    pub downgrade_noted: bool,
     /// How far each member has received and read each conversation.
     pub receipts: HashMap<ChannelId, HashMap<UserId, Receipt>>,
     /// The newest message this device already told the server it received, per channel.
@@ -187,6 +191,8 @@ impl Model {
             connection: Connection::Connecting,
             focused: true,
             devices: HashMap::new(),
+            security: HashMap::new(),
+            downgrade_noted: false,
             receipts: HashMap::new(),
             delivered: HashMap::new(),
             notices: HashMap::new(),
@@ -349,6 +355,7 @@ impl Model {
         for channel in &gone {
             self.conversations.remove(channel);
             self.devices.remove(channel);
+            self.security.remove(channel);
             self.receipts.remove(channel);
             self.delivered.remove(channel);
         }

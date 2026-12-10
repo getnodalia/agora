@@ -345,6 +345,15 @@ pub async fn create_group(
     if epoch != 0 {
         return Err(AppError::invalid("a new group starts at epoch 0"));
     }
+    if state.config.require_post_quantum
+        && agora_e2e::group_info_suite(&info)
+            .map_err(|_| AppError::invalid("not an MLS GroupInfo"))?
+            != Suite::Hybrid
+    {
+        return Err(AppError::invalid(
+            "this server only allows post-quantum conversations, and a device that may read this one cannot join one yet; update Ágora on every device",
+        ));
+    }
     state
         .store
         .create_mls_group(access.channel.id, epoch, &info, now_ms())

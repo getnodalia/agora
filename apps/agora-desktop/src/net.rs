@@ -90,6 +90,7 @@ pub enum Reply {
         channel: ChannelId,
         members: Vec<Leaf>,
         joined: Vec<Leaf>,
+        security: agora_client::ChannelSecurity,
     },
 }
 
@@ -300,9 +301,11 @@ pub async fn devices(secure: &Secure, channel: ChannelId) -> Reply {
         }
     };
     let members = secure.members(channel).await;
+    let security = secure.security(channel).await;
     Reply::Devices {
         channel,
         members,
         joined,
+        security,
     }
 }
