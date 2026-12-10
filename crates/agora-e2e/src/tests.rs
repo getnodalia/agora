@@ -477,3 +477,45 @@ fn the_hybrid_floor_is_saved_and_files_from_before_it_still_load() {
     let old = serde_json::to_vec(&json).unwrap();
     assert!(!Device::from_bytes(&old).unwrap().hybrid_floor());
 }
+
+#[test]
+fn libcrux_kem_0_0_9_panics_on_a_short_hybrid_key() {
+    // RUSTSEC-2026-0330 and -0331: the hybrid KEM's decoder indexes a short key and panics. When
+    // the dependency moves to a patched libcrux-kem this stops panicking: replace the assertion
+    // with "returns an error" and drop the guard's reason in `Device::guarded`.
+    use openmls_traits::crypto::OpenMlsCrypto;
+    let provider = RustCrypto::default();
+    let config = HYBRID.hpke_config();
+    let outcome = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        provider.hpke_seal(config, &[7u8; 10], b"info", b"aad", b"secret")
+    }));
+    match outcome {
+        Err(_) => {}
+        Ok(result) => assert!(
+            result.is_err(),
+            "a 10-byte hybrid key must never encrypt anything"
+        ),
+    }
+}
+
+#[test]
+fn a_panic_inside_the_mls_library_becomes_an_error_and_leaves_the_device_usable() {
+    let mut server = Server::default();
+    let (mut ana, mut ben) = (device(1), device(2));
+    server.enter(&mut ana);
+    server.enter(&mut ben);
+    server.sync(&mut ana);
+
+    let failed: Result<()> = ana.guarded(|_| -> Result<()> {
+        let bytes: &[u8] = &[];
+        // The same kind of indexing slip as in the dependency.
+        let _ = bytes[std::hint::black_box(3)];
+        Ok(())
+    });
+    assert!(matches!(failed, Err(Error::Mls(m)) if m.contains("panicked")));
+
+    // The device still works afterwards.
+    let id = server.send(&mut ana, "still here");
+    server.sync(&mut ben);
+    assert_eq!(ben.plaintext(id), Some("still here"));
+}
