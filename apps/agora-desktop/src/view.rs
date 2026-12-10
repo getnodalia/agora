@@ -164,18 +164,7 @@ fn top_bar(
                     selected: 0,
                 }));
             }
-            if ui.button(tr("Preferences")).clicked() {
-                actions.push(Action::Dialog(Dialog::Preferences));
-            }
-            if ui.button(tr("Keyboard shortcuts")).clicked() {
-                actions.push(Action::Dialog(Dialog::Shortcuts));
-            }
-            if ui.button(tr("About Ágora")).clicked() {
-                actions.push(Action::Dialog(Dialog::About));
-            }
-            if ui.button(tr("Check for updates…")).clicked() {
-                actions.push(Action::CheckForUpdates);
-            }
+            ui.separator();
             if ui.button(tr("Your profile")).clicked() {
                 actions.push(Action::Dialog(Dialog::Profile {
                     name: main.model.me.display_name.clone(),
@@ -184,6 +173,19 @@ fn top_bar(
             }
             if ui.button(tr("Security and devices")).clicked() {
                 actions.push(Action::Security(crate::security::SecurityAction::Load));
+            }
+            if ui.button(tr("Preferences")).clicked() {
+                actions.push(Action::Dialog(Dialog::Preferences));
+            }
+            ui.separator();
+            if ui.button(tr("Keyboard shortcuts")).clicked() {
+                actions.push(Action::Dialog(Dialog::Shortcuts));
+            }
+            if ui.button(tr("Check for updates…")).clicked() {
+                actions.push(Action::CheckForUpdates);
+            }
+            if ui.button(tr("About Ágora")).clicked() {
+                actions.push(Action::Dialog(Dialog::About));
             }
             ui.separator();
             if ui.button(tr("Log out")).clicked() {
@@ -550,7 +552,15 @@ fn conversation(ui: &mut Ui, main: &mut Main, look: &Look, now: f64, actions: &m
                 ui.vertical(|ui| {
                     // The icon is centred in the 56-point header. Leave room for the
                     // smaller topic line when present and centre a single-line title.
-                    ui.add_space(if channel.topic.is_empty() { 16.0 } else { 4.0 });
+                    let presence = direct
+                        .then_some(channel.peer.as_ref())
+                        .flatten()
+                        .map(|u| main.model.online.contains(&u.id));
+                    ui.add_space(if channel.topic.is_empty() && presence.is_none() {
+                        16.0
+                    } else {
+                        4.0
+                    });
                     let title = if direct {
                         peer_name(&channel)
                     } else {
@@ -562,6 +572,17 @@ fn conversation(ui: &mut Ui, main: &mut Main, look: &Look, now: f64, actions: &m
                             .strong()
                             .color(color(p.text_primary)),
                     );
+                    if let Some(online) = presence {
+                        ui.label(
+                            RichText::new(if online { tr("Online") } else { tr("Offline") })
+                                .size(font_size::SMALL)
+                                .color(color(if online {
+                                    p.status_success_fg
+                                } else {
+                                    p.text_secondary
+                                })),
+                        );
+                    }
                     if !channel.topic.is_empty() {
                         ui.add(
                             egui::Label::new(
@@ -613,7 +634,7 @@ fn conversation(ui: &mut Ui, main: &mut Main, look: &Look, now: f64, actions: &m
                         }
                     } else if role.is_some_and(|r| r.can_invite())
                         && !direct
-                        && cr::secondary_button(ui, look, tr("Invite people"), true).clicked()
+                        && icon_button(ui, look, "users", tr("Invite people"), false).clicked()
                     {
                         actions.push(Action::Dialog(Dialog::Invite {
                             invite: None,
@@ -661,10 +682,11 @@ fn conversation(ui: &mut Ui, main: &mut Main, look: &Look, now: f64, actions: &m
         trf("Message #{}", &[&channel.name])
     };
     ui.with_layout(Layout::bottom_up(Align::Min), |ui| {
-        ui.add_space(12.0);
+        let mut area = ui.max_rect().shrink2(vec2(16.0, 0.0));
+        area.max.y -= 14.0;
         ui.scope_builder(
             UiBuilder::new()
-                .max_rect(ui.max_rect().shrink2(vec2(16.0, 0.0)))
+                .max_rect(area)
                 .layout(Layout::bottom_up(Align::Min)),
             |ui| {
                 if channel.archived {
@@ -1535,11 +1557,21 @@ fn message_item(
             ui.painter().set(
                 background,
                 egui::Shape::rect_filled(
-                    rect,
-                    CornerRadius::ZERO,
+                    rect.shrink2(vec2(6.0, 0.0)),
+                    CornerRadius::same(10),
                     color(p.control_bg_hover).gamma_multiply(0.5),
                 ),
             );
+            if grouped {
+                // A run of messages from one person shows each one's time while it is pointed at.
+                ui.painter().text(
+                    pos2(rect.left() + 16.0 + 36.0, rect.top() + 11.0),
+                    egui::Align2::RIGHT_CENTER,
+                    clock(message.created_at),
+                    egui::FontId::proportional(font_size::CAPTION),
+                    color(p.text_tertiary),
+                );
+            }
             if !message.deleted {
                 toolbar(ui, main, look, message, rect, threads, actions);
             }
@@ -2567,69 +2599,120 @@ fn details_panel(ui: &mut Ui, main: &Main, look: &Look, actions: &mut Vec<Action
                 .show(ui, |ui| {
                     ui.spacing_mut().item_spacing.y = 3.0;
                     if let Some(c) = &channel {
-                        if c.kind != ChannelKind::Direct {
+                        if c.kind == ChannelKind::Direct {
+                            person_card(ui, main, look, c);
+                        } else {
                             channel_card(ui, main, look, c, ws.as_ref(), actions);
                         }
                         group_title(ui, look, tr("Actions"), None);
                         channel_actions(ui, main, look, c, ws.as_ref(), actions);
                     }
-                    let mut members = ws
+                    // A conversation with one person lists that person (above), not everyone
+                    // in the workspace.
+                    let direct = channel
                         .as_ref()
-                        .and_then(|w| main.model.members.get(&w.id).cloned())
-                        .unwrap_or_default();
-                    group_title(ui, look, tr("People"), Some(members.len().to_string()));
-                    members.sort_by_key(|m| {
-                        (
-                            !main.model.online.contains(&m.user.id),
-                            m.user.display_name.to_lowercase(),
-                        )
-                    });
-                    for m in members {
-                        let online = main.model.online.contains(&m.user.id);
-                        let (rect, response) = ui
-                            .allocate_exact_size(vec2(ui.available_width(), 38.0), Sense::click());
-                        if response.hovered() {
-                            ui.painter().rect_filled(
-                                rect,
-                                CornerRadius::same(10),
-                                color(p.control_bg_hover),
-                            );
-                        }
-                        let mut child = ui.new_child(
-                            UiBuilder::new()
-                                .max_rect(rect.shrink2(vec2(6.0, 0.0)))
-                                .layout(Layout::left_to_right(Align::Center)),
-                        );
-                        avatar(
-                            &mut child,
-                            look,
-                            m.user.id.0,
-                            &m.user.display_name,
-                            26.0,
-                            Some(online),
-                        );
-                        child.add_space(8.0);
-                        child.vertical(|ui| {
-                            ui.spacing_mut().item_spacing.y = 0.0;
-                            ui.label(
-                                RichText::new(&m.user.display_name)
-                                    .strong()
-                                    .color(color(p.text_primary)),
-                            );
-                            ui.label(
-                                RichText::new(format!("@{}", m.user.username))
-                                    .size(font_size::CAPTION)
-                                    .color(color(p.text_tertiary)),
-                            );
+                        .is_some_and(|c| c.kind == ChannelKind::Direct);
+                    let mut members = if direct {
+                        Vec::new()
+                    } else {
+                        ws.as_ref()
+                            .and_then(|w| main.model.members.get(&w.id).cloned())
+                            .unwrap_or_default()
+                    };
+                    if !direct {
+                        group_title(ui, look, tr("People"), Some(members.len().to_string()));
+                        members.sort_by_key(|m| {
+                            (
+                                !main.model.online.contains(&m.user.id),
+                                m.user.display_name.to_lowercase(),
+                            )
                         });
-                        if response.clicked() && m.user.id != main.model.me.id {
-                            actions.push(Action::OpenDirect(m.user.id));
+                        for m in members {
+                            let online = main.model.online.contains(&m.user.id);
+                            let (rect, response) = ui.allocate_exact_size(
+                                vec2(ui.available_width(), 38.0),
+                                Sense::click(),
+                            );
+                            if response.hovered() {
+                                ui.painter().rect_filled(
+                                    rect,
+                                    CornerRadius::same(10),
+                                    color(p.control_bg_hover),
+                                );
+                            }
+                            let mut child = ui.new_child(
+                                UiBuilder::new()
+                                    .max_rect(rect.shrink2(vec2(6.0, 0.0)))
+                                    .layout(Layout::left_to_right(Align::Center)),
+                            );
+                            avatar(
+                                &mut child,
+                                look,
+                                m.user.id.0,
+                                &m.user.display_name,
+                                26.0,
+                                Some(online),
+                            );
+                            child.add_space(8.0);
+                            child.vertical(|ui| {
+                                ui.spacing_mut().item_spacing.y = 0.0;
+                                ui.label(
+                                    RichText::new(&m.user.display_name)
+                                        .strong()
+                                        .color(color(p.text_primary)),
+                                );
+                                ui.label(
+                                    RichText::new(format!("@{}", m.user.username))
+                                        .size(font_size::CAPTION)
+                                        .color(color(p.text_tertiary)),
+                                );
+                            });
+                            if response.clicked() && m.user.id != main.model.me.id {
+                                actions.push(Action::OpenDirect(m.user.id));
+                            }
                         }
                     }
                     if let Some(c) = &channel {
                         encryption(ui, main, look, c.id);
                     }
                 });
+        });
+}
+
+/// Who a direct conversation is with: their picture, name, username and whether they are here.
+fn person_card(ui: &mut Ui, main: &Main, look: &Look, c: &Channel) {
+    let p = &look.palette;
+    let Some(peer) = c.peer.as_ref() else {
+        return;
+    };
+    let online = main.model.online.contains(&peer.id);
+    egui::Frame::NONE
+        .fill(color(p.surface_sunken))
+        .stroke(Stroke::new(1.0, color(p.border_subtle)))
+        .corner_radius(CornerRadius::same(14))
+        .inner_margin(Margin::same(14))
+        .show(ui, |ui| {
+            ui.set_width(ui.available_width());
+            ui.horizontal(|ui| {
+                avatar(ui, look, peer.id.0, &peer.display_name, 44.0, Some(online));
+                ui.add_space(6.0);
+                ui.vertical(|ui| {
+                    ui.spacing_mut().item_spacing.y = 1.0;
+                    ui.label(
+                        RichText::new(&peer.display_name)
+                            .size(font_size::TITLE)
+                            .strong()
+                            .color(color(p.text_primary)),
+                    );
+                    ui.label(
+                        RichText::new(format!("@{}", peer.username))
+                            .size(font_size::SMALL)
+                            .color(color(p.text_tertiary)),
+                    );
+                });
+            });
+            ui.add_space(6.0);
+            text_chip(ui, look, if online { tr("Online") } else { tr("Offline") });
         });
 }
 
@@ -2668,24 +2751,6 @@ fn channel_card(
         .show(ui, |ui| {
             ui.set_width(ui.available_width());
             ui.spacing_mut().item_spacing.y = 4.0;
-            ui.horizontal(|ui| {
-                icon(
-                    ui,
-                    if c.kind == ChannelKind::Private {
-                        "lock"
-                    } else {
-                        "hash"
-                    },
-                    20.0,
-                    color(p.accent_text),
-                );
-                ui.label(
-                    RichText::new(&c.name)
-                        .size(font_size::TITLE)
-                        .strong()
-                        .color(color(p.text_primary)),
-                );
-            });
             let can_edit = ws.is_some_and(|w| {
                 agora_core::roles::can_manage_channel(
                     w.role,
@@ -2779,7 +2844,10 @@ fn channel_actions(
     {
         actions.push(Action::SetArchived(c.id, !c.archived));
     }
-    if c.joined && action_row(ui, look, "log-out", tr("Leave channel"), true).clicked() {
+    if c.joined
+        && c.kind != ChannelKind::Direct
+        && action_row(ui, look, "log-out", tr("Leave channel"), true).clicked()
+    {
         actions.push(Action::LeaveChannel(c.id));
     }
 }
