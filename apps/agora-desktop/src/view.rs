@@ -2,11 +2,11 @@
 //! messages. Centre: the conversation and the composer. Right (optional): details, a thread or
 //! search results.
 
-use agora_core::{ChannelId, ChannelKind, MessageId, UserId};
+use agora_core::{limits::MESSAGE_MAX_CHARS, ChannelId, ChannelKind, MessageId, UserId};
 use agora_protocol::{Channel, IntegrationNotice, Message, Reaction, Timestamp};
 use egui::{
     pos2, vec2, Align, Color32, CornerRadius, Id, Key, Layout, Margin, Modifiers, Rect, RichText,
-    Sense, Stroke, TextEdit, Ui, UiBuilder,
+    ScrollArea, Sense, Stroke, TextEdit, Ui, UiBuilder,
 };
 use nodalia_theme::creator::{self as cr, Look};
 use nodalia_theme::enterprise::{self as ent, Account, Count, Panes, Row, Tone};
@@ -2146,6 +2146,7 @@ fn composer(
         }
     }
     let draft = main.drafts.entry((channel, thread)).or_default();
+    let over_limit = draft.chars().count() > MESSAGE_MAX_CHARS;
     let mut move_cursor: Option<usize> = None;
     if let (Some(i), Some((at, _)), Some(c)) = (picked, &typed, cursor) {
         if let Some((username, _)) = people.get(i) {
@@ -2153,6 +2154,8 @@ fn composer(
         }
     }
     let mut send = send_key;
+
+    // Frame con márgenes
     let mut frame = cr::field_frame(look).inner_margin(Margin::symmetric(12, 6));
     if hovering {
         frame = frame.stroke(egui::Stroke::new(2.0, color(look.palette.border_focus)));
@@ -2162,72 +2165,196 @@ fn composer(
     } else {
         hint
     };
-    frame.show(ui, |ui| {
-        ui.horizontal(|ui| {
-            // Three round buttons and the gaps between them.
-            let width = ui.available_width() - 3.0 * 28.0 - 3.0 * ui.spacing().item_spacing.x;
-            let response = ui.add(
-                TextEdit::multiline(draft)
-                    .id(id)
-                    .frame(egui::Frame::NONE)
-                    .hint_text(hint)
-                    .desired_rows(1)
-                    .min_size(vec2(width, 28.0))
-                    .align(egui::Align2::LEFT_CENTER)
-                    .desired_width(width)
-                    .lock_focus(true)
-                    .return_key(Some(egui::KeyboardShortcut::new(
-                        Modifiers::SHIFT,
-                        Key::Enter,
-                    ))),
-            );
-            if response.changed() && !draft.trim().is_empty() {
-                actions.push(Action::Typing { channel, thread });
-            }
-            if let Some(at) = move_cursor {
-                set_cursor(&ctx, id, at);
-                response.request_focus();
-            }
-            if !people.is_empty() {
-                let mut clicked = None;
-                mention_popup(ui, look, response.rect, &people, choice, &mut clicked);
-                if let Some(i) = clicked {
-                    if let (Some((at, _)), Some(c), Some((username, _))) =
-                        (&typed, cursor, people.get(i))
-                    {
-                        let end = crate::mention::complete(draft, *at, c, username);
-                        set_cursor(&ctx, id, end);
-                        response.request_focus();
+
+    // === 1. CALCULAR ALTURA DE CONTENIDO ===
+    let button_height = 40.0;
+
+    // Altura mínima = una línea de Body
+    let _body_font_id = egui::TextStyle::Body.resolve(ui.style());
+    let line_height = ui.style().spacing.interact_size.y.max(20.0); // fallback razonable
+    let min_editor_height = line_height + 4.0; // padding vertical
+
+    // Usar altura guardada del frame anterior (data persistence) o altura mínima
+    let height_key = Id::unique(("composer_height", channel.0, thread.map(|t| t.0)));
+    let saved_height: f32 = ui
+        .ctx()
+        .data(|d| d.get_temp(height_key))
+        .unwrap_or(min_editor_height);
+    let editor_height = saved_height.min(300.0).max(min_editor_height);
+
+    let content_height = button_height + editor_height;
+
+    // Márgenes totales del Frame (outer + inner)
+    let total_vmargin = (frame.outer_margin.top
+        + frame.outer_margin.bottom
+        + frame.inner_margin.top
+        + frame.inner_margin.bottom) as f32;
+    let total_height = content_height + total_vmargin;
+
+    // === 2. RESERVAR ESPACIO EXACTO Y PINTAR ===
+    let _composer_response = ui.allocate_ui_with_layout(
+        vec2(ui.available_width(), total_height),
+        Layout::bottom_up(Align::Min),
+        |ui| {
+            // Usar frame.show para envolver todo el contenido con el borde y fondo correctos
+            frame.show(ui, |ui| {
+                // Layout interno: botones (abajo) → editor (arriba)
+                ui.with_layout(Layout::bottom_up(Align::Min), |ui| {
+                    // --- Botones (40px fijos, right-aligned) ---
+                    ui.allocate_ui_with_layout(
+                        vec2(ui.available_width(), button_height),
+                        Layout::right_to_left(Align::Center),
+                        |ui| {
+                            let can_send = !over_limit && !draft.trim().is_empty();
+                            let send_response = icon_button(ui, look, "send", tr("Send"), can_send);
+                            if send_response.clicked() {
+                                send = true;
+                            }
+                            if icon_button(ui, look, "attach", tr("Send files"), false).clicked() {
+                                actions.push(Action::AttachFiles { channel, thread });
+                            }
+                            let smile = widgets::emoji_button(ui, look, tr("Add an emoji"), false);
+                            egui::Popup::menu(&smile).show(|ui| {
+                                if let Some(e) = crate::emoji::picker(ui, look) {
+                                    let at = crate::mention::insert(draft, cursor, &e);
+                                    set_cursor(&ctx, id, at);
+                                    ui.close();
+                                }
+                            });
+                        },
+                    );
+
+                    // --- Contador de caracteres y advertencia ---
+                    let char_count = draft.chars().count();
+                    let over_limit = char_count > MESSAGE_MAX_CHARS;
+                    let near_limit = char_count >= MESSAGE_MAX_CHARS - 500; // 7500
+
+                    if near_limit || over_limit {
+                        ui.add_space(4.0);
+                        let (text, color) = if over_limit {
+                            (
+                                trf(
+                                    "Character limit exceeded. Edit to send.",
+                                    &[&MESSAGE_MAX_CHARS.to_string()],
+                                ),
+                                color(look.palette.status_danger_fg),
+                            )
+                        } else {
+                            (
+                                trf(
+                                    "Character limit ({} chars). Edit to send.",
+                                    &[&MESSAGE_MAX_CHARS.to_string()],
+                                ),
+                                color(look.palette.status_warning_fg),
+                            )
+                        };
+                        ui.horizontal(|ui| {
+                            ui.add_space(12.0);
+                            ui.label(RichText::new(text).size(font_size::SMALL).color(color));
+                        });
                     }
-                }
-            }
-            let wants_focus = if thread.is_some() {
-                false
-            } else {
-                main.focus_composer
-            };
-            if wants_focus && main.dialog.is_none() {
-                response.request_focus();
-                main.focus_composer = false;
-            }
-            ui.with_layout(Layout::right_to_left(Align::Max), |ui| {
-                if icon_button(ui, look, "send", tr("Send"), !draft.trim().is_empty()).clicked() {
-                    send = true;
-                }
-                if icon_button(ui, look, "attach", tr("Send files"), false).clicked() {
-                    actions.push(Action::AttachFiles { channel, thread });
-                }
-                let smile = widgets::emoji_button(ui, look, tr("Add an emoji"), false);
-                egui::Popup::menu(&smile).show(|ui| {
-                    if let Some(e) = crate::emoji::picker(ui, look) {
-                        let at = crate::mention::insert(draft, cursor, &e);
+
+                    // Contador de caracteres (siempre visible cuando hay texto o cerca del límite)
+                    if char_count > 0 || near_limit {
+                        ui.add_space(2.0);
+                        let counter_text = trf(
+                            "{} / {} characters",
+                            &[&char_count.to_string(), &MESSAGE_MAX_CHARS.to_string()],
+                        );
+                        let counter_color = if over_limit {
+                            color(look.palette.status_danger_fg)
+                        } else if near_limit {
+                            color(look.palette.status_warning_fg)
+                        } else {
+                            color(look.palette.text_tertiary)
+                        };
+                        ui.horizontal(|ui| {
+                            ui.add_space(12.0);
+                            ui.label(
+                                RichText::new(counter_text)
+                                    .size(font_size::SMALL)
+                                    .color(counter_color),
+                            );
+                        });
+                    }
+
+                    // --- Editor (altura exacta = editor_height, scroll si >300) ---
+                    // Envolver en allocate_ui_with_layout para que NO se expanda en el layout padre
+                    let editor_response = ui.allocate_ui_with_layout(
+                        vec2(ui.available_width(), editor_height),
+                        Layout::top_down(Align::Min),
+                        |ui| {
+                            let response = ScrollArea::vertical()
+                                .id_salt(("composer", channel.0, thread.map(|t| t.0)))
+                                .max_height(editor_height)
+                                .auto_shrink([false, true])
+                                .scroll_bar_visibility(
+                                    egui::scroll_area::ScrollBarVisibility::VisibleWhenNeeded,
+                                )
+                                .show(ui, |ui| {
+                                    ui.add(
+                                        TextEdit::multiline(draft)
+                                            .id(id)
+                                            .frame(egui::Frame::NONE)
+                                            .hint_text(hint)
+                                            .desired_rows(1)
+                                            .align(egui::Align2::LEFT_TOP)
+                                            .desired_width(ui.available_width())
+                                            .lock_focus(true)
+                                            .return_key(Some(egui::KeyboardShortcut::new(
+                                                Modifiers::SHIFT,
+                                                Key::Enter,
+                                            ))),
+                                    )
+                                });
+
+                            // Guardar altura real del contenido para el próximo frame
+                            let height_key =
+                                Id::unique(("composer_height", channel.0, thread.map(|t| t.0)));
+                            ui.ctx().data_mut(|d| {
+                                d.insert_temp(height_key, response.content_size.y.min(300.0))
+                            });
+
+                            response
+                        },
+                    );
+
+                    let response = editor_response.inner;
+
+                    if response.inner.changed() && !draft.trim().is_empty() {
+                        actions.push(Action::Typing { channel, thread });
+                    }
+                    if let Some(at) = move_cursor {
                         set_cursor(&ctx, id, at);
-                        ui.close();
+                        response.inner.request_focus();
+                    }
+                    if !people.is_empty() {
+                        let mut clicked = None;
+                        mention_popup(ui, look, response.inner.rect, &people, choice, &mut clicked);
+                        if let Some(i) = clicked {
+                            if let (Some((at, _)), Some(c), Some((username, _))) =
+                                (&typed, cursor, people.get(i))
+                            {
+                                let end = crate::mention::complete(draft, *at, c, username);
+                                set_cursor(&ctx, id, end);
+                                response.inner.request_focus();
+                            }
+                        }
+                    }
+                    let wants_focus = if thread.is_some() {
+                        false
+                    } else {
+                        main.focus_composer
+                    };
+                    if wants_focus && main.dialog.is_none() {
+                        response.inner.request_focus();
+                        main.focus_composer = false;
                     }
                 });
             });
-        });
-    });
+        },
+    );
+
     if send {
         actions.push(Action::Send { channel, thread });
     }

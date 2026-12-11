@@ -6,7 +6,9 @@ use std::collections::HashMap;
 use std::path::PathBuf;
 
 use agora_client::{Client, ClientError, Realtime, RealtimeEvent, Secure};
-use agora_core::{ChannelId, ChannelKind, MessageId, OrganizationId, Role, UserId, WorkspaceId};
+use agora_core::{
+    validate, ChannelId, ChannelKind, MessageId, OrganizationId, Role, UserId, WorkspaceId,
+};
 use agora_protocol::{
     CallLeftReason, ClientFrame, CreateChannelRequest, CreateInviteRequest, Invite, Message,
     RegisterRequest, ServerEvent, ServerInfo, SessionResponse,
@@ -1956,6 +1958,10 @@ impl Main {
                 };
                 let body = draft.trim_end().to_string();
                 if body.trim().is_empty() {
+                    return;
+                }
+                // Validate message length before creating pending
+                if validate::message_body(&body).is_err() {
                     return;
                 }
                 draft.clear();
