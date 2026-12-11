@@ -1284,10 +1284,13 @@ fn message_list(
     let mut previous: Option<&Message> = None;
     let mut last_day: Option<Option<chrono::NaiveDate>> = None;
     let mut notices = notices.iter().peekable();
-    let mut separate = |ui: &mut Ui, at: Timestamp| {
+    let mut separate = |ui: &mut Ui, at: Timestamp| -> bool {
         if last_day != Some(day(at)) {
             day_separator(ui, look, at);
             last_day = Some(day(at));
+            true
+        } else {
+            false
         }
     };
     let mut skip = 0usize;
@@ -1301,7 +1304,7 @@ fn message_list(
             notice_item(ui, look, notice);
             previous = None;
         }
-        separate(ui, message.created_at);
+        let day_changed = separate(ui, message.created_at);
         if at == 0 {
             tops.first = Some(ui.cursor().min.y);
         }
@@ -1338,6 +1341,9 @@ fn message_list(
                 && !prev.deleted
                 && (prev.reply_count == 0 || !threads)
         });
+        if should_separate_group(previous.is_some(), day_changed, unread_line, grouped) {
+            group_separator(ui, look);
+        }
         message_item(ui, main, look, message, grouped, threads, actions);
         previous = Some(message);
     }
@@ -1419,13 +1425,19 @@ fn notice_item(ui: &mut Ui, look: &Look, notice: &IntegrationNotice) {
 }
 
 /// Keep the text column fixed even when a consecutive message has no avatar.
-fn message_gutter(ui: &mut Ui, grouped: bool, draw_avatar: impl FnOnce(&mut Ui)) {
+fn message_gutter(
+    ui: &mut Ui,
+    grouped: bool,
+    created_at: Timestamp,
+    draw_avatar: impl FnOnce(&mut Ui),
+) {
     ui.allocate_ui_with_layout(
         vec2(36.0, if grouped { 18.0 } else { 36.0 }),
         Layout::top_down(Align::Min),
         |ui| {
             if grouped {
-                ui.allocate_exact_size(vec2(36.0, 18.0), egui::Sense::hover());
+                let (_, response) = ui.allocate_exact_size(vec2(36.0, 18.0), egui::Sense::hover());
+                response.on_hover_text(exact_clock(created_at));
             } else {
                 draw_avatar(ui);
             }
@@ -1455,7 +1467,7 @@ fn message_item(
     };
     ui.horizontal(|ui| {
         ui.add_space(16.0);
-        message_gutter(ui, grouped, |ui| {
+        message_gutter(ui, grouped, message.created_at, |ui| {
             avatar(
                 ui,
                 look,
@@ -2021,6 +2033,27 @@ fn new_messages_line(ui: &mut Ui, look: &Look) {
         egui::FontId::proportional(font_size::CAPTION),
         ink,
     );
+}
+
+fn should_separate_group(
+    has_previous: bool,
+    day_changed: bool,
+    unread_line: bool,
+    grouped: bool,
+) -> bool {
+    has_previous && !day_changed && !unread_line && !grouped
+}
+
+fn group_separator(ui: &mut Ui, look: &Look) {
+    let p = &look.palette;
+    ui.add_space(4.0);
+    let (rect, _) = ui.allocate_exact_size(vec2(ui.available_width(), 1.0), Sense::hover());
+    let y = rect.center().y;
+    ui.painter().line_segment(
+        [pos2(rect.left() + 16.0, y), pos2(rect.right() - 16.0, y)],
+        Stroke::new(1.0, color(p.border_subtle)),
+    );
+    ui.add_space(4.0);
 }
 
 fn typing_line(
@@ -3003,6 +3036,12 @@ fn day(at: Timestamp) -> Option<chrono::NaiveDate> {
     local(at).map(|t| t.date_naive())
 }
 
+pub fn exact_clock(at: Timestamp) -> String {
+    local(at)
+        .map(|t| t.format("%H:%M:%S").to_string())
+        .unwrap_or_default()
+}
+
 pub fn clock(at: Timestamp) -> String {
     local(at)
         .map(|t| t.format("%H:%M").to_string())
@@ -3032,7 +3071,7 @@ mod tests {
         let mut output = ctx.run_ui(egui::RawInput::default(), |ui| {
             for grouped in [false, true] {
                 ui.horizontal(|ui| {
-                    message_gutter(ui, grouped, |ui| {
+                    message_gutter(ui, grouped, 0, |ui| {
                         ui.allocate_exact_size(vec2(36.0, 36.0), egui::Sense::hover());
                     });
                     ui.add_space(10.0);
@@ -3043,5 +3082,15 @@ mod tests {
         output.textures_delta.clear();
         assert_eq!(positions.len(), 2);
         assert_eq!(positions.first(), positions.last());
+    }
+
+    #[test]
+    fn test_should_separate_group() {
+        // has_previous, day_changed, unread_line, grouped -> expected
+        assert!(!should_separate_group(false, false, false, false));
+        assert!(should_separate_group(true, false, false, false));
+        assert!(!should_separate_group(true, true, false, false));
+        assert!(!should_separate_group(true, false, true, false));
+        assert!(!should_separate_group(true, false, false, true));
     }
 }
