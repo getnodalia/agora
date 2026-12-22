@@ -80,8 +80,8 @@ top bar, sidebar, sign-in, integrations, language picker, About line and update 
 `enterprise` features. It supplies the palette (`Accent::Agora`), islands, buttons, fields, window
 controls and icons. Never copy NDL into this repository. A missing component goes to
 nodalia-design through its own pull request first. NDL window controls are drawn on Linux only
-(unless the person picks the system's own in Preferences). macOS and Windows keep native
-controls. The hamburger menu holds Preferences, Keyboard shortcuts, About and Log out, and the
+(unless the person picks the system's own in Preferences). macOS keeps native controls, and
+Windows gets Windows-style buttons in the app's own bar (`nodalia-caption`). The hamburger menu holds Preferences, Keyboard shortcuts, About and Log out, and the
 theme choice lives only in Preferences. What is still missing is in `NODALIA_MIGRATION.md`.
 
 ## Release
