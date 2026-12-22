@@ -399,7 +399,7 @@ fn integration_card(
                         .color(color(p.text_primary)),
                 );
                 let last = match dialog.last_notice.get(&integration.id) {
-                    Some(at) => trf("last notice {}", &[&crate::view::date(*at)]),
+                    Some(at) => trf("last notice {}", &[&crate::formats::date(*at)]),
                     None => tr("no notices yet").to_owned(),
                 };
                 ui.label(

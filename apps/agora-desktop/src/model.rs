@@ -10,6 +10,8 @@ use agora_protocol::{
     Receipt, ServerEvent, Thread, User, Workspace,
 };
 
+use crate::settings::NotifyAbout;
+
 /// A message this client sent that the server has not confirmed yet.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Pending {
@@ -693,7 +695,7 @@ impl Model {
     }
 
     /// Only new messages in joined channels that are not being viewed need an OS alert.
-    pub fn should_notify(&self, message: &Message) -> bool {
+    pub fn should_notify(&self, message: &Message, about: NotifyAbout) -> bool {
         if message.author.id == self.me.id
             || (self.focused && self.channel == Some(message.channel_id))
         {
@@ -701,7 +703,9 @@ impl Model {
         }
         self.channel_info(message.channel_id)
             .is_some_and(|channel| {
-                channel.joined && channel.last_message_id.is_none_or(|last| message.id > last)
+                (about == NotifyAbout::Everything || channel.kind == ChannelKind::Direct)
+                    && channel.joined
+                    && channel.last_message_id.is_none_or(|last| message.id > last)
             })
     }
 
@@ -888,19 +892,19 @@ mod tests {
         let mut m = model();
         let other = user(2, "luis");
         let msg = message(5, 10, &other, "private");
-        assert!(m.should_notify(&msg));
+        assert!(m.should_notify(&msg, NotifyAbout::Everything));
         m.channel = Some(ChannelId(10));
-        assert!(!m.should_notify(&msg));
+        assert!(!m.should_notify(&msg, NotifyAbout::Everything));
         m.focused = false;
-        assert!(m.should_notify(&msg));
-        assert!(!m.should_notify(&message(6, 10, &m.me, "mine")));
-        assert!(!m.should_notify(&message(6, 999, &other, "unknown")));
+        assert!(m.should_notify(&msg, NotifyAbout::Everything));
+        assert!(!m.should_notify(&message(6, 10, &m.me, "mine"), NotifyAbout::Everything));
+        assert!(!m.should_notify(&message(6, 999, &other, "unknown"), NotifyAbout::Everything));
         m.channel_info_mut(ChannelId(10)).unwrap().joined = false;
-        assert!(!m.should_notify(&msg));
+        assert!(!m.should_notify(&msg, NotifyAbout::Everything));
         m.channel_info_mut(ChannelId(10)).unwrap().joined = true;
         m.channel_info_mut(ChannelId(10)).unwrap().last_message_id = Some(MessageId(5));
-        assert!(!m.should_notify(&msg));
-        assert!(m.should_notify(&message(6, 10, &other, "new")));
+        assert!(!m.should_notify(&msg, NotifyAbout::Everything));
+        assert!(m.should_notify(&message(6, 10, &other, "new"), NotifyAbout::Everything));
     }
 
     #[test]

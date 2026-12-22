@@ -10,10 +10,8 @@ use nodalia_theme::font_size;
 use nodalia_theme::for_egui::color;
 
 use crate::app::{Action, Main};
-use crate::chrome;
-use crate::i18n::{self, tr, trf, Lang};
-use crate::settings::{Settings, Theme, WindowControls};
-use crate::view;
+use crate::i18n::{self, tr, trf};
+use crate::settings::Settings;
 use crate::widgets::avatar;
 
 #[derive(Clone, Debug)]
@@ -166,13 +164,11 @@ pub fn show(
     let response = egui::Modal::new(Id::unique("agora-dialog"))
         .frame(frame)
         .show(ctx, |ui| {
-            ui.set_width(
-                if matches!(dialog, Dialog::Integrations(_) | Dialog::Workspace { .. }) {
-                    460.0
-                } else {
-                    380.0
-                },
-            );
+            ui.set_width(match dialog {
+                Dialog::Integrations(_) | Dialog::Workspace { .. } => 460.0,
+                Dialog::Preferences => crate::prefs::WIDTH.min(ctx.content_rect().width() - 60.0),
+                _ => 380.0,
+            });
             ui.horizontal(|ui| {
                 ui.label(
                     RichText::new(dialog.title())
@@ -193,7 +189,8 @@ pub fn show(
             ui.add_space(12.0);
             if matches!(
                 dialog,
-                Dialog::Organizations(_)
+                Dialog::Preferences
+                    | Dialog::Organizations(_)
                     | Dialog::Security(_)
                     | Dialog::Integrations(_)
                     | Dialog::Workspace { .. }
@@ -362,7 +359,7 @@ fn body(
                             let detail = action.map_or_else(String::new, |a| format!(" · {a}"));
                             ui.label(format!(
                                 "{title}{detail} · {}",
-                                view::date(event.received_at)
+                                crate::formats::date(event.received_at)
                             ));
                         }
                     });
@@ -832,7 +829,7 @@ fn body(
                         "{}: {} · {}",
                         tr("Uses"),
                         invite.max_uses,
-                        view::date(invite.expires_at)
+                        crate::formats::date(invite.expires_at)
                     ))
                     .size(font_size::CAPTION)
                     .color(color(p.text_tertiary)),
@@ -982,80 +979,12 @@ fn body(
             }
             *close |= cancel || confirm;
         }
-        Dialog::Preferences => preferences(ui, settings, look, actions),
+        Dialog::Preferences => crate::prefs::show(ui, settings, look, actions),
         Dialog::About => about(ui, look),
-        Dialog::Shortcuts => shortcuts(ui, look),
+        Dialog::Shortcuts => shortcuts(ui, look, settings.command_to_send),
         Dialog::Switcher { query, selected } => {
             crate::switcher::show(ui, main, look, query, selected, actions, close)
         }
-    }
-}
-
-fn preferences(ui: &mut Ui, settings: &mut Settings, look: &Look, actions: &mut Vec<Action>) {
-    let p = &look.palette;
-    let before = settings.clone();
-    let heading = |ui: &mut Ui, t: &str| {
-        // The bundled face has no bold, so a section is told from its fields by size and air.
-        ui.add_space(16.0);
-        ui.label(
-            RichText::new(t)
-                .size(font_size::LARGE)
-                .color(color(p.text_primary)),
-        );
-    };
-    heading(ui, tr("Appearance"));
-    label(ui, look, tr("Theme"));
-    ui.horizontal(|ui| {
-        ui.selectable_value(&mut settings.theme, Theme::System, tr("System"));
-        ui.selectable_value(&mut settings.theme, Theme::Light, tr("Light"));
-        ui.selectable_value(&mut settings.theme, Theme::Dark, tr("Dark"));
-    });
-    ui.checkbox(&mut settings.high_contrast, tr("High contrast"));
-    ui.checkbox(&mut settings.reduced_motion, tr("Reduce motion"));
-    if chrome::NDL_CONTROLS_POSSIBLE {
-        heading(ui, tr("Window"));
-        label(ui, look, tr("The window buttons on Linux."));
-        ui.horizontal(|ui| {
-            ui.selectable_value(
-                &mut settings.window_controls,
-                WindowControls::Nodalia,
-                tr("Nodalia controls"),
-            );
-            ui.selectable_value(
-                &mut settings.window_controls,
-                WindowControls::System,
-                tr("System controls"),
-            );
-        });
-    }
-    heading(ui, tr("Language"));
-    {
-        let choices = [None, Some(Lang::Es), Some(Lang::En)];
-        let names = [tr("System"), Lang::Es.name(), Lang::En.name()];
-        let at = choices.iter().position(|c| *c == settings.language);
-        let current = at.and_then(|i| names.get(i)).copied().unwrap_or("");
-        if let Some(picked) =
-            nodalia_theme::enterprise::picker(ui, look, "language", current, &names, at, 220.0)
-        {
-            if let Some(choice) = choices.get(picked) {
-                settings.language = *choice;
-            }
-        }
-    }
-    heading(ui, tr("Account"));
-    ui.checkbox(
-        &mut settings.remember,
-        tr("Keep me signed in on this computer"),
-    );
-    ui.checkbox(&mut settings.context_panel, tr("The details panel"));
-    heading(ui, tr("Notifications"));
-    ui.checkbox(
-        &mut settings.notifications,
-        tr("Notify me about new messages"),
-    );
-    ui.label(tr("Notifications never include message text or sender."));
-    if *settings != before {
-        actions.push(Action::SettingsChanged);
     }
 }
 
@@ -1107,16 +1036,21 @@ fn about(ui: &mut Ui, look: &Look) {
     let _ = i18n::current();
 }
 
-fn shortcuts(ui: &mut Ui, look: &Look) {
+fn shortcuts(ui: &mut Ui, look: &Look, command_to_send: bool) {
     let p = &look.palette;
     let command = if cfg!(target_os = "macos") {
         "⌘"
     } else {
         "Ctrl"
     };
+    let (send, new_line) = if command_to_send {
+        (format!("{command}+Enter"), "Enter".to_string())
+    } else {
+        ("Enter".to_string(), "Shift+Enter".to_string())
+    };
     let rows = [
-        (tr("Send"), "Enter".to_string()),
-        (tr("New line"), "Shift+Enter".to_string()),
+        (tr("Send"), send),
+        (tr("New line"), new_line),
         (tr("Quick switcher"), format!("{command}+K")),
         (tr("Search messages"), format!("{command}+F")),
         (tr("Complete a mention"), "Tab".to_string()),

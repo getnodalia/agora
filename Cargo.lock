@@ -155,7 +155,7 @@ dependencies = [
 
 [[package]]
 name = "agora-client"
-version = "0.13.1"
+version = "0.14.0"
 dependencies = [
  "aes-gcm",
  "agora-core",
@@ -176,7 +176,7 @@ dependencies = [
 
 [[package]]
 name = "agora-core"
-version = "0.13.1"
+version = "0.14.0"
 dependencies = [
  "serde",
  "serde_json",
@@ -185,7 +185,7 @@ dependencies = [
 
 [[package]]
 name = "agora-desktop"
-version = "0.13.1"
+version = "0.14.0"
 dependencies = [
  "agora-client",
  "agora-core",
@@ -217,7 +217,7 @@ dependencies = [
 
 [[package]]
 name = "agora-e2e"
-version = "0.13.1"
+version = "0.14.0"
 dependencies = [
  "aes-gcm",
  "agora-core",
@@ -235,7 +235,7 @@ dependencies = [
 
 [[package]]
 name = "agora-protocol"
-version = "0.13.1"
+version = "0.14.0"
 dependencies = [
  "agora-core",
  "serde",
@@ -244,7 +244,7 @@ dependencies = [
 
 [[package]]
 name = "agora-server"
-version = "0.13.1"
+version = "0.14.0"
 dependencies = [
  "aes",
  "aes-gcm",
@@ -279,7 +279,7 @@ dependencies = [
 
 [[package]]
 name = "agora-storage"
-version = "0.13.1"
+version = "0.14.0"
 dependencies = [
  "agora-core",
  "agora-protocol",
@@ -3808,7 +3808,7 @@ dependencies = [
 [[package]]
 name = "nodalia-theme"
 version = "0.1.0-alpha.1"
-source = "git+https://github.com/getnodalia/nodalia-design?rev=8bb4b7dcbf186644ab606b806569c851056cee2c#8bb4b7dcbf186644ab606b806569c851056cee2c"
+source = "git+https://github.com/getnodalia/nodalia-design?rev=6fe3c1aa8e14957c42a21c7ddd21eb4f721562f8#6fe3c1aa8e14957c42a21c7ddd21eb4f721562f8"
 dependencies = [
  "egui",
 ]

@@ -31,7 +31,7 @@ pub struct App {
     pub settings: Settings,
     pub screen: Screen,
     pub toasts: Vec<Toast>,
-    applied: Option<(Theme, bool, bool)>,
+    applied: Option<(Theme, bool, bool, bool, u16)>,
     decorated: Option<bool>,
     was_focused: bool,
     updates: crate::updates::Runtime,
@@ -75,6 +75,8 @@ pub struct Main {
     /// The message under the pointer, and whether it is in the main list (not the thread panel).
     pub hovered: Option<(MessageId, bool)>,
     pub last_typing: f64,
+    /// What Preferences says about the conversation screens.
+    pub behaviour: settings::Behaviour,
     last_notification: Option<f64>,
     pub focus_composer: bool,
     pub focus_search: bool,
@@ -221,6 +223,7 @@ impl App {
         let dir = settings::dir();
         let settings = Settings::load(dir.as_deref());
         i18n::set(settings.language.unwrap_or_else(i18n::Lang::system));
+        crate::formats::set(settings.twelve_hours, settings.date_format);
         let net = Net::new(cc.egui_ctx.clone())?;
         let mut app = App {
             net,
@@ -423,16 +426,23 @@ impl App {
             self.settings.theme,
             self.settings.high_contrast,
             self.settings.reduced_motion,
+            self.settings.compact,
+            self.settings.ui_scale,
         );
         if self.applied == Some(key) {
             return;
         }
         self.applied = Some(key);
+        ctx.set_zoom_factor(self.settings.zoom());
         let appearance = |dark: bool| Appearance {
             mode: mode_for(dark, self.settings.high_contrast),
             accent: Accent::Agora,
             reduced_motion: self.settings.reduced_motion,
-            ..Appearance::default()
+            density: if self.settings.compact {
+                nodalia_theme::Density::COMPACT
+            } else {
+                nodalia_theme::Density::REGULAR
+            },
         };
         match self.settings.theme {
             Theme::System => for_egui::apply_system(ctx, &appearance(false)),
@@ -677,6 +687,7 @@ impl App {
             last_typing: 0.0,
             last_notification: None,
             focus_composer: true,
+            behaviour: self.settings.behaviour(),
             scroll: HashMap::new(),
             focus_search: false,
             notices: Vec::new(),
@@ -830,6 +841,10 @@ impl App {
                 }
                 Action::SettingsChanged => {
                     i18n::set(self.settings.language.unwrap_or_else(i18n::Lang::system));
+                    crate::formats::set(self.settings.twelve_hours, self.settings.date_format);
+                    if let Screen::Main(main) = &mut self.screen {
+                        main.behaviour = self.settings.behaviour();
+                    }
                     self.apply_appearance(ctx);
                     if !self.settings.remember {
                         settings::forget_session(self.dir.as_deref());
@@ -1250,7 +1265,7 @@ impl Main {
                     }
                 }
                 if notifications
-                    && matches!(&event, ServerEvent::MessageCreated { message } if self.model.should_notify(message))
+                    && matches!(&event, ServerEvent::MessageCreated { message } if self.model.should_notify(message, self.behaviour.notify_about))
                     && self.last_notification.is_none_or(|last| now - last >= 10.0)
                 {
                     self.last_notification = Some(now);
@@ -2260,7 +2275,7 @@ impl Main {
                 }
             }
             Action::Typing { channel, thread } => {
-                if now - self.last_typing > TYPING_EVERY {
+                if !self.behaviour.hide_typing && now - self.last_typing > TYPING_EVERY {
                     self.last_typing = now;
                     if let Some(rt) = &self.realtime {
                         rt.send(ClientFrame::Typing {
