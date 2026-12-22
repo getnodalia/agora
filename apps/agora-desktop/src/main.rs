@@ -63,8 +63,8 @@ fn main() -> ExitCode {
         .init();
 
     let settings = settings::Settings::load(settings::dir().as_deref());
-    let ndl_controls = chrome::NDL_CONTROLS_POSSIBLE
-        && settings.window_controls == settings::WindowControls::Nodalia;
+    let ndl_controls =
+        chrome::draws_frame(settings.window_controls == settings::WindowControls::Nodalia);
     let mut viewport = chrome::frame(
         egui::ViewportBuilder::default()
             .with_title("Ágora")
