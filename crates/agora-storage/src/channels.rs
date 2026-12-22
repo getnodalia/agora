@@ -3,7 +3,7 @@
 use std::collections::HashMap;
 
 use agora_core::{ChannelId, ChannelKind, MessageId, Role, UserId, WorkspaceId};
-use agora_protocol::{Channel, Timestamp, User};
+use agora_protocol::{Channel, Notify, Timestamp, User};
 use sqlx::Row;
 
 use crate::{conflict, rows, Result, Store, StoreError};
@@ -25,7 +25,7 @@ pub struct ChannelRow {
 const CHANNEL_SELECT: &str = "
     SELECT c.id, c.workspace_id, c.name, c.topic, c.kind, c.archived, c.is_default, c.created_by,
            c.created_at,
-           cm.user_id IS NOT NULL AS joined,
+           cm.user_id IS NOT NULL AS joined, cm.notify,
            (SELECT COUNT(*) FROM channel_members x WHERE x.channel_id = c.id) AS member_count,
            (SELECT MAX(m.id) FROM messages m WHERE m.channel_id = c.id AND m.deleted_at IS NULL) AS last_id,
            CASE WHEN cm.user_id IS NULL THEN 0 ELSE
@@ -67,6 +67,10 @@ fn channel_view(r: &sqlx::sqlite::SqliteRow) -> Result<Channel> {
         mentions: rows::count(r.try_get("mention_count")?),
         last_message_id: rows::opt_message_id(r.try_get("last_id")?),
         member_count: rows::count(r.try_get("member_count")?),
+        notify: r
+            .try_get::<Option<String>, _>("notify")?
+            .and_then(|n| Notify::parse(&n))
+            .unwrap_or_default(),
         peer: None,
     })
 }
@@ -146,19 +150,39 @@ impl Store {
         Ok(Some(c))
     }
 
+    /// Choose which messages of a channel notify `user`. False when they are not a member.
+    pub async fn set_notify(
+        &self,
+        channel: ChannelId,
+        user: UserId,
+        notify: Notify,
+    ) -> Result<bool> {
+        let done = sqlx::query(
+            "UPDATE channel_members SET notify = ? WHERE channel_id = ? AND user_id = ?",
+        )
+        .bind(notify.as_str())
+        .bind(channel.0)
+        .bind(user.0)
+        .execute(&self.pool)
+        .await?;
+        Ok(done.rows_affected() > 0)
+    }
+
     async fn direct_peers(
         &self,
         workspace: WorkspaceId,
         user: UserId,
     ) -> Result<HashMap<ChannelId, User>> {
-        let rows = sqlx::query(
-            "SELECT other.channel_id, u.id, u.username, u.display_name
+        let rows = sqlx::query(concat!(
+            "SELECT other.channel_id, ",
+            rows::user_columns!("u", ""),
+            "
              FROM channel_members me
              JOIN channels c ON c.id = me.channel_id AND c.kind = 'direct' AND c.workspace_id = ?
              JOIN channel_members other ON other.channel_id = c.id AND other.user_id <> me.user_id
              JOIN users u ON u.id = other.user_id
-             WHERE me.user_id = ?",
-        )
+             WHERE me.user_id = ?"
+        ))
         .bind(workspace.0)
         .bind(user.0)
         .fetch_all(&self.pool)

@@ -267,6 +267,7 @@ async fn main() -> Result<()> {
             "Mood for the icon: calm, warm, a little sun.",
             &new_nonce(),
             None,
+            None,
         )
         .await?;
 

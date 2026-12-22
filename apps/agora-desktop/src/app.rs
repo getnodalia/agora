@@ -2458,7 +2458,16 @@ async fn send_file(
     }
     let data = tokio::fs::read(path).await.map_err(local)?;
     secure
-        .send_file(channel, &name, mime_type(&name), &data, "", nonce, thread)
+        .send_file(
+            channel,
+            &name,
+            mime_type(&name),
+            &data,
+            "",
+            nonce,
+            thread,
+            None,
+        )
         .await
 }
 
