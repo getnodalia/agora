@@ -11,8 +11,8 @@ use nodalia_theme::for_egui::color;
 
 use crate::app::{Action, Main};
 use crate::i18n::{self, tr, trf};
+use crate::people::{self, avatar};
 use crate::settings::Settings;
-use crate::widgets::avatar;
 
 #[derive(Clone, Debug)]
 pub struct OrganizationDialog {
@@ -69,11 +69,17 @@ pub enum Dialog {
         name: String,
         pending: bool,
     },
-    /// The person's own name, as others see it.
-    Profile {
-        name: String,
-        pending: bool,
+    /// The person's own profile, as others see it.
+    Profile(Box<people::Editor>),
+    /// Someone's profile.
+    Person(UserId),
+    /// Choose where to send what a message carries.
+    Forward {
+        body: String,
+        author: String,
+        filter: String,
     },
+    Poll(crate::poll::Draft),
     Invite {
         invite: Option<Invite>,
         uses: u32,
@@ -128,7 +134,10 @@ impl Dialog {
             Dialog::DeleteWorkspace { .. } => tr("Delete this workspace?"),
             Dialog::Workspace { .. } => tr("Manage this workspace"),
             Dialog::LeaveWorkspace { .. } => tr("Leave this workspace?"),
-            Dialog::Profile { .. } => tr("Your profile"),
+            Dialog::Profile(_) => tr("Your profile"),
+            Dialog::Person(_) => tr("Profile"),
+            Dialog::Forward { .. } => tr("Forward to…"),
+            Dialog::Poll(_) => tr("Create a poll"),
             Dialog::Invite { .. } => tr("Invite people"),
             Dialog::NewDirect { .. } => tr("New direct message"),
             Dialog::Topic { .. } => tr("Topic"),
@@ -165,7 +174,8 @@ pub fn show(
         .frame(frame)
         .show(ctx, |ui| {
             ui.set_width(match dialog {
-                Dialog::Integrations(_) | Dialog::Workspace { .. } => 460.0,
+                Dialog::Integrations(_) | Dialog::Workspace { .. } | Dialog::Profile(_) => 460.0,
+                Dialog::Person(_) | Dialog::Poll(_) => 420.0,
                 Dialog::Preferences => crate::prefs::WIDTH.min(ctx.content_rect().width() - 60.0),
                 _ => 380.0,
             });
@@ -194,6 +204,7 @@ pub fn show(
                     | Dialog::Security(_)
                     | Dialog::Integrations(_)
                     | Dialog::Workspace { .. }
+                    | Dialog::Profile(_)
             ) {
                 let max_height = (ctx.content_rect().height() - 140.0).max(120.0);
                 // The body is as tall as it needs, up to the window. egui sizes the scroller from
@@ -315,6 +326,61 @@ fn github_action_label(action: &str) -> &str {
         "deleted" => tr("Deleted"),
         _ => action,
     }
+}
+
+/// The conversations a message can be sent on to, as a list to click.
+fn forward_targets(
+    ui: &mut Ui,
+    main: &Main,
+    look: &Look,
+    body: &str,
+    author: &str,
+    filter: &str,
+    actions: &mut Vec<Action>,
+) {
+    let p = &look.palette;
+    let needle = filter.trim().to_lowercase();
+    let (rooms, direct) = main.model.sidebar();
+    let targets: Vec<_> = rooms
+        .into_iter()
+        .chain(direct)
+        .filter(|c| !c.archived)
+        .filter(|c| {
+            needle.is_empty() || crate::model::peer_name(c).to_lowercase().contains(&needle)
+        })
+        .collect();
+    if targets.is_empty() {
+        ui.label(RichText::new(tr("No conversation matches.")).color(color(p.text_secondary)));
+    }
+    egui::ScrollArea::vertical()
+        .id_salt("forward-targets")
+        .max_height(300.0)
+        .show(ui, |ui| {
+            for c in targets {
+                let name = crate::model::peer_name(c);
+                let row = nodalia_theme::enterprise::Row::new(&name);
+                let row = match &c.peer {
+                    Some(peer) => row.avatar(people::seed_of(peer), None),
+                    None if c.kind == agora_core::ChannelKind::Private => row.icon("lock"),
+                    None => row.icon("hash"),
+                };
+                let response = row.show(ui, look);
+                if let Some(peer) = &c.peer {
+                    let face = egui::Rect::from_center_size(
+                        egui::pos2(response.rect.left() + 18.0, response.rect.center().y),
+                        vec2(20.0, 20.0),
+                    );
+                    people::over(ui, look, peer, face, None);
+                }
+                if response.clicked() {
+                    actions.push(Action::Forward {
+                        body: body.to_string(),
+                        author: author.to_string(),
+                        to: c.id,
+                    });
+                }
+            }
+        });
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -687,8 +753,7 @@ fn body(
                     avatar(
                         ui,
                         look,
-                        member.user.id.0,
-                        &member.user.display_name,
+                        &member.user,
                         24.0,
                         Some(main.model.online.contains(&member.user.id)),
                     );
@@ -785,21 +850,19 @@ fn body(
             }
             *close |= cancel;
         }
-        Dialog::Profile { name, pending } => {
-            ui.label(
-                RichText::new(tr(
-                    "This is the name other people see next to your messages.",
-                ))
-                .color(color(p.text_secondary)),
-            );
-            label(ui, look, tr("Display name"));
-            field(ui, look, name, true);
-            let ok = !name.trim().is_empty() && name.trim().chars().count() <= 80 && !*pending;
-            let (confirm, cancel) = buttons(ui, look, tr("Save"), ok);
-            if ok && (confirm || enter) {
-                actions.push(Action::UpdateProfile(name.trim().to_owned()));
-            }
-            *close |= cancel;
+        Dialog::Profile(editor) => {
+            *close |= people::edit_profile(ui, main, look, editor, actions);
+        }
+        Dialog::Person(id) => people::view_profile(ui, main, look, *id, actions),
+        Dialog::Poll(draft) => *close |= crate::poll::edit(ui, look, draft, actions),
+        Dialog::Forward {
+            body,
+            author,
+            filter,
+        } => {
+            field(ui, look, filter, true);
+            ui.add_space(8.0);
+            forward_targets(ui, main, look, body, author, filter, actions);
         }
         Dialog::Invite {
             invite,
@@ -904,8 +967,7 @@ fn body(
                             avatar(
                                 ui,
                                 look,
-                                m.user.id.0,
-                                &m.user.display_name,
+                                &m.user,
                                 24.0,
                                 Some(main.model.online.contains(&m.user.id)),
                             );

@@ -278,6 +278,24 @@ pub fn quote(author: &str, body: &str) -> String {
 /// The most characters of a message a quote keeps.
 const QUOTE_MAX: usize = 160;
 
+/// What starts a forwarded text: a quote line with an arrow and who wrote it, which reads well in
+/// a client that does not know forwarded messages.
+const FORWARD_START: &str = "> ↪ **";
+
+/// `text` as sent on to another conversation, saying who wrote it. One that was already forwarded
+/// keeps saying who wrote it first.
+pub fn forwarded(author: &str, text: &str) -> String {
+    if text.starts_with(FORWARD_START) {
+        return text.to_owned();
+    }
+    let author: String = author
+        .chars()
+        .filter(|c| !matches!(c, '*' | '`' | '~' | '_' | '@' | '\n' | '\u{E000}'))
+        .take(64)
+        .collect();
+    format!("{FORWARD_START}{}**\n\n{text}", author.trim())
+}
+
 /// A size for people: `840 B`, `12.4 KB`, `3.1 MB`.
 pub fn human_size(bytes: u64) -> String {
     const UNITS: [&str; 4] = ["KB", "MB", "GB", "TB"];
@@ -467,5 +485,12 @@ mod tests {
         assert_eq!(human_size(840), "840 B");
         assert_eq!(human_size(12_400), "12 KB");
         assert_eq!(human_size(3_100_000), "3.1 MB");
+    }
+
+    #[test]
+    fn a_forwarded_text_names_its_author_once() {
+        let once = forwarded("Ana *Ruiz*", "See you at ten");
+        assert_eq!(once, "> ↪ **Ana Ruiz**\n\nSee you at ten");
+        assert_eq!(forwarded("Luis", &once), once);
     }
 }

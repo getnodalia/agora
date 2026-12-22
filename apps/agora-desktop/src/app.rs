@@ -16,7 +16,7 @@ use nodalia_theme::for_egui::{self, Appearance};
 use nodalia_theme::{Accent, Mode};
 
 use crate::i18n::{self, tr, trf};
-use crate::model::{Connection, Effect, Model, Pending};
+use crate::model::{Connection, Effect, Model, Outgoing, Pending};
 use crate::net::{self, Net, Reply};
 use crate::settings::{self, SavedSession, Settings, Theme, WindowControls};
 use crate::{chrome, dialogs, signin, view};
@@ -86,6 +86,13 @@ pub struct Main {
     pub notices: Vec<String>,
     /// The account was just deleted: the app signs out and forgets this computer.
     pub account_deleted: bool,
+    /// The voice message being recorded.
+    pub recorder: Option<crate::voice::Recorder>,
+    /// The voice message being listened to.
+    pub player: Option<crate::voice::Player>,
+    /// The voice message being fetched, by its file's id, and where to start it.
+    pub voice_loading: Option<(i64, f32)>,
+    pub voice_speed: f32,
     /// The call fills the whole window (and the screen), with nothing else around it.
     pub call_fullscreen: bool,
     /// Whether the window was last told to be full screen, so the command goes out on change only.
@@ -185,7 +192,51 @@ pub enum Action {
     SetMemberRole(WorkspaceId, UserId, Role),
     /// Remove a member from a workspace; removing yourself is leaving it.
     RemoveMember(WorkspaceId, UserId),
-    UpdateProfile(String),
+    /// Someone's profile, in a dialog.
+    OpenProfile(UserId),
+    /// This person's own, to change.
+    EditProfile,
+    UpdateProfile(
+        agora_protocol::UpdateProfileRequest,
+        Option<agora_protocol::UserStatus>,
+    ),
+    /// Do not disturb, on or off, keeping the rest of the status.
+    SetBusy(bool),
+    /// Ask for an image file and make it the profile picture or the banner.
+    PickPicture(agora_protocol::Picture),
+    RemovePicture(agora_protocol::Picture),
+    SetNotify(ChannelId, agora_protocol::Notify),
+    /// Start a voice message.
+    RecordVoice {
+        channel: ChannelId,
+        thread: Option<MessageId>,
+    },
+    /// Pause the recording, or go on with it.
+    PauseRecording,
+    DiscardRecording,
+    SendRecording,
+    /// Play or pause a voice message; with a place (0 to 1), play from there.
+    PlayVoice(agora_core::content::Attachment, Option<f32>),
+    /// The next playing speed.
+    VoiceSpeed,
+    SendPoll {
+        channel: ChannelId,
+        thread: Option<MessageId>,
+        text: String,
+    },
+    /// Choose an answer of a poll, or take the choice back.
+    Vote(MessageId, usize),
+    /// Answer a message quoting it: in the conversation, or in the thread that is open.
+    Quote {
+        message: MessageId,
+        thread: Option<MessageId>,
+    },
+    /// Send what a message carries to another conversation.
+    Forward {
+        body: String,
+        author: String,
+        to: ChannelId,
+    },
     /// Show the call over the whole screen, or go back to the conversation.
     ToggleCallFullscreen,
     Search,
@@ -666,6 +717,7 @@ impl App {
         let fetch = client.clone();
         self.net
             .run(async move { Reply::Workspaces(fetch.workspaces().await) });
+        crate::people::forget(self.net.ctx());
         self.screen = Screen::Main(Box::new(Main {
             client,
             secure,
@@ -680,6 +732,10 @@ impl App {
             search: String::new(),
             results: None,
             account_deleted: false,
+            recorder: None,
+            player: None,
+            voice_loading: None,
+            voice_speed: 1.0,
             call_fullscreen: false,
             window_fullscreen: false,
             panel: Panel::Details,
@@ -969,14 +1025,61 @@ impl Main {
                 }
             }
             Reply::ProfileUpdated(result) => {
-                if let Some(dialogs::Dialog::Profile { pending, .. }) = &mut self.dialog {
-                    *pending = false;
+                if let Some(dialogs::Dialog::Profile(editor)) = &mut self.dialog {
+                    editor.pending = false;
                 }
                 let me = result?;
-                self.dialog = None;
-                self.model.me = me;
-                if let Some(ws) = self.model.workspace {
-                    self.load_members(net, ws);
+                if matches!(self.dialog, Some(dialogs::Dialog::Profile(_))) {
+                    self.dialog = None;
+                }
+                self.model.refresh_person(&me);
+                self.load_profile(net, me.id);
+            }
+            Reply::MeChanged(result) => {
+                if let Some(me) = result? {
+                    self.model.refresh_person(&me);
+                }
+            }
+            Reply::Profile(result) => {
+                let profile = result?;
+                self.model.refresh_person(&profile.user);
+                if profile.user.id == self.model.me.id {
+                    if let Some(dialogs::Dialog::Profile(editor)) = &mut self.dialog {
+                        editor.fill(&profile);
+                    }
+                }
+                self.model.profiles.insert(profile.user.id, profile);
+            }
+            Reply::PictureReady(user, which, version, result) => {
+                crate::people::arrived(net.ctx(), user, which, version, result);
+            }
+            Reply::NotifySet(result) => {
+                let channel = result?;
+                if let Some(c) = self.model.channel_info_mut(channel.id) {
+                    c.notify = channel.notify;
+                }
+            }
+            Reply::VoiceReady(file, result) => {
+                // Another one was asked for meanwhile, or this one no longer is.
+                let Some((_, from)) = self.voice_loading.filter(|(f, _)| *f == file) else {
+                    return Ok(());
+                };
+                self.voice_loading = None;
+                match result {
+                    Ok(samples) => {
+                        self.player = Some(crate::voice::Player::start(
+                            file,
+                            samples,
+                            self.voice_speed,
+                            from,
+                            net.ctx(),
+                        ));
+                    }
+                    Err(e) => {
+                        tracing::debug!("voice message {file}: {e}");
+                        self.notices
+                            .push(tr("This voice message cannot be played.").to_string());
+                    }
                 }
             }
             Reply::WorkspaceDeleted(id, result) => {
@@ -1444,6 +1547,7 @@ impl Main {
                 }
                 Effect::RefreshChannels(ws) => self.load_channels(net, ws),
                 Effect::RefreshMembers(ws) => self.load_members(net, ws),
+                Effect::LoadProfile(user) => self.load_profile(net, user),
                 Effect::MarkRead(channel, message) => {
                     let client = self.client.clone();
                     net.run(async move { Reply::Done(client.mark_read(channel, message).await) });
@@ -1475,6 +1579,86 @@ impl Main {
             Some(dialogs::Dialog::LeaveWorkspace { pending, .. }) => *pending = on,
             _ => {}
         }
+    }
+
+    fn load_profile(&self, net: &Net, user: UserId) {
+        let client = self.client.clone();
+        net.run(async move { Reply::Profile(client.profile(user).await) });
+    }
+
+    /// Fetch the pictures the last frame drew and does not have.
+    fn load_pictures(&self, net: &Net) {
+        use agora_protocol::Picture;
+        for (user, which, version) in crate::people::take_wanted(net.ctx()) {
+            let client = self.client.clone();
+            net.run(async move {
+                let side = match which {
+                    Picture::Avatar => crate::people::AVATAR_SIDE,
+                    Picture::Banner => crate::people::BANNER_SIDE,
+                };
+                let result = match client.picture(user, which).await {
+                    Ok(bytes) => {
+                        tokio::task::spawn_blocking(move || crate::preview::thumbnail(&bytes, side))
+                            .await
+                            .map_err(|e| e.to_string())
+                            .and_then(|r| r)
+                    }
+                    Err(e) => Err(e.to_string()),
+                };
+                Reply::PictureReady(user, which, version, result)
+            });
+        }
+    }
+
+    /// Keep the recorder and the player going between frames.
+    fn tend_voice(&mut self, ctx: &egui::Context) {
+        if let Some(recorder) = &self.recorder {
+            if let Some(problem) = recorder.take_problem() {
+                self.notices.push(crate::view::device_problem(&problem));
+                self.recorder = None;
+            } else if !recorder.paused() {
+                // Nobody is recorded for a conversation they have left.
+                let away = self.model.channel != Some(recorder.channel);
+                if recorder.full() {
+                    self.notices
+                        .push(tr("A voice message lasts ten minutes at most.").to_string());
+                }
+                if away || recorder.full() {
+                    recorder.set_paused(true);
+                }
+                ctx.request_repaint_after(std::time::Duration::from_millis(50));
+            }
+        }
+        if let Some(player) = &mut self.player {
+            if let Some(problem) = player.take_problem() {
+                self.notices.push(crate::view::device_problem(&problem));
+                self.player = None;
+            } else if player.playing() {
+                ctx.request_repaint_after(std::time::Duration::from_millis(40));
+            } else {
+                player.rest();
+            }
+        }
+    }
+
+    /// Send something that is not typed text and has no file: a poll, or a forwarded message.
+    fn post_body(
+        &mut self,
+        net: &Net,
+        channel: ChannelId,
+        thread: Option<MessageId>,
+        body: String,
+        file: Option<Outgoing>,
+    ) {
+        let pending = Pending {
+            channel,
+            thread_root: thread,
+            nonce: agora_client::new_nonce(),
+            body,
+            failed: false,
+            file,
+        };
+        self.post(net, pending);
     }
 
     fn load_members(&self, net: &Net, ws: WorkspaceId) {
@@ -1556,6 +1740,14 @@ impl Main {
             let client = self.client.clone();
             net.run(async move { Reply::Notices(id, client.notices(id).await) });
             self.load_pins(net, id);
+            let peer = self
+                .model
+                .channel_info(id)
+                .and_then(|c| c.peer.as_ref())
+                .map(|u| u.id);
+            if let Some(peer) = peer {
+                self.load_profile(net, peer);
+            }
         }
         if let Some(ws) = self.model.workspace {
             if !self.model.members.contains_key(&ws) {
@@ -1599,7 +1791,7 @@ impl Main {
                 nonce: agora_client::new_nonce(),
                 body: format!("📎 {}", agora_core::content::safe_file_name(&name)),
                 failed: false,
-                file: Some(path),
+                file: Some(Outgoing::Path(path)),
             };
             self.post(net, pending);
         }
@@ -1673,7 +1865,7 @@ impl Main {
         let secure = self.secure.clone();
         net.run(async move {
             let result = match file {
-                Some(path) => send_file(&secure, channel, &path, &nonce, thread).await,
+                Some(file) => send_file(&secure, channel, file, &nonce, thread).await,
                 None => secure.post(channel, &body, &nonce, thread, mentions).await,
             };
             Reply::Posted {
@@ -2234,12 +2426,211 @@ impl Main {
                     Reply::Administered(Some(id), leaving, client.remove_member(id, user).await)
                 });
             }
-            Action::UpdateProfile(name) => {
-                if let Some(dialogs::Dialog::Profile { pending, .. }) = &mut self.dialog {
-                    *pending = true;
-                }
+            Action::OpenProfile(user) => {
+                self.dialog = Some(dialogs::Dialog::Person(user));
+                self.load_profile(net, user);
+            }
+            Action::EditProfile => {
+                let me = &self.model.me;
+                let known = self.model.profiles.get(&me.id);
+                self.dialog = Some(dialogs::Dialog::Profile(Box::new(
+                    crate::people::Editor::new(me, known),
+                )));
+                self.load_profile(net, self.model.me.id);
+            }
+            Action::UpdateProfile(request, status) => {
                 let client = self.client.clone();
-                net.run(async move { Reply::ProfileUpdated(client.update_profile(&name).await) });
+                let changed = status != self.model.me.status;
+                net.run(async move {
+                    let result = async {
+                        let me = client.update_profile(&request).await?;
+                        if changed {
+                            client.set_status(status).await
+                        } else {
+                            Ok(me)
+                        }
+                    }
+                    .await;
+                    Reply::ProfileUpdated(result)
+                });
+            }
+            Action::SetBusy(busy) => {
+                let mut status = self
+                    .model
+                    .me
+                    .status_at(crate::people::now())
+                    .cloned()
+                    .unwrap_or_default();
+                status.busy = busy;
+                let empty = !busy && status.text.is_empty() && status.emoji.is_empty();
+                let client = self.client.clone();
+                net.run(async move {
+                    let status = (!empty).then_some(status);
+                    Reply::MeChanged(client.set_status(status).await.map(Some))
+                });
+            }
+            Action::PickPicture(which) => {
+                let client = self.client.clone();
+                net.run(async move { Reply::MeChanged(pick_picture(&client, which).await) });
+            }
+            Action::RemovePicture(which) => {
+                let client = self.client.clone();
+                net.run(async move {
+                    Reply::MeChanged(client.set_picture(which, None).await.map(Some))
+                });
+            }
+            Action::SetNotify(channel, notify) => {
+                let client = self.client.clone();
+                net.run(async move { Reply::NotifySet(client.set_notify(channel, notify).await) });
+            }
+            Action::RecordVoice { channel, thread } => {
+                if let Some(player) = &mut self.player {
+                    // Otherwise the microphone hears it.
+                    if player.playing() {
+                        player.toggle(net.ctx());
+                    }
+                }
+                self.recorder = Some(crate::voice::Recorder::start(channel, thread, net.ctx()));
+            }
+            Action::PauseRecording => {
+                if let Some(recorder) = &self.recorder {
+                    recorder.set_paused(!recorder.paused());
+                }
+            }
+            Action::DiscardRecording => {
+                self.recorder = None;
+                self.focus_composer = true;
+            }
+            Action::SendRecording => {
+                let Some(recorder) = self.recorder.take() else {
+                    return;
+                };
+                let (channel, thread) = (recorder.channel, recorder.thread);
+                self.focus_composer = true;
+                match recorder.finish() {
+                    Ok(recording) => {
+                        let length =
+                            agora_core::content::human_duration(recording.voice.duration_ms);
+                        self.post_body(
+                            net,
+                            channel,
+                            thread,
+                            format!("🎤 {length}"),
+                            Some(Outgoing::Voice(recording)),
+                        );
+                    }
+                    Err(why) => self.notices.push(
+                        match why {
+                            crate::voice::Empty::TooShort => {
+                                tr("The voice message was too short to send.")
+                            }
+                            crate::voice::Empty::Silent => {
+                                tr("Nothing was heard. Check the microphone.")
+                            }
+                        }
+                        .to_string(),
+                    ),
+                }
+            }
+            Action::PlayVoice(attachment, from) => {
+                if let Some(player) = self.player.as_mut().filter(|p| p.file == attachment.file) {
+                    match from {
+                        None => player.toggle(net.ctx()),
+                        Some(at) => {
+                            player.seek(at);
+                            if !player.playing() {
+                                player.toggle(net.ctx());
+                            }
+                        }
+                    }
+                    return;
+                }
+                self.player = None;
+                self.voice_loading = Some((attachment.file, from.unwrap_or(0.0)));
+                let secure = self.secure.clone();
+                net.run(async move {
+                    let result = match secure.open_file(&attachment).await {
+                        Ok(bytes) => {
+                            tokio::task::spawn_blocking(move || crate::voice::decode_wav(&bytes))
+                                .await
+                                .map_err(|e| e.to_string())
+                                .and_then(|r| r)
+                        }
+                        Err(e) => Err(e.to_string()),
+                    };
+                    Reply::VoiceReady(attachment.file, result)
+                });
+            }
+            Action::VoiceSpeed => {
+                let speeds = crate::voice::SPEEDS;
+                let at = speeds
+                    .iter()
+                    .position(|s| (*s - self.voice_speed).abs() < 0.01)
+                    .unwrap_or(0);
+                self.voice_speed = speeds.get(at + 1).copied().unwrap_or(1.0);
+                if let Some(player) = &self.player {
+                    player.set_speed(self.voice_speed);
+                }
+            }
+            Action::SendPoll {
+                channel,
+                thread,
+                text,
+            } => {
+                self.dialog = None;
+                self.post_body(net, channel, thread, text, None);
+            }
+            Action::Vote(id, option) => {
+                let Some(message) = self.find_message(id) else {
+                    return;
+                };
+                let Some(poll) = agora_core::content::Poll::parse(&message.body) else {
+                    return;
+                };
+                let flips = crate::poll::flips(&poll, &message.reactions, self.model.me.id, option);
+                let client = self.client.clone();
+                net.run(async move {
+                    let mut result = Ok(message.reactions);
+                    for mark in flips {
+                        result = client.react(id, mark).await;
+                        if result.is_err() {
+                            break;
+                        }
+                    }
+                    Reply::Reacted(id, result)
+                });
+            }
+            Action::Quote { message, thread } => {
+                let Some(message) = self.find_message(message) else {
+                    return;
+                };
+                let quote = agora_core::content::quote(&message.author.display_name, &message.body);
+                let draft = self.drafts.entry((message.channel_id, thread)).or_default();
+                draft.insert_str(0, &quote);
+                let end = draft.chars().count();
+                crate::view::focus_composer(net.ctx(), message.channel_id, thread, end);
+            }
+            Action::Forward { body, author, to } => {
+                use agora_core::content::{parse, Content};
+                self.dialog = None;
+                let (body, file) = match parse(&body) {
+                    Content::File {
+                        attachment,
+                        caption,
+                    } => {
+                        let file = Outgoing::Copy {
+                            attachment,
+                            caption: caption.to_string(),
+                        };
+                        (agora_core::content::preview(&body), Some(file))
+                    }
+                    Content::Text(text) if author != self.model.me.display_name => {
+                        (agora_core::content::forwarded(&author, text), None)
+                    }
+                    _ => (body.clone(), None),
+                };
+                self.post_body(net, to, None, body, file);
+                self.notices.push(tr("Forwarded.").to_string());
             }
             Action::UpdateTopic(id, topic) => {
                 self.dialog = None;
@@ -2419,6 +2810,10 @@ impl eframe::App for App {
             Screen::Main(_) => view::show(ui, self, now),
         };
         self.act(&ctx, actions, now);
+        if let Screen::Main(main) = &mut self.screen {
+            main.load_pictures(&self.net);
+            main.tend_voice(&ctx);
+        }
         self.updates.show(&ctx);
 
         // Typing indicators and toasts expire on their own: wake up to remove them.
@@ -2440,10 +2835,49 @@ const FILES_AT_ONCE: usize = 20;
 async fn send_file(
     secure: &Secure,
     channel: ChannelId,
-    path: &std::path::Path,
+    file: Outgoing,
     nonce: &str,
     thread: Option<MessageId>,
 ) -> agora_client::Result<Message> {
+    let path = match file {
+        Outgoing::Path(path) => path,
+        Outgoing::Voice(recording) => {
+            let name = format!("{}.wav", tr("Voice message"));
+            return secure
+                .send_file(
+                    channel,
+                    &name,
+                    "audio/wav",
+                    &recording.wav,
+                    "",
+                    nonce,
+                    thread,
+                    Some(recording.voice),
+                )
+                .await;
+        }
+        // Fetched and encrypted again under a new key: the other conversation gets a file of its
+        // own, not a way into this one's.
+        Outgoing::Copy {
+            attachment,
+            caption,
+        } => {
+            let data = secure.open_file(&attachment).await?;
+            return secure
+                .send_file(
+                    channel,
+                    &attachment.name,
+                    &attachment.mime,
+                    &data,
+                    &caption,
+                    nonce,
+                    thread,
+                    attachment.voice,
+                )
+                .await;
+        }
+    };
+    let path = path.as_path();
     let local = |e: std::io::Error| ClientError::Local(e.to_string());
     let name = path
         .file_name()
@@ -2469,6 +2903,47 @@ async fn send_file(
             None,
         )
         .await
+}
+
+/// The largest image file taken for a profile picture; it is shrunk before it is sent.
+const PICTURE_FILE_MAX: u64 = 40 * 1024 * 1024;
+
+/// Ask for an image and make it one of this person's pictures. `None` when they cancel.
+async fn pick_picture(
+    client: &Client,
+    which: agora_protocol::Picture,
+) -> agora_client::Result<Option<agora_protocol::User>> {
+    let title = match which {
+        agora_protocol::Picture::Avatar => tr("Change the picture"),
+        agora_protocol::Picture::Banner => tr("Change the banner"),
+    };
+    let Some(picked) = rfd::AsyncFileDialog::new()
+        .set_title(title)
+        .add_filter(tr("Images"), &["png", "jpg", "jpeg", "webp", "gif"])
+        .pick_file()
+        .await
+    else {
+        return Ok(None);
+    };
+    let local = |e: std::io::Error| ClientError::Local(e.to_string());
+    let unusable = || ClientError::Local(tr("That file cannot be used as a picture.").to_string());
+    if tokio::fs::metadata(picked.path())
+        .await
+        .map_err(local)?
+        .len()
+        > PICTURE_FILE_MAX
+    {
+        return Err(unusable());
+    }
+    let bytes = tokio::fs::read(picked.path()).await.map_err(local)?;
+    let ready = tokio::task::spawn_blocking(move || crate::people::prepare(&bytes, which))
+        .await
+        .map_err(|_| unusable())?
+        .map_err(|e| {
+            tracing::debug!("profile picture: {e}");
+            unusable()
+        })?;
+    client.set_picture(which, Some(ready)).await.map(Some)
 }
 
 /// Download, decrypt and write a file a message carries. Written beside the target first, so a

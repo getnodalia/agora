@@ -8,7 +8,7 @@ use nodalia_theme::font_size;
 use nodalia_theme::for_egui::color;
 
 // The pieces every Enterprise app draws the same way come from the suite's module.
-pub use nodalia_theme::enterprise::{avatar, badge, danger_button, icon, icon_button};
+pub use nodalia_theme::enterprise::{badge, danger_button, icon, icon_button};
 
 /// The face NDL's icon set does not have yet, drawn on the same 24 grid with the same bold
 /// stroke, so the emoji button looks like the buttons beside it. It goes to nodalia-design as

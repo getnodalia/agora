@@ -29,6 +29,8 @@ mod mention;
 mod model;
 mod net;
 mod notify;
+mod people;
+mod poll;
 mod prefs;
 mod preview;
 mod scroll;
@@ -38,6 +40,8 @@ mod signin;
 mod switcher;
 mod updates;
 mod view;
+mod voice;
+mod voice_view;
 mod widgets;
 
 use std::process::ExitCode;
