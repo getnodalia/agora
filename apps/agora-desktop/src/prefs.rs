@@ -15,7 +15,7 @@ use crate::settings::{DateFormat, NotifyAbout, Settings, Theme, WindowControls, 
 /// How wide the dialog is, and the least height of its body: the window keeps its place when a
 /// shorter pane is picked.
 pub const WIDTH: f32 = 660.0;
-const MIN_HEIGHT: f32 = 330.0;
+const MIN_HEIGHT: f32 = 360.0;
 
 pub fn show(ui: &mut Ui, settings: &mut Settings, look: &creator::Look, actions: &mut Vec<Action>) {
     let before = settings.clone();
