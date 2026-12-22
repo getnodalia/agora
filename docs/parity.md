@@ -1,6 +1,6 @@
 # Ágora parity matrix
 
-Status: revision 3, 2026-12-10. Revision 1 audited Ágora 0.10.1 at commit `926adda`; revision 2 added the post-quantum row (0.12.0); revision 3 adds downgrade detection, the suite indicator and `require_post_quantum` (0.13.0). Maintained in the same
+Status: revision 4, 2026-12-22. Revision 1 audited Ágora 0.10.1 at commit `926adda`; revision 2 added the post-quantum row (0.12.0); revision 3 adds downgrade detection, the suite indicator and `require_post_quantum` (0.13.0); revision 4 adds profiles, voice messages, polls, quotes, forwarding, do not disturb and notification levels (0.15.0). Maintained in the same
 pull request as any capability change.
 
 Levels, never percentages:
@@ -38,10 +38,15 @@ designed, and nothing may weaken the encrypted mode to get these features.
 | Threads, reactions, edits, deletions, mentions | Slack | 3 | `tests/mvp.rs`, `agora-storage` tests | Reactions are plain emoji and visible to the server; no custom emoji, no user-group mentions | Custom emoji (needs encrypted media), group mentions |
 | Unread counts, read and delivered receipts | Slack, Teams | 3 | `tests/receipts.rs` | Receipts visible to every member; no setting to hide them | Per-workspace receipt policy |
 | Pins and saved messages | Slack | 3 | `tests/pins.rs` | | |
-| Rich text: Markdown subset, code, math, polls | Slack, Teams | 1 | desktop renderer (small Markdown subset) | No syntax highlighting, formulas or polls | Code highlighting, polls |
-| Scheduled messages, synced drafts, reminders, voice messages, custom status, do not disturb, working hours | Slack, Teams | 0 | none | | P2; drafts and schedules must be sealed or device-local |
-| Typing and presence | Slack | 2 | server limits and events | No custom status or away rules | |
-| Notifications | Slack | 2 | `notify.rs` | Generic, opt-in, one per ten seconds; can be limited to direct messages; no per-channel settings, no mobile push, no app badge | Per-channel levels, badge |
+| Rich text: Markdown subset, code, math | Slack, Teams | 1 | desktop renderer (small Markdown subset) | No syntax highlighting or formulas | Code highlighting |
+| Quote and forward a message | Slack, WhatsApp | 2 | `agora-core` `content` tests, desktop | A quote is text, not a link to the original; only text is forwarded, not files, and the author named is what the forwarder's device says | Jump to the original, forward files |
+| Polls | Teams, WhatsApp | 2 | `agora-core` `content` and desktop `poll` tests | Up to 10 answers, one or several choices; a vote is a reaction, so it is not secret and the server sees which number each person chose (never the question or answers); no closing date | Close a poll |
+| Voice messages | WhatsApp, Slack | 2 | desktop `voice` tests, checked by hand on Linux with virtual sound devices | Mono 16 kHz µ-law; up to 10 minutes, no transcript, no "listened" mark; not yet tried on real macOS and Windows microphones | A better codec, transcripts on the device |
+| Profiles: picture, banner, title, about, colour | Slack, Discord | 3 | `tests/profiles.rs`, desktop `people` tests | Not end-to-end encrypted; one profile per account, not per workspace; no animated pictures, pronouns or time zone | Per-workspace name |
+| Custom status and do not disturb | Slack | 3 | `tests/profiles.rs`, desktop `model` tests | Clears after a chosen time; do not disturb silences this person's own devices; no schedule or working hours | Quiet hours |
+| Scheduled messages, synced drafts, reminders, working hours | Slack, Teams | 0 | none | | P2; drafts and schedules must be sealed or device-local |
+| Typing and presence | Slack | 2 | server limits and events | No away rules | |
+| Notifications | Slack | 2 | `notify.rs` | Generic, opt-in, one per ten seconds; can be limited to direct messages; each conversation can notify everything, mentions only or nothing (`tests/profiles.rs`); no mobile push, no app badge | Badge |
 | Message permalinks, conversation tracking, inbox of pending items | Slack | 0 | none | | |
 | Translation | Teams | 0 | none | Optional by design; on device | |
 
