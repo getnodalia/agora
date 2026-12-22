@@ -41,7 +41,7 @@ designed, and nothing may weaken the encrypted mode to get these features.
 | Rich text: Markdown subset, code, math, polls | Slack, Teams | 1 | desktop renderer (small Markdown subset) | No syntax highlighting, formulas or polls | Code highlighting, polls |
 | Scheduled messages, synced drafts, reminders, voice messages, custom status, do not disturb, working hours | Slack, Teams | 0 | none | | P2; drafts and schedules must be sealed or device-local |
 | Typing and presence | Slack | 2 | server limits and events | No custom status or away rules | |
-| Notifications | Slack | 2 | `notify.rs` | Generic, opt-in, one per ten seconds, no per-channel settings, no mobile push, no app badge | Per-channel levels, badge |
+| Notifications | Slack | 2 | `notify.rs` | Generic, opt-in, one per ten seconds; can be limited to direct messages; no per-channel settings, no mobile push, no app badge | Per-channel levels, badge |
 | Message permalinks, conversation tracking, inbox of pending items | Slack | 0 | none | | |
 | Translation | Teams | 0 | none | Optional by design; on device | |
 

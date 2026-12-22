@@ -16,6 +16,7 @@ use nodalia_theme::{font_size, window_controls, Mode};
 use crate::app::{Action, App, Main, Panel, Screen};
 use crate::chrome;
 use crate::dialogs::{self, Dialog};
+use crate::formats::{clock, date};
 use crate::i18n::{tr, trf};
 use crate::model::{peer_name, Connection, Model, Pending};
 use crate::widgets::{self, avatar, badge, icon, icon_button};
@@ -1446,7 +1447,11 @@ fn message_item(
     let me = main.model.me.clone();
     let background = ui.painter().add(egui::Shape::Noop);
     let top = ui.cursor().min.y;
-    ui.add_space(if grouped { 1.0 } else { 8.0 });
+    ui.add_space(match (grouped, main.behaviour.compact) {
+        (true, _) => 1.0,
+        (false, true) => 3.0,
+        (false, false) => 8.0,
+    });
     // Your own messages carry ticks at the right edge; the text stops before them.
     let ticks_room = if main.model.status(message).is_some() {
         28.0
@@ -2120,11 +2125,16 @@ fn composer(
         choice = 0;
     }
     ui.data_mut(|d| d.insert_temp(choice_id, choice));
+    let command_to_send = main.behaviour.command_to_send;
     let send_key = focused
         && people.is_empty()
         && picked.is_none()
-        && !ui.input(|i| i.modifiers.shift)
-        && ui.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Enter));
+        && if command_to_send {
+            ui.input_mut(|i| i.consume_key(Modifiers::COMMAND, Key::Enter))
+        } else {
+            !ui.input(|i| i.modifiers.shift)
+                && ui.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Enter))
+        };
     // Files dropped on the window go to the conversation open in the middle.
     let hovering =
         thread.is_none() && main.dialog.is_none() && ui.input(|i| !i.raw.hovered_files.is_empty());
@@ -2177,7 +2187,11 @@ fn composer(
                     .desired_width(width)
                     .lock_focus(true)
                     .return_key(Some(egui::KeyboardShortcut::new(
-                        Modifiers::SHIFT,
+                        if command_to_send {
+                            Modifiers::NONE
+                        } else {
+                            Modifiers::SHIFT
+                        },
                         Key::Enter,
                     ))),
             );
@@ -3001,18 +3015,6 @@ fn local(at: Timestamp) -> Option<chrono::DateTime<chrono::Local>> {
 
 fn day(at: Timestamp) -> Option<chrono::NaiveDate> {
     local(at).map(|t| t.date_naive())
-}
-
-pub fn clock(at: Timestamp) -> String {
-    local(at)
-        .map(|t| t.format("%H:%M").to_string())
-        .unwrap_or_default()
-}
-
-pub fn date(at: Timestamp) -> String {
-    local(at)
-        .map(|t| t.format("%d/%m/%Y").to_string())
-        .unwrap_or_default()
 }
 
 fn panel_header(ui: &mut Ui, look: &Look, title: &str, closable: bool, actions: &mut Vec<Action>) {
