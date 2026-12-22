@@ -409,7 +409,7 @@ impl App {
     }
 
     pub fn ndl_controls(&self) -> bool {
-        chrome::NDL_CONTROLS_POSSIBLE && self.settings.window_controls == WindowControls::Nodalia
+        chrome::draws_frame(self.settings.window_controls == WindowControls::Nodalia)
     }
 
     /// The colours to draw with, following the system theme when asked to.
