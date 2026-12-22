@@ -217,6 +217,10 @@ pub fn show(
                     .max_height(max_height)
                     .min_scrolled_height(known.min(max_height))
                     .show(ui, |ui| {
+                        // Beside the scroll bar, not under it.
+                        if known > max_height {
+                            ui.set_max_width(ui.available_width() - 14.0);
+                        }
                         body(ui, main, settings, look, &mut dialog, actions, &mut close);
                     });
                 ctx.data_mut(|d| d.insert_temp(key, out.content_size.y));

@@ -1775,6 +1775,11 @@ fn more_menu(
             actions.push(Action::Copy(words.to_string()));
         }
     }
+    if let Content::File { attachment, .. } = &content {
+        if ui.button(tr("Save file")).clicked() {
+            actions.push(Action::SaveFile(attachment.clone()));
+        }
+    }
     let saved = main.model.is_saved(message.id);
     let label = if saved {
         tr("Remove from saved")
@@ -2293,96 +2298,151 @@ fn composer(
     } else {
         hint
     };
-    frame.show(ui, |ui| {
-        ui.horizontal(|ui| {
-            // Three round buttons and the gaps between them.
-            let width = ui.available_width() - 3.0 * 28.0 - 3.0 * ui.spacing().item_spacing.x;
-            let response = ui.add(
-                TextEdit::multiline(draft)
-                    .id(id)
-                    .frame(egui::Frame::NONE)
-                    .hint_text(hint)
-                    .desired_rows(1)
-                    .min_size(vec2(width, 28.0))
-                    .align(egui::Align2::LEFT_CENTER)
-                    .desired_width(width)
-                    .lock_focus(true)
-                    .return_key(Some(egui::KeyboardShortcut::new(
-                        if command_to_send {
-                            Modifiers::NONE
-                        } else {
-                            Modifiers::SHIFT
-                        },
-                        Key::Enter,
-                    ))),
-            );
-            if response.changed() && !draft.trim().is_empty() {
-                actions.push(Action::Typing { channel, thread });
+    // The conversation is laid out from the bottom up, where a box is placed before its height is
+    // known: it takes the height it had, and the next frame corrects it when a line comes or goes.
+    let height_id = id.with("height");
+    let known: f32 = ui.data(|d| d.get_temp(height_id)).unwrap_or(40.0);
+    let size = vec2(ui.available_width(), known);
+    let quoted = main.quotes.get(&(channel, thread)).cloned();
+    let mut unquote = false;
+    let field = ui.allocate_ui_with_layout(size, Layout::top_down(Align::Min), |ui| {
+        frame.show(ui, |ui| {
+            if let Some(quote) = &quoted {
+                unquote = quote_strip(ui, look, quote);
             }
-            if let Some(at) = move_cursor {
-                set_cursor(&ctx, id, at);
-                response.request_focus();
-            }
-            if !people.is_empty() {
-                let mut clicked = None;
-                mention_popup(ui, look, response.rect, &people, choice, &mut clicked);
-                if let Some(i) = clicked {
-                    if let (Some((at, _)), Some(c), Some((username, _))) =
-                        (&typed, cursor, people.get(i))
-                    {
-                        let end = crate::mention::complete(draft, *at, c, username);
-                        set_cursor(&ctx, id, end);
-                        response.request_focus();
+            ui.horizontal(|ui| {
+                // Three round buttons and the gaps between them.
+                let width = ui.available_width() - 3.0 * 28.0 - 3.0 * ui.spacing().item_spacing.x;
+                let response = ui.add(
+                    TextEdit::multiline(draft)
+                        .id(id)
+                        .frame(egui::Frame::NONE)
+                        .hint_text(hint)
+                        .desired_rows(1)
+                        .min_size(vec2(width, 28.0))
+                        .align(egui::Align2::LEFT_CENTER)
+                        .desired_width(width)
+                        .lock_focus(true)
+                        .return_key(Some(egui::KeyboardShortcut::new(
+                            if command_to_send {
+                                Modifiers::NONE
+                            } else {
+                                Modifiers::SHIFT
+                            },
+                            Key::Enter,
+                        ))),
+                );
+                if response.changed() && !draft.trim().is_empty() {
+                    actions.push(Action::Typing { channel, thread });
+                }
+                if let Some(at) = move_cursor {
+                    set_cursor(&ctx, id, at);
+                    response.request_focus();
+                }
+                if !people.is_empty() {
+                    let mut clicked = None;
+                    mention_popup(ui, look, response.rect, &people, choice, &mut clicked);
+                    if let Some(i) = clicked {
+                        if let (Some((at, _)), Some(c), Some((username, _))) =
+                            (&typed, cursor, people.get(i))
+                        {
+                            let end = crate::mention::complete(draft, *at, c, username);
+                            set_cursor(&ctx, id, end);
+                            response.request_focus();
+                        }
                     }
                 }
-            }
-            let wants_focus = if thread.is_some() {
-                false
-            } else {
-                main.focus_composer
-            };
-            if wants_focus && main.dialog.is_none() {
-                response.request_focus();
-                main.focus_composer = false;
-            }
-            ui.with_layout(Layout::right_to_left(Align::Max), |ui| {
-                // With nothing written there is nothing to send: the button records instead.
-                if draft.trim().is_empty() && !main.recorder.is_some() {
-                    if icon_button(ui, look, "microphone", tr("Record a voice message"), false)
+                let wants_focus = if thread.is_some() {
+                    false
+                } else {
+                    main.focus_composer
+                };
+                if wants_focus && main.dialog.is_none() {
+                    response.request_focus();
+                    main.focus_composer = false;
+                }
+                ui.with_layout(Layout::right_to_left(Align::Max), |ui| {
+                    // With nothing written there is nothing to send: the button records instead.
+                    if draft.trim().is_empty() && !main.recorder.is_some() {
+                        if icon_button(ui, look, "microphone", tr("Record a voice message"), false)
+                            .clicked()
+                        {
+                            actions.push(Action::RecordVoice { channel, thread });
+                        }
+                    } else if icon_button(ui, look, "send", tr("Send"), !draft.trim().is_empty())
                         .clicked()
                     {
-                        actions.push(Action::RecordVoice { channel, thread });
+                        send = true;
                     }
-                } else if icon_button(ui, look, "send", tr("Send"), !draft.trim().is_empty())
-                    .clicked()
-                {
-                    send = true;
-                }
-                let attach = icon_button(ui, look, "attach", tr("Attach"), false);
-                egui::Popup::menu(&attach).show(|ui| {
-                    if ui.button(tr("Send files")).clicked() {
-                        actions.push(Action::AttachFiles { channel, thread });
-                    }
-                    if ui.button(tr("Create a poll")).clicked() {
-                        actions.push(Action::Dialog(Dialog::Poll(crate::poll::Draft::new(
-                            channel, thread,
-                        ))));
-                    }
-                });
-                let smile = widgets::emoji_button(ui, look, tr("Add an emoji"), false);
-                egui::Popup::menu(&smile).show(|ui| {
-                    if let Some(e) = crate::emoji::picker(ui, look) {
-                        let at = crate::mention::insert(draft, cursor, &e);
-                        set_cursor(&ctx, id, at);
-                        ui.close();
-                    }
+                    let attach = icon_button(ui, look, "attach", tr("Attach"), false);
+                    egui::Popup::menu(&attach).show(|ui| {
+                        if ui.button(tr("Send files")).clicked() {
+                            actions.push(Action::AttachFiles { channel, thread });
+                        }
+                        if ui.button(tr("Create a poll")).clicked() {
+                            actions.push(Action::Dialog(Dialog::Poll(crate::poll::Draft::new(
+                                channel, thread,
+                            ))));
+                        }
+                    });
+                    let smile = widgets::emoji_button(ui, look, tr("Add an emoji"), false);
+                    egui::Popup::menu(&smile).show(|ui| {
+                        if let Some(e) = crate::emoji::picker(ui, look) {
+                            let at = crate::mention::insert(draft, cursor, &e);
+                            set_cursor(&ctx, id, at);
+                            ui.close();
+                        }
+                    });
                 });
             });
-        });
+        })
     });
+    if unquote {
+        actions.push(Action::Unquote { channel, thread });
+    }
+    let height = field.response.rect.height();
+    if (height - known).abs() > 0.5 {
+        ui.data_mut(|d| d.insert_temp(height_id, height));
+        ui.ctx().request_repaint();
+    }
     if send {
         actions.push(Action::Send { channel, thread });
     }
+}
+
+/// The message being answered, above what is being written. True when it should go.
+fn quote_strip(ui: &mut Ui, look: &Look, quote: &crate::app::Quote) -> bool {
+    let p = &look.palette;
+    let mut remove = false;
+    ui.horizontal(|ui| {
+        let (bar, _) = ui.allocate_exact_size(vec2(3.0, 34.0), Sense::hover());
+        ui.painter()
+            .rect_filled(bar, CornerRadius::same(2), color(p.accent_default));
+        let room = ui.available_width() - 40.0;
+        ui.allocate_ui_with_layout(vec2(room, 34.0), Layout::top_down(Align::Min), |ui| {
+            ui.set_width(room);
+            ui.spacing_mut().item_spacing.y = 0.0;
+            ui.label(
+                RichText::new(&quote.author)
+                    .size(font_size::SMALL)
+                    .strong()
+                    .color(color(p.accent_text)),
+            );
+            ui.add(
+                egui::Label::new(
+                    RichText::new(preview(&quote.body, 200))
+                        .size(font_size::SMALL)
+                        .color(color(p.text_secondary)),
+                )
+                .truncate(),
+            );
+        });
+        ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+            remove = icon_button(ui, look, "close", tr("Don't quote"), false).clicked();
+        });
+    });
+    ui.add_space(4.0);
+    remove
 }
 
 /// Put the text cursor of the field `id` at character `at`.
@@ -2813,7 +2873,16 @@ fn details_panel(ui: &mut Ui, main: &Main, look: &Look, actions: &mut Vec<Action
                             );
                             avatar(&mut child, look, &m.user, 26.0, Some(online));
                             child.add_space(8.0);
-                            child.vertical(|ui| {
+                            let words = Rect::from_min_max(
+                                pos2(rect.left() + 48.0, rect.center().y - 16.0),
+                                rect.max,
+                            );
+                            let mut words = child.new_child(
+                                UiBuilder::new()
+                                    .max_rect(words)
+                                    .layout(Layout::top_down(Align::Min)),
+                            );
+                            words.scope(|ui| {
                                 ui.spacing_mut().item_spacing.y = 0.0;
                                 ui.label(
                                     RichText::new(&m.user.display_name)

@@ -174,8 +174,18 @@ fn busy(user: &User) -> bool {
 /// The presence dot at the corner of an avatar, or the "do not disturb" sign.
 fn presence(ui: &Ui, look: &Look, rect: Rect, online: bool, busy: bool) {
     let p = &look.palette;
-    let r = (rect.width() * 0.16).max(3.5);
-    let c = rect.right_bottom() - vec2(r, r);
+    // As NDL draws it, but on a large picture it stops growing and sits on its edge.
+    let large = rect.width() > 48.0;
+    let r = if large {
+        7.0
+    } else {
+        (rect.width() * 0.16).max(3.5)
+    };
+    let c = if large {
+        rect.center() + egui::Vec2::angled(std::f32::consts::FRAC_PI_4) * rect.width() * 0.5
+    } else {
+        rect.right_bottom() - vec2(r, r)
+    };
     let painter = ui.painter();
     painter.circle_filled(c, r + 1.5, color(p.surface_panel));
     if busy {
@@ -205,7 +215,7 @@ pub fn over(ui: &Ui, look: &Look, user: &User, rect: Rect, online: Option<bool>)
     }
     if let Some(online) = online {
         let busy = busy(user);
-        if picture.is_some() || busy {
+        if picture.is_some() || busy || rect.width() > 48.0 {
             presence(ui, look, rect, online, busy);
         }
     }
@@ -222,7 +232,7 @@ pub fn avatar(ui: &mut Ui, look: &Look, user: &User, size: f32, online: Option<b
         seed(user),
         &user.display_name,
         size,
-        online,
+        online.filter(|_| size <= 48.0),
     );
     over(ui, look, user, rect, online);
     response
@@ -592,7 +602,7 @@ fn picture_control(
 
 fn heading(ui: &mut Ui, look: &Look, text: &str, used: Option<(usize, usize)>) {
     let p = &look.palette;
-    ui.add_space(8.0);
+    ui.add_space(6.0);
     ui.horizontal(|ui| {
         ui.spacing_mut().interact_size.y = 16.0;
         ui.label(
@@ -641,6 +651,7 @@ pub fn edit_profile(
     actions: &mut Vec<Action>,
 ) -> bool {
     let p = &look.palette;
+    ui.spacing_mut().item_spacing.y = 4.0;
     // Seen as it will be once saved.
     let mut me = main.model.me.clone();
     me.color = editor.color;
@@ -667,26 +678,27 @@ pub fn edit_profile(
 
     let width = ui.available_width();
     let count = |s: &str| s.trim().chars().count();
-    heading(
-        ui,
-        look,
-        tr("Display name"),
-        Some((count(&editor.name), limits::DISPLAY_NAME_MAX)),
-    );
-    line(ui, look, &mut editor.name, "", width);
-    heading(
-        ui,
-        look,
-        tr("Title"),
-        Some((count(&editor.title), limits::TITLE_MAX)),
-    );
-    line(
-        ui,
-        look,
-        &mut editor.title,
-        tr("What you do, in a few words"),
-        width,
-    );
+    ui.columns(2, |sides| {
+        let [left, right] = sides else {
+            return;
+        };
+        heading(
+            left,
+            look,
+            tr("Display name"),
+            Some((count(&editor.name), limits::DISPLAY_NAME_MAX)),
+        );
+        let room = left.available_width();
+        line(left, look, &mut editor.name, "", room);
+        heading(
+            right,
+            look,
+            tr("Title"),
+            Some((count(&editor.title), limits::TITLE_MAX)),
+        );
+        let room = right.available_width();
+        line(right, look, &mut editor.title, tr("What you do"), room);
+    });
     heading(
         ui,
         look,
@@ -777,7 +789,7 @@ pub fn edit_profile(
             editor.emoji.clear();
         }
     });
-    ui.add_space(8.0);
+    ui.add_space(4.0);
     ui.horizontal(|ui| {
         ui.checkbox(&mut editor.busy, tr("Do not disturb"));
         ui.with_layout(Layout::right_to_left(Align::Center), |ui| {

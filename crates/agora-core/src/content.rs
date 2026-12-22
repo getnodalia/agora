@@ -272,7 +272,7 @@ pub fn quote(author: &str, body: &str) -> String {
             .join(" "),
         _ => preview(body),
     };
-    format!("> **{}**: {}\n\n", line(author, 64), line(&said, QUOTE_MAX))
+    format!("> **{}**: {}\n", line(author, 64), line(&said, QUOTE_MAX))
 }
 
 /// The most characters of a message a quote keeps.
@@ -293,7 +293,7 @@ pub fn forwarded(author: &str, text: &str) -> String {
         .filter(|c| !matches!(c, '*' | '`' | '~' | '_' | '@' | '\n' | '\u{E000}'))
         .take(64)
         .collect();
-    format!("{FORWARD_START}{}**\n\n{text}", author.trim())
+    format!("{FORWARD_START}{}**\n{text}", author.trim())
 }
 
 /// A size for people: `840 B`, `12.4 KB`, `3.1 MB`.
@@ -474,7 +474,7 @@ mod tests {
     fn a_quote_is_one_line_without_marks_or_mentions() {
         assert_eq!(
             quote("Ana", "> **Luis**: antes\n\nHola @marta,\n**mira**"),
-            "> **Ana**: Hola marta, mira\n\n"
+            "> **Ana**: Hola marta, mira\n"
         );
         let long = quote("Ana", &"x".repeat(500));
         assert!(long.contains(&format!("{}…", "x".repeat(QUOTE_MAX))));
@@ -490,7 +490,7 @@ mod tests {
     #[test]
     fn a_forwarded_text_names_its_author_once() {
         let once = forwarded("Ana *Ruiz*", "See you at ten");
-        assert_eq!(once, "> ↪ **Ana Ruiz**\n\nSee you at ten");
+        assert_eq!(once, "> ↪ **Ana Ruiz**\nSee you at ten");
         assert_eq!(forwarded("Luis", &once), once);
     }
 }

@@ -36,6 +36,17 @@ fn bars(ui: &Ui, rect: Rect, levels: &[u8], played: f32, on: egui::Color32, off:
     }
 }
 
+/// NDL's bold pause closes up at these sizes and reads as a stop, so its two bars are drawn here.
+const PAUSE: &str = "voice-pause";
+
+fn pause(ui: &Ui, at: egui::Pos2, height: f32, ink: egui::Color32) {
+    let width = (height * 0.28).round();
+    for side in [-1.0, 1.0] {
+        let bar = Rect::from_center_size(at + vec2(side * height * 0.29, 0.0), vec2(width, height));
+        ui.painter().rect_filled(bar, CornerRadius::same(1), ink);
+    }
+}
+
 /// A filled round button with an icon.
 fn round_button(ui: &mut Ui, look: &Look, name: &str, label: &str, size: f32) -> Response {
     let p = &look.palette;
@@ -53,7 +64,9 @@ fn round_button(ui: &mut Ui, look: &Look, name: &str, label: &str, size: f32) ->
             Stroke::new(2.0, color(p.border_focus)),
         );
     }
-    if let Some(icon) = icons::get(name) {
+    if name == PAUSE {
+        pause(ui, rect.center(), size * 0.4, color(p.text_on_accent));
+    } else if let Some(icon) = icons::get(name) {
         icons::paint(
             ui.painter(),
             rect.shrink(size * 0.27),
@@ -83,6 +96,11 @@ pub fn card(
         .is_some_and(|(f, _)| f == attachment.file);
     let progress = player.map_or(0.0, |x| x.progress());
     ui.add_space(2.0);
+    // Everything but the shape: the margins, the button, the time, the speed and their gaps. In
+    // the thread panel there is no room to save from here; the message's menu does.
+    let roomy = ui.available_width() > 330.0;
+    let rest = if roomy { 216.0 } else { 176.0 };
+    let shape = (ui.available_width() - rest).clamp(48.0, 224.0);
     egui::Frame::NONE
         .fill(color(p.surface_sunken))
         .stroke(Stroke::new(1.0, color(p.border_subtle)))
@@ -93,7 +111,7 @@ pub fn card(
                 ui.spacing_mut().item_spacing.x = 10.0;
                 ui.spacing_mut().interact_size.y = 20.0;
                 let (name, label) = if playing {
-                    ("pause", tr("Pause"))
+                    (PAUSE, tr("Pause"))
                 } else {
                     ("play", tr("Play"))
                 };
@@ -109,7 +127,7 @@ pub fn card(
                     actions.push(Action::PlayVoice(attachment.clone(), None));
                 }
                 let (rect, response) =
-                    ui.allocate_exact_size(vec2(224.0, 32.0), Sense::click_and_drag());
+                    ui.allocate_exact_size(vec2(shape, 32.0), Sense::click_and_drag());
                 let flat = [40u8; BARS];
                 let levels = if voice.waveform.is_empty() {
                     &flat[..]
@@ -120,7 +138,12 @@ pub fn card(
                     ui,
                     rect,
                     levels,
-                    if player.is_some() { progress } else { -1.0 },
+                    // Heard to the end, it is ready to be heard again.
+                    if playing || progress < 1.0 && player.is_some() {
+                        progress
+                    } else {
+                        -1.0
+                    },
                     color(p.accent_default),
                     color(p.text_tertiary).gamma_multiply(0.7),
                 );
@@ -163,7 +186,7 @@ pub fn card(
                         actions.push(Action::VoiceSpeed);
                     }
                 }
-                if icon_button(ui, look, "save", tr("Save"), false).clicked() {
+                if roomy && icon_button(ui, look, "save", tr("Save"), false).clicked() {
                     actions.push(Action::SaveFile(attachment.clone()));
                 }
             });
@@ -218,11 +241,17 @@ pub fn recording(ui: &mut Ui, look: &Look, recorder: &Recorder, actions: &mut Ve
                     let (name, label) = if paused {
                         ("microphone", tr("Go on recording"))
                     } else {
-                        ("pause", tr("Pause"))
+                        (PAUSE, tr("Pause"))
                     };
                     let full = ms * 16 >= MAX_SAMPLES as u64;
-                    if !full && icon_button(ui, look, name, label, false).clicked() {
-                        actions.push(Action::PauseRecording);
+                    if !full {
+                        let button = icon_button(ui, look, name, label, false);
+                        if name == PAUSE {
+                            pause(ui, button.rect.center(), 13.0, color(p.text_secondary));
+                        }
+                        if button.clicked() {
+                            actions.push(Action::PauseRecording);
+                        }
                     }
                     let (rect, _) =
                         ui.allocate_exact_size(vec2(ui.available_width(), 26.0), Sense::hover());

@@ -67,6 +67,8 @@ pub struct Main {
     last_key_request: f64,
     /// Unsent text, per channel and thread.
     pub drafts: HashMap<(ChannelId, Option<MessageId>), String>,
+    /// The message each unsent text answers.
+    pub quotes: HashMap<(ChannelId, Option<MessageId>), Quote>,
     pub dialog: Option<dialogs::Dialog>,
     organization_generation: u64,
     pub search: String,
@@ -97,6 +99,13 @@ pub struct Main {
     pub call_fullscreen: bool,
     /// Whether the window was last told to be full screen, so the command goes out on change only.
     pub window_fullscreen: bool,
+}
+
+/// A message being answered.
+#[derive(Clone, Debug)]
+pub struct Quote {
+    pub author: String,
+    pub body: String,
 }
 
 /// What the right-hand panel shows.
@@ -229,6 +238,10 @@ pub enum Action {
     /// Answer a message quoting it: in the conversation, or in the thread that is open.
     Quote {
         message: MessageId,
+        thread: Option<MessageId>,
+    },
+    Unquote {
+        channel: ChannelId,
         thread: Option<MessageId>,
     },
     /// Send what a message carries to another conversation.
@@ -727,6 +740,7 @@ impl App {
             joining: None,
             last_key_request: f64::MIN,
             drafts: HashMap::new(),
+            quotes: HashMap::new(),
             dialog: None,
             organization_generation: 0,
             search: String::new(),
@@ -1247,6 +1261,8 @@ impl Main {
                 result,
             } => match result {
                 Ok(message) => {
+                    // The message may be taller than the line that stood for it: a poll, a voice.
+                    self.follow(channel, message.thread_root_id);
                     let effects = self
                         .model
                         .apply(ServerEvent::MessageCreated { message }, now);
@@ -2166,6 +2182,10 @@ impl Main {
                     return;
                 }
                 draft.clear();
+                let body = match self.quotes.remove(&(channel, thread)) {
+                    Some(q) => agora_core::content::quote(&q.author, &q.body) + &body,
+                    None => body,
+                };
                 let pending = Pending {
                     channel,
                     thread_root: thread,
@@ -2604,11 +2624,19 @@ impl Main {
                 let Some(message) = self.find_message(message) else {
                     return;
                 };
-                let quote = agora_core::content::quote(&message.author.display_name, &message.body);
-                let draft = self.drafts.entry((message.channel_id, thread)).or_default();
-                draft.insert_str(0, &quote);
-                let end = draft.chars().count();
-                crate::view::focus_composer(net.ctx(), message.channel_id, thread, end);
+                let place = (message.channel_id, thread);
+                self.quotes.insert(
+                    place,
+                    Quote {
+                        author: message.author.display_name,
+                        body: message.body,
+                    },
+                );
+                let end = self.drafts.get(&place).map_or(0, |d| d.chars().count());
+                crate::view::focus_composer(net.ctx(), place.0, place.1, end);
+            }
+            Action::Unquote { channel, thread } => {
+                self.quotes.remove(&(channel, thread));
             }
             Action::Forward { body, author, to } => {
                 use agora_core::content::{parse, Content};

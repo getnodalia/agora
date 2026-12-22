@@ -196,7 +196,7 @@ impl Row<'_> {
             let fill = if self.leading {
                 color(p.accent_subtle)
             } else {
-                color(p.control_track).gamma_multiply(0.6)
+                color(p.control_track).gamma_multiply(0.4)
             };
             painter.rect_filled(bar, corners, fill);
         }
@@ -271,6 +271,8 @@ pub struct Draft {
     question: String,
     options: Vec<String>,
     multiple: bool,
+    /// Which field takes the keyboard next: the question is 0, the answers follow.
+    focus: Option<usize>,
 }
 
 impl Draft {
@@ -281,6 +283,7 @@ impl Draft {
             question: String::new(),
             options: vec![String::new(); 2],
             multiple: false,
+            focus: Some(0),
         }
     }
 
@@ -341,9 +344,19 @@ pub fn edit(ui: &mut Ui, look: &Look, draft: &mut Draft, actions: &mut Vec<Actio
         tr("What do you want to ask?"),
         width,
     );
-    if ui.memory(|m| m.focused().is_none()) {
-        question.request_focus();
-    }
+    // Enter goes on to the next field.
+    let focus = draft.focus.take();
+    let mut next = None;
+    let mut keys = |ui: &Ui, response: &egui::Response, at: usize| {
+        if focus == Some(at) {
+            response.request_focus();
+            response.scroll_to_me(None);
+        }
+        if response.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter)) {
+            next = Some(at + 1);
+        }
+    };
+    keys(ui, &question, 0);
     label(ui, tr("Answers"));
     let mut remove = None;
     let removable = draft.options.len() > 2;
@@ -355,7 +368,8 @@ pub fn edit(ui: &mut Ui, look: &Look, draft: &mut Draft, actions: &mut Vec<Actio
                 ui.horizontal(|ui| {
                     let hint = trf("Answer {}", &[&(i + 1).to_string()]);
                     let room = if removable { width - 38.0 } else { width };
-                    field(ui, option, &hint, room);
+                    let answer = field(ui, option, &hint, room);
+                    keys(ui, &answer, i + 1);
                     if removable
                         && icon_button(ui, look, "close", tr("Remove this answer"), false).clicked()
                     {
@@ -368,6 +382,7 @@ pub fn edit(ui: &mut Ui, look: &Look, draft: &mut Draft, actions: &mut Vec<Actio
         draft.options.remove(i);
     }
     draft.grow();
+    draft.focus = next.filter(|at| *at <= draft.options.len());
     ui.add_space(8.0);
     ui.checkbox(&mut draft.multiple, tr("People can choose several answers"));
     ui.add_space(16.0);
