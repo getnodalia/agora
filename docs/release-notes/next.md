@@ -1,6 +1,4 @@
-Ágora 0.16.0 estrena los iconos propios de Nodalia y un icono de aplicación nuevo.
-
-*Ágora 0.16.0 brings Nodalia's own icons and a new app icon.*
+# Pendiente para la próxima versión · Pending for the next release
 
 ## Español
 
@@ -19,14 +17,3 @@
 - **One language.** All the Enterprise apps draw their icons from the same set, so the same command looks the same in every one.
 - **Sharp in light and dark.** Edges are fitted to the pixels of the screen, and a disabled command is drawn in a single tone.
 - **A new app icon.** Alexander Graham Bell is still the face of Ágora, now drawn by Nodalia, between two speech bubbles, all in teal. The Enterprise apps use one deep colour, so they are recognised together at a glance.
-
-## Descargas · Downloads
-
-| Sistema · System | Archivo · File |
-|---|---|
-| Linux, app | `agora-0.16.0-linux-x86_64.AppImage`, `agora-0.16.0-linux-x86_64.deb`, `agora-0.16.0-linux-x86_64.rpm`, `agora-0.16.0-linux-x86_64.tar.gz` |
-| Linux, servidor · server | `agora-server-0.16.0-linux-x86_64.tar.gz`, `agora-server-0.16.0-linux-x86_64.deb`, `agora-server-0.16.0-linux-x86_64.rpm` |
-| macOS 11+ | `agora-0.16.0-macos-universal.dmg`, `agora-server-0.16.0-macos-universal.zip` |
-| Windows 10/11 x64 | `agora-0.16.0-windows-x64.zip` |
-
-Sumas de comprobación · Checksums: `SHA256SUMS`, `SHA256SUMS-macos`, `SHA256SUMS-windows`.
