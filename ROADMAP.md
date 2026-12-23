@@ -83,6 +83,10 @@ Where Ágora is and what comes next. Only what is under "Done" exists; everythin
 - Polls, quoting, forwarding and copying a message.
 - Notifications per conversation: everything, mentions only, or nothing.
 
+## Done in 0.16.0
+
+- Nodalia's own icon set in every button and list, and a redrawn app icon.
+
 ## Next: usable by a small team
 
 - Call polish: screen sharing, noise suppression, echo cancellation, a better video codec than JPEG
