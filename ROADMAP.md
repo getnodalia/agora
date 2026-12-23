@@ -74,6 +74,15 @@ Where Ágora is and what comes next. Only what is under "Done" exists; everythin
   saves the original. The bytes are decoded with hard limits on dimensions and memory, off the
   window thread, and anything that cannot be decoded stays a file card.
 
+## Done in 0.15.0
+
+- Profiles: picture, banner, title, about, colour, custom status that can clear itself, and do not
+  disturb.
+- Voice messages: record, pause, discard or send; a waveform to seek in, and 1×, 1.5× and 2× that
+  keep the pitch. They are encrypted like any file.
+- Polls, quoting, forwarding and copying a message.
+- Notifications per conversation: everything, mentions only, or nothing.
+
 ## Next: usable by a small team
 
 - Call polish: screen sharing, noise suppression, echo cancellation, a better video codec than JPEG

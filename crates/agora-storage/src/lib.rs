@@ -20,6 +20,7 @@ pub mod mfa;
 pub mod mls;
 pub mod organizations;
 pub mod pins;
+mod profiles;
 pub mod recovery;
 mod rows;
 pub mod tasks;

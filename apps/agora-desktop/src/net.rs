@@ -10,8 +10,9 @@ use agora_client::{Client, ClientError, Realtime, RealtimeEvent, Secure};
 use agora_core::{ChannelId, MessageId, OrganizationId, WorkspaceId};
 use agora_e2e::Leaf;
 use agora_protocol::{
-    Channel, GitHubEvent, Invite, Member, Message, MessagePage, Organization, Pin, Reaction,
-    SearchResults, ServerEvent, ServerInfo, SessionResponse, Thread, User, Workspace,
+    Channel, GitHubEvent, Invite, Member, Message, MessagePage, Organization, Picture, Pin,
+    Profile, Reaction, SearchResults, ServerEvent, ServerInfo, SessionResponse, Thread, User,
+    Workspace,
 };
 
 pub type Result<T> = std::result::Result<T, ClientError>;
@@ -32,6 +33,21 @@ pub enum Reply {
     /// channel), whether this person left, and how it went.
     Administered(Option<WorkspaceId>, bool, Result<()>),
     ProfileUpdated(Result<User>),
+    /// Someone's whole profile, this person's included.
+    Profile(Result<Profile>),
+    /// This person's picture or status was changed; `None` when they changed their mind.
+    MeChanged(Result<Option<User>>),
+    /// Someone's picture, fetched and shrunk, with the version that was asked for.
+    PictureReady(
+        agora_core::UserId,
+        Picture,
+        i64,
+        std::result::Result<crate::preview::Thumbnail, String>,
+    ),
+    /// A conversation's notification level was changed.
+    NotifySet(Result<Channel>),
+    /// A voice message, fetched, decrypted and decoded, by its file's id.
+    VoiceReady(i64, std::result::Result<Vec<i16>, String>),
     Channels(WorkspaceId, Result<Vec<Channel>>),
     /// A channel was created, joined or opened as a conversation: select it.
     ChannelOpened(Result<Channel>),

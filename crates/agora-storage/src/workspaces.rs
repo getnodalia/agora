@@ -212,8 +212,10 @@ impl Store {
 
     pub async fn members(&self, workspace: WorkspaceId) -> Result<Vec<Member>> {
         let rows = sqlx::query(
-            "SELECT u.id, u.username, u.display_name, m.role, m.joined_at FROM workspace_members m
-             JOIN users u ON u.id = m.user_id WHERE m.workspace_id = ? ORDER BY u.display_name, u.id",
+            concat!(
+                "SELECT ", rows::user_columns!("u", ""), ", m.role, m.joined_at FROM workspace_members m
+             JOIN users u ON u.id = m.user_id WHERE m.workspace_id = ? ORDER BY u.display_name, u.id"
+            ),
         )
         .bind(workspace.0)
         .fetch_all(&self.pool)
@@ -374,11 +376,7 @@ impl Store {
         .fetch_one(&mut *tx)
         .await
         .map_err(crate::conflict)?;
-        let user = agora_protocol::User {
-            id: UserId(id),
-            username: username.to_owned(),
-            display_name: display_name.to_owned(),
-        };
+        let user = agora_protocol::User::new(UserId(id), username, display_name);
         add_member(&mut tx, workspace, user.id, role, now).await?;
         tx.commit().await?;
         Ok((

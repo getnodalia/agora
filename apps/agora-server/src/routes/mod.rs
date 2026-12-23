@@ -10,6 +10,7 @@ pub mod integrations;
 pub mod messages;
 pub mod mfa;
 pub mod organizations;
+pub mod profiles;
 pub mod recovery;
 pub mod tasks;
 pub mod workspaces;
@@ -55,8 +56,24 @@ pub fn router() -> Router<AppState> {
         .route("/auth/mfa/enable", post(mfa::enable))
         .route("/auth/mfa/disable", post(mfa::disable))
         .route("/auth/mfa/recovery-codes", post(mfa::recovery_codes))
-        .route("/me", get(accounts::me).patch(accounts::update_me))
+        .route("/me", get(accounts::me).patch(profiles::update_me))
+        .route("/me/status", put(profiles::set_status))
+        .route(
+            "/me/avatar",
+            put(profiles::put_avatar)
+                .delete(profiles::delete_avatar)
+                .layer(DefaultBodyLimit::max(profiles::PICTURE_MAX_BYTES)),
+        )
+        .route(
+            "/me/banner",
+            put(profiles::put_banner)
+                .delete(profiles::delete_banner)
+                .layer(DefaultBodyLimit::max(profiles::PICTURE_MAX_BYTES)),
+        )
         .route("/me/delete", post(accounts::delete_me))
+        .route("/users/{id}", get(profiles::get))
+        .route("/users/{id}/avatar", get(profiles::get_avatar))
+        .route("/users/{id}/banner", get(profiles::get_banner))
         .route("/devices", get(e2e::own_devices))
         .route("/devices/remove", post(e2e::remove_device))
         .route("/devices/me", put(e2e::register_device))
@@ -117,6 +134,7 @@ pub fn router() -> Router<AppState> {
         .route("/channels/{id}/leave", post(channels::leave))
         .route("/channels/{id}/members", post(channels::add_member))
         .route("/channels/{id}/read", post(channels::mark_read))
+        .route("/channels/{id}/notifications", put(channels::set_notify))
         .route("/channels/{id}/delivered", post(channels::mark_delivered))
         .route(
             "/channels/{id}/files",

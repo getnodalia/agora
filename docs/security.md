@@ -66,6 +66,15 @@ End-to-end encryption hides the text, not the rest:
   member who can read a conversation sees everyone's receipts in it (the ticks beside a message);
   there is no setting to hide them yet.
 - the devices of each person and when they change.
+- profiles: name, title, biography, colour, custom status, do not disturb, picture and banner are
+  stored without end-to-end encryption, and are shown only to people who share a workspace with
+  you. The desktop app re-encodes pictures before sending them, so the photo's own metadata (such
+  as where it was taken) does not travel;
+- how each person wants to be notified about each conversation;
+- votes in a poll: a vote is a reaction with the number of an answer, so the server sees who chose
+  which number. It does not see the question or the answers.
+- voice messages are encrypted files: the server sees their size, which hints at their length, but
+  not the sound, the exact length or the waveform.
 - workspace icons: optional PNG images are stored without end-to-end encryption and are visible
   to workspace members and the server. The icon API is not yet connected to the desktop app.
 - GitHub event metadata in the optional server-side inbox is server-readable and visible to all

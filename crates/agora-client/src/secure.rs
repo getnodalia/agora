@@ -614,6 +614,7 @@ impl Secure {
         caption: &str,
         nonce: &str,
         thread_root_id: Option<MessageId>,
+        voice: Option<agora_core::content::Voice>,
     ) -> Result<Message> {
         let (sealed, key) = crate::files::seal(data)?;
         let uploaded = self.client.upload_file(channel, sealed).await?;
@@ -623,6 +624,7 @@ impl Secure {
             size: u64::try_from(data.len()).unwrap_or(u64::MAX),
             mime: mime.chars().take(100).collect(),
             key,
+            voice,
         };
         let body = agora_core::content::file_message(&attachment, caption);
         self.post(channel, &body, nonce, thread_root_id, Vec::new())

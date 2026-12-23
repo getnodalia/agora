@@ -57,9 +57,9 @@ pub fn wanted(mime: &str, size: u64) -> bool {
         )
 }
 
-/// Decode `bytes` (PNG, JPEG, GIF or WebP, told apart by their content) and shrink it so its
-/// longest side is at most `side`. An animated GIF gives its first frame.
-pub fn thumbnail(bytes: &[u8], side: u32) -> Result<Thumbnail, String> {
+/// Decode `bytes` (PNG, JPEG, GIF or WebP, told apart by their content) within the limits above,
+/// turned the way the camera held it. An animated GIF gives its first frame.
+pub fn decode(bytes: &[u8]) -> Result<image::DynamicImage, String> {
     let mut limits = Limits::default();
     limits.max_image_width = Some(MAX_SIDE);
     limits.max_image_height = Some(MAX_SIDE);
@@ -74,6 +74,12 @@ pub fn thumbnail(bytes: &[u8], side: u32) -> Result<Thumbnail, String> {
     if let Some(orientation) = orientation {
         image.apply_orientation(orientation);
     }
+    Ok(image)
+}
+
+/// Decode `bytes` and shrink the picture so its longest side is at most `side`.
+pub fn thumbnail(bytes: &[u8], side: u32) -> Result<Thumbnail, String> {
+    let image = decode(bytes)?;
     let side = side.max(1);
     let image = if image.width() > side || image.height() > side {
         image.thumbnail(side, side)

@@ -33,6 +33,10 @@ None: Ágora has no upstream.
   nodalia-design (`enterprise` module); Ágora keeps only its own pieces.
 - An emoji picker and a chat message list are drawn in Ágora; if another app needs them, they move
   to nodalia-design.
+- Pictures of people: Ágora draws a person's picture over the coloured initial that the Enterprise
+  sidebar and rows draw (`people::over`), because the shared `Row::avatar` takes only a name. The
+  shared row should accept a texture, so Hito can show pictures too.
+- NDL has no pause icon; the voice player draws its two bars itself.
 - Done: the Linux global menu over D-Bus (`linux_menu.rs`, as Toma and Pluma do). Ágora has no
   in-window menu bar, only NDL's hamburger menu, which stays on every desktop.
 

@@ -59,8 +59,15 @@ impl Store {
         role.map(|s| rows::role(&s)).transpose()
     }
     pub async fn organization_members(&self, org: OrganizationId) -> Result<Vec<Member>> {
-        let all = sqlx::query("SELECT u.id, u.username, u.display_name, m.role, m.joined_at FROM organization_members m JOIN users u ON u.id = m.user_id WHERE m.organization_id = ? ORDER BY u.id")
-            .bind(org.0).fetch_all(&self.pool).await?;
+        let all = sqlx::query(concat!(
+            "SELECT ",
+            rows::user_columns!("u", ""),
+            ", m.role, m.joined_at FROM organization_members m
+             JOIN users u ON u.id = m.user_id WHERE m.organization_id = ? ORDER BY u.id"
+        ))
+        .bind(org.0)
+        .fetch_all(&self.pool)
+        .await?;
         all.iter()
             .map(|r| {
                 Ok(Member {

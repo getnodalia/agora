@@ -6,8 +6,8 @@ use std::collections::{HashMap, HashSet};
 
 use agora_core::{ChannelId, ChannelKind, MessageId, UserId, WorkspaceId};
 use agora_protocol::{
-    CallParticipant, Channel, IntegrationNotice, Member, Message, MessagePage, Pin, Reaction,
-    Receipt, ServerEvent, Thread, User, Workspace,
+    CallParticipant, Channel, IntegrationNotice, Member, Message, MessagePage, Notify, Pin,
+    Profile, Reaction, Receipt, ServerEvent, Thread, User, Workspace,
 };
 
 use crate::settings::NotifyAbout;
@@ -20,8 +20,22 @@ pub struct Pending {
     pub nonce: String,
     pub body: String,
     pub failed: bool,
-    /// A file on this computer the message sends; `body` then names it.
-    pub file: Option<std::path::PathBuf>,
+    /// The file the message sends, if any; `body` then names it.
+    pub file: Option<Outgoing>,
+}
+
+/// A file on its way out.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum Outgoing {
+    /// One on this computer.
+    Path(std::path::PathBuf),
+    /// A voice message just recorded.
+    Voice(crate::voice::Recording),
+    /// One another message carries, sent again to another conversation.
+    Copy {
+        attachment: agora_core::content::Attachment,
+        caption: String,
+    },
 }
 
 /// The loaded part of a channel's top-level history, oldest first.
@@ -100,6 +114,7 @@ pub enum Effect {
     MarkRead(ChannelId, MessageId),
     /// Tell the server this device received the channel's messages up to here.
     MarkDelivered(ChannelId, MessageId),
+    LoadProfile(UserId),
 }
 
 /// What happened to one of this person's messages, as the ticks beside it show.
@@ -171,6 +186,8 @@ pub struct Model {
     pub pins: HashMap<ChannelId, Vec<Pin>>,
     /// The messages this person saved in the open workspace, most recently saved first.
     pub saved: Vec<Message>,
+    /// The profiles looked at.
+    pub profiles: HashMap<UserId, Profile>,
 }
 
 /// The most notices kept per conversation.
@@ -198,6 +215,7 @@ impl Model {
             receipts: HashMap::new(),
             delivered: HashMap::new(),
             notices: HashMap::new(),
+            profiles: HashMap::new(),
             calls: HashMap::new(),
             pins: HashMap::new(),
             saved: Vec::new(),
@@ -271,7 +289,7 @@ impl Model {
         self.channels.values().flatten().find(|c| c.id == id)
     }
 
-    fn channel_info_mut(&mut self, id: ChannelId) -> Option<&mut Channel> {
+    pub fn channel_info_mut(&mut self, id: ChannelId) -> Option<&mut Channel> {
         self.channels.values_mut().flatten().find(|c| c.id == id)
     }
 
@@ -389,6 +407,15 @@ impl Model {
             if m.online {
                 self.online.insert(m.user.id);
             }
+        }
+        // Whoever changed how they look while this device was away.
+        let changed: Vec<User> = list
+            .iter()
+            .filter(|m| self.person(m.user.id).is_some_and(|known| *known != m.user))
+            .map(|m| m.user.clone())
+            .collect();
+        for user in &changed {
+            self.refresh_person(user);
         }
         self.members.insert(ws, list);
     }
@@ -535,6 +562,63 @@ impl Model {
             .collect()
     }
 
+    /// Someone this device knows of: themselves, a member or the other side of a direct
+    /// conversation.
+    pub fn person(&self, id: UserId) -> Option<&User> {
+        if id == self.me.id {
+            return Some(&self.me);
+        }
+        self.members
+            .values()
+            .flatten()
+            .map(|m| &m.user)
+            .chain(
+                self.channels
+                    .values()
+                    .flatten()
+                    .filter_map(|c| c.peer.as_ref()),
+            )
+            .find(|u| u.id == id)
+    }
+
+    /// A person changed how they look: show it everywhere they appear.
+    pub fn refresh_person(&mut self, user: &User) {
+        let put = |slot: &mut User| {
+            if slot.id == user.id {
+                slot.clone_from(user);
+            }
+        };
+        put(&mut self.me);
+        for m in self.members.values_mut().flatten() {
+            put(&mut m.user);
+        }
+        for c in self.channels.values_mut().flatten() {
+            if let Some(peer) = &mut c.peer {
+                put(peer);
+            }
+        }
+        for conv in self.conversations.values_mut() {
+            for m in &mut conv.messages {
+                put(&mut m.author);
+            }
+        }
+        if let Some(thread) = &mut self.thread {
+            put(&mut thread.root.author);
+            for m in &mut thread.replies {
+                put(&mut m.author);
+            }
+        }
+        for pin in self.pins.values_mut().flatten() {
+            put(&mut pin.message.author);
+        }
+        for m in &mut self.saved {
+            put(&mut m.author);
+        }
+        for t in &mut self.typing {
+            put(&mut t.user);
+        }
+    }
+
     /// Fold one server event in. `now` is the UI clock in seconds.
     pub fn apply(&mut self, event: ServerEvent, now: f64) -> Vec<Effect> {
         let mut effects = Vec::new();
@@ -617,6 +701,13 @@ impl Model {
                     effects.push(Effect::RefreshChannels(workspace_id));
                 }
             }
+            ServerEvent::ProfileChanged { user } => {
+                self.refresh_person(&user);
+                // The title and the bio are not in the event: ask again for a profile in use.
+                if self.profiles.remove(&user.id).is_some() {
+                    effects.push(Effect::LoadProfile(user.id));
+                }
+            }
             ServerEvent::ReadMarker {
                 channel_id,
                 message_id,
@@ -694,16 +785,33 @@ impl Model {
         effects
     }
 
-    /// Only new messages in joined channels that are not being viewed need an OS alert.
+    /// Only new messages in joined channels that are not being viewed need an OS alert, and only
+    /// as far as the person lets that conversation call for them. While they ask not to be
+    /// disturbed, nothing does.
     pub fn should_notify(&self, message: &Message, about: NotifyAbout) -> bool {
         if message.author.id == self.me.id
             || (self.focused && self.channel == Some(message.channel_id))
         {
             return false;
         }
+        if self
+            .me
+            .status_at(crate::people::now())
+            .is_some_and(|s| s.busy)
+        {
+            return false;
+        }
+        let mentioned = || agora_core::format::mentions(&message.body).contains(&self.me.username);
         self.channel_info(message.channel_id)
             .is_some_and(|channel| {
-                (about == NotifyAbout::Everything || channel.kind == ChannelKind::Direct)
+                let level = match channel.notify {
+                    Notify::All => {
+                        about == NotifyAbout::Everything || channel.kind == ChannelKind::Direct
+                    }
+                    Notify::Mentions => mentioned(),
+                    Notify::Nothing => false,
+                };
+                level
                     && channel.joined
                     && channel.last_message_id.is_none_or(|last| message.id > last)
             })
@@ -799,11 +907,7 @@ mod tests {
     use agora_core::Role;
 
     fn user(id: i64, name: &str) -> User {
-        User {
-            id: UserId(id),
-            username: name.into(),
-            display_name: name.to_uppercase(),
-        }
+        User::new(UserId(id), name, name.to_uppercase())
     }
 
     fn channel(id: i64, name: &str) -> Channel {
@@ -822,6 +926,7 @@ mod tests {
             last_message_id: None,
             member_count: 2,
             peer: None,
+            notify: Notify::All,
         }
     }
 
@@ -905,6 +1010,26 @@ mod tests {
         m.channel_info_mut(ChannelId(10)).unwrap().last_message_id = Some(MessageId(5));
         assert!(!m.should_notify(&msg, NotifyAbout::Everything));
         assert!(m.should_notify(&message(6, 10, &other, "new"), NotifyAbout::Everything));
+
+        // The conversation's own level, and asking not to be disturbed.
+        let to_me = message(7, 10, &other, "look, @ana");
+        let set = |m: &mut Model, notify| {
+            if let Some(c) = m.channel_info_mut(ChannelId(10)) {
+                c.notify = notify;
+            }
+        };
+        set(&mut m, Notify::Mentions);
+        assert!(!m.should_notify(&message(7, 10, &other, "hello"), NotifyAbout::Everything));
+        assert!(m.should_notify(&to_me, NotifyAbout::Everything));
+        set(&mut m, Notify::Nothing);
+        assert!(!m.should_notify(&to_me, NotifyAbout::Everything));
+        set(&mut m, Notify::All);
+        assert!(m.should_notify(&to_me, NotifyAbout::Everything));
+        m.me.status = Some(agora_protocol::UserStatus {
+            busy: true,
+            ..Default::default()
+        });
+        assert!(!m.should_notify(&to_me, NotifyAbout::Everything));
     }
 
     #[test]
@@ -1239,5 +1364,47 @@ mod tests {
             },
         );
         assert!(!m.conversations[&ChannelId(10)].loaded);
+    }
+
+    #[test]
+    fn a_changed_profile_shows_everywhere_the_person_does() {
+        let mut m = model();
+        let luis = user(2, "luis");
+        m.apply_history(
+            ChannelId(10),
+            None,
+            None,
+            MessagePage {
+                messages: vec![message(1, 10, &luis, "hi")],
+                has_more: false,
+            },
+        );
+        let mut changed = luis.clone();
+        changed.display_name = "Luis M.".into();
+        changed.avatar = 3;
+        m.profiles.insert(
+            luis.id,
+            Profile {
+                user: luis.clone(),
+                title: String::new(),
+                bio: String::new(),
+            },
+        );
+        let effects = m.apply(
+            ServerEvent::ProfileChanged {
+                user: changed.clone(),
+            },
+            0.0,
+        );
+        assert_eq!(effects, vec![Effect::LoadProfile(luis.id)]);
+        let shown = &m.conversations[&ChannelId(10)].messages[0].author;
+        assert_eq!(shown, &changed);
+
+        let mut me = m.me.clone();
+        me.avatar = 9;
+        assert!(m
+            .apply(ServerEvent::ProfileChanged { user: me.clone() }, 0.0)
+            .is_empty());
+        assert_eq!(m.person(me.id).map(|u| u.avatar), Some(9));
     }
 }

@@ -33,11 +33,7 @@ impl Store {
         .fetch_one(&self.pool)
         .await
         .map_err(conflict)?;
-        Ok(User {
-            id: UserId(id),
-            username: username.to_owned(),
-            display_name: display_name.to_owned(),
-        })
+        Ok(User::new(UserId(id), username, display_name))
     }
 
     /// Replace the short-lived setup token only while the server is uninitialized.
@@ -93,18 +89,16 @@ impl Store {
         .await
         .map_err(conflict)?;
         tx.commit().await?;
-        Ok(User {
-            id: UserId(id),
-            username: username.to_owned(),
-            display_name: display_name.to_owned(),
-        })
+        Ok(User::new(UserId(id), username, display_name))
     }
 
     /// The user and their password hash, for logging in.
     pub async fn user_credentials(&self, username: &str) -> Result<Option<(User, String)>> {
-        let row = sqlx::query(
-            "SELECT id, username, display_name, password_hash FROM users WHERE username = ?",
-        )
+        let row = sqlx::query(concat!(
+            "SELECT ",
+            rows::user_columns!("users", ""),
+            ", password_hash FROM users WHERE username = ?"
+        ))
         .bind(username)
         .fetch_optional(&self.pool)
         .await?;
@@ -113,10 +107,14 @@ impl Store {
     }
 
     pub async fn user(&self, id: UserId) -> Result<Option<User>> {
-        let row = sqlx::query("SELECT id, username, display_name FROM users WHERE id = ?")
-            .bind(id.0)
-            .fetch_optional(&self.pool)
-            .await?;
+        let row = sqlx::query(concat!(
+            "SELECT ",
+            rows::user_columns!("users", ""),
+            " FROM users WHERE id = ?"
+        ))
+        .bind(id.0)
+        .fetch_optional(&self.pool)
+        .await?;
         row.map(|r| rows::user(&r, "")).transpose()
     }
 
@@ -149,27 +147,20 @@ impl Store {
             "DELETE FROM integrations WHERE created_by = ?",
             "DELETE FROM recovery_keys WHERE user_id = ?",
             "DELETE FROM reset_codes WHERE user_id = ?",
+            "DELETE FROM user_pictures WHERE user_id = ?",
         ] {
             sqlx::query(sql).bind(user.0).execute(&mut *tx).await?;
         }
         sqlx::query(
             "UPDATE users SET username = 'deleted-' || id, display_name = 'Deleted account',
-             password_hash = '!' WHERE id = ?",
+             password_hash = '!', title = '', bio = '', color = 0, avatar = 0, banner = 0,
+             status_emoji = '', status_text = '', status_until = NULL, status_busy = 0 WHERE id = ?",
         )
         .bind(user.0)
         .execute(&mut *tx)
         .await?;
         tx.commit().await?;
         Ok(sessions)
-    }
-
-    pub async fn set_display_name(&self, id: UserId, display_name: &str) -> Result<()> {
-        sqlx::query("UPDATE users SET display_name = ? WHERE id = ?")
-            .bind(display_name)
-            .bind(id.0)
-            .execute(&self.pool)
-            .await?;
-        Ok(())
     }
 
     pub async fn create_session(
@@ -194,11 +185,13 @@ impl Store {
 
     /// The live session for a token hash, or `None` when it does not exist or has expired.
     pub async fn session(&self, token_hash: &[u8], now: Timestamp) -> Result<Option<SessionRow>> {
-        let row = sqlx::query(
-            "SELECT s.id AS session_id, s.expires_at, u.id, u.username, u.display_name
+        let row = sqlx::query(concat!(
+            "SELECT s.id AS session_id, s.expires_at, ",
+            rows::user_columns!("u", ""),
+            "
              FROM sessions s JOIN users u ON u.id = s.user_id
-             WHERE s.token_hash = ? AND s.expires_at > ?",
-        )
+             WHERE s.token_hash = ? AND s.expires_at > ?"
+        ))
         .bind(token_hash)
         .bind(now)
         .fetch_optional(&self.pool)

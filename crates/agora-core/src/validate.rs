@@ -137,6 +137,49 @@ pub fn channel_name(value: &str) -> Result<String, ValidationError> {
     Ok(v)
 }
 
+/// A line that may be empty.
+fn optional_line(field: &'static str, value: &str, max: usize) -> Result<String, ValidationError> {
+    if value.trim().is_empty() {
+        return Ok(String::new());
+    }
+    line(field, value, max)
+}
+
+/// The line under a person's name. May be empty.
+pub fn title(value: &str) -> Result<String, ValidationError> {
+    optional_line("title", value, TITLE_MAX)
+}
+
+/// What a person says about themselves, in a few lines. May be empty.
+pub fn bio(value: &str) -> Result<String, ValidationError> {
+    let field = "bio";
+    let v = value.replace("\r\n", "\n").replace('\r', "\n");
+    let v = v.trim();
+    if chars(v) > BIO_MAX {
+        return Err(ValidationError::TooLong {
+            field,
+            max: BIO_MAX,
+        });
+    }
+    if v.chars().any(is_forbidden_control) {
+        return Err(ValidationError::BadCharacters { field });
+    }
+    Ok(v.to_owned())
+}
+
+/// The text of a custom status. May be empty when it has an emoji or is do not disturb.
+pub fn status_text(value: &str) -> Result<String, ValidationError> {
+    optional_line("status", value, STATUS_TEXT_MAX)
+}
+
+/// The emoji of a custom status: like a reaction, or empty.
+pub fn status_emoji(value: &str) -> Result<String, ValidationError> {
+    if value.trim().is_empty() {
+        return Ok(String::new());
+    }
+    reaction(value)
+}
+
 /// Topics may be empty.
 pub fn topic(value: &str) -> Result<String, ValidationError> {
     let v = value.trim();
