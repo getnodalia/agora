@@ -1396,11 +1396,12 @@ fn notice_item(ui: &mut Ui, look: &Look, notice: &IntegrationNotice) {
         ui.painter()
             .rect_filled(rect, 10.0, color(p.surface_sunken));
         if let Some(i) = nodalia_theme::icons::get(crate::integrations::kind_icon(notice.kind)) {
-            nodalia_theme::icons::paint(
+            nodalia_theme::icons::suite::paint_tool(
                 ui.painter(),
                 rect.shrink(9.0),
                 i,
-                nodalia_theme::icons::Style::bold(color(p.text_secondary)),
+                color(p.text_secondary),
+                color(p.accent_default),
             );
         }
         ui.add_space(10.0);

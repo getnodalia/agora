@@ -547,10 +547,10 @@ impl Device {
         }
     }
 
-    /// Run `f`, turning a panic inside the MLS libraries into an error. Untrusted bytes reach
-    /// them: libcrux-kem 0.0.9, which the hybrid suite uses, panics on short hybrid keys
-    /// (RUSTSEC-2026-0330 and -0331). A panic leaves the work of this call undone, never a
-    /// crashed app; the caller may retry or drop the conversation's state.
+    /// Run `f`, turning a panic inside the MLS libraries into an error. Other devices choose the
+    /// bytes they parse, so a slip in any of them must not take the app down. A panic leaves the
+    /// work of this call undone, never a crashed app; the caller may retry or drop the conversation's
+    /// state.
     fn guarded<T>(&mut self, f: impl FnOnce(&mut Self) -> Result<T>) -> Result<T> {
         match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| f(self))) {
             Ok(result) => result,

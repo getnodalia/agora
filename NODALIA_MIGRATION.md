@@ -25,7 +25,7 @@ None: Ágora has no upstream.
   (`#0F7C80`), islands, buttons, fields, window controls, icons, and the Enterprise suite's window,
   top bar, sidebar, sign-in, integration pieces and language picker (shared with Hito).
 - `nodalia-update` with `Style::Enterprise` for the update window.
-- `tools/app-portrait` in nodalia-design made the icon.
+- `tools/app-icon` in nodalia-design made the icon.
 
 ## NDL work pending
 

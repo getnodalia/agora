@@ -546,11 +546,12 @@ fn plugin_tile(
     let badge = egui::Rect::from_min_size(rect.min + vec2(12.0, 12.0), vec2(36.0, 36.0));
     painter.rect_filled(badge, egui::CornerRadius::same(10), color(p.accent_subtle));
     if let Some(i) = icons::get(icon) {
-        icons::paint(
+        icons::suite::paint_tool(
             &painter,
             badge.shrink(8.0),
             i,
-            icons::Style::bold(color(p.accent_text)),
+            color(p.accent_text),
+            color(p.accent_default),
         );
     }
     if let Some(status) = status {
