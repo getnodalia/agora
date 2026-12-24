@@ -98,14 +98,12 @@ pub fn card(
     ui.add_space(2.0);
     // Everything but the shape: the margins, the button, the time, the speed and their gaps. In
     // the thread panel there is no room to save from here; the message's menu does.
-    let roomy = ui.available_width() > 330.0;
+    let roomy = ui.available_width() > 306.0;
     let rest = if roomy { 216.0 } else { 176.0 };
-    let shape = (ui.available_width() - rest).clamp(48.0, 224.0);
+    let shape = (ui.available_width() - rest + 24.0).clamp(48.0, 224.0);
+    // The message's bubble is its card.
     egui::Frame::NONE
-        .fill(color(p.surface_sunken))
-        .stroke(Stroke::new(1.0, color(p.border_subtle)))
-        .corner_radius(CornerRadius::same(14))
-        .inner_margin(Margin::symmetric(12, 10))
+        .inner_margin(Margin::symmetric(0, 2))
         .show(ui, |ui| {
             ui.horizontal(|ui| {
                 ui.spacing_mut().item_spacing.x = 10.0;
@@ -174,7 +172,7 @@ pub fn card(
                                 .strong()
                                 .color(color(p.accent_text)),
                         )
-                        .fill(color(p.accent_subtle))
+                        .fill(color(p.surface_raised))
                         .stroke(Stroke::NONE)
                         .corner_radius(CornerRadius::same(10))
                         .min_size(vec2(42.0, 22.0)),

@@ -72,13 +72,11 @@ pub fn card(
     let width = (ui.available_width() - 4.0).min(440.0);
     ui.add_space(2.0);
     ui.allocate_ui_with_layout(vec2(width, 0.0), Layout::top_down(Align::Min), |ui| {
+        // The message's bubble is its card.
         egui::Frame::NONE
-            .fill(color(p.surface_sunken))
-            .stroke(Stroke::new(1.0, color(p.border_subtle)))
-            .corner_radius(CornerRadius::same(14))
-            .inner_margin(Margin::same(14))
+            .inner_margin(Margin::symmetric(0, 4))
             .show(ui, |ui| {
-                ui.set_width(width - 30.0);
+                ui.set_width(width - 2.0);
                 ui.spacing_mut().item_spacing.y = 6.0;
                 ui.horizontal_top(|ui| {
                     icon(ui, "chart-bar", 18.0, color(p.accent_text));

@@ -64,7 +64,6 @@ pub fn file_card(ui: &mut Ui, look: &Look, attachment: &agora_core::content::Att
     let mut save = false;
     Frame::NONE
         .fill(color(p.surface_sunken))
-        .stroke(Stroke::new(1.0, color(p.border_subtle)))
         .corner_radius(10)
         .inner_margin(Margin::symmetric(10, 8))
         .show(ui, |ui| {
