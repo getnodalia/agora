@@ -1,0 +1,536 @@
+(edited)	(შესწორებული)
+1 earlier message was encrypted before this device joined.	1 ადრინდელი შეტყობინება დაშიფრული იყო, სანამ ეს მოწყობილობა შეუერთდებოდა.
+1 hour	1 საათი
+1 member	1 წევრი
+1 new message	1 ახალი შეტყობინება
+1 person in the call	1 ადამიანი ზარში
+1 person voted	1 ადამიანი მისცა ხმას
+1 reply	1 პასუხი
+30 minutes	30 წუთი
+A new message	ახალი შეტყობინება
+A voice message lasts ten minutes at most.	ხმოვანი შეტყობინება მაქსიმუმ ათ წუთს გრძელდება.
+About you	თქვენს შესახებ
+About Ágora	Ágora-ს შესახებ
+Accent, typefaces, icons and window controls come from the Nodalia Design Language.	აქცენტის ფერი, შრიფტები, ხატულები და ფანჯრის კონტროლები მოდის Nodalia-ს დიზაინის ენიდან.
+Account	ანგარიში
+Actions	მოქმედებები
+Add	დამატება
+Add a reaction	რეაქციის დამატება
+Add an emoji	ემოჯის დამატება
+Add an integration	ინტეგრაციის დამატება
+Address	მისამართი
+Admin	ადმინისტრატორი
+Alerts from your servers and services.	შეტყობინებები თქვენი სერვერებისა და სერვისებიდან.
+All messages	ყველა შეტყობინება
+Another app	სხვა აპლიკაცია
+Another app or script	სხვა აპლიკაცია ან სკრიპტი
+Answer {}	უპასუხეთ {}-ს
+Answers	პასუხები
+Any app that can send a signed web request.	ნებისმიერი აპლიკაცია, რომელსაც შეუძლია ხელმოწერილი ვებ-მოთხოვნის გაგზავნა.
+Anyone can create an account.	ნებისმიერს შეუძლია ანგარიშის შექმნა.
+Anything that can send a signed web request: a build server, monitoring, or your own script.	ნებისმიერი, რაც შეუძლია ხელმოწერილი ვებ-მოთხოვნის გაგზავნა: build სერვერი, მონიტორინგი ან თქვენი სკრიპტი.
+Anything you run yourself, from a cron job to a shell.	ნებისმიერი, რასაც თავად უშვებთ, cron-ის სამუშაოდან shell-მდე.
+Anything your team should know about you	ყველაფერი, რაც თქვენს გუნდს თქვენს შესახებ უნდა ჰქონდეს ცოდნა
+Appearance	გარეგნობა
+Archive channel	არხის დაარქივება
+Archived	დაარქივებული
+At least {} characters.	მინიმუმ {} სიმბოლო.
+Attach	მიმაგრება
+Automatic	ავტომატური
+Back	უკან
+Back to sign in	უკან შესვლაზე
+Bring channel back	არხის დაბრუნება
+Build or check	build ან შემოწმება
+Build server	build სერვერი
+Builds	build-ები
+Builds and deployments: started, passed, failed.	build-ები და დეპლოიმენტები: დაწყებული, წარმატებული, წარუმატებელი.
+Calls are end-to-end encrypted.	ზარები დაშიფრულია ბოლომდე.
+Cancel	გაუქმება
+Cannot reach the server. Check the address and your connection.	სერვერთან კავშირი ვერ მოხერხდა. შეამოწმეთ მისამართი და კავშირი.
+Change password	პაროლის შეცვლა
+Change the banner	banner-ის შეცვლა
+Change the picture	სურათის შეცვლა
+Changing an organization role does not change existing workspace access.	ორგანიზაციაში როლის შეცვლა არ ცვლის სამუშაო სივრცეებზე არსებულ წვდომას.
+Channel	არხი
+Channel name	არხის სახელი
+Channels	არხები
+Channels keep a conversation about one subject in one place.	არხები ერთ ადგილას ინახავს საუბარს ერთ თემაზე.
+Check for updates…	განახლებების შემოწმება…
+Check it works	შეამოწმეთ, რომ მუშაობს
+Choose new password	აირჩიეთ ახალი პაროლი
+Choose Ágora and paste this address:	აირჩიეთ Ágora და ჩასვით ეს მისამართი:
+Classical key agreement (X25519): not protected against quantum computers yet.	კლასიკური გასაღებების შეთანხმება (X25519): ჯერ არ არის დაცული კვანტური კომპიუტერებისგან.
+Clear after	გასუფთავება შემდეგ
+Clear the status	სტატუსის გასუფთავება
+Close	დახურვა
+Close the thread	ძაფის დახურვა
+Closed	დახურული
+Code from your authenticator app	კოდი ავთენტიფიკატორის აპიდან
+Color	ფერი
+Color {}	ფერი {}
+Comment	კომენტარი
+Compact layout	კომპაქტური განლაგება
+Companies contain separate workspaces. Membership alone does not grant access to every workspace.	კომპანიები შეიცავს ცალკეულ სამუშაო სივრცეებს. წევრობა თავისთავად არ ანიჭებს წვდომას ყველა სამუშაო სივრცეზე.
+Compare fingerprints	შეადარეთ ანაბეჭდები
+Compare them in person to be sure of who is on the other end.	შეადარეთ ისინი პირადად, რომ დარწმუნდეთ, ვინ არის მეორე მხარეს.
+Complete a mention	დაასრულეთ მოხსენიება
+Completed	დასრულებული
+Connect Hito	Hito-ს დაკავშირება
+Connect an app	აპლიკაციის დაკავშირება
+Connect another app to this channel and its notices appear here as they happen: a Hito project, a build server, a script.	დააკავშირეთ სხვა აპლიკაცია ამ არხთან და მისი შეტყობინებები აქ გამოჩნდება მაშინვე: Hito-ს პროექტი, build სერვერი, სკრიპტი.
+Connect {}	{}-ის დაკავშირება
+Connected	დაკავშირებული
+Connected ({})	დაკავშირებული ({})
+Connecting…	მიმდინარეობს დაკავშირება…
+Connection created: {}	კავშირი შეიქმნა: {}
+Connection test	კავშირის ტესტი
+Continue	გაგრძელება
+Conversation	საუბარი
+Copied.	კოპირებულია.
+Copy	კოპირება
+Copy example command	მაგალითი ბრძანების კოპირება
+Copy text	ტექსტის კოპირება
+Copy the code	კოდის კოპირება
+Could not load GitHub activity.	GitHub-ის აქტივობა ვერ ჩაიტვირთა.
+Could not load organization details. Select it to retry.	ორგანიზაციის დეტალები ვერ ჩაიტვირთა. აირჩიეთ ხელახლა საცდელად.
+Could not load organizations. Close and try again.	ორგანიზაციები ვერ ჩაიტვირთა. დახურეთ და სცადეთ ხელახლა.
+Create	შექმნა
+Create a channel	არხის შექმნა
+Create a poll	გამოკითხვის შექმნა
+Create a recovery key	აღდგენის გასაღების შექმნა
+Create a workspace	სამუშაო სივრცის შექმნა
+Create account	ანგარიშის შექმნა
+Create an account	ანგარიშის შექმნა
+Create connection	კავშირის შექმნა
+Create organization	ორგანიზაციის შექმნა
+Create workspace in organization	სამუშაო სივრცის შექმნა ორგანიზაციაში
+Created	შეიქმნა
+Created {}	შეიქმნა {}
+Current password	მიმდინარე პაროლი
+Dark	მუქი
+Date format	თარიღის ფორმატი
+Delete	წაშლა
+Delete account	ანგარიშის წაშლა
+Delete my account…	ჩემი ანგარიშის წაშლა…
+Delete this message?	წავშალო ეს შეტყობინება?
+Delete this workspace?	წავშალო ეს სამუშაო სივრცე?
+Delete this workspace…	ამ სამუშაო სივრცის წაშლა…
+Delete workspace	სამუშაო სივრცის წაშლა
+Deleted	წაშლილი
+Delivered · read by {} of {}	მიტანილია · წაიკითხა {}-მა {}-დან
+Details	დეტალები
+Direct messages	პირდაპირი შეტყობინებები
+Direct messages only	მხოლოდ პირდაპირი შეტყობინებები
+Discard	უარყოფა
+Disconnected. Retrying in {} s.	გათიშულია. ხელახლა ცდა {} წმ-ში.
+Display name	ნაჩვენები სახელი
+Do not disturb	არ შემაწუხოთ
+Don't clear	ნუ გაასუფთავებ
+Don't quote	ნუ ციტირებ
+Done	მზადაა
+Drop the files to send them	ჩააგდეთ ფაილები მათ გასაგზავნად
+Each computer you sign in on can read your conversations. Logging out keeps a computer's place; remove the ones you no longer use.	ყოველი კომპიუტერი, რომელზეც შედიხართ, შეუძლია წაიკითხოს თქვენი საუბრები. სისტემიდან გამოსვლა ინახავს კომპიუტერის ადგილს; წაშალეთ ის, რომლებსაც აღარ იყენებთ.
+Earlier messages shared with new members ({})	ახალ წევრებთან გაზიარებული ადრინდელი შეტყობინებები ({})
+Edit	რედაქტირება
+Edit message	შეტყობინების რედაქტირება
+Edit profile	პროფილის რედაქტირება
+Edited	რედაქტირებულია
+Encrypted before this device could read this conversation.	დაშიფრულია, სანამ ეს მოწყობილობა ამ საუბრის წაკითხვას შეძლებდა.
+Encrypted end to end	დაშიფრულია ბოლომდე
+Encryption	დაშიფვრა
+Encryption failed: {}	დაშიფვრა ვერ მოხერხდა: {}
+Enter a current code. Your old recovery codes stop working.	შეიყვანეთ მიმდინარე კოდი. თქვენი ძველი აღდგენის კოდები აღარ იმუშავებს.
+Enter sends, Shift+Enter adds a line	Enter აგზავნის, Shift+Enter ამატებს ხაზს
+Enter starts a new line.	Enter იწყებს ახალ ხაზს.
+Enter your password and a current code to turn two-step verification off.	შეიყვანეთ პაროლი და მიმდინარე კოდი ორსაფეხურიანი დადასტურების გასათიშად.
+Enter your password to continue.	პაროლის შესაყვანად გასაგრძელებლად.
+Enter your password to make a new recovery key. The old one stops working.	შეიყვანეთ პაროლი ახალი აღდგენის გასაღების შესაქმნელად. ძველი აღარ იმუშავებს.
+Enter your password to sign out every other session.	შეიყვანეთ პაროლი, რომ გამოხვიდეთ ყველა სხვა სესიიდან.
+Enter your password, and type your username to confirm. Workspaces you are the only owner of must be handed over or deleted first.	შეიყვანეთ პაროლი და ჩაწერეთ მომხმარებლის სახელი დასადასტურებლად. სამუშაო სივრცეები, რომელთაც მხოლოდ თქვენ ფლობთ, ჯერ უნდა გადასცეთ ან წაშალოთ.
+Every conversation	ყოველი საუბარი
+Every device here supports post-quantum encryption, but this conversation still uses the classical one.	ამ მოწყობილობებიდან ყველა მხარს უჭერს პოსტ-კვანტურ დაშიფვრას, მაგრამ ეს საუბარი ჯერ კიდევ კლასიკურს იყენებს.
+Everyone in the workspace	სამუშაო სივრცის ყველა წევრი
+Everyone in the workspace can find it and join.	სამუშაო სივრცის ყველა წევრს შეუძლია მისი პოვნა და შეერთება.
+Everything that happens here stays on your server.	აქ მომხდარი ყველაფერი თქვენს სერვერზე რჩება.
+Exit full screen	სრულ ეკრანიდან გასვლა
+Expires after	ვადა გაუვა შემდეგ
+Failed to send. Click to retry.	გაგზავნა ვერ მოხერხდა. დააწკაპუნეთ ხელახლა საცდელად.
+Finish in the other app	დაასრულეთ სხვა აპლიკაციაში
+Forgot your password?	დაგავიწყდათ პაროლი?
+Forward	გადაგზავნა
+Forward to…	გადაგზავნა…
+Forwarded.	გადაგზავნილია.
+Full screen	სრული ეკრანი
+GitHub activity	GitHub-ის აქტივობა
+GitHub activity is visible to this workspace and the server. It is not end-to-end encrypted.	GitHub-ის აქტივობა ხილულია ამ სამუშაო სივრცისა და სერვერისთვის. ის არ არის დაშიფრული ბოლომდე.
+GitHub has to reach your server, so the address must be public and use https.	GitHub-მა უნდა მიაღწიოს თქვენს სერვერს, ამიტომ მისამართი საჯარო უნდა იყოს და https გამოიყენოს.
+GitHub in #{}	GitHub #{}-ში
+Go on recording	ჩანაწერის გაგრძელება
+Guest	სტუმარი
+High contrast	მაღალი კონტრასტი
+Hito in #{}	Hito #{}-ში
+How many messages	რამდენი შეტყობინება
+I have saved it	შევინახე
+Images	სურათები
+In Hito, open the project and go to its settings, then Integrations.	Hito-ში გახსენით პროექტი, გადადით მის პარამეტრებში და შემდეგ ინტეგრაციებში.
+In Hito, open the project's settings, add an Ágora connection and paste this address and key. The key is shown only now.	Hito-ში გახსენით პროექტის პარამეტრები, დაამატეთ Ágora-ს კავშირი და ჩასვით ეს მისამართი და გასაღები. გასაღები მხოლოდ ახლა გამოჩნდება.
+Integrations	ინტეგრაციები
+Interface size	ინტერფეისის ზომა
+Invitation code	მოწვევის კოდი
+Invitation code (if you have one)	მოწვევის კოდი (თუ გაქვთ)
+Invite people	მოიწვიეთ ადამიანები
+Invited members only	მხოლოდ მოწვეული წევრები
+Issue	პრობლემა
+It disappears for everyone in the conversation, and replies to it keep their place. This cannot be undone.	ის მაშინვე ქრება ყველასთვის საუბარში, ხოლო მასზე პასუხები თავის ადგილს ინარჩუნებს. ამის გაუქმება შეუძლებელია.
+Join	შეერთება
+Join a workspace	სამუშაო სივრცეში შეერთება
+Join call	ზარში შეერთება
+Join channel	არხში შეერთება
+Jump to a channel or a person	გადასვლა არხზე ან ადამიანზე
+Jump to latest	გადასვლა უახლესზე
+Keep me signed in on this computer	შემინარჩუნეთ სისტემაში შესვლა ამ კომპიუტერზე
+Keep these recovery codes somewhere safe. Each one signs you in once if you lose your authenticator app. They are shown only now.	შეინახეთ ეს აღდგენის კოდები უსაფრთხო ადგილას. თითოეული ერთხელ შეგიყვანთ სისტემაში, თუ დაკარგავთ ავთენტიფიკატორის აპს. ისინი მხოლოდ ახლა გამოჩნდება.
+Key	გასაღები
+Keyboard shortcuts	კლავიატურის მალსახმობები
+Language	ენა
+Language and time	ენა და დრო
+Last seen {}	ბოლოს ნანახი {}
+Leave call	ზარიდან გასვლა
+Leave channel	არხიდან გასვლა
+Leave the content type as it is and choose Send me everything. Ágora shows only what matters.	დატოვეთ შინაარსის ტიპი როგორც არის და აირჩიეთ გამომიგზავნე ყველაფერი. Ágora აჩვენებს მხოლოდ იმას, რაც მნიშვნელოვანია.
+Leave this workspace?	გსურთ ამ სამუშაო სივრცედან გასვლა?
+Leave this workspace…	ამ სამუშაო სივრცედან გასვლა…
+Leave workspace	სამუშაო სივრცედან გასვლა
+Less room between messages and between rows.	ნაკლები სივრცე შეტყობინებებსა და მწკრივებს შორის.
+Light	ნათელი
+Load older messages	ადრინდელი შეტყობინებების ჩატვირთვა
+Loading…	იტვირთება…
+Log out	სისტემიდან გასვლა
+Log out and forget this computer	სისტემიდან გასვლა და ამ კომპიუტერის დავიწყება
+Main menu	მთავარი მენიუ
+Make a code that lets people join this workspace. Each use lets one person in, until the code runs out or expires.	შექმენით კოდი, რომელიც ადამიანებს საშუალებას მისცემს შეუერთდნენ ამ სამუშაო სივრცეს. თითოეული გამოყენება ერთ ადამიანს უშვებს, სანამ კოდი არ ამოიწურება ან არ გაუვა ვადა.
+Manage this workspace	ამ სამუშაო სივრცის მართვა
+Manage this workspace…	ამ სამუშაო სივრცის მართვა…
+Maximize	გაფართოება
+Member	წევრი
+Members	წევრები
+Members, files and details beside the conversation.	წევრები, ფაილები და დეტალები საუბრის გვერდით.
+Mentions	ხსენებები
+Message #{}	შეტყობინება #{}
+Message {}	შეტყობინება {}
+Messages	შეტყობინებები
+Messages are encrypted for the people in a conversation when they are sent, so someone who joins later cannot read what came before. This sends a copy of the newest messages to everyone in it now.	შეტყობინებები იშიფრება საუბრის ადამიანებისთვის გაგზავნისას, ამიტომ ვინც მოგვიანებით შემოუერთდება, ვერ წაიკითხავს ადრინდელს. ეს ახლავე უგზავნის უახლესი შეტყობინებების ასლს ყველას საუბარში.
+Messages are end-to-end encrypted with MLS: the server stores only ciphertext. Use TLS (https) for any server outside your computer.	შეტყობინებები დაშიფრულია ბოლომდე MLS-ით: სერვერი ინახავს მხოლოდ შიფრტექსტს. გამოიყენეთ TLS (https) ნებისმიერი სერვერისთვის თქვენი კომპიუტერის გარეთ.
+Minimize	ჩაკეცვა
+Monitoring	მონიტორინგი
+More	მეტი
+Move between channels	გადატანა არხებს შორის
+My script	ჩემი სკრიპტი
+Name	სახელი
+Name it	დაარქვით სახელი
+Name it after the repository, for example acme/app. The name appears on every notice.	დაარქვით რეპოზიტორიის სახელით, მაგალითად acme/app. სახელი ჩანს ყველა შეტყობინებაში.
+Nature	ბუნება
+New device in this conversation: {}	ახალი მოწყობილობა ამ საუბარში: {}
+New direct message	ახალი პირდაპირი შეტყობინება
+New line	ახალი ხაზი
+New messages	ახალი შეტყობინებები
+New password	ახალი პაროლი
+New recovery codes	ახალი აღდგენის კოდები
+New recovery key	ახალი აღდგენის გასაღები
+No GitHub activity yet, or the integration is not configured.	GitHub-ის აქტივობა ჯერ არ არის, ან ინტეგრაცია არ არის დაყენებული.
+No camera was found.	კამერა ვერ მოიძებნა.
+No channel selected	არხი არ არის არჩეული
+No conversation matches.	შესაბამისი საუბარი არ არის.
+No integrations in this channel yet.	ამ არხზე ჯერ ინტეგრაციები არ არის.
+No messages yet. Say hello.	ჯერ შეტყობინებები არ არის. თქვით გამარჯობა.
+No microphone was found.	მიკროფონი ვერ მოიძებნა.
+No organizations yet.	ჯერ ორგანიზაციები არ არის.
+No replies yet	ჯერ პასუხები არ არის
+No results.	შედეგები არ არის.
+No speaker was found.	დინამიკი ვერ მოიძებნა.
+No topic yet	ჯერ თემა არ არის
+No votes yet	ჯერ ხმები არ არის
+Nobody else is here yet. Invite someone first.	აქ ჯერ სხვა არავინ არის. ჯერ ვინმე მოიწვიეთ.
+Nodalia	Nodalia
+Nodalia controls	Nodalia-ს მართვის ელემენტები
+Not end-to-end encrypted	არ არის დაშიფრული ბოლომდე
+Nothing	არაფერი
+Nothing is connected to this channel yet.	ამ არხთან ჯერ არაფერი არ არის დაკავშირებული.
+Nothing is pinned here yet. Pin a message to keep it where everyone can find it.	აქ ჯერ არაფერია დამაგრებული. დაამაგრეთ შეტყობინება, რომ ყველამ მარტივად იპოვოს.
+Nothing matches.	არაფერი შეესაბამება.
+Nothing saved yet. Save a message to find it here, only you can see this list.	ჯერ არაფერი შენახულა. შეინახეთ შეტყობინება, რომ აქ იპოვოთ; ამ სიას მხოლოდ თქვენ ხედავთ.
+Nothing was heard. Check the microphone.	არაფერი გაისმა. შეამოწმეთ მიკროფონი.
+Notices from other apps are not end-to-end encrypted: the server can read them.	სხვა აპლიკაციების შეტყობინებები არ არის დაშიფრული ბოლომდე: სერვერს შეუძლია მათი წაკითხვა.
+Notifications	შეტყობინებები
+Notifications never include message text or sender.	შეტყობინებები არასდროს შეიცავს შეტყობინების ტექსტს ან გამგზავნს.
+Notify me about	შემატყობინეთ შესახებ
+Notify me about new messages	შემატყობინეთ ახალ შეტყობინებებზე
+Objects	ობიექტები
+Off. Add a code from an authenticator app to your password, so a stolen password is not enough to sign in.	გამორთულია. დაამატეთ ავთენტიფიკატორის აპის კოდი თქვენს პაროლს, რომ მოპარული პაროლი არ იყოს საკმარისი სისტემაში შესასვლელად.
+Offline	ხაზგარეშე
+On GitHub, open the repository and go to Settings, Webhooks, then Add webhook.	GitHub-ზე გახსენით რეპოზიტორია, გადადით პარამეტრებში, შემდეგ Webhooks და დაამატეთ webhook.
+On. Signing in asks for a code from your authenticator app. Recovery codes left: {}.	ჩართულია. სისტემაში შესვლისას საჭიროა კოდი ავთენტიფიკატორის აპიდან. დარჩენილი აღდგენის კოდები: {}.
+Online	ონლაინ
+Only mentions	მხოლოდ ხსენებები
+Only people with an invitation can register.	მხოლოდ მოწვევის მქონე ადამიანებს შეუძლიათ რეგისტრაცია.
+Only the owner can manage this organization; other organization roles have the same permissions.	მხოლოდ მფლობელს შეუძლია ამ ორგანიზაციის მართვა; სხვა ორგანიზაციულ როლებს იგივე უფლებები აქვთ.
+Only the people you add can see it and read it.	მხოლოდ თქვენ მიერ დამატებულ ადამიანებს შეუძლიათ მისი ნახვა და წაკითხვა.
+Only these devices can read what is said here. The server cannot. Compare fingerprints in person to be sure.	მხოლოდ ეს მოწყობილობები კითხულობენ აქ ნათქვამს. სერვერს არ შეუძლია. შეადარეთ ანაბეჭდები პირადად, რომ დარწმუნდეთ.
+Open	ღია
+Open a thread	ძაფის გახსნა
+Open source, self-hosted team chat.	ღია კოდის, თვითჰოსტირებადი გუნდური ჩატი.
+Opened	გახსნილი
+Or start from this command and change the text:	ან დაიწყეთ ამ ბრძანებიდან და შეცვალეთ ტექსტი:
+Organization members	ორგანიზაციის წევრები
+Organization name	ორგანიზაციის სახელი
+Organizations	ორგანიზაციები
+Other apps can post notices here: a Hito project, a build server, a script. Notices are not end-to-end encrypted; the server can read them.	სხვა აპლიკაციებს აქ შეუძლიათ შეტყობინებების გამოქვეყნება: Hito-ს პროექტი, build სერვერი, სკრიპტი. შეტყობინებები არ არის დაშიფრული ბოლომდე; სერვერს შეუძლია მათი წაკითხვა.
+Other computers and sessions are signed out when you change it. Your conversations stay readable.	სხვა კომპიუტერები და სესიები სისტემიდან გამოდიან, როცა ამას შეცვლით. თქვენი საუბრები წაკითხვადი რჩება.
+Owner	მფლობელი
+Owners can change anyone's role. Admins manage members and guests.	მფლობელებს შეუძლიათ ყველას როლის შეცვლა. ადმინისტრატორები მართავენ წევრებსა და სტუმრებს.
+Panels and lists change at once, with no animation.	პანელები და სიები მაშინვე იცვლება, ანიმაციის გარეშე.
+Part of Nodalia · Enterprise	Nodalia-ს ნაწილი · Enterprise
+Password	პაროლი
+Password and recovery	პაროლი და აღდგენა
+Paste this address as the Payload URL:	ჩასვით ეს მისამართი, როგორც Payload URL:
+Paste this key as the Secret:	ჩასვით ეს გასაღები, როგორც Secret:
+Paste this key:	ჩასვით ეს გასაღები:
+Pause	პაუზა
+People	ადამიანები
+People can choose several answers	ადამიანებს შეუძლიათ რამდენიმე პასუხის არჩევა
+Pick what to connect to this channel. Each one posts its notices here.	აირჩიეთ, რა დააკავშიროთ ამ არხთან. თითოეული მათგანი აქ აქვეყნებს თავის შეტყობინებებს.
+Pin to channel	არხზე დამაგრება
+Pinned messages	დამაგრებული შეტყობინებები
+Play	დაკვრა
+Plugins	მოდულები
+Position	პოზიცია
+Post-quantum: keys are agreed with ML-KEM-768 and X25519.	პოსტ-კვანტური: გასაღებები შეთანხმებულია ML-KEM-768 და X25519-ით.
+Preferences	პარამეტრები
+Press Add webhook. GitHub sends a first message, and Ágora answers here that it is connected.	დააჭირეთ Add webhook. GitHub აგზავნის პირველ შეტყობინებას, ხოლო Ágora აქ პასუხობს, რომ დაკავშირებულია.
+Private	პირადი
+Private channel	პირადი არხი
+Profile	პროფილი
+Published	გამოქვეყნებულია
+Pull request	Pull request
+Pushes, pull requests, issues and releases of a repository.	რეპოზიტორიის push-ები, pull request-ები, პრობლემები და გამოშვებები.
+Question	კითხვა
+Quick switcher	სწრაფი გადართვა
+Quit	გასვლა
+Quote	ციტატა
+Read	წაკითხვა
+Record a voice message	ხმოვანი შეტყობინების ჩაწერა
+Recovery code	აღდგენის კოდი
+Recovery key or code	აღდგენის გასაღები ან კოდი
+Reduce motion	მოძრაობის შემცირება
+Refresh	განახლება
+Registration is closed on this server.	რეგისტრაცია ამ სერვერზე დახურულია.
+Release	გამოშვება
+Remove	წაშლა
+Remove from saved	შენახულიდან წაშლა
+Remove the banner	banner-ის წაშლა
+Remove the picture	სურათის წაშლა
+Remove this answer	ამ პასუხის წაშლა
+Removes you from every workspace and ends every session. Messages you wrote stay, shown as from a deleted account. This cannot be undone.	გაშორებთ ყველა სამუშაო სივრცედან და ამთავრებს ყველა სესიას. თქვენი დაწერილი შეტყობინებები დარჩება, ნაჩვენები როგორც წაშლილი ანგარიშიდან. ამის გაუქმება შეუძლებელია.
+Remove…	წაშლა…
+Rename	სახელის შეცვლა
+Reopened	ხელახლა გახსნილი
+Reply	პასუხი
+Reply in thread	პასუხი ძაფში
+Reply…	პასუხი…
+Report an issue	პრობლემის შეტყობინება
+Repository change	რეპოზიტორიის ცვლილება
+Reset your password	პაროლის გადაყენება
+Restore	აღდგენა
+Review	მიმოხილვა
+Save	შენახვა
+Save file	ფაილის შენახვა
+Save for later	მოგვიანებით შენახვა
+Saved messages	შენახული შეტყობინებები
+Saved {}.	შენახულია: {}.
+Scan this code with an authenticator app (any app that supports TOTP), or type the key. Then enter the six digits it shows.	ამ კოდის ავთენტიფიკატორის აპით (ნებისმიერი TOTP-მხარდამჭერი აპი) დასკანირება, ან გასაღების აკრეფა. შემდეგ შეიყვანეთ ის ექვსი ციფრი, რომელსაც ის აჩვენებს.
+Script	სკრიპტი
+Search	ძებნა
+Search messages	შეტყობინებების ძებნა
+Search results	ძიების შედეგები
+Security alert	უსაფრთხოების გაფრთხილება
+Security and devices	უსაფრთხოება და მოწყობილობები
+Send	გაგზავნა
+Send a POST to this address with a JSON body whose text field holds the notice. Sign it with the key: the header X-Agora-Signature is sha256= and the HMAC-SHA256 of the body in hex. The key is shown only now.	გაუგზავნეთ POST ამ მისამართზე JSON სხეულით, რომლის text ველი შეიცავს შეტყობინებას. მოაწერეთ ხელი გასაღებით: X-Agora-Signature სათაური არის sha256= და სხეულის HMAC-SHA256 თექვსმეტობითად. გასაღები მხოლოდ ახლა გამოჩნდება.
+Send a message	შეტყობინების გაგზავნა
+Send a test	ტესტის გაგზავნა
+Send a test notice to this channel to see it arrive.	გაუგზავნეთ ტესტური შეტყობინება ამ არხზე, რომ ნახოთ, მიდის თუ არა.
+Send an HTTP POST with a JSON body whose text field holds the notice, to this address:	გაუგზავნეთ HTTP POST ამ მისამართზე JSON სხეულით, რომლის text ველი შეიცავს შეტყობინებას:
+Send files	ფაილების გაგზავნა
+Send poll	გამოკითხვის გაგზავნა
+Send with	გაგზავნა ასე
+Sending…	იგზავნება…
+Sent	გაგზავნილი
+Sent · delivered to {} of {}	გაგზავნილია · მიწოდებულია {}-დან {}-ზე
+Sent. Look for it in the channel.	გაიგზავნა. მოძებნეთ არხში.
+Server	სერვერი
+Sessions	სესიები
+Set up	დაყენება
+Set up a web connection	ვებ-კავშირის დაყენება
+Share	გაზიარება
+Share earlier messages	ადრინდელი შეტყობინებების გაზიარება
+Shift+Enter starts a new line.	Shift+Enter იწყებს ახალ ხაზს.
+Short and lower case, like design or launch-plan.	მოკლე და პატარა ასოებით, როგორიცაა design ან launch-plan.
+Show or hide	ჩვენება ან დამალვა
+Show or hide the details panel	დეტალების პანელის ჩვენება ან დამალვა
+Show or hide the side panel	გვერდითი პანელის ჩვენება ან დამალვა
+Show others when I am typing	სხვებს აჩვენე, როცა ვწერ
+Shown once. Share it privately: whoever has it can join.	ერთხელ გამოჩნდება. გააზიარეთ პირადად: ვისაც ის აქვს, შეუძლია შეერთება.
+Sign in	სისტემაში შესვლა
+Sign in to Ágora	სისტემაში შესვლა Ágora-ში
+Sign out other sessions	სხვა სესიებიდან გამოსვლა
+Sign the body with this key. Send the HMAC-SHA256 in hex as sha256=… in the X-Agora-Signature header:	ხელი მოაწერეთ სხეულს ამ გასაღებით. გაგზავნეთ HMAC-SHA256 თექვსმეტობითად, როგორც sha256=… X-Agora-Signature სათაურში:
+Signed in	სისტემაში შესული
+Signed out	სისტემიდან გამოსული
+Signed out. Sign in again.	სისტემიდან გამოხვედით. შედით ხელახლა.
+Signs out every other computer and phone where this account is open. This computer stays signed in.	გამოდის ყველა სხვა კომპიუტერიდან და ტელეფონიდან, სადაც ეს ანგარიშია გახსნილი. ეს კომპიუტერი სისტემაში დარჩება.
+Smileys	სმაილები
+Someone	ვიღაც
+Someone who can read them can share them: Details, then Share earlier messages.	ვისაც შეუძლია მათი წაკითხვა, შეუძლია მათი გაზიარებაც: დეტალები, შემდეგ ადრინდელი შეტყობინებების გაზიარება.
+Speed	სიჩქარე
+Start a call	ზარის დაწყება
+Status	სტატუსი
+Step {} of 3 · {}	ნაბიჯი {} 3-დან · {}
+Symbols	სიმბოლოები
+System	სისტემა
+System controls	სისტემის მართვის ელემენტები
+Tasks and milestones of a Hito project show up here as they are completed or change.	Hito-ის პროექტის დავალებები და საფეხურები აქ გამოჩნდება, როგორც კი დასრულდება ან შეიცვლება.
+Tasks and milestones of a project, as they change.	პროექტის დავალებები და საფეხურები, როგორც კი იცვლება.
+Test notice sent. Look for it in the channel.	ტესტური შეტყობინება გაიგზავნა. მოძებნეთ არხში.
+That already exists.	ეს უკვე არსებობს.
+That code is not valid. Check the time on this computer and try again.	ეს კოდი არასწორია. შეამოწმეთ დრო ამ კომპიუტერზე და სცადეთ ხელახლა.
+That file cannot be used as a picture.	ამ ფაილის გამოყენება სურათად ვერ მოხერხდება.
+That is not valid.	ეს არასწორია.
+That no longer exists, or you cannot see it.	ეს აღარ არსებობს, ან თქვენ ვერ ხედავთ მას.
+The camera cannot be used: {}	კამერის გამოყენება შეუძლებელია: {}
+The desktop's own	სამუშაო მაგიდის საკუთარი
+The details panel	დეტალების პანელი
+The key is shown only now. If you lose it, remove the connection and make a new one.	გასაღები მხოლოდ ახლა გამოჩნდება. თუ დაკარგავთ, წაშალეთ კავშირი და შექმენით ახალი.
+The microphone cannot be used: {}	მიკროფონის გამოყენება შეუძლებელია: {}
+The name appears on every notice, so people know where it came from.	სახელი ყველა შეტყობინებაში ჩანს, რომ ადამიანებმა იცოდნენ, საიდან მოვიდა.
+The password is not right.	პაროლი არასწორია.
+The server address is not valid.	სერვერის მისამართი არასწორია.
+The server answered something unexpected. Is it running a compatible version of Ágora?	სერვერმა მოულოდნელი პასუხი გასცა. ეშვება თუ არა Ágora-ს თავსებადი ვერსია?
+The speaker cannot be used: {}	დინამიკის გამოყენება შეუძლებელია: {}
+The system notification service is unavailable.	სისტემის შეტყობინებების სერვისი მიუწვდომელია.
+The voice message was too short to send.	ხმოვანი შეტყობინება გასაგზავნად ძალიან მოკლე იყო.
+The window buttons on Linux.	ფანჯრის ღილაკები Linux-ზე.
+Theme	თემა
+There are no messages to share yet.	გასაზიარებლად ჯერ შეტყობინებები არ არის.
+This account uses two-step verification.	ამ ანგარიშზე ჩართულია ორსაფეხურიანი დადასტურება.
+This address uses http: passwords and messages travel unencrypted. Use it only on your own computer or network.	ეს მისამართი იყენებს http:-ს: პაროლები და შეტყობინებები დაუშიფრავად მოძრაობს. გამოიყენეთ მხოლოდ თქვენს კომპიუტერზე ან ქსელში.
+This call is full.	ზარი სავსეა.
+This channel is archived. It is read-only.	ეს არხი დაარქივებულია. ის მხოლოდ კითხვადია.
+This computer	ეს კომპიუტერი
+This device	ეს მოწყობილობა
+This is the name other people see next to your messages.	ეს არის სახელი, რომელიც სხვებს თქვენი შეტყობინებების გვერდით უჩანთ.
+This is the start of #{}.	ეს არის #{}-ის დასაწყისი.
+This is the start of your conversation with {}.	ეს არის თქვენი საუბრის დასაწყისი {}-თან.
+This is your recovery key. If you forget your password, choose “Forgot your password?” on the sign-in screen and enter it. Keep it somewhere safe, apart from your password. It is shown only now.	ეს არის თქვენი აღდგენის გასაღები. თუ დაგავიწყდებათ პაროლი, სისტემაში შესვლის ეკრანზე აირჩიეთ „დაგავიწყდათ პაროლი?“ და შეიყვანეთ ის. შეინახეთ უსაფრთხო ადგილას, პაროლისგან განცალკევებით. ის მხოლოდ ახლა გამოჩნდება.
+This server does not accept new accounts.	ეს სერვერი ახალ ანგარიშებს არ იღებს.
+This server stopped accepting post-quantum keys it accepted before.	ეს სერვერი შეწყვიტა პოსტ-კვანტური გასაღებების მიღება, რომლებსაც ადრე იღებდა.
+This server stopped accepting post-quantum keys it accepted before. New conversations will not be protected until it is fixed.	ეს სერვერი შეწყვიტა პოსტ-კვანტური გასაღებების მიღება, რომლებსაც ადრე იღებდა. ახალი საუბრები დაცული არ იქნება, სანამ ეს არ გამოსწორდება.
+This voice message cannot be played.	ამ ხმოვან შეტყობინების დაკვრა შეუძლებელია.
+Thread	ძაფი
+Time format	დროის ფორმატი
+Title	სათაური
+Today	დღეს
+Too many attempts. Wait a minute.	ძალიან ბევრი მცდელობა. დაელოდეთ წუთს.
+Too many requests. Wait a moment and try again.	ძალიან ბევრი მოთხოვნა. დაელოდეთ ცოტა და სცადეთ ხელახლა.
+Topic	თემა
+Topic (optional)	თემა (არასავალდებულო)
+Turn off	გამორთვა
+Turn on	ჩართვა
+Turn the camera off	კამერის გამორთვა
+Turn the camera on	კამერის ჩართვა
+Turn the microphone off	მიკროფონის გამორთვა
+Turn the microphone on	მიკროფონის ჩართვა
+Two-step verification	ორსაფეხურიანი დადასტურება
+Type {} to confirm	ჩაწერეთ {} დასადასტურებლად
+Unpin	მოხსნა დამაგრებიდან
+Unpin from channel	მოხსნა არხიდან დამაგრებიდან
+Until {}	{}-მდე
+Use a recovery code	აღდგენის კოდის გამოყენება
+Use letters, numbers and hyphens, up to 80 characters.	გამოიყენეთ ასოები, ციფრები და ტირეები, მაქსიმუმ 80 სიმბოლო.
+Use the authenticator app	ავთენტიფიკატორის აპის გამოყენება
+Use the recovery key you saved, or a code from whoever runs this server.	გამოიყენეთ შენახული აღდგენის გასაღები ან კოდი იმისგან, ვინც ამ სერვერს მართავს.
+Username	მომხმარებლის სახელი
+Uses	გამოყენებები
+Version {}	ვერსია {}
+View	ხედი
+Voice message	ხმოვანი შეტყობინება
+Webhook	Webhook
+Website	ვებსაიტი
+Website launch	ვებსაიტის გაშვება
+What are you up to?	რით ხარ დაკავებული?
+What do you want to ask?	რის შეკითხვა გსურს?
+What do you want to connect?	რისი დაკავშირება გსურს?
+What to connect	რა უნდა დავაკავშიროთ
+What you do	რას აკეთებ
+What you do, in a few words	რას აკეთებ, რამდენიმე სიტყვით
+When it is off, the session ends when the app closes.	როცა გამორთულია, სესია მთავრდება აპლიკაციის დახურვისას.
+Who can see it	ვის შეუძლია მისი ნახვა
+Window	ფანჯარა
+Window buttons	ფანჯრის ღილაკები
+Working…	მუშაობს…
+Workspace	სამუშაო სივრცე
+Workspace admins can add integrations.	სამუშაო სივრცის ადმინისტრატორებს შეუძლიათ ინტეგრაციების დამატება.
+Workspace admins can connect apps.	სამუშაო სივრცის ადმინისტრატორებს შეუძლიათ აპლიკაციების დაკავშირება.
+Workspace name	სამუშაო სივრცის სახელი
+Workspaces	სამუშაო სივრცეები
+You are not a member of this channel.	თქვენ ამ არხის წევრი არ ხართ.
+You are not allowed to do that.	ამის გაკეთება არ გაქვთ უფლება.
+You can't join this call.	ამ ზარს ვერ შეუერთდებით.
+You don't belong to any workspace yet.	ჯერ არცერთ სამუშაო სივრცეს არ მიეკუთვნებით.
+You have a new message.	გაქვთ ახალი შეტყობინება.
+You have a recovery key. If you forget your password, it lets you choose a new one from the sign-in screen.	გაქვთ აღდგენის გასაღები. თუ დაგავიწყდებათ პაროლი, ის საშუალებას გაძლევთ აირჩიოთ ახალი სისტემაში შესვლის ეკრანიდან.
+You have no recovery key yet. Without one, only whoever runs this server can help you if you forget your password.	ჯერ არ გაქვთ აღდგენის გასაღები. მის გარეშე, მხოლოდ ამ სერვერის მმართველს შეუძლია დაგეხმაროთ, თუ დაგავიწყდებათ პაროლი.
+You joined this call from another device.	ამ ზარს სხვა მოწყობილობიდან შეუერთდით.
+You will leave {} and lose access to its channels and messages. You can come back with a new invitation.	ტოვებთ {}-ს და დაკარგავთ წვდომას მის არხებსა და შეტყობინებებზე. შეგიძლიათ დაბრუნდეთ ახალი მოწვევით.
+Your account was deleted.	თქვენი ანგარიში წაიშალა.
+Your devices	თქვენი მოწყობილობები
+Your profile	თქვენი პროფილი
+Your profile and status are seen by the people in your workspaces and stored by the server. They are not end-to-end encrypted.	თქვენს პროფილსა და სტატუსს ხედავენ თქვენს სამუშაო სივრცეებში მყოფი ადამიანები და ინახავს სერვერი. ისინი დაშიფრული არ არის ბოლომდე.
+Your session ended. Sign in again.	თქვენი სესია დასრულდა. შედით ხელახლა.
+Your username	თქვენი მომხმარებლის სახელი
+added {}	დაემატა {}
+authentication failed	ავთენტიფიკაცია ვერ მოხერხდა
+deleted message	წაშლილი შეტყობინება
+direct conversations do not take integrations	პირდაპირი საუბრები ინტეგრაციებს არ იღებს
+enter the code from your authenticator app	შეიყვანეთ კოდი ავთენტიფიკატორის აპიდან
+everyone in the workspace	სამუშაო სივრცის ყველა წევრი
+invited members only	მხოლოდ მოწვეული წევრები
+last notice {}	ბოლო შეტყობინება {}
+no notices yet	ჯერ შეტყობინებები არ არის
+one answer each	თითო პასუხი თითოეულზე
+only admins and the channel's creator can change it	მხოლოდ ადმინისტრატორებს და არხის შემქმნელს შეუძლიათ ამის შეცვლა
+only owners and admins can invite people	მხოლოდ მფლობელებს და ადმინისტრატორებს შეუძლიათ ადამიანების მოწვევა
+only the workspace owner can delete it	სამუშაო სივრცის წაშლა მხოლოდ მის მფლობელს შეუძლია
+only workspace admins can manage integrations	მხოლოდ სამუშაო სივრცის ადმინისტრატორებს შეუძლიათ ინტეგრაციების მართვა
+only workspace owners and admins can change the icon	მხოლოდ სამუშაო სივრცის მფლობელებსა და ადმინისტრატორებს შეუძლიათ ხატულის შეცვლა
+several answers allowed	დაშვებულია რამდენიმე პასუხი
+that code is not valid	ეს კოდი არასწორია
+that recovery code is not valid or has expired	ეს აღდგენის კოდი არასწორია ან ვადაგასულია
+that username is taken	ეს მომხმარებლის სახელი დაკავებულია
+type the workspace's name exactly to confirm deleting it	სამუშაო სივრცის სახელი ზუსტად ჩაწერეთ წაშლის დასადასტურებლად
+wrong username or password	არასწორი მომხმარებლის სახელი ან პაროლი
+{} (this device)	{} (ეს მოწყობილობა)
+{} and everything in it will be deleted for good: every channel, message, file, task and integration, for all {} of its members. This cannot be undone.	{} და მასში ყველაფერი სამუდამოდ წაიშლება: ყველა არხი, შეტყობინება, ფაილი, დავალება და ინტეგრაცია, მისი ყველა {} წევრისთვის. ამის გაუქმება შეუძლებელია.
+{} devices can read this. The server cannot.	{} მოწყობილობას შეუძლია ამის წაკითხვა. სერვერს არ შეუძლია.
+{} earlier messages were encrypted before this device joined.	{} ადრინდელი შეტყობინება დაშიფრული იყო, სანამ ეს მოწყობილობა შეუერთდებოდა.
+{} hours	{} საათი
+{} is ready	{} მზადაა
+{} is too large to send.	{} გასაგზავნად ძალიან დიდია.
+{} is typing…	{} წერს…
+{} members	{} წევრი
+{} mentions	{} ხსენება
+{} new messages	{} ახალი შეტყობინება
+{} people are typing…	{} ადამიანი წერს…
+{} people in the call	{} ადამიანი ზარში
+{} people voted	{} ადამიანმა მისცა ხმა
+{} replies	{} პასუხი
+{} unread	{} წაუკითხავი

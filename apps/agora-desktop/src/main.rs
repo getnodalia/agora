@@ -77,9 +77,9 @@ fn main() -> ExitCode {
             .with_min_inner_size([760.0, 480.0]),
         ndl_controls,
     );
-    if let Some(icon) = icon::window_icon() {
-        viewport = viewport.with_icon(icon);
-    }
+    // The drawing the person chose in Preferences; the official one until they do.
+    let icon = nodalia_app_icon::Chooser::load(&nodalia_app_icon::apps::AGORA, settings::dir());
+    viewport = viewport.with_icon(icon.window_icon());
     let options = eframe::NativeOptions {
         viewport,
         ..Default::default()
@@ -87,9 +87,14 @@ fn main() -> ExitCode {
     let result = eframe::run_native(
         "Ágora",
         options,
-        Box::new(|cc| match app::App::new(cc) {
-            Ok(app) => Ok(Box::new(app) as Box<dyn eframe::App>),
-            Err(e) => Err(Box::new(e)),
+        Box::new(move |cc| {
+            if let Err(e) = icon.install(&cc.egui_ctx) {
+                tracing::warn!("the app icon was not shown in the system: {e}");
+            }
+            match app::App::new(cc) {
+                Ok(app) => Ok(Box::new(app) as Box<dyn eframe::App>),
+                Err(e) => Err(Box::new(e)),
+            }
         }),
     );
     match result {

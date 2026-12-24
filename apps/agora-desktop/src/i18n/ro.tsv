@@ -1,0 +1,536 @@
+(edited)	(editat)
+1 earlier message was encrypted before this device joined.	1 mesaj anterior a fost criptat înainte ca acest dispozitiv să se alăture.
+1 hour	1 oră
+1 member	1 membru
+1 new message	1 mesaj nou
+1 person in the call	1 persoană în apel
+1 person voted	1 persoană a votat
+1 reply	1 răspuns
+30 minutes	30 de minute
+A new message	Mesaj nou
+A voice message lasts ten minutes at most.	Un mesaj vocal durează cel mult zece minute.
+About you	Despre tine
+About Ágora	Despre Ágora
+Accent, typefaces, icons and window controls come from the Nodalia Design Language.	Accentul, fonturile, pictogramele și controalele ferestrei provin din Nodalia Design Language.
+Account	Cont
+Actions	Acțiuni
+Add	Adaugă
+Add a reaction	Adaugă o reacție
+Add an emoji	Adaugă un emoji
+Add an integration	Adaugă o integrare
+Address	Adresă
+Admin	Administrator
+Alerts from your servers and services.	Alerte de la serverele și serviciile tale.
+All messages	Toate mesajele
+Another app	Altă aplicație
+Another app or script	Altă aplicație sau alt script
+Answer {}	Răspuns {}
+Answers	Răspunsuri
+Any app that can send a signed web request.	Orice aplicație care poate trimite o cerere web semnată.
+Anyone can create an account.	Oricine poate crea un cont.
+Anything that can send a signed web request: a build server, monitoring, or your own script.	Orice care poate trimite o cerere web semnată: un server de build, un sistem de monitorizare sau propriul tău script.
+Anything you run yourself, from a cron job to a shell.	Orice rulezi tu însuți, de la un job cron la un shell.
+Anything your team should know about you	Orice ar trebui să știe echipa ta despre tine
+Appearance	Aspect
+Archive channel	Arhivează canalul
+Archived	Arhivat
+At least {} characters.	Cel puțin {} caractere.
+Attach	Atașează
+Automatic	Automat
+Back	Înapoi
+Back to sign in	Înapoi la autentificare
+Bring channel back	Restabilește canalul
+Build or check	Construiește sau verifică
+Build server	Server de build
+Builds	Build-uri
+Builds and deployments: started, passed, failed.	Build-uri și implementări: pornite, reușite, eșuate.
+Calls are end-to-end encrypted.	Apelurile sunt criptate cap-coadă.
+Cancel	Anulează
+Cannot reach the server. Check the address and your connection.	Nu se poate contacta serverul. Verifică adresa și conexiunea.
+Change password	Schimbă parola
+Change the banner	Schimbă bannerul
+Change the picture	Schimbă imaginea
+Changing an organization role does not change existing workspace access.	Schimbarea rolului dintr-o organizație nu modifică accesul existent la spațiile de lucru.
+Channel	Canal
+Channel name	Numele canalului
+Channels	Canale
+Channels keep a conversation about one subject in one place.	Canalele păstrează o conversație despre un subiect într-un singur loc.
+Check for updates…	Verifică actualizările…
+Check it works	Verifică dacă funcționează
+Choose new password	Alege o parolă nouă
+Choose Ágora and paste this address:	Alege Ágora și lipește această adresă:
+Classical key agreement (X25519): not protected against quantum computers yet.	Schimb de chei clasic (X25519): încă nu este protejat împotriva computerelor cuantice.
+Clear after	Șterge după
+Clear the status	Șterge starea
+Close	Închide
+Close the thread	Închide firul de discuție
+Closed	Închis
+Code from your authenticator app	Cod din aplicația de autentificare
+Color	Culoare
+Color {}	Culoarea {}
+Comment	Comentariu
+Compact layout	Aspect compact
+Companies contain separate workspaces. Membership alone does not grant access to every workspace.	Companiile conțin spații de lucru separate. Apartenența singură nu acordă acces la fiecare spațiu de lucru.
+Compare fingerprints	Compară amprentele
+Compare them in person to be sure of who is on the other end.	Comparați-le față în față ca să fiți siguri cine este la celălalt capăt.
+Complete a mention	Finalizează o mențiune
+Completed	Finalizat
+Connect Hito	Conectează Hito
+Connect an app	Conectează o aplicație
+Connect another app to this channel and its notices appear here as they happen: a Hito project, a build server, a script.	Conectează altă aplicație la acest canal, iar notificările ei apar aici pe măsură ce au loc: un proiect Hito, un server de build, un script.
+Connect {}	Conectează {}
+Connected	Conectat
+Connected ({})	Conectate ({})
+Connecting…	Se conectează…
+Connection created: {}	Conexiune creată: {}
+Connection test	Test de conexiune
+Continue	Continuă
+Conversation	Conversație
+Copied.	Copiat.
+Copy	Copiază
+Copy example command	Copiază comanda de exemplu
+Copy text	Copiază textul
+Copy the code	Copiază codul
+Could not load GitHub activity.	Activitatea GitHub nu a putut fi încărcată.
+Could not load organization details. Select it to retry.	Detaliile organizației nu au putut fi încărcate. Selectează-o pentru a reîncerca.
+Could not load organizations. Close and try again.	Organizațiile nu au putut fi încărcate. Închide și încearcă din nou.
+Create	Creează
+Create a channel	Creează un canal
+Create a poll	Creează un sondaj
+Create a recovery key	Creează o cheie de recuperare
+Create a workspace	Creează un spațiu de lucru
+Create account	Creează cont
+Create an account	Creează un cont
+Create connection	Creează conexiunea
+Create organization	Creează organizația
+Create workspace in organization	Creează spațiu de lucru în organizație
+Created	Creat
+Created {}	Creat {}
+Current password	Parola actuală
+Dark	Întunecat
+Date format	Format dată
+Delete	Șterge
+Delete account	Șterge contul
+Delete my account…	Șterge-mi contul…
+Delete this message?	Ștergi acest mesaj?
+Delete this workspace?	Ștergi acest spațiu de lucru?
+Delete this workspace…	Șterge acest spațiu de lucru…
+Delete workspace	Șterge spațiul de lucru
+Deleted	Șters
+Delivered · read by {} of {}	Livrat · citit de {} din {}
+Details	Detalii
+Direct messages	Mesaje directe
+Direct messages only	Doar mesaje directe
+Discard	Renunță
+Disconnected. Retrying in {} s.	Deconectat. Reîncercare în {} s.
+Display name	Nume afișat
+Do not disturb	Nu deranja
+Don't clear	Nu șterge
+Don't quote	Nu cita
+Done	Gata
+Drop the files to send them	Trage fișierele aici pentru a le trimite
+Each computer you sign in on can read your conversations. Logging out keeps a computer's place; remove the ones you no longer use.	Fiecare calculator pe care te conectezi poate citi conversațiile tale. Deconectarea păstrează locul unui calculator; elimină-le pe cele pe care nu le mai folosești.
+Earlier messages shared with new members ({})	Mesaje anterioare partajate cu membrii noi ({})
+Edit	Editează
+Edit message	Editează mesajul
+Edit profile	Editează profilul
+Edited	Editat
+Encrypted before this device could read this conversation.	Criptat înainte ca acest dispozitiv să poată citi această conversație.
+Encrypted end to end	Criptat cap-coadă
+Encryption	Criptare
+Encryption failed: {}	Criptarea a eșuat: {}
+Enter a current code. Your old recovery codes stop working.	Introdu un cod valid. Codurile tale de recuperare vechi nu mai funcționează.
+Enter sends, Shift+Enter adds a line	Enter trimite, Shift+Enter adaugă un rând nou
+Enter starts a new line.	Enter începe un rând nou.
+Enter your password and a current code to turn two-step verification off.	Introdu parola și un cod valid pentru a dezactiva verificarea în doi pași.
+Enter your password to continue.	Introdu parola pentru a continua.
+Enter your password to make a new recovery key. The old one stops working.	Introdu parola pentru a crea o cheie de recuperare nouă. Cea veche nu mai funcționează.
+Enter your password to sign out every other session.	Introdu parola pentru a deconecta toate celelalte sesiuni.
+Enter your password, and type your username to confirm. Workspaces you are the only owner of must be handed over or deleted first.	Introdu parola și scrie numele de utilizator pentru confirmare. Spațiile de lucru la care ești singurul proprietar trebuie predate sau șterse mai întâi.
+Every conversation	Fiecare conversație
+Every device here supports post-quantum encryption, but this conversation still uses the classical one.	Toate dispozitivele de aici acceptă criptarea post-cuantică, dar această conversație folosește încă cea clasică.
+Everyone in the workspace	Toți din spațiul de lucru
+Everyone in the workspace can find it and join.	Oricine din spațiul de lucru îl poate găsi și se poate alătura.
+Everything that happens here stays on your server.	Tot ce se întâmplă aici rămâne pe serverul tău.
+Exit full screen	Ieși din ecranul complet
+Expires after	Expiră după
+Failed to send. Click to retry.	Trimiterea a eșuat. Apasă pentru a reîncerca.
+Finish in the other app	Finalizează în cealaltă aplicație
+Forgot your password?	Ți-ai uitat parola?
+Forward	Redirecționează
+Forward to…	Redirecționează către…
+Forwarded.	Redirecționat.
+Full screen	Ecran complet
+GitHub activity	Activitate GitHub
+GitHub activity is visible to this workspace and the server. It is not end-to-end encrypted.	Activitatea GitHub este vizibilă pentru acest spațiu de lucru și server. Nu este criptată cap-coadă.
+GitHub has to reach your server, so the address must be public and use https.	GitHub trebuie să ajungă la serverul tău, deci adresa trebuie să fie publică și să folosească https.
+GitHub in #{}	GitHub în #{}
+Go on recording	Continuă înregistrarea
+Guest	Oaspete
+High contrast	Contrast ridicat
+Hito in #{}	Hito în #{}
+How many messages	Câte mesaje
+I have saved it	L-am salvat
+Images	Imagini
+In Hito, open the project and go to its settings, then Integrations.	În Hito, deschide proiectul și mergi la setările lui, apoi la Integrări.
+In Hito, open the project's settings, add an Ágora connection and paste this address and key. The key is shown only now.	În Hito, deschide setările proiectului, adaugă o conexiune Ágora și lipește această adresă și cheie. Cheia este afișată doar acum.
+Integrations	Integrări
+Interface size	Dimensiunea interfeței
+Invitation code	Cod de invitație
+Invitation code (if you have one)	Cod de invitație (dacă ai unul)
+Invite people	Invită persoane
+Invited members only	Doar membrii invitați
+Issue	Problemă
+It disappears for everyone in the conversation, and replies to it keep their place. This cannot be undone.	Dispare pentru toți din conversație, iar răspunsurile la el își păstrează locul. Nu poate fi anulat.
+Join	Alătură-te
+Join a workspace	Alătură-te unui spațiu de lucru
+Join call	Alătură-te apelului
+Join channel	Alătură-te canalului
+Jump to a channel or a person	Sari la un canal sau o persoană
+Jump to latest	Sari la cel mai recent
+Keep me signed in on this computer	Păstrează-mă conectat pe acest calculator
+Keep these recovery codes somewhere safe. Each one signs you in once if you lose your authenticator app. They are shown only now.	Păstrează aceste coduri de recuperare într-un loc sigur. Fiecare te poate conecta o singură dată dacă pierzi aplicația de autentificare. Sunt afișate doar acum.
+Key	Cheie
+Keyboard shortcuts	Scurtături de tastatură
+Language	Limbă
+Language and time	Limbă și oră
+Last seen {}	Ultima dată văzut {}
+Leave call	Părăsește apelul
+Leave channel	Părăsește canalul
+Leave the content type as it is and choose Send me everything. Ágora shows only what matters.	Lasă tipul de conținut cum este și alege Trimite-mi tot. Ágora arată doar ce contează.
+Leave this workspace?	Părăsești acest spațiu de lucru?
+Leave this workspace…	Părăsește acest spațiu de lucru…
+Leave workspace	Părăsește spațiul de lucru
+Less room between messages and between rows.	Mai puțin spațiu între mesaje și între rânduri.
+Light	Luminos
+Load older messages	Încarcă mesajele mai vechi
+Loading…	Se încarcă…
+Log out	Deconectare
+Log out and forget this computer	Deconectează-te și uită acest calculator
+Main menu	Meniu principal
+Make a code that lets people join this workspace. Each use lets one person in, until the code runs out or expires.	Creează un cod prin care oamenii se pot alătura acestui spațiu de lucru. Fiecare utilizare lasă o persoană să intre, până când codul se epuizează sau expiră.
+Manage this workspace	Gestionează acest spațiu de lucru
+Manage this workspace…	Gestionează acest spațiu de lucru…
+Maximize	Maximizează
+Member	Membru
+Members	Membri
+Members, files and details beside the conversation.	Membri, fișiere și detalii lângă conversație.
+Mentions	Mențiuni
+Message #{}	Mesaj în #{}
+Message {}	Mesaj {}
+Messages	Mesaje
+Messages are encrypted for the people in a conversation when they are sent, so someone who joins later cannot read what came before. This sends a copy of the newest messages to everyone in it now.	Mesajele sunt criptate pentru persoanele din conversație în momentul trimiterii, astfel încât cine se alătură mai târziu nu poate citi ce a fost înainte. Aceasta trimite acum o copie a celor mai noi mesaje tuturor din conversație.
+Messages are end-to-end encrypted with MLS: the server stores only ciphertext. Use TLS (https) for any server outside your computer.	Mesajele sunt criptate cap-coadă cu MLS: serverul stochează doar text cifrat. Folosește TLS (https) pentru orice server din afara calculatorului tău.
+Minimize	Minimizează
+Monitoring	Monitorizare
+More	Mai mult
+Move between channels	Mută între canale
+My script	Scriptul meu
+Name	Nume
+Name it	Dă-i un nume
+Name it after the repository, for example acme/app. The name appears on every notice.	Dă-i numele depozitului, de exemplu acme/app. Numele apare la fiecare notificare.
+Nature	Natură
+New device in this conversation: {}	Dispozitiv nou în această conversație: {}
+New direct message	Mesaj direct nou
+New line	Rând nou
+New messages	Mesaje noi
+New password	Parolă nouă
+New recovery codes	Coduri de recuperare noi
+New recovery key	Cheie de recuperare nouă
+No GitHub activity yet, or the integration is not configured.	Nicio activitate GitHub încă sau integrarea nu este configurată.
+No camera was found.	Nu s-a găsit nicio cameră.
+No channel selected	Niciun canal selectat
+No conversation matches.	Nicio conversație nu se potrivește.
+No integrations in this channel yet.	Nicio integrare în acest canal încă.
+No messages yet. Say hello.	Niciun mesaj încă. Spune salut.
+No microphone was found.	Nu s-a găsit niciun microfon.
+No organizations yet.	Nicio organizație încă.
+No replies yet	Niciun răspuns încă
+No results.	Niciun rezultat.
+No speaker was found.	Nu s-a găsit niciun difuzor.
+No topic yet	Niciun subiect încă
+No votes yet	Niciun vot încă
+Nobody else is here yet. Invite someone first.	Nu este nimeni altcineva aici încă. Invită mai întâi pe cineva.
+Nodalia	Nodalia
+Nodalia controls	Comenzi Nodalia
+Not end-to-end encrypted	Nu este criptată cap-coadă
+Nothing	Nimic
+Nothing is connected to this channel yet.	Nimic nu este conectat la acest canal încă.
+Nothing is pinned here yet. Pin a message to keep it where everyone can find it.	Nimic nu este fixat aici încă. Fixează un mesaj ca să rămână acolo unde îl poate găsi toată lumea.
+Nothing matches.	Nimic nu se potrivește.
+Nothing saved yet. Save a message to find it here, only you can see this list.	Nimic salvat încă. Salvează un mesaj ca să-l găsești aici; doar tu vezi această listă.
+Nothing was heard. Check the microphone.	Nu s-a auzit nimic. Verifică microfonul.
+Notices from other apps are not end-to-end encrypted: the server can read them.	Notificările de la alte aplicații nu sunt criptate cap-coadă: serverul le poate citi.
+Notifications	Notificări
+Notifications never include message text or sender.	Notificările nu includ niciodată textul mesajului sau expeditorul.
+Notify me about	Notifică-mă despre
+Notify me about new messages	Notifică-mă despre mesajele noi
+Objects	Obiecte
+Off. Add a code from an authenticator app to your password, so a stolen password is not enough to sign in.	Dezactivat. Adaugă un cod din aplicația de autentificare la parola ta, ca o parolă furată să nu fie suficientă pentru conectare.
+Offline	Offline
+On GitHub, open the repository and go to Settings, Webhooks, then Add webhook.	Pe GitHub, deschide depozitul și mergi la Setări, Webhookuri, apoi Adaugă webhook.
+On. Signing in asks for a code from your authenticator app. Recovery codes left: {}.	Activat. Conectarea cere un cod din aplicația de autentificare. Coduri de recuperare rămase: {}.
+Online	Online
+Only mentions	Doar mențiunile
+Only people with an invitation can register.	Doar persoanele cu invitație se pot înregistra.
+Only the owner can manage this organization; other organization roles have the same permissions.	Doar proprietarul poate gestiona această organizație; celelalte roluri din organizație au aceleași permisiuni.
+Only the people you add can see it and read it.	Doar persoanele pe care le adaugi o pot vedea și citi.
+Only these devices can read what is said here. The server cannot. Compare fingerprints in person to be sure.	Doar aceste dispozitive pot citi ce se spune aici. Serverul nu poate. Compară amprentele față în față ca să fii sigur.
+Open	Deschide
+Open a thread	Deschide un fir de discuție
+Open source, self-hosted team chat.	Chat de echipă open source, găzduit pe propriul server.
+Opened	Deschis
+Or start from this command and change the text:	Sau pornește de la această comandă și schimbă textul:
+Organization members	Membrii organizației
+Organization name	Numele organizației
+Organizations	Organizații
+Other apps can post notices here: a Hito project, a build server, a script. Notices are not end-to-end encrypted; the server can read them.	Alte aplicații pot posta notificări aici: un proiect Hito, un server de build, un script. Notificările nu sunt criptate cap-coadă; serverul le poate citi.
+Other computers and sessions are signed out when you change it. Your conversations stay readable.	Celelalte calculatoare și sesiuni sunt deconectate când o schimbi. Conversațiile tale rămân lizibile.
+Owner	Proprietar
+Owners can change anyone's role. Admins manage members and guests.	Proprietarii pot schimba rolul oricui. Administratorii gestionează membrii și oaspeții.
+Panels and lists change at once, with no animation.	Panourile și listele se schimbă imediat, fără animație.
+Part of Nodalia · Enterprise	Parte din Nodalia · Enterprise
+Password	Parolă
+Password and recovery	Parolă și recuperare
+Paste this address as the Payload URL:	Lipește această adresă ca Payload URL:
+Paste this key as the Secret:	Lipește această cheie ca Secret:
+Paste this key:	Lipește această cheie:
+Pause	Pauză
+People	Persoane
+People can choose several answers	Persoanele pot alege mai multe răspunsuri
+Pick what to connect to this channel. Each one posts its notices here.	Alege ce conectezi la acest canal. Fiecare postează aici notificările sale.
+Pin to channel	Fixează în canal
+Pinned messages	Mesaje fixate
+Play	Redă
+Plugins	Pluginuri
+Position	Poziție
+Post-quantum: keys are agreed with ML-KEM-768 and X25519.	Post-cuantic: cheile se convin cu ML-KEM-768 și X25519.
+Preferences	Preferințe
+Press Add webhook. GitHub sends a first message, and Ágora answers here that it is connected.	Apasă Adaugă webhook. GitHub trimite un prim mesaj, iar Ágora răspunde aici că este conectat.
+Private	Privat
+Private channel	Canal privat
+Profile	Profil
+Published	Publicat
+Pull request	Pull request
+Pushes, pull requests, issues and releases of a repository.	Push-uri, pull request-uri, probleme și lansări ale unui depozit.
+Question	Întrebare
+Quick switcher	Comutator rapid
+Quit	Ieși
+Quote	Citat
+Read	Citit
+Record a voice message	Înregistrează un mesaj vocal
+Recovery code	Cod de recuperare
+Recovery key or code	Cheie sau cod de recuperare
+Reduce motion	Reduce animațiile
+Refresh	Reîmprospătează
+Registration is closed on this server.	Înregistrarea este închisă pe acest server.
+Release	Lansare
+Remove	Elimină
+Remove from saved	Scoate din salvate
+Remove the banner	Elimină bannerul
+Remove the picture	Elimină imaginea
+Remove this answer	Elimină acest răspuns
+Removes you from every workspace and ends every session. Messages you wrote stay, shown as from a deleted account. This cannot be undone.	Te elimină din fiecare spațiu de lucru și încheie fiecare sesiune. Mesajele pe care le-ai scris rămân, afișate ca fiind de la un cont șters. Nu poate fi anulat.
+Remove…	Elimină…
+Rename	Redenumește
+Reopened	Redeschis
+Reply	Răspunde
+Reply in thread	Răspunde în fir
+Reply…	Răspunde…
+Report an issue	Raportează o problemă
+Repository change	Modificare de depozit
+Reset your password	Resetează-ți parola
+Restore	Restaurează
+Review	Revizuire
+Save	Salvează
+Save file	Salvează fișierul
+Save for later	Salvează pentru mai târziu
+Saved messages	Mesaje salvate
+Saved {}.	Salvat: {}.
+Scan this code with an authenticator app (any app that supports TOTP), or type the key. Then enter the six digits it shows.	Scanează acest cod cu o aplicație de autentificare (orice aplicație care suportă TOTP) sau scrie cheia. Apoi introdu cele șase cifre afișate.
+Script	Script
+Search	Caută
+Search messages	Caută mesaje
+Search results	Rezultatele căutării
+Security alert	Alertă de securitate
+Security and devices	Securitate și dispozitive
+Send	Trimite
+Send a POST to this address with a JSON body whose text field holds the notice. Sign it with the key: the header X-Agora-Signature is sha256= and the HMAC-SHA256 of the body in hex. The key is shown only now.	Trimite un POST la această adresă, cu un corp JSON al cărui câmp text conține notificarea. Semnează-l cu cheia: antetul X-Agora-Signature este sha256= urmat de HMAC-SHA256 al corpului în hexadecimal. Cheia este afișată doar acum.
+Send a message	Trimite un mesaj
+Send a test	Trimite un test
+Send a test notice to this channel to see it arrive.	Trimite o notificare de test în acest canal ca să vezi că ajunge.
+Send an HTTP POST with a JSON body whose text field holds the notice, to this address:	Trimite un HTTP POST, cu un corp JSON al cărui câmp text conține notificarea, la această adresă:
+Send files	Trimite fișiere
+Send poll	Trimite sondajul
+Send with	Trimite cu
+Sending…	Se trimite…
+Sent	Trimis
+Sent · delivered to {} of {}	Trimis · livrat la {} din {}
+Sent. Look for it in the channel.	Trimis. Caută-l în canal.
+Server	Server
+Sessions	Sesiuni
+Set up	Configurează
+Set up a web connection	Configurează o conexiune web
+Share	Partajează
+Share earlier messages	Partajează mesajele anterioare
+Shift+Enter starts a new line.	Shift+Enter începe un rând nou.
+Short and lower case, like design or launch-plan.	Scurt și cu litere mici, ca design sau launch-plan.
+Show or hide	Arată sau ascunde
+Show or hide the details panel	Arată sau ascunde panoul de detalii
+Show or hide the side panel	Arată sau ascunde panoul lateral
+Show others when I am typing	Arată și celorlalți când scriu
+Shown once. Share it privately: whoever has it can join.	Afișat o singură dată. Partajează-l privat: cine îl are se poate alătura.
+Sign in	Conectare
+Sign in to Ágora	Conectează-te la Ágora
+Sign out other sessions	Deconectează celelalte sesiuni
+Sign the body with this key. Send the HMAC-SHA256 in hex as sha256=… in the X-Agora-Signature header:	Semnează corpul cu această cheie. Trimite HMAC-SHA256 în hexadecimal ca sha256=… în antetul X-Agora-Signature:
+Signed in	Conectat
+Signed out	Deconectat
+Signed out. Sign in again.	Ești deconectat. Conectează-te din nou.
+Signs out every other computer and phone where this account is open. This computer stays signed in.	Deconectează fiecare alt calculator și telefon pe care este deschis acest cont. Acest calculator rămâne conectat.
+Smileys	Zâmbete
+Someone	Cineva
+Someone who can read them can share them: Details, then Share earlier messages.	Cine le poate citi le poate partaja: Detalii, apoi Partajează mesajele anterioare.
+Speed	Viteză
+Start a call	Pornește un apel
+Status	Stare
+Step {} of 3 · {}	Pasul {} din 3 · {}
+Symbols	Simboluri
+System	Sistem
+System controls	Comenzile sistemului
+Tasks and milestones of a Hito project show up here as they are completed or change.	Sarcinile și etapele unui proiect Hito apar aici pe măsură ce sunt finalizate sau se schimbă.
+Tasks and milestones of a project, as they change.	Sarcinile și etapele unui proiect, pe măsură ce se schimbă.
+Test notice sent. Look for it in the channel.	Notificare de test trimisă. Caută-o în canal.
+That already exists.	Există deja.
+That code is not valid. Check the time on this computer and try again.	Codul nu este valid. Verifică ora de pe acest calculator și încearcă din nou.
+That file cannot be used as a picture.	Fișierul nu poate fi folosit ca imagine.
+That is not valid.	Nu este valid.
+That no longer exists, or you cannot see it.	Nu mai există sau nu o poți vedea.
+The camera cannot be used: {}	Camera nu poate fi folosită: {}
+The desktop's own	Al desktopului
+The details panel	Panoul de detalii
+The key is shown only now. If you lose it, remove the connection and make a new one.	Cheia este afișată doar acum. Dacă o pierzi, elimină conexiunea și creează una nouă.
+The microphone cannot be used: {}	Microfonul nu poate fi folosit: {}
+The name appears on every notice, so people know where it came from.	Numele apare la fiecare notificare, ca oamenii să știe de unde vine.
+The password is not right.	Parola nu este corectă.
+The server address is not valid.	Adresa serverului nu este validă.
+The server answered something unexpected. Is it running a compatible version of Ágora?	Serverul a răspuns ceva neașteptat. Rulează o versiune compatibilă de Ágora?
+The speaker cannot be used: {}	Difuzorul nu poate fi folosit: {}
+The system notification service is unavailable.	Serviciul de notificări al sistemului nu este disponibil.
+The voice message was too short to send.	Mesajul vocal a fost prea scurt pentru a fi trimis.
+The window buttons on Linux.	Butoanele ferestrei pe Linux.
+Theme	Temă
+There are no messages to share yet.	Nu există încă mesaje de partajat.
+This account uses two-step verification.	Acest cont folosește verificarea în doi pași.
+This address uses http: passwords and messages travel unencrypted. Use it only on your own computer or network.	Această adresă folosește http: parolele și mesajele circulă necriptat. Folosește-o doar pe propriul calculator sau în propria rețea.
+This call is full.	Acest apel este plin.
+This channel is archived. It is read-only.	Acest canal este arhivat. Este doar în citire.
+This computer	Acest calculator
+This device	Acest dispozitiv
+This is the name other people see next to your messages.	Acesta este numele pe care îl văd alții lângă mesajele tale.
+This is the start of #{}.	Acesta este începutul lui #{}.
+This is the start of your conversation with {}.	Acesta este începutul conversației tale cu {}.
+This is your recovery key. If you forget your password, choose “Forgot your password?” on the sign-in screen and enter it. Keep it somewhere safe, apart from your password. It is shown only now.	Aceasta este cheia ta de recuperare. Dacă îți uiți parola, alege „Ți-ai uitat parola?” pe ecranul de conectare și introdu-o. Păstrează-o într-un loc sigur, separat de parolă. Este afișată doar acum.
+This server does not accept new accounts.	Acest server nu acceptă conturi noi.
+This server stopped accepting post-quantum keys it accepted before.	Acest server a încetat să accepte cheile post-cuantice pe care le accepta înainte.
+This server stopped accepting post-quantum keys it accepted before. New conversations will not be protected until it is fixed.	Acest server a încetat să accepte cheile post-cuantice pe care le accepta înainte. Conversațiile noi nu vor fi protejate până când nu este reparat.
+This voice message cannot be played.	Acest mesaj vocal nu poate fi redat.
+Thread	Fir de discuție
+Time format	Format oră
+Title	Titlu
+Today	Azi
+Too many attempts. Wait a minute.	Prea multe încercări. Așteaptă un minut.
+Too many requests. Wait a moment and try again.	Prea multe cereri. Așteaptă puțin și încearcă din nou.
+Topic	Subiect
+Topic (optional)	Subiect (opțional)
+Turn off	Oprește
+Turn on	Pornește
+Turn the camera off	Oprește camera
+Turn the camera on	Pornește camera
+Turn the microphone off	Oprește microfonul
+Turn the microphone on	Pornește microfonul
+Two-step verification	Verificare în doi pași
+Type {} to confirm	Scrie {} pentru confirmare
+Unpin	Anulează fixarea
+Unpin from channel	Anulează fixarea din canal
+Until {}	Până la {}
+Use a recovery code	Folosește un cod de recuperare
+Use letters, numbers and hyphens, up to 80 characters.	Folosește litere, cifre și cratime, până la 80 de caractere.
+Use the authenticator app	Folosește aplicația de autentificare
+Use the recovery key you saved, or a code from whoever runs this server.	Folosește cheia de recuperare salvată sau un cod de la cel care administrează serverul.
+Username	Nume de utilizator
+Uses	Utilizări
+Version {}	Versiunea {}
+View	Vizualizare
+Voice message	Mesaj vocal
+Webhook	Webhook
+Website	Site web
+Website launch	Lansarea site-ului
+What are you up to?	Ce faci acum?
+What do you want to ask?	Ce vrei să întrebi?
+What do you want to connect?	Ce vrei să conectezi?
+What to connect	Ce să conectezi
+What you do	Ce faci
+What you do, in a few words	Ce faci, în câteva cuvinte
+When it is off, the session ends when the app closes.	Când este oprită, sesiunea se încheie la închiderea aplicației.
+Who can see it	Cine o poate vedea
+Window	Fereastră
+Window buttons	Butoanele ferestrei
+Working…	Se lucrează…
+Workspace	Spațiu de lucru
+Workspace admins can add integrations.	Administratorii spațiului de lucru pot adăuga integrări.
+Workspace admins can connect apps.	Administratorii spațiului de lucru pot conecta aplicații.
+Workspace name	Numele spațiului de lucru
+Workspaces	Spații de lucru
+You are not a member of this channel.	Nu ești membru al acestui canal.
+You are not allowed to do that.	Nu ai voie să faci asta.
+You can't join this call.	Nu te poți alătura acestui apel.
+You don't belong to any workspace yet.	Nu aparții încă niciunui spațiu de lucru.
+You have a new message.	Ai un mesaj nou.
+You have a recovery key. If you forget your password, it lets you choose a new one from the sign-in screen.	Ai o cheie de recuperare. Dacă îți uiți parola, îți permite să alegi una nouă de pe ecranul de conectare.
+You have no recovery key yet. Without one, only whoever runs this server can help you if you forget your password.	Nu ai încă o cheie de recuperare. Fără ea, doar cel care administrează serverul te poate ajuta dacă uiți parola.
+You joined this call from another device.	Te-ai alăturat acestui apel de pe alt dispozitiv.
+You will leave {} and lose access to its channels and messages. You can come back with a new invitation.	Vei părăsi {} și vei pierde accesul la canalele și mesajele lui. Te poți întoarce cu o invitație nouă.
+Your account was deleted.	Contul tău a fost șters.
+Your devices	Dispozitivele tale
+Your profile	Profilul tău
+Your profile and status are seen by the people in your workspaces and stored by the server. They are not end-to-end encrypted.	Profilul și starea ta sunt văzute de persoanele din spațiile tale de lucru și stocate de server. Nu sunt criptate cap-coadă.
+Your session ended. Sign in again.	Sesiunea ta s-a încheiat. Conectează-te din nou.
+Your username	Numele tău de utilizator
+added {}	a adăugat {}
+authentication failed	autentificarea a eșuat
+deleted message	mesaj șters
+direct conversations do not take integrations	conversațiile directe nu acceptă integrări
+enter the code from your authenticator app	introdu codul din aplicația de autentificare
+everyone in the workspace	toți din spațiul de lucru
+invited members only	doar membrii invitați
+last notice {}	ultima notificare {}
+no notices yet	nicio notificare încă
+one answer each	un răspuns pentru fiecare
+only admins and the channel's creator can change it	doar administratorii și creatorul canalului pot schimba asta
+only owners and admins can invite people	doar proprietarii și administratorii pot invita persoane
+only the workspace owner can delete it	doar proprietarul spațiului de lucru îl poate șterge
+only workspace admins can manage integrations	doar administratorii spațiului de lucru pot gestiona integrările
+only workspace owners and admins can change the icon	doar proprietarii și administratorii spațiului de lucru pot schimba pictograma
+several answers allowed	sunt permise mai multe răspunsuri
+that code is not valid	codul nu este valid
+that recovery code is not valid or has expired	codul de recuperare nu este valid sau a expirat
+that username is taken	numele de utilizator este deja luat
+type the workspace's name exactly to confirm deleting it	scrie exact numele spațiului de lucru pentru a confirma ștergerea lui
+wrong username or password	nume de utilizator sau parolă greșite
+{} (this device)	{} (acest dispozitiv)
+{} and everything in it will be deleted for good: every channel, message, file, task and integration, for all {} of its members. This cannot be undone.	{} și tot ce conține vor fi șterse definitiv: fiecare canal, mesaj, fișier, sarcină și integrare, pentru toți cei {} membri. Nu poate fi anulat.
+{} devices can read this. The server cannot.	{} dispozitive pot citi asta. Serverul nu poate.
+{} earlier messages were encrypted before this device joined.	{} mesaje anterioare au fost criptate înainte ca acest dispozitiv să se alăture.
+{} hours	{} ore
+{} is ready	{} este gata
+{} is too large to send.	{} este prea mare pentru a fi trimis.
+{} is typing…	{} scrie…
+{} members	{} membri
+{} mentions	{} mențiuni
+{} new messages	{} mesaje noi
+{} people are typing…	{} persoane scriu…
+{} people in the call	{} persoane în apel
+{} people voted	{} persoane au votat
+{} replies	{} răspunsuri
+{} unread	{} necitite

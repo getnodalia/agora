@@ -20,16 +20,16 @@ agora-client.workspace = true
 agora-e2e.workspace = true
 eframe.workspace = true
 egui.workspace = true
+nodalia-app-icon.workspace = true
 nodalia-caption.workspace = true
 nodalia-theme.workspace = true
-nodalia-update = { git = "https://github.com/getnodalia/nodalia-design", rev = "ab812bf438e0b089d6bf0ef39e7925a4dc9f7b00", features = ["egui"] }
+nodalia-update = { git = "https://github.com/getnodalia/nodalia-design", rev = "72971eb707c52d8ee30e0658f11269bb4a4eeef3", features = ["egui"] }
 tokio = { workspace = true, features = ["fs"] }
 serde.workspace = true
 serde_json.workspace = true
 directories.workspace = true
 base64.workspace = true
 chrono.workspace = true
-png.workspace = true
 image = { version = "0.25", default-features = false, features = ["jpeg", "png", "gif", "webp"] }
 sys-locale = "0.3"
 rfd = "0.17"

@@ -1,0 +1,536 @@
+(edited)	(editado)
+1 earlier message was encrypted before this device joined.	1 mensagem anterior foi criptografada antes que este dispositivo entrasse.
+1 hour	1 hora
+1 member	1 membro
+1 new message	1 nova mensagem
+1 person in the call	1 pessoa na chamada
+1 person voted	1 pessoa votou
+1 reply	1 resposta
+30 minutes	30 minutos
+A new message	Uma nova mensagem
+A voice message lasts ten minutes at most.	Uma mensagem de voz dura no máximo dez minutos.
+About you	Sobre você
+About Ágora	Sobre o Ágora
+Accent, typefaces, icons and window controls come from the Nodalia Design Language.	O destaque, as fontes, os ícones e os controles da janela vêm da Nodalia Design Language.
+Account	Conta
+Actions	Ações
+Add	Adicionar
+Add a reaction	Adicionar uma reação
+Add an emoji	Adicionar um emoji
+Add an integration	Adicionar uma integração
+Address	Endereço
+Admin	Administrador
+Alerts from your servers and services.	Alertas dos seus servidores e serviços.
+All messages	Todas as mensagens
+Another app	Outro app
+Another app or script	Outro app ou script
+Answer {}	Responder {}
+Answers	Respostas
+Any app that can send a signed web request.	Qualquer app que possa enviar uma requisição web assinada.
+Anyone can create an account.	Qualquer pessoa pode criar uma conta.
+Anything that can send a signed web request: a build server, monitoring, or your own script.	Qualquer coisa que possa enviar uma requisição web assinada: um servidor de build, um monitoramento ou o seu próprio script.
+Anything you run yourself, from a cron job to a shell.	Qualquer coisa que você execute por conta própria, de um cron job a um shell.
+Anything your team should know about you	Tudo o que sua equipe deve saber sobre você
+Appearance	Aparência
+Archive channel	Arquivar canal
+Archived	Arquivado
+At least {} characters.	Pelo menos {} caracteres.
+Attach	Anexar
+Automatic	Automático
+Back	Voltar
+Back to sign in	Voltar para o login
+Bring channel back	Restaurar canal
+Build or check	Build ou verificação
+Build server	Servidor de build
+Builds	Builds
+Builds and deployments: started, passed, failed.	Builds e implantações: iniciados, aprovados, com falha.
+Calls are end-to-end encrypted.	As chamadas são criptografadas de ponta a ponta.
+Cancel	Cancelar
+Cannot reach the server. Check the address and your connection.	Não foi possível acessar o servidor. Verifique o endereço e sua conexão.
+Change password	Alterar senha
+Change the banner	Alterar o banner
+Change the picture	Alterar a foto
+Changing an organization role does not change existing workspace access.	Alterar a função em uma organização não altera o acesso existente aos workspaces.
+Channel	Canal
+Channel name	Nome do canal
+Channels	Canais
+Channels keep a conversation about one subject in one place.	Os canais mantêm uma conversa sobre um assunto em um só lugar.
+Check for updates…	Verificar atualizações…
+Check it works	Verifique se funciona
+Choose new password	Escolha uma nova senha
+Choose Ágora and paste this address:	Escolha o Ágora e cole este endereço:
+Classical key agreement (X25519): not protected against quantum computers yet.	Acordo de chave clássico (X25519): ainda não protegido contra computadores quânticos.
+Clear after	Limpar após
+Clear the status	Limpar o status
+Close	Fechar
+Close the thread	Fechar a thread
+Closed	Fechado
+Code from your authenticator app	Código do seu app autenticador
+Color	Cor
+Color {}	Cor {}
+Comment	Comentário
+Compact layout	Layout compacto
+Companies contain separate workspaces. Membership alone does not grant access to every workspace.	Empresas contêm workspaces separados. Ser membro não dá acesso a todos os workspaces.
+Compare fingerprints	Comparar impressões digitais
+Compare them in person to be sure of who is on the other end.	Comparem pessoalmente para ter certeza de quem está do outro lado.
+Complete a mention	Concluir uma menção
+Completed	Concluído
+Connect Hito	Conectar o Hito
+Connect an app	Conectar um app
+Connect another app to this channel and its notices appear here as they happen: a Hito project, a build server, a script.	Conecte outro app a este canal e os avisos dele aparecem aqui conforme acontecem: um projeto do Hito, um servidor de build, um script.
+Connect {}	Conectar {}
+Connected	Conectado
+Connected ({})	Conectados ({})
+Connecting…	Conectando…
+Connection created: {}	Conexão criada: {}
+Connection test	Teste de conexão
+Continue	Continuar
+Conversation	Conversa
+Copied.	Copiado.
+Copy	Copiar
+Copy example command	Copiar comando de exemplo
+Copy text	Copiar texto
+Copy the code	Copie o código
+Could not load GitHub activity.	Não foi possível carregar a atividade do GitHub.
+Could not load organization details. Select it to retry.	Não foi possível carregar os detalhes da organização. Selecione-a para tentar novamente.
+Could not load organizations. Close and try again.	Não foi possível carregar as organizações. Feche e tente novamente.
+Create	Criar
+Create a channel	Criar um canal
+Create a poll	Criar uma enquete
+Create a recovery key	Criar uma chave de recuperação
+Create a workspace	Criar um workspace
+Create account	Criar conta
+Create an account	Criar uma conta
+Create connection	Criar conexão
+Create organization	Criar organização
+Create workspace in organization	Criar workspace na organização
+Created	Criado
+Created {}	Criado {}
+Current password	Senha atual
+Dark	Escuro
+Date format	Formato da data
+Delete	Excluir
+Delete account	Excluir conta
+Delete my account…	Excluir minha conta…
+Delete this message?	Excluir esta mensagem?
+Delete this workspace?	Excluir este workspace?
+Delete this workspace…	Excluir este workspace…
+Delete workspace	Excluir workspace
+Deleted	Excluído
+Delivered · read by {} of {}	Entregue · lida por {} de {}
+Details	Detalhes
+Direct messages	Mensagens diretas
+Direct messages only	Somente mensagens diretas
+Discard	Descartar
+Disconnected. Retrying in {} s.	Desconectado. Tentando de novo em {} s.
+Display name	Nome de exibição
+Do not disturb	Não perturbe
+Don't clear	Não limpar
+Don't quote	Não citar
+Done	Concluído
+Drop the files to send them	Solte os arquivos para enviá-los
+Each computer you sign in on can read your conversations. Logging out keeps a computer's place; remove the ones you no longer use.	Cada computador em que você entra pode ler suas conversas. Sair mantém o lugar de um computador; remova os que você não usa mais.
+Earlier messages shared with new members ({})	Mensagens anteriores compartilhadas com novos membros ({})
+Edit	Editar
+Edit message	Editar mensagem
+Edit profile	Editar perfil
+Edited	Editado
+Encrypted before this device could read this conversation.	Criptografado antes que este dispositivo pudesse ler esta conversa.
+Encrypted end to end	Criptografado de ponta a ponta
+Encryption	Criptografia
+Encryption failed: {}	Falha na criptografia: {}
+Enter a current code. Your old recovery codes stop working.	Digite um código válido. Seus códigos de recuperação antigos deixam de funcionar.
+Enter sends, Shift+Enter adds a line	Enter envia, Shift+Enter adiciona uma linha
+Enter starts a new line.	Enter inicia uma nova linha.
+Enter your password and a current code to turn two-step verification off.	Digite sua senha e um código válido para desativar a verificação em duas etapas.
+Enter your password to continue.	Digite sua senha para continuar.
+Enter your password to make a new recovery key. The old one stops working.	Digite sua senha para criar uma nova chave de recuperação. A antiga deixa de funcionar.
+Enter your password to sign out every other session.	Digite sua senha para encerrar todas as outras sessões.
+Enter your password, and type your username to confirm. Workspaces you are the only owner of must be handed over or deleted first.	Digite sua senha e seu nome de usuário para confirmar. Os workspaces dos quais você é o único proprietário precisam ser transferidos ou excluídos antes.
+Every conversation	Todas as conversas
+Every device here supports post-quantum encryption, but this conversation still uses the classical one.	Todo dispositivo aqui é compatível com criptografia pós-quântica, mas esta conversa ainda usa a clássica.
+Everyone in the workspace	Todos no workspace
+Everyone in the workspace can find it and join.	Qualquer pessoa do workspace pode encontrá-lo e entrar.
+Everything that happens here stays on your server.	Tudo o que acontece aqui fica no seu servidor.
+Exit full screen	Sair da tela cheia
+Expires after	Expira após
+Failed to send. Click to retry.	Falha ao enviar. Clique para tentar novamente.
+Finish in the other app	Concluir no outro app
+Forgot your password?	Esqueceu sua senha?
+Forward	Encaminhar
+Forward to…	Encaminhar para…
+Forwarded.	Encaminhado.
+Full screen	Tela cheia
+GitHub activity	Atividade do GitHub
+GitHub activity is visible to this workspace and the server. It is not end-to-end encrypted.	A atividade do GitHub é visível para este workspace e para o servidor. Ela não é criptografada de ponta a ponta.
+GitHub has to reach your server, so the address must be public and use https.	O GitHub precisa alcançar seu servidor, então o endereço deve ser público e usar https.
+GitHub in #{}	GitHub em #{}
+Go on recording	Continuar gravando
+Guest	Convidado
+High contrast	Alto contraste
+Hito in #{}	Hito em #{}
+How many messages	Quantas mensagens
+I have saved it	Eu salvei
+Images	Imagens
+In Hito, open the project and go to its settings, then Integrations.	No Hito, abra o projeto, vá até as configurações dele e depois em Integrações.
+In Hito, open the project's settings, add an Ágora connection and paste this address and key. The key is shown only now.	No Hito, abra as configurações do projeto, adicione uma conexão com o Ágora e cole este endereço e esta chave. A chave só é mostrada agora.
+Integrations	Integrações
+Interface size	Tamanho da interface
+Invitation code	Código de convite
+Invitation code (if you have one)	Código de convite (se você tiver um)
+Invite people	Convidar pessoas
+Invited members only	Somente membros convidados
+Issue	Problema
+It disappears for everyone in the conversation, and replies to it keep their place. This cannot be undone.	Ele desaparece para todos na conversa, e as respostas a ele mantêm o seu lugar. Isso não pode ser desfeito.
+Join	Entrar
+Join a workspace	Entrar em um workspace
+Join call	Entrar na chamada
+Join channel	Entrar no canal
+Jump to a channel or a person	Ir para um canal ou uma pessoa
+Jump to latest	Ir para o mais recente
+Keep me signed in on this computer	Manter-me conectado neste computador
+Keep these recovery codes somewhere safe. Each one signs you in once if you lose your authenticator app. They are shown only now.	Guarde estes códigos de recuperação em local seguro. Cada um permite entrar uma vez se você perder seu app autenticador. Eles são mostrados só agora.
+Key	Chave
+Keyboard shortcuts	Atalhos de teclado
+Language	Idioma
+Language and time	Idioma e hora
+Last seen {}	Visto pela última vez {}
+Leave call	Sair da chamada
+Leave channel	Sair do canal
+Leave the content type as it is and choose Send me everything. Ágora shows only what matters.	Deixe o tipo de conteúdo como está e escolha Enviar tudo para mim. O Ágora mostra apenas o que importa.
+Leave this workspace?	Sair deste workspace?
+Leave this workspace…	Sair deste workspace…
+Leave workspace	Sair do workspace
+Less room between messages and between rows.	Menos espaço entre mensagens e entre linhas.
+Light	Claro
+Load older messages	Carregar mensagens mais antigas
+Loading…	Carregando…
+Log out	Sair
+Log out and forget this computer	Sair e esquecer este computador
+Main menu	Menu principal
+Make a code that lets people join this workspace. Each use lets one person in, until the code runs out or expires.	Crie um código que permite às pessoas entrar neste workspace. Cada uso deixa uma pessoa entrar, até que o código acabe ou expire.
+Manage this workspace	Gerenciar este workspace
+Manage this workspace…	Gerenciar este workspace…
+Maximize	Maximizar
+Member	Membro
+Members	Membros
+Members, files and details beside the conversation.	Membros, arquivos e detalhes ao lado da conversa.
+Mentions	Menções
+Message #{}	Mensagem #{}
+Message {}	Mensagem {}
+Messages	Mensagens
+Messages are encrypted for the people in a conversation when they are sent, so someone who joins later cannot read what came before. This sends a copy of the newest messages to everyone in it now.	As mensagens são criptografadas para as pessoas de uma conversa no momento em que são enviadas; assim, quem entrar depois não pode ler o que veio antes. Isto envia agora uma cópia das mensagens mais recentes a todos na conversa.
+Messages are end-to-end encrypted with MLS: the server stores only ciphertext. Use TLS (https) for any server outside your computer.	As mensagens são criptografadas de ponta a ponta com MLS: o servidor guarda apenas texto cifrado. Use TLS (https) para qualquer servidor fora do seu computador.
+Minimize	Minimizar
+Monitoring	Monitoramento
+More	Mais
+Move between channels	Mover entre canais
+My script	Meu script
+Name	Nome
+Name it	Dê um nome
+Name it after the repository, for example acme/app. The name appears on every notice.	Nomeie-o com o repositório, por exemplo acme/app. O nome aparece em todos os avisos.
+Nature	Natureza
+New device in this conversation: {}	Novo dispositivo nesta conversa: {}
+New direct message	Nova mensagem direta
+New line	Nova linha
+New messages	Novas mensagens
+New password	Nova senha
+New recovery codes	Novos códigos de recuperação
+New recovery key	Nova chave de recuperação
+No GitHub activity yet, or the integration is not configured.	Nenhuma atividade do GitHub ainda, ou a integração não está configurada.
+No camera was found.	Nenhuma câmera encontrada.
+No channel selected	Nenhum canal selecionado
+No conversation matches.	Nenhuma conversa corresponde.
+No integrations in this channel yet.	Nenhuma integração neste canal ainda.
+No messages yet. Say hello.	Nenhuma mensagem ainda. Diga olá.
+No microphone was found.	Nenhum microfone encontrado.
+No organizations yet.	Nenhuma organização ainda.
+No replies yet	Nenhuma resposta ainda
+No results.	Nenhum resultado.
+No speaker was found.	Nenhum alto-falante encontrado.
+No topic yet	Nenhum tópico ainda
+No votes yet	Nenhum voto ainda
+Nobody else is here yet. Invite someone first.	Ainda não há mais ninguém aqui. Convide alguém primeiro.
+Nodalia	Nodalia
+Nodalia controls	Controles Nodalia
+Not end-to-end encrypted	Não criptografado de ponta a ponta
+Nothing	Nada
+Nothing is connected to this channel yet.	Nada está conectado a este canal ainda.
+Nothing is pinned here yet. Pin a message to keep it where everyone can find it.	Nada está fixado aqui ainda. Fixe uma mensagem para mantê-la onde todos possam encontrá-la.
+Nothing matches.	Nada corresponde.
+Nothing saved yet. Save a message to find it here, only you can see this list.	Nada salvo ainda. Salve uma mensagem para encontrá-la aqui; só você vê esta lista.
+Nothing was heard. Check the microphone.	Nada foi ouvido. Verifique o microfone.
+Notices from other apps are not end-to-end encrypted: the server can read them.	Avisos de outros apps não são criptografados de ponta a ponta: o servidor pode lê-los.
+Notifications	Notificações
+Notifications never include message text or sender.	As notificações nunca incluem o texto da mensagem nem o remetente.
+Notify me about	Notificar-me sobre
+Notify me about new messages	Notificar-me sobre novas mensagens
+Objects	Objetos
+Off. Add a code from an authenticator app to your password, so a stolen password is not enough to sign in.	Desligado. Acrescente à sua senha um código de um app autenticador, para que uma senha roubada não baste para entrar.
+Offline	Offline
+On GitHub, open the repository and go to Settings, Webhooks, then Add webhook.	No GitHub, abra o repositório, vá em Configurações, Webhooks e depois em Adicionar webhook.
+On. Signing in asks for a code from your authenticator app. Recovery codes left: {}.	Ligado. Entrar pede um código do seu app autenticador. Códigos de recuperação restantes: {}.
+Online	Online
+Only mentions	Somente menções
+Only people with an invitation can register.	Somente pessoas com convite podem se cadastrar.
+Only the owner can manage this organization; other organization roles have the same permissions.	Somente o proprietário pode gerenciar esta organização; os outros papéis da organização têm as mesmas permissões.
+Only the people you add can see it and read it.	Somente as pessoas que você adicionar podem vê-lo e lê-lo.
+Only these devices can read what is said here. The server cannot. Compare fingerprints in person to be sure.	Somente estes dispositivos podem ler o que é dito aqui. O servidor não consegue. Comparem as impressões digitais pessoalmente para ter certeza.
+Open	Abrir
+Open a thread	Abrir uma thread
+Open source, self-hosted team chat.	Chat de equipe de código aberto, hospedado por você mesmo.
+Opened	Aberto
+Or start from this command and change the text:	Ou comece com este comando e altere o texto:
+Organization members	Membros da organização
+Organization name	Nome da organização
+Organizations	Organizações
+Other apps can post notices here: a Hito project, a build server, a script. Notices are not end-to-end encrypted; the server can read them.	Outros apps podem publicar avisos aqui: um projeto do Hito, um servidor de build, um script. Os avisos não são criptografados de ponta a ponta; o servidor pode lê-los.
+Other computers and sessions are signed out when you change it. Your conversations stay readable.	Outros computadores e sessões são desconectados quando você altera isto. Suas conversas continuam legíveis.
+Owner	Proprietário
+Owners can change anyone's role. Admins manage members and guests.	Proprietários podem alterar a função de qualquer pessoa. Administradores gerenciam membros e convidados.
+Panels and lists change at once, with no animation.	Painéis e listas mudam de imediato, sem animação.
+Part of Nodalia · Enterprise	Parte da Nodalia · Enterprise
+Password	Senha
+Password and recovery	Senha e recuperação
+Paste this address as the Payload URL:	Cole este endereço como Payload URL:
+Paste this key as the Secret:	Cole esta chave como Secret:
+Paste this key:	Cole esta chave:
+Pause	Pausar
+People	Pessoas
+People can choose several answers	Pessoas podem escolher várias respostas
+Pick what to connect to this channel. Each one posts its notices here.	Escolha o que conectar a este canal. Cada um publica seus avisos aqui.
+Pin to channel	Fixar no canal
+Pinned messages	Mensagens fixadas
+Play	Reproduzir
+Plugins	Plugins
+Position	Posição
+Post-quantum: keys are agreed with ML-KEM-768 and X25519.	Pós-quântica: as chaves são combinadas com ML-KEM-768 e X25519.
+Preferences	Preferências
+Press Add webhook. GitHub sends a first message, and Ágora answers here that it is connected.	Clique em Adicionar webhook. O GitHub envia uma primeira mensagem, e o Ágora responde aqui que está conectado.
+Private	Privado
+Private channel	Canal privado
+Profile	Perfil
+Published	Publicado
+Pull request	Pull request
+Pushes, pull requests, issues and releases of a repository.	Pushes, pull requests, issues e releases de um repositório.
+Question	Pergunta
+Quick switcher	Alternador rápido
+Quit	Sair
+Quote	Citar
+Read	Lida
+Record a voice message	Gravar uma mensagem de voz
+Recovery code	Código de recuperação
+Recovery key or code	Chave ou código de recuperação
+Reduce motion	Reduzir movimento
+Refresh	Atualizar
+Registration is closed on this server.	O cadastro está fechado neste servidor.
+Release	Lançamento
+Remove	Remover
+Remove from saved	Remover de salvos
+Remove the banner	Remover o banner
+Remove the picture	Remover a foto
+Remove this answer	Remover esta resposta
+Removes you from every workspace and ends every session. Messages you wrote stay, shown as from a deleted account. This cannot be undone.	Remove você de todos os workspaces e encerra todas as sessões. As mensagens que você escreveu permanecem, exibidas como de uma conta excluída. Isso não pode ser desfeito.
+Remove…	Remover…
+Rename	Renomear
+Reopened	Reaberto
+Reply	Responder
+Reply in thread	Responder na thread
+Reply…	Responder…
+Report an issue	Relatar um problema
+Repository change	Alteração do repositório
+Reset your password	Redefinir sua senha
+Restore	Restaurar
+Review	Revisar
+Save	Salvar
+Save file	Salvar arquivo
+Save for later	Salvar para depois
+Saved messages	Mensagens salvas
+Saved {}.	{} salvo.
+Scan this code with an authenticator app (any app that supports TOTP), or type the key. Then enter the six digits it shows.	Escaneie este código com um app autenticador (qualquer app que aceite TOTP), ou digite a chave. Depois, informe os seis dígitos que ele mostrar.
+Script	Script
+Search	Pesquisar
+Search messages	Pesquisar mensagens
+Search results	Resultados da pesquisa
+Security alert	Alerta de segurança
+Security and devices	Segurança e dispositivos
+Send	Enviar
+Send a POST to this address with a JSON body whose text field holds the notice. Sign it with the key: the header X-Agora-Signature is sha256= and the HMAC-SHA256 of the body in hex. The key is shown only now.	Envie um POST para este endereço com um corpo JSON cujo campo text contenha o aviso. Assine com a chave: o cabeçalho X-Agora-Signature é sha256= seguido do HMAC-SHA256 do corpo em hexadecimal. A chave só é mostrada agora.
+Send a message	Enviar uma mensagem
+Send a test	Enviar um teste
+Send a test notice to this channel to see it arrive.	Envie um aviso de teste para este canal para ver se ele chega.
+Send an HTTP POST with a JSON body whose text field holds the notice, to this address:	Envie um HTTP POST com um corpo JSON cujo campo text contenha o aviso, para este endereço:
+Send files	Enviar arquivos
+Send poll	Enviar enquete
+Send with	Enviar com
+Sending…	Enviando…
+Sent	Enviada
+Sent · delivered to {} of {}	Enviada · entregue a {} de {}
+Sent. Look for it in the channel.	Enviado. Procure no canal.
+Server	Servidor
+Sessions	Sessões
+Set up	Configurar
+Set up a web connection	Configurar uma conexão web
+Share	Compartilhar
+Share earlier messages	Compartilhar mensagens anteriores
+Shift+Enter starts a new line.	Shift+Enter inicia uma nova linha.
+Short and lower case, like design or launch-plan.	Curto e em minúsculas, como design ou plano-de-lançamento.
+Show or hide	Mostrar ou ocultar
+Show or hide the details panel	Mostrar ou ocultar o painel de detalhes
+Show or hide the side panel	Mostrar ou ocultar o painel lateral
+Show others when I am typing	Mostrar aos outros quando estou digitando
+Shown once. Share it privately: whoever has it can join.	Mostrado uma vez. Compartilhe em particular: quem tiver pode entrar.
+Sign in	Entrar
+Sign in to Ágora	Entrar no Ágora
+Sign out other sessions	Desconectar outras sessões
+Sign the body with this key. Send the HMAC-SHA256 in hex as sha256=… in the X-Agora-Signature header:	Assine o corpo com esta chave. Envie o HMAC-SHA256 em hexadecimal como sha256=… no cabeçalho X-Agora-Signature:
+Signed in	Conectado
+Signed out	Desconectado
+Signed out. Sign in again.	Desconectado. Entre novamente.
+Signs out every other computer and phone where this account is open. This computer stays signed in.	Desconecta todos os outros computadores e celulares em que esta conta está aberta. Este computador continua conectado.
+Smileys	Emoticons
+Someone	Alguém
+Someone who can read them can share them: Details, then Share earlier messages.	Quem puder lê-las pode compartilhá-las: Detalhes, depois Compartilhar mensagens anteriores.
+Speed	Velocidade
+Start a call	Iniciar uma chamada
+Status	Status
+Step {} of 3 · {}	Passo {} de 3 · {}
+Symbols	Símbolos
+System	Sistema
+System controls	Controles do sistema
+Tasks and milestones of a Hito project show up here as they are completed or change.	Tarefas e marcos de um projeto do Hito aparecem aqui conforme são concluídos ou alterados.
+Tasks and milestones of a project, as they change.	Tarefas e marcos de um projeto, conforme mudam.
+Test notice sent. Look for it in the channel.	Aviso de teste enviado. Procure no canal.
+That already exists.	Isso já existe.
+That code is not valid. Check the time on this computer and try again.	Esse código não é válido. Verifique a hora deste computador e tente de novo.
+That file cannot be used as a picture.	Este arquivo não pode ser usado como imagem.
+That is not valid.	Isso não é válido.
+That no longer exists, or you cannot see it.	Isso não existe mais, ou você não pode vê-lo.
+The camera cannot be used: {}	A câmera não pode ser usada: {}
+The desktop's own	A do próprio computador
+The details panel	O painel de detalhes
+The key is shown only now. If you lose it, remove the connection and make a new one.	A chave só é mostrada agora. Se você a perder, remova a conexão e crie uma nova.
+The microphone cannot be used: {}	O microfone não pode ser usado: {}
+The name appears on every notice, so people know where it came from.	O nome aparece em todos os avisos, para que se saiba de onde vieram.
+The password is not right.	A senha não está correta.
+The server address is not valid.	O endereço do servidor não é válido.
+The server answered something unexpected. Is it running a compatible version of Ágora?	O servidor respondeu com algo inesperado. Ele está executando uma versão compatível do Ágora?
+The speaker cannot be used: {}	O alto-falante não pode ser usado: {}
+The system notification service is unavailable.	O serviço de notificações do sistema não está disponível.
+The voice message was too short to send.	A mensagem de voz era curta demais para ser enviada.
+The window buttons on Linux.	Os botões da janela no Linux.
+Theme	Tema
+There are no messages to share yet.	Ainda não há mensagens para compartilhar.
+This account uses two-step verification.	Esta conta usa verificação em duas etapas.
+This address uses http: passwords and messages travel unencrypted. Use it only on your own computer or network.	Este endereço usa http: as senhas e as mensagens trafegam sem criptografia. Use-o apenas no seu computador ou na sua rede.
+This call is full.	Esta chamada está cheia.
+This channel is archived. It is read-only.	Este canal está arquivado. É somente leitura.
+This computer	Este computador
+This device	Este dispositivo
+This is the name other people see next to your messages.	É o nome que as outras pessoas veem ao lado das suas mensagens.
+This is the start of #{}.	Este é o início de #{}.
+This is the start of your conversation with {}.	Este é o início da sua conversa com {}.
+This is your recovery key. If you forget your password, choose “Forgot your password?” on the sign-in screen and enter it. Keep it somewhere safe, apart from your password. It is shown only now.	Esta é a sua chave de recuperação. Se esquecer a senha, escolha “Esqueceu sua senha?” na tela de entrada e digite-a. Guarde-a em local seguro, separada da senha. Ela é mostrada apenas agora.
+This server does not accept new accounts.	Este servidor não aceita novas contas.
+This server stopped accepting post-quantum keys it accepted before.	Este servidor deixou de aceitar chaves pós-quânticas que aceitava antes.
+This server stopped accepting post-quantum keys it accepted before. New conversations will not be protected until it is fixed.	Este servidor deixou de aceitar chaves pós-quânticas que aceitava antes. Novas conversas não ficarão protegidas até que isso seja corrigido.
+This voice message cannot be played.	Esta mensagem de voz não pode ser reproduzida.
+Thread	Thread
+Time format	Formato de hora
+Title	Título
+Today	Hoje
+Too many attempts. Wait a minute.	Muitas tentativas. Aguarde um minuto.
+Too many requests. Wait a moment and try again.	Muitas solicitações. Aguarde um instante e tente novamente.
+Topic	Tópico
+Topic (optional)	Tópico (opcional)
+Turn off	Desativar
+Turn on	Ativar
+Turn the camera off	Desligar a câmera
+Turn the camera on	Ligar a câmera
+Turn the microphone off	Desligar o microfone
+Turn the microphone on	Ligar o microfone
+Two-step verification	Verificação em duas etapas
+Type {} to confirm	Digite {} para confirmar
+Unpin	Desafixar
+Unpin from channel	Desafixar do canal
+Until {}	Até {}
+Use a recovery code	Usar um código de recuperação
+Use letters, numbers and hyphens, up to 80 characters.	Use letras, números e hífens, até 80 caracteres.
+Use the authenticator app	Usar o app autenticador
+Use the recovery key you saved, or a code from whoever runs this server.	Use a chave de recuperação que você salvou ou um código de quem administra este servidor.
+Username	Nome de usuário
+Uses	Usos
+Version {}	Versão {}
+View	Visualização
+Voice message	Mensagem de voz
+Webhook	Webhook
+Website	Site
+Website launch	Lançamento do site
+What are you up to?	No que você está trabalhando?
+What do you want to ask?	O que você quer perguntar?
+What do you want to connect?	O que você quer conectar?
+What to connect	O que conectar
+What you do	O que você faz
+What you do, in a few words	O que você faz, em poucas palavras
+When it is off, the session ends when the app closes.	Quando está desativada, a sessão termina ao fechar o app.
+Who can see it	Quem pode ver
+Window	Janela
+Window buttons	Botões da janela
+Working…	Trabalhando…
+Workspace	Workspace
+Workspace admins can add integrations.	Administradores do workspace podem adicionar integrações.
+Workspace admins can connect apps.	Administradores do workspace podem conectar apps.
+Workspace name	Nome do workspace
+Workspaces	Workspaces
+You are not a member of this channel.	Você não é membro deste canal.
+You are not allowed to do that.	Você não tem permissão para fazer isso.
+You can't join this call.	Você não pode entrar nesta chamada.
+You don't belong to any workspace yet.	Você ainda não pertence a nenhum workspace.
+You have a new message.	Você tem uma nova mensagem.
+You have a recovery key. If you forget your password, it lets you choose a new one from the sign-in screen.	Você tem uma chave de recuperação. Se esquecer a senha, ela permite escolher uma nova na tela de entrada.
+You have no recovery key yet. Without one, only whoever runs this server can help you if you forget your password.	Você ainda não tem uma chave de recuperação. Sem ela, só quem administra este servidor pode ajudar se você esquecer a senha.
+You joined this call from another device.	Você entrou nesta chamada a partir de outro dispositivo.
+You will leave {} and lose access to its channels and messages. You can come back with a new invitation.	Você vai sair de {} e perder o acesso aos canais e mensagens. Pode voltar com um novo convite.
+Your account was deleted.	Sua conta foi excluída.
+Your devices	Seus dispositivos
+Your profile	Seu perfil
+Your profile and status are seen by the people in your workspaces and stored by the server. They are not end-to-end encrypted.	Seu perfil e seu status são vistos pelas pessoas dos seus workspaces e armazenados pelo servidor. Não são criptografados de ponta a ponta.
+Your session ended. Sign in again.	Sua sessão terminou. Entre novamente.
+Your username	Seu nome de usuário
+added {}	{} adicionado
+authentication failed	falha na autenticação
+deleted message	mensagem excluída
+direct conversations do not take integrations	conversas diretas não aceitam integrações
+enter the code from your authenticator app	digite o código do seu app autenticador
+everyone in the workspace	todos no workspace
+invited members only	somente membros convidados
+last notice {}	último aviso {}
+no notices yet	nenhum aviso ainda
+one answer each	uma resposta cada
+only admins and the channel's creator can change it	somente administradores e o criador do canal podem alterar isso
+only owners and admins can invite people	somente proprietários e administradores podem convidar pessoas
+only the workspace owner can delete it	somente o proprietário do workspace pode excluí-lo
+only workspace admins can manage integrations	somente administradores do workspace podem gerenciar integrações
+only workspace owners and admins can change the icon	somente proprietários e administradores do workspace podem alterar o ícone
+several answers allowed	várias respostas permitidas
+that code is not valid	esse código não é válido
+that recovery code is not valid or has expired	esse código de recuperação não é válido ou expirou
+that username is taken	esse nome de usuário já está em uso
+type the workspace's name exactly to confirm deleting it	digite o nome do workspace exatamente para confirmar a exclusão
+wrong username or password	nome de usuário ou senha incorretos
+{} (this device)	{} (este dispositivo)
+{} and everything in it will be deleted for good: every channel, message, file, task and integration, for all {} of its members. This cannot be undone.	{} e tudo o que ele contém será excluído para sempre: todos os canais, mensagens, arquivos, tarefas e integrações, para todos os {} membros. Isso não pode ser desfeito.
+{} devices can read this. The server cannot.	{} dispositivos podem ler isto. O servidor não.
+{} earlier messages were encrypted before this device joined.	{} mensagens anteriores foram criptografadas antes que este dispositivo entrasse.
+{} hours	{} horas
+{} is ready	{} está pronto
+{} is too large to send.	{} é grande demais para enviar.
+{} is typing…	{} está digitando…
+{} members	{} membros
+{} mentions	{} menções
+{} new messages	{} novas mensagens
+{} people are typing…	{} pessoas estão digitando…
+{} people in the call	{} pessoas na chamada
+{} people voted	{} pessoas votaram
+{} replies	{} respostas
+{} unread	{} não lidas

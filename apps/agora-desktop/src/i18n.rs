@@ -1,10 +1,13 @@
-//! Interface text in Spanish and English.
+//! Interface text in English, Spanish and the other languages of the Nodalia suite.
 //!
-//! The source is written in English, through [`tr`]; Spanish comes from [`SPANISH`]. A test reads
-//! every `tr("…")` in `src/` and fails when one has no Spanish entry, so a new string cannot ship
+//! The source is written in English, through [`tr`]; Spanish comes from [`SPANISH`] and every other
+//! language from `i18n/<code>.tsv` (English, a tab, the translation). Tests read every `tr("…")` in
+//! `src/` and fail when one has no Spanish entry or a catalog lacks it, so a new string cannot ship
 //! untranslated. Text with a value in it uses `{}` placeholders filled by [`trf`].
 
+use std::collections::HashMap;
 use std::sync::atomic::{AtomicU8, Ordering};
+use std::sync::OnceLock;
 
 use serde::{Deserialize, Serialize};
 
@@ -13,25 +16,231 @@ use serde::{Deserialize, Serialize};
 pub enum Lang {
     Es,
     En,
+    Ar,
+    Bg,
+    Bs,
+    Cs,
+    Da,
+    De,
+    Fi,
+    Fr,
+    He,
+    Hu,
+    Id,
+    It,
+    Ja,
+    Ka,
+    Ko,
+    Nb,
+    Nl,
+    Pl,
+    PtBr,
+    Ro,
+    Ru,
+    Sr,
+    Sv,
+    Tr,
+    Uk,
+    Vi,
+    ZhHans,
+    ZhHant,
 }
 
 impl Lang {
-    /// The system language when it is Spanish, English otherwise. macOS and Windows keep the
+    /// Every language, in the order the preferences list them. The first is the initial one.
+    pub const ALL: [Lang; 30] = [
+        Lang::Es,
+        Lang::En,
+        Lang::Ar,
+        Lang::Bg,
+        Lang::Bs,
+        Lang::Cs,
+        Lang::Da,
+        Lang::De,
+        Lang::Fi,
+        Lang::Fr,
+        Lang::He,
+        Lang::Hu,
+        Lang::Id,
+        Lang::It,
+        Lang::Ja,
+        Lang::Ka,
+        Lang::Ko,
+        Lang::Nb,
+        Lang::Nl,
+        Lang::Pl,
+        Lang::PtBr,
+        Lang::Ro,
+        Lang::Ru,
+        Lang::Sr,
+        Lang::Sv,
+        Lang::Tr,
+        Lang::Uk,
+        Lang::Vi,
+        Lang::ZhHans,
+        Lang::ZhHant,
+    ];
+
+    /// The system language when the app has it, English otherwise. macOS and Windows keep the
     /// language in their own settings (an app opened from the Dock has no `LANG`), so ask them;
     /// Linux and the BSDs say it in the environment.
     pub fn system() -> Lang {
-        if system_tag().is_some_and(|tag| is_spanish(&tag)) {
-            Lang::Es
-        } else {
-            Lang::En
-        }
+        system_tag().map_or(Lang::En, |tag| from_tag(&tag))
     }
 
+    /// The language's own name.
     pub fn name(self) -> &'static str {
         match self {
             Lang::Es => "Español",
             Lang::En => "English",
+            Lang::Ar => "العربية",
+            Lang::Bg => "Български",
+            Lang::Bs => "Bosanski",
+            Lang::Cs => "Čeština",
+            Lang::Da => "Dansk",
+            Lang::De => "Deutsch",
+            Lang::Fi => "Suomi",
+            Lang::Fr => "Français",
+            Lang::He => "עברית",
+            Lang::Hu => "Magyar",
+            Lang::Id => "Bahasa Indonesia",
+            Lang::It => "Italiano",
+            Lang::Ja => "日本語",
+            Lang::Ka => "ქართული",
+            Lang::Ko => "한국어",
+            Lang::Nb => "Norsk bokmål",
+            Lang::Nl => "Nederlands",
+            Lang::Pl => "Polski",
+            Lang::PtBr => "Português (Brasil)",
+            Lang::Ro => "Română",
+            Lang::Ru => "Русский",
+            Lang::Sr => "Српски",
+            Lang::Sv => "Svenska",
+            Lang::Tr => "Türkçe",
+            Lang::Uk => "Українська",
+            Lang::Vi => "Tiếng Việt",
+            Lang::ZhHans => "简体中文",
+            Lang::ZhHant => "繁體中文",
         }
+    }
+
+    /// The code the shared Nodalia crates use (`pt-br`, `zh-hans`).
+    pub fn code(self) -> &'static str {
+        match self {
+            Lang::Es => "es",
+            Lang::En => "en",
+            Lang::Ar => "ar",
+            Lang::Bg => "bg",
+            Lang::Bs => "bs",
+            Lang::Cs => "cs",
+            Lang::Da => "da",
+            Lang::De => "de",
+            Lang::Fi => "fi",
+            Lang::Fr => "fr",
+            Lang::He => "he",
+            Lang::Hu => "hu",
+            Lang::Id => "id",
+            Lang::It => "it",
+            Lang::Ja => "ja",
+            Lang::Ka => "ka",
+            Lang::Ko => "ko",
+            Lang::Nb => "nb",
+            Lang::Nl => "nl",
+            Lang::Pl => "pl",
+            Lang::PtBr => "pt-br",
+            Lang::Ro => "ro",
+            Lang::Ru => "ru",
+            Lang::Sr => "sr",
+            Lang::Sv => "sv",
+            Lang::Tr => "tr",
+            Lang::Uk => "uk",
+            Lang::Vi => "vi",
+            Lang::ZhHans => "zh-hans",
+            Lang::ZhHant => "zh-hant",
+        }
+    }
+
+    /// The catalog of a language that has one: English is the source and Spanish is [`SPANISH`].
+    fn catalog_text(self) -> &'static str {
+        match self {
+            Lang::Es | Lang::En => "",
+            Lang::Ar => include_str!("i18n/ar.tsv"),
+            Lang::Bg => include_str!("i18n/bg.tsv"),
+            Lang::Bs => include_str!("i18n/bs.tsv"),
+            Lang::Cs => include_str!("i18n/cs.tsv"),
+            Lang::Da => include_str!("i18n/da.tsv"),
+            Lang::De => include_str!("i18n/de.tsv"),
+            Lang::Fi => include_str!("i18n/fi.tsv"),
+            Lang::Fr => include_str!("i18n/fr.tsv"),
+            Lang::He => include_str!("i18n/he.tsv"),
+            Lang::Hu => include_str!("i18n/hu.tsv"),
+            Lang::Id => include_str!("i18n/id.tsv"),
+            Lang::It => include_str!("i18n/it.tsv"),
+            Lang::Ja => include_str!("i18n/ja.tsv"),
+            Lang::Ka => include_str!("i18n/ka.tsv"),
+            Lang::Ko => include_str!("i18n/ko.tsv"),
+            Lang::Nb => include_str!("i18n/nb.tsv"),
+            Lang::Nl => include_str!("i18n/nl.tsv"),
+            Lang::Pl => include_str!("i18n/pl.tsv"),
+            Lang::PtBr => include_str!("i18n/pt-br.tsv"),
+            Lang::Ro => include_str!("i18n/ro.tsv"),
+            Lang::Ru => include_str!("i18n/ru.tsv"),
+            Lang::Sr => include_str!("i18n/sr.tsv"),
+            Lang::Sv => include_str!("i18n/sv.tsv"),
+            Lang::Tr => include_str!("i18n/tr.tsv"),
+            Lang::Uk => include_str!("i18n/uk.tsv"),
+            Lang::Vi => include_str!("i18n/vi.tsv"),
+            Lang::ZhHans => include_str!("i18n/zh-hans.tsv"),
+            Lang::ZhHant => include_str!("i18n/zh-hant.tsv"),
+        }
+    }
+}
+
+/// The language a locale tag (`de`, `pt_BR.UTF-8`, `zh-Hant-TW`) names; English when the app has none.
+fn from_tag(tag: &str) -> Lang {
+    let tag = tag.split(':').next().unwrap_or_default();
+    if is_spanish(tag) {
+        return Lang::Es;
+    }
+    let tag = tag.trim().to_ascii_lowercase();
+    let mut parts = tag.split(['-', '_', '.', '@']);
+    match parts.next().unwrap_or_default() {
+        "ar" => Lang::Ar,
+        "bg" => Lang::Bg,
+        "bs" => Lang::Bs,
+        "cs" => Lang::Cs,
+        "da" => Lang::Da,
+        "de" => Lang::De,
+        "fi" => Lang::Fi,
+        "fr" => Lang::Fr,
+        "hu" => Lang::Hu,
+        "it" => Lang::It,
+        "ja" => Lang::Ja,
+        "ka" => Lang::Ka,
+        "ko" => Lang::Ko,
+        "nl" => Lang::Nl,
+        "pl" => Lang::Pl,
+        "ro" => Lang::Ro,
+        "ru" => Lang::Ru,
+        "sr" => Lang::Sr,
+        "sv" => Lang::Sv,
+        "tr" => Lang::Tr,
+        "uk" => Lang::Uk,
+        "vi" => Lang::Vi,
+        "nb" | "nn" | "no" => Lang::Nb,
+        "he" | "iw" => Lang::He,
+        "id" | "in" => Lang::Id,
+        "pt" => Lang::PtBr,
+        "zh" => {
+            let rest: Vec<&str> = parts.collect();
+            let has = |t: &str| rest.contains(&t);
+            if has("hant") || (!has("hans") && (has("tw") || has("hk") || has("mo"))) {
+                Lang::ZhHant
+            } else {
+                Lang::ZhHans
+            }
+        }
+        _ => Lang::En,
     }
 }
 
@@ -57,20 +266,29 @@ fn is_spanish(tag: &str) -> bool {
 static CURRENT: AtomicU8 = AtomicU8::new(0);
 
 pub fn set(lang: Lang) {
-    CURRENT.store(
-        match lang {
-            Lang::Es => 0,
-            Lang::En => 1,
-        },
-        Ordering::Relaxed,
-    );
+    let index = Lang::ALL.iter().position(|&l| l == lang).unwrap_or(0);
+    CURRENT.store(u8::try_from(index).unwrap_or(0), Ordering::Relaxed);
 }
 
 pub fn current() -> Lang {
-    match CURRENT.load(Ordering::Relaxed) {
-        0 => Lang::Es,
-        _ => Lang::En,
-    }
+    let index = usize::from(CURRENT.load(Ordering::Relaxed));
+    Lang::ALL.get(index).copied().unwrap_or(Lang::Es)
+}
+
+/// A catalog's rows, read once.
+fn catalog(lang: Lang) -> &'static HashMap<&'static str, &'static str> {
+    static CATALOGS: [OnceLock<HashMap<&str, &str>>; Lang::ALL.len()] =
+        [const { OnceLock::new() }; Lang::ALL.len()];
+    static EMPTY: OnceLock<HashMap<&str, &str>> = OnceLock::new();
+    let index = Lang::ALL.iter().position(|&l| l == lang).unwrap_or(0);
+    CATALOGS
+        .get(index)
+        .unwrap_or(&EMPTY)
+        .get_or_init(|| rows(lang.catalog_text()))
+}
+
+fn rows(text: &'static str) -> HashMap<&'static str, &'static str> {
+    text.lines().filter_map(|l| l.split_once('\t')).collect()
 }
 
 /// The text in the current language.
@@ -78,20 +296,20 @@ pub fn tr(english: &'static str) -> &'static str {
     if current() == Lang::En {
         return english;
     }
-    SPANISH
-        .binary_search_by(|(en, _)| en.cmp(&english))
-        .ok()
-        .and_then(|i| SPANISH.get(i))
-        .map_or(english, |(_, es)| es)
+    lookup(english).unwrap_or(english)
 }
 
 /// The Spanish for an English text that is only known at run time, such as a server's message.
 fn lookup(english: &str) -> Option<&'static str> {
-    SPANISH
-        .binary_search_by(|(en, _)| (*en).cmp(english))
-        .ok()
-        .and_then(|i| SPANISH.get(i))
-        .map(|(_, es)| *es)
+    match current() {
+        Lang::En => None,
+        Lang::Es => SPANISH
+            .binary_search_by(|(en, _)| (*en).cmp(english))
+            .ok()
+            .and_then(|i| SPANISH.get(i))
+            .map(|(_, es)| *es),
+        other => catalog(other).get(english).copied(),
+    }
 }
 
 /// What to tell a person about a failed request, in their language and in plain words: what
@@ -703,6 +921,54 @@ mod tests {
         }
         for tag in ["en-US", "en_GB.UTF-8", "et-EE", "", "C", "POSIX", "est"] {
             assert!(!is_spanish(tag), "{tag}");
+        }
+    }
+
+    #[test]
+    fn locale_tags_choose_the_language() {
+        for (tag, lang) in [
+            ("es_ES.UTF-8", Lang::Es),
+            ("de-DE", Lang::De),
+            ("de:en", Lang::De),
+            ("pt_BR.UTF-8", Lang::PtBr),
+            ("nn_NO", Lang::Nb),
+            ("iw-IL", Lang::He),
+            ("zh-CN", Lang::ZhHans),
+            ("zh_TW.UTF-8", Lang::ZhHant),
+            ("zh-Hans-HK", Lang::ZhHans),
+            ("zh-Hant", Lang::ZhHant),
+            ("et-EE", Lang::En),
+            ("C", Lang::En),
+            ("", Lang::En),
+        ] {
+            assert_eq!(from_tag(tag), lang, "{tag}");
+        }
+    }
+
+    #[test]
+    fn every_catalog_translates_the_same_strings_as_spanish() {
+        for lang in Lang::ALL {
+            if matches!(lang, Lang::En | Lang::Es) {
+                continue;
+            }
+            let catalog = catalog(lang);
+            assert_eq!(catalog.len(), SPANISH.len(), "{}", lang.code());
+            assert_eq!(
+                lang.catalog_text().lines().count(),
+                SPANISH.len(),
+                "{}",
+                lang.code()
+            );
+            for (english, _) in SPANISH {
+                let text = catalog.get(english).copied().unwrap_or_default();
+                assert!(!text.is_empty(), "{}: {english}", lang.code());
+                assert_eq!(
+                    text.matches("{}").count(),
+                    english.matches("{}").count(),
+                    "{}: {english}",
+                    lang.code()
+                );
+            }
         }
     }
 

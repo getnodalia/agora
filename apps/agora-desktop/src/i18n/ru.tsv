@@ -1,0 +1,536 @@
+(edited)	(изменено)
+1 earlier message was encrypted before this device joined.	1 более раннее сообщение было зашифровано до того, как это устройство присоединилось.
+1 hour	1 час
+1 member	1 участник
+1 new message	1 новое сообщение
+1 person in the call	1 участник в звонке
+1 person voted	1 человек проголосовал
+1 reply	1 ответ
+30 minutes	30 минут
+A new message	Новое сообщение
+A voice message lasts ten minutes at most.	Голосовое сообщение длится не более десяти минут.
+About you	О вас
+About Ágora	О Ágora
+Accent, typefaces, icons and window controls come from the Nodalia Design Language.	Акцент, шрифты, значки и кнопки окна берутся из языка дизайна Nodalia.
+Account	Учетная запись
+Actions	Действия
+Add	Добавить
+Add a reaction	Добавить реакцию
+Add an emoji	Добавить эмодзи
+Add an integration	Добавить интеграцию
+Address	Адрес
+Admin	Администратор
+Alerts from your servers and services.	Оповещения с ваших серверов и сервисов.
+All messages	Все сообщения
+Another app	Другое приложение
+Another app or script	Другое приложение или скрипт
+Answer {}	Ответ {}
+Answers	Ответы
+Any app that can send a signed web request.	Любое приложение, которое может отправить подписанный веб-запрос.
+Anyone can create an account.	Создать учетную запись может любой.
+Anything that can send a signed web request: a build server, monitoring, or your own script.	Всё, что может отправить подписанный веб-запрос: сервер сборки, мониторинг или ваш скрипт.
+Anything you run yourself, from a cron job to a shell.	Всё, что вы запускаете сами, от cron-задачи до командной строки.
+Anything your team should know about you	Всё, что команде стоит знать о вас
+Appearance	Оформление
+Archive channel	Архивировать канал
+Archived	В архиве
+At least {} characters.	Не менее {} символов.
+Attach	Прикрепить
+Automatic	Автоматически
+Back	Назад
+Back to sign in	Назад ко входу
+Bring channel back	Вернуть канал
+Build or check	Собрать или проверить
+Build server	Сервер сборки
+Builds	Сборки
+Builds and deployments: started, passed, failed.	Сборки и развертывания: запущены, успешно, с ошибкой.
+Calls are end-to-end encrypted.	Звонки шифруются сквозным шифрованием.
+Cancel	Отмена
+Cannot reach the server. Check the address and your connection.	Не удалось связаться с сервером. Проверьте адрес и подключение.
+Change password	Сменить пароль
+Change the banner	Изменить баннер
+Change the picture	Изменить фото
+Changing an organization role does not change existing workspace access.	Смена роли в организации не меняет существующий доступ к рабочим пространствам.
+Channel	Канал
+Channel name	Название канала
+Channels	Каналы
+Channels keep a conversation about one subject in one place.	В каналах беседа об одной теме хранится в одном месте.
+Check for updates…	Проверить обновления…
+Check it works	Проверьте, что работает
+Choose new password	Выберите новый пароль
+Choose Ágora and paste this address:	Выберите Ágora и вставьте этот адрес:
+Classical key agreement (X25519): not protected against quantum computers yet.	Классический обмен ключами (X25519): пока не защищён от квантовых компьютеров.
+Clear after	Очистить через
+Clear the status	Очистить статус
+Close	Закрыть
+Close the thread	Закрыть ветку
+Closed	Закрыто
+Code from your authenticator app	Код из приложения-аутентификатора
+Color	Цвет
+Color {}	Цвет {}
+Comment	Комментарий
+Compact layout	Компактная раскладка
+Companies contain separate workspaces. Membership alone does not grant access to every workspace.	Организации содержат отдельные рабочие пространства. Членство само по себе не даёт доступа к каждому пространству.
+Compare fingerprints	Сверить отпечатки
+Compare them in person to be sure of who is on the other end.	Сверьте их лично, чтобы точно знать, кто на другом конце.
+Complete a mention	Завершить упоминание
+Completed	Завершено
+Connect Hito	Подключить Hito
+Connect an app	Подключить приложение
+Connect another app to this channel and its notices appear here as they happen: a Hito project, a build server, a script.	Подключите к этому каналу другое приложение, и его уведомления будут появляться здесь по мере событий: проект Hito, сервер сборки, скрипт.
+Connect {}	Подключить {}
+Connected	Подключено
+Connected ({})	Подключено ({})
+Connecting…	Подключение…
+Connection created: {}	Подключение создано: {}
+Connection test	Проверка подключения
+Continue	Продолжить
+Conversation	Беседа
+Copied.	Скопировано.
+Copy	Копировать
+Copy example command	Копировать пример команды
+Copy text	Копировать текст
+Copy the code	Скопируйте код
+Could not load GitHub activity.	Не удалось загрузить активность GitHub.
+Could not load organization details. Select it to retry.	Не удалось загрузить данные организации. Выберите её, чтобы повторить.
+Could not load organizations. Close and try again.	Не удалось загрузить организации. Закройте окно и попробуйте снова.
+Create	Создать
+Create a channel	Создать канал
+Create a poll	Создать опрос
+Create a recovery key	Создать ключ восстановления
+Create a workspace	Создать рабочее пространство
+Create account	Создать учетную запись
+Create an account	Создать учетную запись
+Create connection	Создать подключение
+Create organization	Создать организацию
+Create workspace in organization	Создать рабочее пространство в организации
+Created	Создано
+Created {}	Создано {}
+Current password	Текущий пароль
+Dark	Темная
+Date format	Формат даты
+Delete	Удалить
+Delete account	Удалить учетную запись
+Delete my account…	Удалить мою учетную запись…
+Delete this message?	Удалить это сообщение?
+Delete this workspace?	Удалить это рабочее пространство?
+Delete this workspace…	Удалить это рабочее пространство…
+Delete workspace	Удалить рабочее пространство
+Deleted	Удалено
+Delivered · read by {} of {}	Доставлено · прочитали {} из {}
+Details	Подробности
+Direct messages	Личные сообщения
+Direct messages only	Только личные сообщения
+Discard	Отбросить
+Disconnected. Retrying in {} s.	Соединение потеряно. Повтор через {} с.
+Display name	Отображаемое имя
+Do not disturb	Не беспокоить
+Don't clear	Не очищать
+Don't quote	Не цитировать
+Done	Готово
+Drop the files to send them	Перетащите файлы, чтобы отправить их
+Each computer you sign in on can read your conversations. Logging out keeps a computer's place; remove the ones you no longer use.	С каждого компьютера, на котором вы входите, можно читать ваши беседы. Выход сохраняет место компьютера в списке; удалите те, которыми больше не пользуетесь.
+Earlier messages shared with new members ({})	Более ранние сообщения, доступные новым участникам ({})
+Edit	Изменить
+Edit message	Изменить сообщение
+Edit profile	Изменить профиль
+Edited	Изменено
+Encrypted before this device could read this conversation.	Зашифровано до того, как это устройство смогло прочитать беседу.
+Encrypted end to end	Сквозное шифрование
+Encryption	Шифрование
+Encryption failed: {}	Ошибка шифрования: {}
+Enter a current code. Your old recovery codes stop working.	Введите текущий код. Старые коды восстановления перестанут работать.
+Enter sends, Shift+Enter adds a line	Enter отправляет, Shift+Enter добавляет строку
+Enter starts a new line.	Enter начинает новую строку.
+Enter your password and a current code to turn two-step verification off.	Введите пароль и текущий код, чтобы отключить двухэтапную проверку.
+Enter your password to continue.	Введите пароль, чтобы продолжить.
+Enter your password to make a new recovery key. The old one stops working.	Введите пароль, чтобы создать новый ключ восстановления. Старый перестанет работать.
+Enter your password to sign out every other session.	Введите пароль, чтобы выйти из всех остальных сеансов.
+Enter your password, and type your username to confirm. Workspaces you are the only owner of must be handed over or deleted first.	Введите пароль и наберите имя пользователя для подтверждения. Рабочие пространства, где вы единственный владелец, сначала нужно передать или удалить.
+Every conversation	Все беседы
+Every device here supports post-quantum encryption, but this conversation still uses the classical one.	Все устройства здесь поддерживают постквантовое шифрование, но эта беседа всё ещё использует классическое.
+Everyone in the workspace	Все в рабочем пространстве
+Everyone in the workspace can find it and join.	Все в рабочем пространстве могут найти его и присоединиться.
+Everything that happens here stays on your server.	Всё, что здесь происходит, хранится на вашем сервере.
+Exit full screen	Выйти из полноэкранного режима
+Expires after	Истекает через
+Failed to send. Click to retry.	Не удалось отправить. Нажмите, чтобы повторить.
+Finish in the other app	Завершите в другом приложении
+Forgot your password?	Забыли пароль?
+Forward	Переслать
+Forward to…	Переслать…
+Forwarded.	Переслано.
+Full screen	Полноэкранный режим
+GitHub activity	Активность GitHub
+GitHub activity is visible to this workspace and the server. It is not end-to-end encrypted.	Активность GitHub видна этому рабочему пространству и серверу. Она не защищена сквозным шифрованием.
+GitHub has to reach your server, so the address must be public and use https.	GitHub должен достучаться до вашего сервера, поэтому адрес должен быть публичным и использовать https.
+GitHub in #{}	GitHub в #{}
+Go on recording	Продолжить запись
+Guest	Гость
+High contrast	Высокая контрастность
+Hito in #{}	Hito в #{}
+How many messages	Сколько сообщений
+I have saved it	Я сохранил(а)
+Images	Изображения
+In Hito, open the project and go to its settings, then Integrations.	В Hito откройте проект, перейдите в его настройки и затем в Интеграции.
+In Hito, open the project's settings, add an Ágora connection and paste this address and key. The key is shown only now.	В Hito откройте настройки проекта, добавьте подключение к Ágora и вставьте этот адрес и ключ. Ключ показывается только сейчас.
+Integrations	Интеграции
+Interface size	Размер интерфейса
+Invitation code	Код приглашения
+Invitation code (if you have one)	Код приглашения (если есть)
+Invite people	Пригласить людей
+Invited members only	Только приглашённые участники
+Issue	Проблема
+It disappears for everyone in the conversation, and replies to it keep their place. This cannot be undone.	Сообщение исчезнет у всех в беседе, а ответы на него сохранят своё место. Это нельзя отменить.
+Join	Присоединиться
+Join a workspace	Присоединиться к рабочему пространству
+Join call	Присоединиться к звонку
+Join channel	Вступить в канал
+Jump to a channel or a person	Перейти к каналу или человеку
+Jump to latest	К последним сообщениям
+Keep me signed in on this computer	Оставаться в системе на этом компьютере
+Keep these recovery codes somewhere safe. Each one signs you in once if you lose your authenticator app. They are shown only now.	Сохраните эти коды восстановления в надёжном месте. Каждый позволяет войти один раз, если вы потеряете приложение-аутентификатор. Они показываются только сейчас.
+Key	Ключ
+Keyboard shortcuts	Сочетания клавиш
+Language	Язык
+Language and time	Язык и время
+Last seen {}	Был(а) в сети {}
+Leave call	Покинуть звонок
+Leave channel	Покинуть канал
+Leave the content type as it is and choose Send me everything. Ágora shows only what matters.	Оставьте тип содержимого как есть и выберите «Присылать всё». Ágora покажет только важное.
+Leave this workspace?	Покинуть это рабочее пространство?
+Leave this workspace…	Покинуть это рабочее пространство…
+Leave workspace	Покинуть рабочее пространство
+Less room between messages and between rows.	Меньше места между сообщениями и строками.
+Light	Светлая
+Load older messages	Загрузить более ранние сообщения
+Loading…	Загрузка…
+Log out	Выйти
+Log out and forget this computer	Выйти и забыть это устройство
+Main menu	Главное меню
+Make a code that lets people join this workspace. Each use lets one person in, until the code runs out or expires.	Создайте код, по которому люди смогут присоединиться к этому рабочему пространству. Каждый раз он пускает одного человека, пока код не закончится или не истечёт.
+Manage this workspace	Управлять этим рабочим пространством
+Manage this workspace…	Управлять этим рабочим пространством…
+Maximize	Развернуть
+Member	Участник
+Members	Участники
+Members, files and details beside the conversation.	Участники, файлы и подробности рядом с беседой.
+Mentions	Упоминания
+Message #{}	Сообщение в #{}
+Message {}	Сообщение {}
+Messages	Сообщения
+Messages are encrypted for the people in a conversation when they are sent, so someone who joins later cannot read what came before. This sends a copy of the newest messages to everyone in it now.	Сообщения шифруются для людей в беседе в момент отправки, поэтому тот, кто присоединится позже, не прочитает прежние. Это отправит сейчас копию самых новых сообщений всем в беседе.
+Messages are end-to-end encrypted with MLS: the server stores only ciphertext. Use TLS (https) for any server outside your computer.	Сообщения шифруются сквозным шифрованием по MLS: сервер хранит только шифротекст. Для любого сервера вне вашего компьютера используйте TLS (https).
+Minimize	Свернуть
+Monitoring	Мониторинг
+More	Ещё
+Move between channels	Перейти между каналами
+My script	Мой скрипт
+Name	Имя
+Name it	Назовите его
+Name it after the repository, for example acme/app. The name appears on every notice.	Назовите по репозиторию, например acme/app. Название появится в каждом уведомлении.
+Nature	Природа
+New device in this conversation: {}	Новое устройство в этой беседе: {}
+New direct message	Новое личное сообщение
+New line	Новая строка
+New messages	Новые сообщения
+New password	Новый пароль
+New recovery codes	Новые коды восстановления
+New recovery key	Новый ключ восстановления
+No GitHub activity yet, or the integration is not configured.	Активности GitHub пока нет, или интеграция не настроена.
+No camera was found.	Камера не найдена.
+No channel selected	Канал не выбран
+No conversation matches.	Ни одна беседа не подходит.
+No integrations in this channel yet.	В этом канале пока нет интеграций.
+No messages yet. Say hello.	Сообщений пока нет. Поздоровайтесь.
+No microphone was found.	Микрофон не найден.
+No organizations yet.	Организаций пока нет.
+No replies yet	Ответов пока нет
+No results.	Ничего не найдено.
+No speaker was found.	Динамик не найден.
+No topic yet	Темы пока нет
+No votes yet	Голосов пока нет
+Nobody else is here yet. Invite someone first.	Здесь пока никого нет. Сначала пригласите кого-нибудь.
+Nodalia	Nodalia
+Nodalia controls	Элементы управления Nodalia
+Not end-to-end encrypted	Не защищено сквозным шифрованием
+Nothing	Ничего
+Nothing is connected to this channel yet.	К этому каналу пока ничего не подключено.
+Nothing is pinned here yet. Pin a message to keep it where everyone can find it.	Здесь пока нет закреплённых сообщений. Закрепите сообщение, чтобы его всегда было видно.
+Nothing matches.	Ничего не подходит.
+Nothing saved yet. Save a message to find it here, only you can see this list.	Пока ничего не сохранено. Сохраните сообщение, чтобы найти его здесь; этот список видите только вы.
+Nothing was heard. Check the microphone.	Ничего не слышно. Проверьте микрофон.
+Notices from other apps are not end-to-end encrypted: the server can read them.	Уведомления из других приложений не защищены сквозным шифрованием: сервер может их прочитать.
+Notifications	Уведомления
+Notifications never include message text or sender.	Уведомления никогда не содержат текст сообщения или отправителя.
+Notify me about	Уведомлять меня о
+Notify me about new messages	Уведомлять меня о новых сообщениях
+Objects	Объекты
+Off. Add a code from an authenticator app to your password, so a stolen password is not enough to sign in.	Выключено. Добавьте к паролю код из приложения-аутентификатора, чтобы украденного пароля было недостаточно для входа.
+Offline	Не в сети
+On GitHub, open the repository and go to Settings, Webhooks, then Add webhook.	На GitHub откройте репозиторий, перейдите в «Settings», «Webhooks» и нажмите «Add webhook».
+On. Signing in asks for a code from your authenticator app. Recovery codes left: {}.	Включено. Вход требует код из приложения-аутентификатора. Осталось кодов восстановления: {}.
+Online	В сети
+Only mentions	Только упоминания
+Only people with an invitation can register.	Регистрироваться могут только люди с приглашением.
+Only the owner can manage this organization; other organization roles have the same permissions.	Управлять этой организацией может только владелец; остальные роли в организации имеют те же права.
+Only the people you add can see it and read it.	Видеть и читать это смогут только добавленные вами люди.
+Only these devices can read what is said here. The server cannot. Compare fingerprints in person to be sure.	Читать сказанное здесь могут только эти устройства. Сервер — нет. Для уверенности сверьте отпечатки лично.
+Open	Открыть
+Open a thread	Открыть ветку
+Open source, self-hosted team chat.	Командный чат с открытым исходным кодом, который вы размещаете сами.
+Opened	Открыто
+Or start from this command and change the text:	Или начните с этой команды и измените текст:
+Organization members	Участники организации
+Organization name	Название организации
+Organizations	Организации
+Other apps can post notices here: a Hito project, a build server, a script. Notices are not end-to-end encrypted; the server can read them.	Другие приложения могут публиковать здесь уведомления: проект Hito, сервер сборки, скрипт. Уведомления не защищены сквозным шифрованием; сервер может их прочитать.
+Other computers and sessions are signed out when you change it. Your conversations stay readable.	При изменении этого параметра другие компьютеры и сеансы выходят из системы. Ваши беседы останутся доступными для чтения.
+Owner	Владелец
+Owners can change anyone's role. Admins manage members and guests.	Владельцы могут менять роли любого. Администраторы управляют участниками и гостями.
+Panels and lists change at once, with no animation.	Панели и списки меняются сразу, без анимации.
+Part of Nodalia · Enterprise	Часть Nodalia · Enterprise
+Password	Пароль
+Password and recovery	Пароль и восстановление
+Paste this address as the Payload URL:	Вставьте этот адрес как Payload URL:
+Paste this key as the Secret:	Вставьте этот ключ как Secret:
+Paste this key:	Вставьте этот ключ:
+Pause	Пауза
+People	Люди
+People can choose several answers	Можно выбрать несколько ответов
+Pick what to connect to this channel. Each one posts its notices here.	Выберите, что подключить к этому каналу. Каждое из них будет публиковать здесь свои уведомления.
+Pin to channel	Закрепить в канале
+Pinned messages	Закреплённые сообщения
+Play	Воспроизвести
+Plugins	Плагины
+Position	Позиция
+Post-quantum: keys are agreed with ML-KEM-768 and X25519.	Постквантовая схема: ключи согласуются через ML-KEM-768 и X25519.
+Preferences	Настройки
+Press Add webhook. GitHub sends a first message, and Ágora answers here that it is connected.	Нажмите «Add webhook». GitHub отправит первое сообщение, и Ágora ответит здесь, что подключение установлено.
+Private	Личное
+Private channel	Приватный канал
+Profile	Профиль
+Published	Опубликовано
+Pull request	Pull request
+Pushes, pull requests, issues and releases of a repository.	Отправки, pull request, issues и релизы репозитория.
+Question	Вопрос
+Quick switcher	Быстрый переключатель
+Quit	Выход
+Quote	Цитата
+Read	Прочитано
+Record a voice message	Записать голосовое сообщение
+Recovery code	Код восстановления
+Recovery key or code	Ключ или код восстановления
+Reduce motion	Уменьшить анимацию
+Refresh	Обновить
+Registration is closed on this server.	На этом сервере регистрация закрыта.
+Release	Релиз
+Remove	Удалить
+Remove from saved	Убрать из сохранённых
+Remove the banner	Убрать баннер
+Remove the picture	Убрать фото
+Remove this answer	Удалить этот ответ
+Removes you from every workspace and ends every session. Messages you wrote stay, shown as from a deleted account. This cannot be undone.	Удаляет вас из всех рабочих пространств и завершает все сеансы. Написанные вами сообщения останутся, отображаясь как от удалённой учетной записи. Это нельзя отменить.
+Remove…	Удалить…
+Rename	Переименовать
+Reopened	Открыто снова
+Reply	Ответить
+Reply in thread	Ответить в ветке
+Reply…	Ответить…
+Report an issue	Сообщить о проблеме
+Repository change	Изменение репозитория
+Reset your password	Сбросить пароль
+Restore	Восстановить
+Review	Проверка
+Save	Сохранить
+Save file	Сохранить файл
+Save for later	Сохранить на потом
+Saved messages	Сохранённые сообщения
+Saved {}.	Сохранено: {}.
+Scan this code with an authenticator app (any app that supports TOTP), or type the key. Then enter the six digits it shows.	Отсканируйте этот код приложением-аутентификатором (любым, поддерживающим TOTP) или введите ключ. Затем введите шесть цифр, которые он покажет.
+Script	Скрипт
+Search	Поиск
+Search messages	Поиск сообщений
+Search results	Результаты поиска
+Security alert	Предупреждение безопасности
+Security and devices	Безопасность и устройства
+Send	Отправить
+Send a POST to this address with a JSON body whose text field holds the notice. Sign it with the key: the header X-Agora-Signature is sha256= and the HMAC-SHA256 of the body in hex. The key is shown only now.	Отправьте POST на этот адрес с JSON-телом, в поле text которого лежит уведомление. Подпишите его ключом: заголовок X-Agora-Signature имеет вид sha256= и HMAC-SHA256 тела в шестнадцатеричном виде. Ключ показывается только сейчас.
+Send a message	Написать сообщение
+Send a test	Отправить тест
+Send a test notice to this channel to see it arrive.	Отправьте в этот канал тестовое уведомление, чтобы убедиться, что оно приходит.
+Send an HTTP POST with a JSON body whose text field holds the notice, to this address:	Отправьте HTTP POST с JSON-телом, в поле text которого лежит уведомление, на этот адрес:
+Send files	Отправить файлы
+Send poll	Отправить опрос
+Send with	Отправить с
+Sending…	Отправка…
+Sent	Отправлено
+Sent · delivered to {} of {}	Отправлено · доставлено {} из {}
+Sent. Look for it in the channel.	Отправлено. Ищите в канале.
+Server	Сервер
+Sessions	Сеансы
+Set up	Настроить
+Set up a web connection	Настроить веб-подключение
+Share	Поделиться
+Share earlier messages	Поделиться более ранними сообщениями
+Shift+Enter starts a new line.	Shift+Enter начинает новую строку.
+Short and lower case, like design or launch-plan.	Коротко и строчными буквами, например design или launch-plan.
+Show or hide	Показать или скрыть
+Show or hide the details panel	Показать или скрыть панель подробностей
+Show or hide the side panel	Показать или скрыть боковую панель
+Show others when I am typing	Показывать другим, что я печатаю
+Shown once. Share it privately: whoever has it can join.	Показывается один раз. Передавайте его лично: любой, у кого он есть, может присоединиться.
+Sign in	Войти
+Sign in to Ágora	Войти в Ágora
+Sign out other sessions	Выйти из других сеансов
+Sign the body with this key. Send the HMAC-SHA256 in hex as sha256=… in the X-Agora-Signature header:	Подпишите тело этим ключом. Передайте HMAC-SHA256 в шестнадцатеричном виде как sha256=… в заголовке X-Agora-Signature:
+Signed in	Вход выполнен
+Signed out	Выход выполнен
+Signed out. Sign in again.	Вы вышли из системы. Войдите снова.
+Signs out every other computer and phone where this account is open. This computer stays signed in.	Выходит из системы на всех остальных компьютерах и телефонах, где открыта эта учетная запись. Этот компьютер останется в системе.
+Smileys	Смайлики
+Someone	Кто-то
+Someone who can read them can share them: Details, then Share earlier messages.	Поделиться могут те, кто их видит: «Подробности», затем «Поделиться более ранними сообщениями».
+Speed	Скорость
+Start a call	Начать звонок
+Status	Статус
+Step {} of 3 · {}	Шаг {} из 3 · {}
+Symbols	Символы
+System	Система
+System controls	Системные элементы управления
+Tasks and milestones of a Hito project show up here as they are completed or change.	Задачи и вехи проекта Hito появляются здесь по мере их выполнения или изменения.
+Tasks and milestones of a project, as they change.	Задачи и вехи проекта по мере их изменения.
+Test notice sent. Look for it in the channel.	Тестовое уведомление отправлено. Ищите его в канале.
+That already exists.	Это уже существует.
+That code is not valid. Check the time on this computer and try again.	Этот код недействителен. Проверьте время на этом компьютере и попробуйте снова.
+That file cannot be used as a picture.	Этот файл нельзя использовать как изображение.
+That is not valid.	Это недопустимо.
+That no longer exists, or you cannot see it.	Этого больше нет или вы не можете его видеть.
+The camera cannot be used: {}	Камера недоступна: {}
+The desktop's own	Системный
+The details panel	Панель подробностей
+The key is shown only now. If you lose it, remove the connection and make a new one.	Ключ показывается только сейчас. Если вы его потеряете, удалите подключение и создайте новое.
+The microphone cannot be used: {}	Микрофон недоступен: {}
+The name appears on every notice, so people know where it came from.	Название появляется в каждом уведомлении, чтобы было понятно, откуда оно пришло.
+The password is not right.	Пароль неверный.
+The server address is not valid.	Адрес сервера недопустим.
+The server answered something unexpected. Is it running a compatible version of Ágora?	Сервер ответил неожиданно. Работает ли на нём совместимая версия Ágora?
+The speaker cannot be used: {}	Динамик недоступен: {}
+The system notification service is unavailable.	Служба системных уведомлений недоступна.
+The voice message was too short to send.	Голосовое сообщение слишком короткое для отправки.
+The window buttons on Linux.	Кнопки окна в Linux.
+Theme	Тема
+There are no messages to share yet.	Сообщений для показа пока нет.
+This account uses two-step verification.	У этой учетной записи включена двухэтапная проверка.
+This address uses http: passwords and messages travel unencrypted. Use it only on your own computer or network.	Этот адрес использует http: пароли и сообщения передаются без шифрования. Используйте его только на своём компьютере или в своей сети.
+This call is full.	Звонок заполнен.
+This channel is archived. It is read-only.	Этот канал в архиве. Он только для чтения.
+This computer	Этот компьютер
+This device	Это устройство
+This is the name other people see next to your messages.	Это имя, которое другие видят рядом с вашими сообщениями.
+This is the start of #{}.	Это начало #{}.
+This is the start of your conversation with {}.	Это начало вашей беседы с {}.
+This is your recovery key. If you forget your password, choose “Forgot your password?” on the sign-in screen and enter it. Keep it somewhere safe, apart from your password. It is shown only now.	Это ваш ключ восстановления. Если вы забудете пароль, выберите на экране входа «Забыли пароль?» и введите его. Храните его в надёжном месте отдельно от пароля. Показывается только сейчас.
+This server does not accept new accounts.	Этот сервер не принимает новые учетные записи.
+This server stopped accepting post-quantum keys it accepted before.	Этот сервер перестал принимать постквантовые ключи, которые принимал раньше.
+This server stopped accepting post-quantum keys it accepted before. New conversations will not be protected until it is fixed.	Этот сервер перестал принимать постквантовые ключи, которые принимал раньше. Новые беседы не будут защищены, пока это не исправят.
+This voice message cannot be played.	Это голосовое сообщение нельзя воспроизвести.
+Thread	Ветка
+Time format	Формат времени
+Title	Заголовок
+Today	Сегодня
+Too many attempts. Wait a minute.	Слишком много попыток. Подождите минуту.
+Too many requests. Wait a moment and try again.	Слишком много запросов. Подождите немного и попробуйте снова.
+Topic	Тема
+Topic (optional)	Тема (необязательно)
+Turn off	Выключить
+Turn on	Включить
+Turn the camera off	Выключить камеру
+Turn the camera on	Включить камеру
+Turn the microphone off	Выключить микрофон
+Turn the microphone on	Включить микрофон
+Two-step verification	Двухэтапная проверка
+Type {} to confirm	Введите {} для подтверждения
+Unpin	Открепить
+Unpin from channel	Открепить от канала
+Until {}	До {}
+Use a recovery code	Использовать код восстановления
+Use letters, numbers and hyphens, up to 80 characters.	Используйте буквы, цифры и дефисы, до 80 символов.
+Use the authenticator app	Использовать приложение-аутентификатор
+Use the recovery key you saved, or a code from whoever runs this server.	Используйте сохранённый ключ восстановления или код от того, кто управляет этим сервером.
+Username	Имя пользователя
+Uses	Использований
+Version {}	Версия {}
+View	Вид
+Voice message	Голосовое сообщение
+Webhook	Вебхук
+Website	Сайт
+Website launch	Запуск сайта
+What are you up to?	Чем вы сейчас заняты?
+What do you want to ask?	Что вы хотите спросить?
+What do you want to connect?	Что вы хотите подключить?
+What to connect	Что подключить
+What you do	Чем вы занимаетесь
+What you do, in a few words	Чем вы занимаетесь, в нескольких словах
+When it is off, the session ends when the app closes.	Если выключено, сеанс завершится при закрытии приложения.
+Who can see it	Кто может это видеть
+Window	Окно
+Window buttons	Кнопки окна
+Working…	Выполняется…
+Workspace	Рабочее пространство
+Workspace admins can add integrations.	Администраторы рабочего пространства могут добавлять интеграции.
+Workspace admins can connect apps.	Администраторы рабочего пространства могут подключать приложения.
+Workspace name	Название рабочего пространства
+Workspaces	Рабочие пространства
+You are not a member of this channel.	Вы не участник этого канала.
+You are not allowed to do that.	Вам нельзя этого делать.
+You can't join this call.	Вы не можете присоединиться к этому звонку.
+You don't belong to any workspace yet.	Вы пока не состоите ни в одном рабочем пространстве.
+You have a new message.	У вас новое сообщение.
+You have a recovery key. If you forget your password, it lets you choose a new one from the sign-in screen.	У вас есть ключ восстановления. Если вы забудете пароль, он позволит выбрать новый на экране входа.
+You have no recovery key yet. Without one, only whoever runs this server can help you if you forget your password.	У вас пока нет ключа восстановления. Без него, если вы забудете пароль, помочь сможет только тот, кто управляет этим сервером.
+You joined this call from another device.	Вы присоединились к этому звонку с другого устройства.
+You will leave {} and lose access to its channels and messages. You can come back with a new invitation.	Вы покинете {} и потеряете доступ к его каналам и сообщениям. Вы можете вернуться по новому приглашению.
+Your account was deleted.	Ваша учетная запись удалена.
+Your devices	Ваши устройства
+Your profile	Ваш профиль
+Your profile and status are seen by the people in your workspaces and stored by the server. They are not end-to-end encrypted.	Ваш профиль и статус видят люди в ваших рабочих пространствах, и их хранит сервер. Они не защищены сквозным шифрованием.
+Your session ended. Sign in again.	Ваш сеанс завершился. Войдите снова.
+Your username	Ваше имя пользователя
+added {}	добавлен(а) {}
+authentication failed	ошибка аутентификации
+deleted message	удалённое сообщение
+direct conversations do not take integrations	в личных беседах интеграции не используются
+enter the code from your authenticator app	введите код из приложения-аутентификатора
+everyone in the workspace	все в рабочем пространстве
+invited members only	только приглашённые участники
+last notice {}	последнее уведомление {}
+no notices yet	уведомлений пока нет
+one answer each	по одному ответу каждому
+only admins and the channel's creator can change it	изменить это могут только администраторы и создатель канала
+only owners and admins can invite people	приглашать людей могут только владельцы и администраторы
+only the workspace owner can delete it	удалить его может только владелец рабочего пространства
+only workspace admins can manage integrations	управлять интеграциями могут только администраторы рабочего пространства
+only workspace owners and admins can change the icon	менять значок могут только владельцы и администраторы рабочего пространства
+several answers allowed	разрешено несколько ответов
+that code is not valid	этот код недействителен
+that recovery code is not valid or has expired	этот код восстановления недействителен или истёк
+that username is taken	это имя пользователя занято
+type the workspace's name exactly to confirm deleting it	чтобы подтвердить удаление, введите название рабочего пространства точно
+wrong username or password	неверное имя пользователя или пароль
+{} (this device)	{} (это устройство)
+{} and everything in it will be deleted for good: every channel, message, file, task and integration, for all {} of its members. This cannot be undone.	{} и всё в нём будет удалено навсегда: каждый канал, сообщение, файл, задача и интеграция для всех {} участников. Это нельзя отменить.
+{} devices can read this. The server cannot.	Это могут прочитать {} устройств. Сервер — нет.
+{} earlier messages were encrypted before this device joined.	{} более ранних сообщений были зашифрованы до того, как это устройство присоединилось.
+{} hours	{} ч.
+{} is ready	{} готово
+{} is too large to send.	{} слишком большой для отправки.
+{} is typing…	{} печатает…
+{} members	{} участников
+{} mentions	{} упоминаний
+{} new messages	{} новых сообщений
+{} people are typing…	{} человек печатают…
+{} people in the call	{} человек в звонке
+{} people voted	{} человек проголосовали
+{} replies	{} ответов
+{} unread	{} непрочитанных

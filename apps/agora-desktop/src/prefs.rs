@@ -4,6 +4,7 @@
 
 use egui::{Id, Ui};
 use nodalia_theme::creator;
+use nodalia_theme::for_egui::color;
 use nodalia_theme::office::{self, Look};
 use nodalia_theme::office_prefs::{self as rows, Pane};
 
@@ -110,6 +111,17 @@ fn appearance(ui: &mut Ui, settings: &mut Settings, look: &Look) {
             );
         }
     });
+    if nodalia_app_icon::installed(ui.ctx()) {
+        let code = crate::i18n::current().code();
+        ui.add_space(12.0);
+        ui.label(
+            egui::RichText::new(nodalia_app_icon::texts(code).title)
+                .font(egui::FontId::new(13.5, look.regular.clone()))
+                .color(color(look.palette.text_primary)),
+        );
+        ui.add_space(4.0);
+        nodalia_app_icon::preferences(ui, code);
+    }
     ui.add_space(12.0);
     rows::toggle(
         ui,
@@ -134,6 +146,13 @@ fn appearance(ui: &mut Ui, settings: &mut Settings, look: &Look) {
     );
 }
 
+/// "System" and every language, by its own name.
+fn languages() -> Vec<(Option<Lang>, &'static str)> {
+    std::iter::once((None, tr("System")))
+        .chain(Lang::ALL.iter().map(|&l| (Some(l), l.name())))
+        .collect()
+}
+
 fn language(ui: &mut Ui, settings: &mut Settings, look: &Look) {
     office::settings(ui, "language", |ui| {
         choice(
@@ -141,11 +160,7 @@ fn language(ui: &mut Ui, settings: &mut Settings, look: &Look) {
             look,
             tr("Language"),
             &mut settings.language,
-            &[
-                (None, tr("System")),
-                (Some(Lang::Es), Lang::Es.name()),
-                (Some(Lang::En), Lang::En.name()),
-            ],
+            &languages(),
         );
         choice(
             ui,

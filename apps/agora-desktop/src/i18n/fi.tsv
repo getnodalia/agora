@@ -1,0 +1,536 @@
+(edited)	(muokattu)
+1 earlier message was encrypted before this device joined.	1 aiempi viesti salattiin ennen kuin tämä laite liittyi.
+1 hour	1 tunti
+1 member	1 jäsen
+1 new message	1 uusi viesti
+1 person in the call	1 henkilö puhelussa
+1 person voted	1 henkilö äänesti
+1 reply	1 vastaus
+30 minutes	30 minuuttia
+A new message	Uusi viesti
+A voice message lasts ten minutes at most.	Ääniviesti voi olla enintään kymmenen minuuttia pitkä.
+About you	Tietoja sinusta
+About Ágora	Tietoja Ágorasta
+Accent, typefaces, icons and window controls come from the Nodalia Design Language.	Korostusväri, kirjasintyypit, kuvakkeet ja ikkunan painikkeet ovat Nodalia Design Languagesta.
+Account	Tili
+Actions	Toiminnot
+Add	Lisää
+Add a reaction	Lisää reaktio
+Add an emoji	Lisää emoji
+Add an integration	Lisää integraatio
+Address	Osoite
+Admin	Ylläpitäjä
+Alerts from your servers and services.	Ilmoituksia palvelimiltasi ja palveluistasi.
+All messages	Kaikki viestit
+Another app	Toinen sovellus
+Another app or script	Toinen sovellus tai komentosarja
+Answer {}	Vastaa {}
+Answers	Vastaukset
+Any app that can send a signed web request.	Mikä tahansa sovellus, joka voi lähettää allekirjoitetun verkkopyynnön.
+Anyone can create an account.	Kuka tahansa voi luoda tilin.
+Anything that can send a signed web request: a build server, monitoring, or your own script.	Mikä tahansa, joka voi lähettää allekirjoitetun verkkopyynnön: rakennuspalvelin, valvonta tai oma komentosarja.
+Anything you run yourself, from a cron job to a shell.	Mitä tahansa itse ajat, cron-tehtävästä komentotulkkiin.
+Anything your team should know about you	Kaikki, mitä tiimisi kannattaa tietää sinusta
+Appearance	Ulkoasu
+Archive channel	Arkistoi kanava
+Archived	Arkistoitu
+At least {} characters.	Vähintään {} merkkiä.
+Attach	Liitä
+Automatic	Automaattinen
+Back	Takaisin
+Back to sign in	Takaisin kirjautumiseen
+Bring channel back	Palauta kanava
+Build or check	Rakenna tai tarkista
+Build server	Rakennuspalvelin
+Builds	Rakennukset
+Builds and deployments: started, passed, failed.	Rakennukset ja julkaisut: aloitettu, onnistui, epäonnistui.
+Calls are end-to-end encrypted.	Puhelut ovat päästä päähän salattuja.
+Cancel	Peruuta
+Cannot reach the server. Check the address and your connection.	Palvelimeen ei saada yhteyttä. Tarkista osoite ja yhteys.
+Change password	Vaihda salasana
+Change the banner	Vaihda banneri
+Change the picture	Vaihda kuva
+Changing an organization role does not change existing workspace access.	Organisaatioroolin muuttaminen ei muuta olemassa olevaa työtilojen käyttöoikeutta.
+Channel	Kanava
+Channel name	Kanavan nimi
+Channels	Kanavat
+Channels keep a conversation about one subject in one place.	Kanavat pitävät yhden aiheen keskustelun yhdessä paikassa.
+Check for updates…	Tarkista päivitykset…
+Check it works	Tarkista, että toimii
+Choose new password	Valitse uusi salasana
+Choose Ágora and paste this address:	Valitse Ágora ja liitä tämä osoite:
+Classical key agreement (X25519): not protected against quantum computers yet.	Klassinen avainsopimus (X25519): ei vielä suojattu kvanttitietokoneita vastaan.
+Clear after	Tyhjennä jälkeen
+Clear the status	Tyhjennä tila
+Close	Sulje
+Close the thread	Sulje ketju
+Closed	Suljettu
+Code from your authenticator app	Koodi todennussovelluksestasi
+Color	Väri
+Color {}	Väri {}
+Comment	Kommentti
+Compact layout	Tiivis asettelu
+Companies contain separate workspaces. Membership alone does not grant access to every workspace.	Yrityksissä on erilliset työtilat. Pelkkä jäsenyys ei anna pääsyä jokaiseen työtilaan.
+Compare fingerprints	Vertaa sormenjälkiä
+Compare them in person to be sure of who is on the other end.	Vertaa niitä henkilökohtaisesti varmistaaksesi, kuka on toisessa päässä.
+Complete a mention	Viimeistele maininta
+Completed	Valmis
+Connect Hito	Yhdistä Hito
+Connect an app	Yhdistä sovellus
+Connect another app to this channel and its notices appear here as they happen: a Hito project, a build server, a script.	Yhdistä toinen sovellus tähän kanavaan, niin sen ilmoitukset näkyvät täällä heti: Hito-projekti, rakennuspalvelin, komentosarja.
+Connect {}	Yhdistä {}
+Connected	Yhdistetty
+Connected ({})	Yhdistetty ({})
+Connecting…	Yhdistetään…
+Connection created: {}	Yhteys luotu: {}
+Connection test	Yhteystesti
+Continue	Jatka
+Conversation	Keskustelu
+Copied.	Kopioitu.
+Copy	Kopioi
+Copy example command	Kopioi esimerkkikomento
+Copy text	Kopioi teksti
+Copy the code	Kopioi koodi
+Could not load GitHub activity.	GitHub-toimintaa ei voitu ladata.
+Could not load organization details. Select it to retry.	Organisaation tietoja ei voitu ladata. Valitse se yrittääksesi uudelleen.
+Could not load organizations. Close and try again.	Organisaatioita ei voitu ladata. Sulje ja yritä uudelleen.
+Create	Luo
+Create a channel	Luo kanava
+Create a poll	Luo kysely
+Create a recovery key	Luo palautusavain
+Create a workspace	Luo työtila
+Create account	Luo tili
+Create an account	Luo tili
+Create connection	Luo yhteys
+Create organization	Luo organisaatio
+Create workspace in organization	Luo työtila organisaatiossa
+Created	Luotu
+Created {}	Luotu {}
+Current password	Nykyinen salasana
+Dark	Tumma
+Date format	Päivämäärämuoto
+Delete	Poista
+Delete account	Poista tili
+Delete my account…	Poista tilini…
+Delete this message?	Poistetaanko tämä viesti?
+Delete this workspace?	Poistetaanko tämä työtila?
+Delete this workspace…	Poista tämä työtila…
+Delete workspace	Poista työtila
+Deleted	Poistettu
+Delivered · read by {} of {}	Toimitettu · {} / {} on lukenut
+Details	Tiedot
+Direct messages	Suorat viestit
+Direct messages only	Vain suorat viestit
+Discard	Hylkää
+Disconnected. Retrying in {} s.	Yhteys katkesi. Yritetään uudelleen {} s kuluttua.
+Display name	Näyttönimi
+Do not disturb	Älä häiritse
+Don't clear	Älä tyhjennä
+Don't quote	Älä lainaa
+Done	Valmis
+Drop the files to send them	Pudota tiedostot lähettääksesi ne
+Each computer you sign in on can read your conversations. Logging out keeps a computer's place; remove the ones you no longer use.	Jokainen tietokone, jolla kirjaudut, voi lukea keskustelusi. Uloskirjautuminen säilyttää tietokoneen paikan; poista ne, joita et enää käytä.
+Earlier messages shared with new members ({})	Aiemmat viestit jaettu uusille jäsenille ({})
+Edit	Muokkaa
+Edit message	Muokkaa viestiä
+Edit profile	Muokkaa profiilia
+Edited	Muokattu
+Encrypted before this device could read this conversation.	Salattu ennen kuin tämä laite pystyi lukemaan keskustelun.
+Encrypted end to end	Päästä päähän salattu
+Encryption	Salaus
+Encryption failed: {}	Salaus epäonnistui: {}
+Enter a current code. Your old recovery codes stop working.	Anna nykyinen koodi. Vanhat palautuskoodisi lakkaavat toimimasta.
+Enter sends, Shift+Enter adds a line	Enter lähettää, Shift+Enter lisää rivin
+Enter starts a new line.	Enter aloittaa uuden rivin.
+Enter your password and a current code to turn two-step verification off.	Anna salasanasi ja nykyinen koodi, jotta kaksivaiheinen vahvistus voidaan poistaa käytöstä.
+Enter your password to continue.	Anna salasanasi jatkaaksesi.
+Enter your password to make a new recovery key. The old one stops working.	Anna salasanasi luodaksesi uuden palautusavaimen. Vanha lakkaa toimimasta.
+Enter your password to sign out every other session.	Anna salasanasi kirjataksesi kaikki muut istunnot ulos.
+Enter your password, and type your username to confirm. Workspaces you are the only owner of must be handed over or deleted first.	Anna salasanasi ja kirjoita käyttäjätunnuksesi vahvistaaksesi. Työtilat, joiden ainoa omistaja olet, on ensin siirrettävä tai poistettava.
+Every conversation	Jokainen keskustelu
+Every device here supports post-quantum encryption, but this conversation still uses the classical one.	Kaikki tämän laitteet tukevat kvanttiturvallista salausta, mutta tämä keskustelu käyttää yhä klassista.
+Everyone in the workspace	Kaikki työtilassa
+Everyone in the workspace can find it and join.	Kaikki työtilassa voivat löytää sen ja liittyä.
+Everything that happens here stays on your server.	Kaikki, mitä täällä tapahtuu, pysyy omalla palvelimellasi.
+Exit full screen	Poistu koko näytöstä
+Expires after	Vanhenee
+Failed to send. Click to retry.	Lähetys epäonnistui. Yritä uudelleen napsauttamalla.
+Finish in the other app	Viimeistele toisessa sovelluksessa
+Forgot your password?	Unohditko salasanasi?
+Forward	Välitä
+Forward to…	Välitä henkilölle…
+Forwarded.	Välitetty.
+Full screen	Koko näyttö
+GitHub activity	GitHub-toiminta
+GitHub activity is visible to this workspace and the server. It is not end-to-end encrypted.	GitHub-toiminta näkyy tälle työtilalle ja palvelimelle. Sitä ei ole salattu päästä päähän.
+GitHub has to reach your server, so the address must be public and use https.	GitHubin on päästävä palvelimellesi, joten osoitteen on oltava julkinen ja käytettävä https-protokollaa.
+GitHub in #{}	GitHub kanavassa #{}
+Go on recording	Jatka tallennusta
+Guest	Vieras
+High contrast	Korkea kontrasti
+Hito in #{}	Hito kanavassa #{}
+How many messages	Kuinka monta viestiä
+I have saved it	Olen tallentanut sen
+Images	Kuvat
+In Hito, open the project and go to its settings, then Integrations.	Avaa Hitossa projekti, siirry sen asetuksiin ja valitse Integraatiot.
+In Hito, open the project's settings, add an Ágora connection and paste this address and key. The key is shown only now.	Avaa Hitossa projektin asetukset, lisää Ágora-yhteys ja liitä tämä osoite ja avain. Avain näytetään vain nyt.
+Integrations	Integraatiot
+Interface size	Käyttöliittymän koko
+Invitation code	Kutsukoodi
+Invitation code (if you have one)	Kutsukoodi (jos sinulla on)
+Invite people	Kutsu ihmisiä
+Invited members only	Vain kutsutut jäsenet
+Issue	Ongelma
+It disappears for everyone in the conversation, and replies to it keep their place. This cannot be undone.	Se katoaa kaikilta keskustelusta, ja vastaukset siihen säilyttävät paikkansa. Tätä ei voi perua.
+Join	Liity
+Join a workspace	Liity työtilaan
+Join call	Liity puheluun
+Join channel	Liity kanavaan
+Jump to a channel or a person	Hyppää kanavaan tai henkilöön
+Jump to latest	Hyppää uusimpaan
+Keep me signed in on this computer	Pidä minut kirjautuneena tällä tietokoneella
+Keep these recovery codes somewhere safe. Each one signs you in once if you lose your authenticator app. They are shown only now.	Säilytä nämä palautuskoodit turvallisessa paikassa. Jokainen kirjaa sinut sisään kerran, jos menetät todennussovelluksesi. Niitä näytetään vain nyt.
+Key	Avain
+Keyboard shortcuts	Pikanäppäimet
+Language	Kieli
+Language and time	Kieli ja aika
+Last seen {}	Viimeksi nähty {}
+Leave call	Poistu puhelusta
+Leave channel	Poistu kanavasta
+Leave the content type as it is and choose Send me everything. Ágora shows only what matters.	Jätä sisältötyyppi ennalleen ja valitse Lähetä minulle kaikki. Ágora näyttää vain olennaisen.
+Leave this workspace?	Poistutaanko tästä työtilasta?
+Leave this workspace…	Poistu tästä työtilasta…
+Leave workspace	Poistu työtilasta
+Less room between messages and between rows.	Vähemmän tilaa viestien ja rivien välillä.
+Light	Vaalea
+Load older messages	Lataa vanhempia viestejä
+Loading…	Ladataan…
+Log out	Kirjaudu ulos
+Log out and forget this computer	Kirjaudu ulos ja unohda tämä tietokone
+Main menu	Päävalikko
+Make a code that lets people join this workspace. Each use lets one person in, until the code runs out or expires.	Luo koodi, jonka avulla ihmiset voivat liittyä tähän työtilaan. Jokainen käyttökerta päästää yhden henkilön sisään, kunnes koodi loppuu tai vanhenee.
+Manage this workspace	Hallitse tätä työtilaa
+Manage this workspace…	Hallitse tätä työtilaa…
+Maximize	Suurenna
+Member	Jäsen
+Members	Jäsenet
+Members, files and details beside the conversation.	Jäsenet, tiedostot ja tiedot keskustelun vieressä.
+Mentions	Maininnat
+Message #{}	Viesti kanavassa #{}
+Message {}	Viesti {}
+Messages	Viestit
+Messages are encrypted for the people in a conversation when they are sent, so someone who joins later cannot read what came before. This sends a copy of the newest messages to everyone in it now.	Viestit salataan keskustelun henkilöille, kun ne lähetetään, joten myöhemmin liittyvä ei voi lukea aiempia. Tämä lähettää kopion uusimmista viesteistä kaikille keskustelussa nyt.
+Messages are end-to-end encrypted with MLS: the server stores only ciphertext. Use TLS (https) for any server outside your computer.	Viestit ovat päästä päähän salattuja MLS-protokollalla: palvelin tallentaa vain salatekstin. Käytä TLS:ää (https) jokaisella palvelimella tietokoneesi ulkopuolella.
+Minimize	Pienennä
+Monitoring	Valvonta
+More	Lisää
+Move between channels	Siirry kanavien välillä
+My script	Oma komentosarja
+Name	Nimi
+Name it	Nimeä se
+Name it after the repository, for example acme/app. The name appears on every notice.	Nimeä se repositorion mukaan, esimerkiksi acme/app. Nimi näkyy jokaisessa ilmoituksessa.
+Nature	Luonto
+New device in this conversation: {}	Uusi laite tässä keskustelussa: {}
+New direct message	Uusi suora viesti
+New line	Uusi rivi
+New messages	Uudet viestit
+New password	Uusi salasana
+New recovery codes	Uudet palautuskoodit
+New recovery key	Uusi palautusavain
+No GitHub activity yet, or the integration is not configured.	Ei GitHub-toimintaa vielä, tai integraatiota ei ole määritetty.
+No camera was found.	Kameraa ei löytynyt.
+No channel selected	Kanavaa ei ole valittu
+No conversation matches.	Yksikään keskustelu ei täsmää.
+No integrations in this channel yet.	Tässä kanavassa ei ole vielä integraatioita.
+No messages yet. Say hello.	Ei viestejä vielä. Sano hei.
+No microphone was found.	Mikrofonia ei löytynyt.
+No organizations yet.	Ei organisaatioita vielä.
+No replies yet	Ei vastauksia vielä
+No results.	Ei tuloksia.
+No speaker was found.	Kaiutinta ei löytynyt.
+No topic yet	Ei aihetta vielä
+No votes yet	Ei ääniä vielä
+Nobody else is here yet. Invite someone first.	Täällä ei ole vielä ketään muuta. Kutsu ensin joku.
+Nodalia	Nodalia
+Nodalia controls	Nodalia-säätimet
+Not end-to-end encrypted	Ei päästä päähän salattu
+Nothing	Ei mitään
+Nothing is connected to this channel yet.	Tähän kanavaan ei ole vielä yhdistetty mitään.
+Nothing is pinned here yet. Pin a message to keep it where everyone can find it.	Täällä ei ole vielä kiinnitettyjä viestejä. Kiinnitä viesti, jotta se pysyy paikassa, jonka kaikki löytävät.
+Nothing matches.	Mikään ei täsmää.
+Nothing saved yet. Save a message to find it here, only you can see this list.	Ei vielä tallennettuja. Tallenna viesti löytääksesi sen täältä; vain sinä näet tämän luettelon.
+Nothing was heard. Check the microphone.	Ääntä ei kuultu. Tarkista mikrofoni.
+Notices from other apps are not end-to-end encrypted: the server can read them.	Muiden sovellusten ilmoituksia ei ole salattu päästä päähän: palvelin voi lukea ne.
+Notifications	Ilmoitukset
+Notifications never include message text or sender.	Ilmoituksissa ei koskaan ole viestin tekstiä tai lähettäjää.
+Notify me about	Ilmoita minulle
+Notify me about new messages	Ilmoita minulle uusista viesteistä
+Objects	Kohteet
+Off. Add a code from an authenticator app to your password, so a stolen password is not enough to sign in.	Pois. Lisää salasanaan koodi todennussovelluksesta, jotta varastettu salasana ei riitä kirjautumiseen.
+Offline	Offline
+On GitHub, open the repository and go to Settings, Webhooks, then Add webhook.	Avaa GitHubissa repositorio, siirry kohtaan Settings, Webhooks ja valitse sitten Add webhook.
+On. Signing in asks for a code from your authenticator app. Recovery codes left: {}.	Päällä. Kirjautuminen vaatii koodin todennussovelluksestasi. Palautuskoodeja jäljellä: {}.
+Online	Online
+Only mentions	Vain maininnat
+Only people with an invitation can register.	Vain kutsun saaneet voivat rekisteröityä.
+Only the owner can manage this organization; other organization roles have the same permissions.	Vain omistaja voi hallita tätä organisaatiota; muilla organisaatiorooleilla on samat oikeudet.
+Only the people you add can see it and read it.	Vain lisäämäsi ihmiset voivat nähdä ja lukea sen.
+Only these devices can read what is said here. The server cannot. Compare fingerprints in person to be sure.	Vain nämä laitteet voivat lukea täällä sanotun. Palvelin ei voi. Vertaa sormenjälkiä henkilökohtaisesti varmistaaksesi.
+Open	Avaa
+Open a thread	Avaa ketju
+Open source, self-hosted team chat.	Avoimen lähdekoodin, itse isännöity tiimichat.
+Opened	Avattu
+Or start from this command and change the text:	Tai aloita tästä komennosta ja muuta tekstiä:
+Organization members	Organisaation jäsenet
+Organization name	Organisaation nimi
+Organizations	Organisaatiot
+Other apps can post notices here: a Hito project, a build server, a script. Notices are not end-to-end encrypted; the server can read them.	Muut sovellukset voivat julkaista ilmoituksia tänne: Hito-projekti, rakennuspalvelin, komentosarja. Ilmoituksia ei ole salattu päästä päähän; palvelin voi lukea ne.
+Other computers and sessions are signed out when you change it. Your conversations stay readable.	Muut tietokoneet ja istunnot kirjataan ulos, kun muutat sitä. Keskustelusi pysyvät luettavina.
+Owner	Omistaja
+Owners can change anyone's role. Admins manage members and guests.	Omistajat voivat muuttaa kenen tahansa roolia. Ylläpitäjät hallitsevat jäseniä ja vieraita.
+Panels and lists change at once, with no animation.	Paneelit ja luettelot muuttuvat heti ilman animaatiota.
+Part of Nodalia · Enterprise	Osa Nodaliaa · Enterprise
+Password	Salasana
+Password and recovery	Salasana ja palautus
+Paste this address as the Payload URL:	Liitä tämä osoite Payload URL -kenttään:
+Paste this key as the Secret:	Liitä tämä avain Secret-kenttään:
+Paste this key:	Liitä tämä avain:
+Pause	Keskeytä
+People	Ihmiset
+People can choose several answers	Ihmiset voivat valita useita vastauksia
+Pick what to connect to this channel. Each one posts its notices here.	Valitse, mitä tähän kanavaan yhdistetään. Jokainen julkaisee ilmoituksensa tänne.
+Pin to channel	Kiinnitä kanavaan
+Pinned messages	Kiinnitetyt viestit
+Play	Toista
+Plugins	Liitännäiset
+Position	Sijainti
+Post-quantum: keys are agreed with ML-KEM-768 and X25519.	Kvanttikestävä: avaimet sovitaan ML-KEM-768- ja X25519-algoritmeilla.
+Preferences	Asetukset
+Press Add webhook. GitHub sends a first message, and Ágora answers here that it is connected.	Paina Add webhook. GitHub lähettää ensimmäisen viestin, ja Ágora vastaa tässä, että se on yhdistetty.
+Private	Yksityinen
+Private channel	Yksityinen kanava
+Profile	Profiili
+Published	Julkaistu
+Pull request	Pull request
+Pushes, pull requests, issues and releases of a repository.	Repositorion työntöt, pull requestit, ongelmat ja julkaisut.
+Question	Kysymys
+Quick switcher	Pikavaihtaja
+Quit	Lopeta
+Quote	Lainaus
+Read	Luettu
+Record a voice message	Tallenna ääniviesti
+Recovery code	Palautuskoodi
+Recovery key or code	Palautusavain tai -koodi
+Reduce motion	Vähennä liikettä
+Refresh	Päivitä
+Registration is closed on this server.	Rekisteröityminen on suljettu tällä palvelimella.
+Release	Julkaisu
+Remove	Poista
+Remove from saved	Poista tallennetuista
+Remove the banner	Poista banneri
+Remove the picture	Poista kuva
+Remove this answer	Poista tämä vastaus
+Removes you from every workspace and ends every session. Messages you wrote stay, shown as from a deleted account. This cannot be undone.	Poistaa sinut kaikista työtiloista ja lopettaa kaikki istunnot. Kirjoittamasi viestit jäävät ja näkyvät poistetun tilin viesteinä. Tätä ei voi perua.
+Remove…	Poista…
+Rename	Nimeä uudelleen
+Reopened	Avattu uudelleen
+Reply	Vastaa
+Reply in thread	Vastaa ketjuun
+Reply…	Vastaa…
+Report an issue	Ilmoita ongelmasta
+Repository change	Repositorion muutos
+Reset your password	Nollaa salasanasi
+Restore	Palauta
+Review	Tarkistus
+Save	Tallenna
+Save file	Tallenna tiedosto
+Save for later	Tallenna myöhempää varten
+Saved messages	Tallennetut viestit
+Saved {}.	Tallennettu {}.
+Scan this code with an authenticator app (any app that supports TOTP), or type the key. Then enter the six digits it shows.	Skannaa tämä koodi todennussovelluksella (mikä tahansa TOTP-tukea tukeva sovellus) tai kirjoita avain. Anna sitten sen näyttämät kuusi numeroa.
+Script	Komentosarja
+Search	Hae
+Search messages	Hae viestejä
+Search results	Hakutulokset
+Security alert	Turvallisuushälytys
+Security and devices	Turvallisuus ja laitteet
+Send	Lähetä
+Send a POST to this address with a JSON body whose text field holds the notice. Sign it with the key: the header X-Agora-Signature is sha256= and the HMAC-SHA256 of the body in hex. The key is shown only now.	Lähetä POST-pyyntö tähän osoitteeseen JSON-rungolla, jonka text-kenttä sisältää ilmoituksen. Allekirjoita se avaimella: X-Agora-Signature-otsake on sha256= ja rungon HMAC-SHA256 heksadesimaalina. Avain näytetään vain nyt.
+Send a message	Lähetä viesti
+Send a test	Lähetä testi
+Send a test notice to this channel to see it arrive.	Lähetä testi-ilmoitus tähän kanavaan nähdäksesi, että se saapuu.
+Send an HTTP POST with a JSON body whose text field holds the notice, to this address:	Lähetä HTTP POST -pyyntö JSON-rungolla, jonka text-kenttä sisältää ilmoituksen, tähän osoitteeseen:
+Send files	Lähetä tiedostoja
+Send poll	Lähetä kysely
+Send with	Lähetä mukana
+Sending…	Lähetetään…
+Sent	Lähetetty
+Sent · delivered to {} of {}	Lähetetty · toimitettu {} / {} vastaanottajalle
+Sent. Look for it in the channel.	Lähetetty. Etsi se kanavasta.
+Server	Palvelin
+Sessions	Istunnot
+Set up	Määritä
+Set up a web connection	Määritä verkkoyhteys
+Share	Jaa
+Share earlier messages	Jaa aiemmat viestit
+Shift+Enter starts a new line.	Shift+Enter aloittaa uuden rivin.
+Short and lower case, like design or launch-plan.	Lyhyt ja pienillä kirjaimilla, kuten design tai launch-plan.
+Show or hide	Näytä tai piilota
+Show or hide the details panel	Näytä tai piilota tietopaneeli
+Show or hide the side panel	Näytä tai piilota sivupaneeli
+Show others when I am typing	Näytä muille, kun kirjoitan
+Shown once. Share it privately: whoever has it can join.	Näytetään kerran. Jaa se yksityisesti: kuka tahansa, jolla se on, voi liittyä.
+Sign in	Kirjaudu sisään
+Sign in to Ágora	Kirjaudu sisään Ágoraan
+Sign out other sessions	Kirjaa muut istunnot ulos
+Sign the body with this key. Send the HMAC-SHA256 in hex as sha256=… in the X-Agora-Signature header:	Allekirjoita runko tällä avaimella. Lähetä HMAC-SHA256 heksadesimaalina muodossa sha256=… X-Agora-Signature-otsakkeessa:
+Signed in	Kirjautunut sisään
+Signed out	Kirjautunut ulos
+Signed out. Sign in again.	Kirjauduttu ulos. Kirjaudu uudelleen sisään.
+Signs out every other computer and phone where this account is open. This computer stays signed in.	Kirjaa ulos kaikki muut tietokoneet ja puhelimet, joilla tämä tili on auki. Tämä tietokone pysyy kirjautuneena.
+Smileys	Hymiöt
+Someone	Joku
+Someone who can read them can share them: Details, then Share earlier messages.	Ne, jotka voivat lukea ne, voivat jakaa ne: Tiedot ja sitten Jaa aiemmat viestit.
+Speed	Nopeus
+Start a call	Aloita puhelu
+Status	Tila
+Step {} of 3 · {}	Vaihe {} / 3 · {}
+Symbols	Symbolit
+System	Järjestelmä
+System controls	Järjestelmän säätimet
+Tasks and milestones of a Hito project show up here as they are completed or change.	Hito-projektin tehtävät ja virstanpylväät näkyvät täällä, kun ne valmistuvat tai muuttuvat.
+Tasks and milestones of a project, as they change.	Projektin tehtävät ja virstanpylväät, kun ne muuttuvat.
+Test notice sent. Look for it in the channel.	Testi-ilmoitus lähetetty. Etsi se kanavasta.
+That already exists.	Se on jo olemassa.
+That code is not valid. Check the time on this computer and try again.	Koodi ei kelpaa. Tarkista tämän tietokoneen kellonaika ja yritä uudelleen.
+That file cannot be used as a picture.	Tiedostoa ei voi käyttää kuvana.
+That is not valid.	Se ei kelpaa.
+That no longer exists, or you cannot see it.	Sitä ei enää ole tai et voi nähdä sitä.
+The camera cannot be used: {}	Kameraa ei voi käyttää: {}
+The desktop's own	Työpöydän oma
+The details panel	Tietopaneeli
+The key is shown only now. If you lose it, remove the connection and make a new one.	Avain näytetään vain nyt. Jos menetät sen, poista yhteys ja luo uusi.
+The microphone cannot be used: {}	Mikrofonia ei voi käyttää: {}
+The name appears on every notice, so people know where it came from.	Nimi näkyy jokaisessa ilmoituksessa, jotta ihmiset tietävät, mistä se tuli.
+The password is not right.	Salasana ei ole oikein.
+The server address is not valid.	Palvelimen osoite ei kelpaa.
+The server answered something unexpected. Is it running a compatible version of Ágora?	Palvelin vastasi jotain odottamatonta. Käykö siinä Ágora-yhteensopiva versio?
+The speaker cannot be used: {}	Kaiutinta ei voi käyttää: {}
+The system notification service is unavailable.	Järjestelmän ilmoituspalvelu ei ole käytettävissä.
+The voice message was too short to send.	Ääniviesti oli liian lyhyt lähetettäväksi.
+The window buttons on Linux.	Ikkunan painikkeet Linuxissa.
+Theme	Teema
+There are no messages to share yet.	Jaettavia viestejä ei ole vielä.
+This account uses two-step verification.	Tässä tilissä on kaksivaiheinen vahvistus.
+This address uses http: passwords and messages travel unencrypted. Use it only on your own computer or network.	Tämä osoite käyttää http-protokollaa: salasanat ja viestit kulkevat salaamattomina. Käytä sitä vain omalla tietokoneellasi tai verkossasi.
+This call is full.	Puhelu on täynnä.
+This channel is archived. It is read-only.	Tämä kanava on arkistoitu. Se on vain luettavissa.
+This computer	Tämä tietokone
+This device	Tämä laite
+This is the name other people see next to your messages.	Tämä on nimi, jonka muut näkevät viestiesi vieressä.
+This is the start of #{}.	Tämä on kanavan #{} alku.
+This is the start of your conversation with {}.	Tämä on keskustelusi alku henkilön {} kanssa.
+This is your recovery key. If you forget your password, choose “Forgot your password?” on the sign-in screen and enter it. Keep it somewhere safe, apart from your password. It is shown only now.	Tämä on palautusavaimesi. Jos unohdat salasanasi, valitse kirjautumisnäkymästä ”Unohditko salasanasi?” ja anna avain. Säilytä se turvallisesti, erillään salasanastasi. Sitä näytetään vain nyt.
+This server does not accept new accounts.	Tämä palvelin ei hyväksy uusia tilejä.
+This server stopped accepting post-quantum keys it accepted before.	Tämä palvelin lopetti aiemmin hyväksymiensä kvanttikestävien avainten hyväksymisen.
+This server stopped accepting post-quantum keys it accepted before. New conversations will not be protected until it is fixed.	Tämä palvelin lopetti aiemmin hyväksymiensä kvanttikestävien avainten hyväksymisen. Uusia keskusteluja ei suojata, ennen kuin ongelma korjataan.
+This voice message cannot be played.	Tätä ääniviestiä ei voi toistaa.
+Thread	Ketju
+Time format	Aikamuoto
+Title	Otsikko
+Today	Tänään
+Too many attempts. Wait a minute.	Liian monta yritystä. Odota minuutti.
+Too many requests. Wait a moment and try again.	Liian monta pyyntöä. Odota hetki ja yritä uudelleen.
+Topic	Aihe
+Topic (optional)	Aihe (valinnainen)
+Turn off	Sammuta
+Turn on	Käynnistä
+Turn the camera off	Sammuta kamera
+Turn the camera on	Käynnistä kamera
+Turn the microphone off	Sammuta mikrofoni
+Turn the microphone on	Käynnistä mikrofoni
+Two-step verification	Kaksivaiheinen vahvistus
+Type {} to confirm	Vahvista kirjoittamalla {}
+Unpin	Irrota kiinnitys
+Unpin from channel	Irrota kanavan kiinnitys
+Until {}	Kunnes {}
+Use a recovery code	Käytä palautuskoodia
+Use letters, numbers and hyphens, up to 80 characters.	Käytä kirjaimia, numeroita ja väliviivoja, enintään 80 merkkiä.
+Use the authenticator app	Käytä todennussovellusta
+Use the recovery key you saved, or a code from whoever runs this server.	Käytä tallentamaasi palautusavainta tai koodia tämän palvelimen ylläpitäjältä.
+Username	Käyttäjätunnus
+Uses	Käyttökerrat
+Version {}	Versio {}
+View	Näkymä
+Voice message	Ääniviesti
+Webhook	Webhook
+Website	Verkkosivusto
+Website launch	Verkkosivuston julkaisu
+What are you up to?	Mitä puuhailet?
+What do you want to ask?	Mitä haluat kysyä?
+What do you want to connect?	Mitä haluat yhdistää?
+What to connect	Mitä yhdistetään
+What you do	Mitä teet
+What you do, in a few words	Mitä teet, muutamalla sanalla
+When it is off, the session ends when the app closes.	Kun tämä on pois päältä, istunto päättyy sovelluksen sulkeutuessa.
+Who can see it	Kuka voi nähdä sen
+Window	Ikkuna
+Window buttons	Ikkunan painikkeet
+Working…	Työskennellään…
+Workspace	Työtila
+Workspace admins can add integrations.	Työtilan ylläpitäjät voivat lisätä integraatioita.
+Workspace admins can connect apps.	Työtilan ylläpitäjät voivat yhdistää sovelluksia.
+Workspace name	Työtilan nimi
+Workspaces	Työtilat
+You are not a member of this channel.	Et ole tämän kanavan jäsen.
+You are not allowed to do that.	Et saa tehdä sitä.
+You can't join this call.	Et voi liittyä tähän puheluun.
+You don't belong to any workspace yet.	Et kuulu vielä mihinkään työtilaan.
+You have a new message.	Sinulla on uusi viesti.
+You have a recovery key. If you forget your password, it lets you choose a new one from the sign-in screen.	Sinulla on palautusavain. Jos unohdat salasanasi, sen avulla voit valita uuden kirjautumisnäkymästä.
+You have no recovery key yet. Without one, only whoever runs this server can help you if you forget your password.	Sinulla ei ole vielä palautusavainta. Ilman sitä vain tämän palvelimen ylläpitäjä voi auttaa, jos unohdat salasanasi.
+You joined this call from another device.	Liityit tähän puheluun toiselta laitteelta.
+You will leave {} and lose access to its channels and messages. You can come back with a new invitation.	Poistut kohteesta {} ja menetät pääsyn sen kanaviin ja viesteihin. Voit palata uudella kutsulla.
+Your account was deleted.	Tilisi poistettiin.
+Your devices	Laitteesi
+Your profile	Profiilisi
+Your profile and status are seen by the people in your workspaces and stored by the server. They are not end-to-end encrypted.	Profiilisi ja tilasi näkyvät työtilojesi ihmisille, ja palvelin tallentaa ne. Niitä ei ole salattu päästä päähän.
+Your session ended. Sign in again.	Istuntosi päättyi. Kirjaudu uudelleen sisään.
+Your username	Käyttäjätunnuksesi
+added {}	lisäsi {}
+authentication failed	todennus epäonnistui
+deleted message	poistettu viesti
+direct conversations do not take integrations	suorat keskustelut eivät tue integraatioita
+enter the code from your authenticator app	anna koodi todennussovelluksestasi
+everyone in the workspace	kaikki työtilassa
+invited members only	vain kutsutut jäsenet
+last notice {}	viimeisin ilmoitus {}
+no notices yet	ei vielä ilmoituksia
+one answer each	yksi vastaus kullekin
+only admins and the channel's creator can change it	vain ylläpitäjät ja kanavan luoja voivat muuttaa sitä
+only owners and admins can invite people	vain omistajat ja ylläpitäjät voivat kutsua ihmisiä
+only the workspace owner can delete it	vain työtilan omistaja voi poistaa sen
+only workspace admins can manage integrations	vain työtilan ylläpitäjät voivat hallita integraatioita
+only workspace owners and admins can change the icon	vain työtilan omistajat ja ylläpitäjät voivat vaihtaa kuvakkeen
+several answers allowed	useita vastauksia sallittu
+that code is not valid	tuo koodi ei kelpaa
+that recovery code is not valid or has expired	tuo palautuskoodi ei kelpaa tai on vanhentunut
+that username is taken	tuo käyttäjätunnus on varattu
+type the workspace's name exactly to confirm deleting it	kirjoita työtilan nimi tarkalleen vahvistaaksesi poiston
+wrong username or password	väärä käyttäjätunnus tai salasana
+{} (this device)	{} (tämä laite)
+{} and everything in it will be deleted for good: every channel, message, file, task and integration, for all {} of its members. This cannot be undone.	{} ja kaikki siinä poistetaan pysyvästi: jokainen kanava, viesti, tiedosto, tehtävä ja integraatio kaikille {} jäsenelle. Tätä ei voi perua.
+{} devices can read this. The server cannot.	{} laitetta voi lukea tämän. Palvelin ei voi.
+{} earlier messages were encrypted before this device joined.	{} aiempaa viestiä salattiin ennen kuin tämä laite liittyi.
+{} hours	{} tuntia
+{} is ready	{} on valmis
+{} is too large to send.	{} on liian suuri lähetettäväksi.
+{} is typing…	{} kirjoittaa…
+{} members	{} jäsentä
+{} mentions	{} mainintaa
+{} new messages	{} uutta viestiä
+{} people are typing…	{} ihmistä kirjoittaa…
+{} people in the call	{} ihmistä puhelussa
+{} people voted	{} ihmistä äänesti
+{} replies	{} vastausta
+{} unread	{} lukematonta

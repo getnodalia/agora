@@ -60,10 +60,7 @@ impl Runtime {
 
     /// Draws the update windows, if one is open.
     pub fn show(&mut self, ctx: &egui::Context) {
-        let language = match crate::i18n::current() {
-            crate::i18n::Lang::Es => nodalia_update::Language::Spanish,
-            crate::i18n::Lang::En => nodalia_update::Language::English,
-        };
+        let language = nodalia_update::Language::from_code(crate::i18n::current().code());
         // Nothing in Ágora waits to be saved: messages are on the server the moment they are sent.
         let action = self.updater.show(ctx, language, true);
         act(ctx, action);

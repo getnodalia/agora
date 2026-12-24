@@ -155,7 +155,7 @@ dependencies = [
 
 [[package]]
 name = "agora-client"
-version = "0.16.0"
+version = "0.17.0"
 dependencies = [
  "aes-gcm",
  "agora-core",
@@ -176,7 +176,7 @@ dependencies = [
 
 [[package]]
 name = "agora-core"
-version = "0.16.0"
+version = "0.17.0"
 dependencies = [
  "serde",
  "serde_json",
@@ -185,7 +185,7 @@ dependencies = [
 
 [[package]]
 name = "agora-desktop"
-version = "0.16.0"
+version = "0.17.0"
 dependencies = [
  "agora-client",
  "agora-core",
@@ -198,13 +198,13 @@ dependencies = [
  "eframe",
  "egui",
  "image",
+ "nodalia-app-icon",
  "nodalia-caption",
  "nodalia-global-menu",
  "nodalia-theme",
  "nodalia-update",
  "nokhwa",
  "notify-rust",
- "png 0.17.16",
  "qrcode",
  "rfd",
  "serde",
@@ -218,7 +218,7 @@ dependencies = [
 
 [[package]]
 name = "agora-e2e"
-version = "0.16.0"
+version = "0.17.0"
 dependencies = [
  "aes-gcm",
  "agora-core",
@@ -236,7 +236,7 @@ dependencies = [
 
 [[package]]
 name = "agora-protocol"
-version = "0.16.0"
+version = "0.17.0"
 dependencies = [
  "agora-core",
  "serde",
@@ -245,7 +245,7 @@ dependencies = [
 
 [[package]]
 name = "agora-server"
-version = "0.16.0"
+version = "0.17.0"
 dependencies = [
  "aes",
  "aes-gcm",
@@ -281,7 +281,7 @@ dependencies = [
 
 [[package]]
 name = "agora-storage"
-version = "0.16.0"
+version = "0.17.0"
 dependencies = [
  "agora-core",
  "agora-protocol",
@@ -3799,6 +3799,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "nodalia-app-icon"
+version = "0.1.0-alpha.1"
+source = "git+https://github.com/getnodalia/nodalia-design?rev=39bd314b7a2cb09b6634251e7f200e9ddbad7ec3#39bd314b7a2cb09b6634251e7f200e9ddbad7ec3"
+dependencies = [
+ "egui",
+ "objc2 0.6.5",
+ "objc2-app-kit 0.3.2",
+ "objc2-foundation 0.3.2",
+ "png 0.18.1",
+ "windows-sys 0.59.0",
+]
+
+[[package]]
 name = "nodalia-caption"
 version = "0.1.0-alpha.1"
 source = "git+https://github.com/getnodalia/nodalia-design?rev=e862fd8e6151bde3903a45d0f659fd0087652011#e862fd8e6151bde3903a45d0f659fd0087652011"
@@ -3827,7 +3840,7 @@ dependencies = [
 [[package]]
 name = "nodalia-update"
 version = "0.1.0-alpha.1"
-source = "git+https://github.com/getnodalia/nodalia-design?rev=ab812bf438e0b089d6bf0ef39e7925a4dc9f7b00#ab812bf438e0b089d6bf0ef39e7925a4dc9f7b00"
+source = "git+https://github.com/getnodalia/nodalia-design?rev=72971eb707c52d8ee30e0658f11269bb4a4eeef3#72971eb707c52d8ee30e0658f11269bb4a4eeef3"
 dependencies = [
  "egui",
  "serde_json",

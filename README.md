@@ -155,8 +155,8 @@ stores only ciphertext.
 - **Unread counts and mentions** per channel and workspace, with a "New messages" line.
 - **Search** in the messages you can read, on your own device.
 - **Desktop app**: three panes (workspaces and channels, the conversation, a details/thread/search
-  panel), light, dark and high-contrast themes, reduced motion, keyboard shortcuts, Spanish and
-  English, NDL window controls on Linux and native ones on macOS and Windows.
+  panel), light, dark and high-contrast themes, reduced motion, keyboard shortcuts, 30 languages,
+  NDL window controls on Linux and native ones on macOS and Windows.
 
 Not yet: screen sharing, a web client,
 mobile apps, PostgreSQL, federation, verified device identities. See [ROADMAP.md](ROADMAP.md).
@@ -269,8 +269,8 @@ and what is still moving to Nodalia Design is in [`NODALIA_MIGRATION.md`](NODALI
 ## App icon
 
 Alexander Graham Bell, who made the voice travel down a wire and so started the long history of
-talking at a distance. The drawing is made after a photograph in the Smithsonian Institution
-Archives. Sources, sizes and licence are in
+talking at a distance. The icon is an original drawing by Nodalia;
+Preferences offers two more. Sizes and licence are in
 [ATTRIBUTION.md](ATTRIBUTION.md).
 
 ## The Nodalia suite

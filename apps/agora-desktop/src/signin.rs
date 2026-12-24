@@ -129,7 +129,13 @@ fn form_card(
         } else {
             tr("Open source, self-hosted team chat.")
         };
-        ent::sign_in_head(ui, look, &crate::icon::texture(ui.ctx()), title, tagline);
+        ent::sign_in_head(
+            ui,
+            look,
+            &crate::icon::texture(ui.ctx(), 72.0),
+            title,
+            tagline,
+        );
 
         if let Some(notice) = &form.notice {
             status_line(ui, look, notice, false);

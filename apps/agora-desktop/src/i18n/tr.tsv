@@ -1,0 +1,536 @@
+(edited)	(düzenlendi)
+1 earlier message was encrypted before this device joined.	Bu cihaz katılmadan önce 1 eski ileti şifrelenmişti.
+1 hour	1 saat
+1 member	1 üye
+1 new message	1 yeni ileti
+1 person in the call	Görüşmede 1 kişi
+1 person voted	1 kişi oy verdi
+1 reply	1 yanıt
+30 minutes	30 dakika
+A new message	Yeni ileti
+A voice message lasts ten minutes at most.	Sesli ileti en fazla on dakika sürebilir.
+About you	Sen hakkında
+About Ágora	Ágora hakkında
+Accent, typefaces, icons and window controls come from the Nodalia Design Language.	Vurgu rengi, yazı tipleri, simgeler ve pencere denetimleri Nodalia Tasarım Dilinden gelir.
+Account	Hesap
+Actions	Eylemler
+Add	Ekle
+Add a reaction	Tepki ekle
+Add an emoji	Emoji ekle
+Add an integration	Entegrasyon ekle
+Address	Adres
+Admin	Yönetici
+Alerts from your servers and services.	Sunucularınızdan ve hizmetlerinizden uyarılar.
+All messages	Tüm iletiler
+Another app	Başka bir uygulama
+Another app or script	Başka bir uygulama veya betik
+Answer {}	{} yanıtla
+Answers	Yanıtlar
+Any app that can send a signed web request.	İmzalı bir web isteği gönderebilen her uygulama.
+Anyone can create an account.	Herkes hesap oluşturabilir.
+Anything that can send a signed web request: a build server, monitoring, or your own script.	İmzalı bir web isteği gönderebilen her şey: bir derleme sunucusu, izleme veya kendi betiğin.
+Anything you run yourself, from a cron job to a shell.	Cron işinden kabuğa kadar kendin çalıştırdığın her şey.
+Anything your team should know about you	Ekibinin senin hakkında bilmesi gereken her şey
+Appearance	Görünüm
+Archive channel	Kanalı arşivle
+Archived	Arşivlendi
+At least {} characters.	En az {} karakter.
+Attach	Ekle
+Automatic	Otomatik
+Back	Geri
+Back to sign in	Oturum açmaya dön
+Bring channel back	Kanalı geri getir
+Build or check	Derle veya denetle
+Build server	Derleme sunucusu
+Builds	Derlemeler
+Builds and deployments: started, passed, failed.	Derlemeler ve dağıtımlar: başladı, geçti, başarısız.
+Calls are end-to-end encrypted.	Görüşmeler uçtan uca şifrelidir.
+Cancel	İptal
+Cannot reach the server. Check the address and your connection.	Sunucuya ulaşılamıyor. Adresi ve bağlantını kontrol et.
+Change password	Parolayı değiştir
+Change the banner	Afişi değiştir
+Change the picture	Resmi değiştir
+Changing an organization role does not change existing workspace access.	Bir kuruluş rolünü değiştirmek mevcut çalışma alanı erişimlerini değiştirmez.
+Channel	Kanal
+Channel name	Kanal adı
+Channels	Kanallar
+Channels keep a conversation about one subject in one place.	Kanallar, bir konudaki sohbeti tek bir yerde tutar.
+Check for updates…	Güncellemeleri denetle…
+Check it works	Çalıştığını denetle
+Choose new password	Yeni parola seç
+Choose Ágora and paste this address:	Ágora'yı seçin ve bu adresi yapıştırın:
+Classical key agreement (X25519): not protected against quantum computers yet.	Klasik anahtar anlaşması (X25519): henüz kuantum bilgisayarlara karşı korunmuyor.
+Clear after	Şu süreden sonra temizle
+Clear the status	Durumu temizle
+Close	Kapat
+Close the thread	İleti dizisini kapat
+Closed	Kapalı
+Code from your authenticator app	Kimlik doğrulayıcı uygulamandan kod
+Color	Renk
+Color {}	{} rengi
+Comment	Yorum
+Compact layout	Sıkı düzen
+Companies contain separate workspaces. Membership alone does not grant access to every workspace.	Şirketler ayrı çalışma alanları içerir. Yalnızca üyelik, her çalışma alanına erişim vermez.
+Compare fingerprints	Parmak izlerini karşılaştır
+Compare them in person to be sure of who is on the other end.	Karşı tarafta kimin olduğundan emin olmak için yüz yüze karşılaştırın.
+Complete a mention	Bahsetmeyi tamamla
+Completed	Tamamlandı
+Connect Hito	Hito'yu bağla
+Connect an app	Bir uygulama bağla
+Connect another app to this channel and its notices appear here as they happen: a Hito project, a build server, a script.	Bu kanala başka bir uygulama bağlayın; bildirimleri olduğu anda burada görünsün: bir Hito projesi, bir derleme sunucusu, bir betik.
+Connect {}	{} bağla
+Connected	Bağlandı
+Connected ({})	Bağlı ({})
+Connecting…	Bağlanıyor…
+Connection created: {}	Bağlantı oluşturuldu: {}
+Connection test	Bağlantı sınaması
+Continue	Devam et
+Conversation	Görüşme
+Copied.	Kopyalandı.
+Copy	Kopyala
+Copy example command	Örnek komutu kopyala
+Copy text	Metni kopyala
+Copy the code	Kodu kopyala
+Could not load GitHub activity.	GitHub etkinliği yüklenemedi.
+Could not load organization details. Select it to retry.	Kuruluş ayrıntıları yüklenemedi. Yeniden denemek için seçin.
+Could not load organizations. Close and try again.	Kuruluşlar yüklenemedi. Kapatıp yeniden deneyin.
+Create	Oluştur
+Create a channel	Kanal oluştur
+Create a poll	Anket oluştur
+Create a recovery key	Kurtarma anahtarı oluştur
+Create a workspace	Çalışma alanı oluştur
+Create account	Hesap oluştur
+Create an account	Hesap oluştur
+Create connection	Bağlantı oluştur
+Create organization	Kuruluş oluştur
+Create workspace in organization	Kuruluşta çalışma alanı oluştur
+Created	Oluşturuldu
+Created {}	{} oluşturuldu
+Current password	Mevcut parola
+Dark	Koyu
+Date format	Tarih biçimi
+Delete	Sil
+Delete account	Hesabı sil
+Delete my account…	Hesabımı sil…
+Delete this message?	Bu ileti silinsin mi?
+Delete this workspace?	Bu çalışma alanı silinsin mi?
+Delete this workspace…	Bu çalışma alanını sil…
+Delete workspace	Çalışma alanını sil
+Deleted	Silindi
+Delivered · read by {} of {}	İletildi · {} / {} kişi okudu
+Details	Ayrıntılar
+Direct messages	Doğrudan iletiler
+Direct messages only	Yalnızca doğrudan iletiler
+Discard	Vazgeç
+Disconnected. Retrying in {} s.	Bağlantı kesildi. {} sn içinde yeniden denenecek.
+Display name	Görünen ad
+Do not disturb	Rahatsız etme
+Don't clear	Temizleme
+Don't quote	Alıntılama
+Done	Bitti
+Drop the files to send them	Göndermek için dosyaları bırakın
+Each computer you sign in on can read your conversations. Logging out keeps a computer's place; remove the ones you no longer use.	Oturum açtığın her bilgisayar konuşmalarını okuyabilir. Oturumu kapatmak bilgisayarın yerini korur; artık kullanmadıklarını kaldır.
+Earlier messages shared with new members ({})	Yeni üyelerle paylaşılan önceki iletiler ({})
+Edit	Düzenle
+Edit message	İletiyi düzenle
+Edit profile	Profili düzenle
+Edited	Düzenlendi
+Encrypted before this device could read this conversation.	Bu cihaz bu görüşmeyi okuyamadan önce şifrelendi.
+Encrypted end to end	Uçtan uca şifreli
+Encryption	Şifreleme
+Encryption failed: {}	Şifreleme başarısız: {}
+Enter a current code. Your old recovery codes stop working.	Geçerli bir kod girin. Eski kurtarma kodlarınız artık çalışmaz.
+Enter sends, Shift+Enter adds a line	Enter gönderir, Shift+Enter satır ekler
+Enter starts a new line.	Enter yeni bir satır başlatır.
+Enter your password and a current code to turn two-step verification off.	İki adımlı doğrulamayı kapatmak için parolanızı ve geçerli bir kodu girin.
+Enter your password to continue.	Devam etmek için parolanızı girin.
+Enter your password to make a new recovery key. The old one stops working.	Yeni bir kurtarma anahtarı oluşturmak için parolanızı girin. Eskisi artık çalışmaz.
+Enter your password to sign out every other session.	Diğer tüm oturumları kapatmak için parolanızı girin.
+Enter your password, and type your username to confirm. Workspaces you are the only owner of must be handed over or deleted first.	Parolanızı girin ve onaylamak için kullanıcı adınızı yazın. Tek sahibi olduğunuz çalışma alanlarını önce devretmeniz veya silmeniz gerekir.
+Every conversation	Her görüşme
+Every device here supports post-quantum encryption, but this conversation still uses the classical one.	Buradaki tüm cihazlar kuantum sonrası şifrelemeyi destekliyor, ancak bu görüşme hâlâ klasik şifrelemeyi kullanıyor.
+Everyone in the workspace	Çalışma alanındaki herkes
+Everyone in the workspace can find it and join.	Çalışma alanındaki herkes bunu bulabilir ve katılabilir.
+Everything that happens here stays on your server.	Burada olan her şey sizin sunucunuzda kalır.
+Exit full screen	Tam ekrandan çık
+Expires after	Şu süre sonra sona erer
+Failed to send. Click to retry.	Gönderilemedi. Yeniden denemek için tıklayın.
+Finish in the other app	Diğer uygulamada bitir
+Forgot your password?	Parolanızı mı unuttunuz?
+Forward	İlet
+Forward to…	Şuraya ilet…
+Forwarded.	İletildi.
+Full screen	Tam ekran
+GitHub activity	GitHub etkinliği
+GitHub activity is visible to this workspace and the server. It is not end-to-end encrypted.	GitHub etkinliği bu çalışma alanına ve sunucuya görünür. Uçtan uca şifreli değildir.
+GitHub has to reach your server, so the address must be public and use https.	GitHub sunucunuza ulaşmak zorunda, bu yüzden adres herkese açık olmalı ve https kullanmalıdır.
+GitHub in #{}	#{} kanalında GitHub
+Go on recording	Kaydetmeye devam et
+Guest	Misafir
+High contrast	Yüksek kontrast
+Hito in #{}	#{} kanalında Hito
+How many messages	Kaç ileti
+I have saved it	Kaydettim
+Images	Görseller
+In Hito, open the project and go to its settings, then Integrations.	Hito'da projeyi açın, ayarlarına gidin, ardından Entegrasyonlar'a gidin.
+In Hito, open the project's settings, add an Ágora connection and paste this address and key. The key is shown only now.	Hito'da projenin ayarlarını açın, bir Ágora bağlantısı ekleyin ve bu adresi ve anahtarı yapıştırın. Anahtar yalnızca şimdi gösterilir.
+Integrations	Entegrasyonlar
+Interface size	Arayüz boyutu
+Invitation code	Davet kodu
+Invitation code (if you have one)	Davet kodu (varsa)
+Invite people	İnsanları davet et
+Invited members only	Yalnızca davet edilen üyeler
+Issue	Sorun
+It disappears for everyone in the conversation, and replies to it keep their place. This cannot be undone.	Görüşmedeki herkes için kaybolur, yanıtları yerlerini korur. Bu geri alınamaz.
+Join	Katıl
+Join a workspace	Bir çalışma alanına katıl
+Join call	Aramaya katıl
+Join channel	Kanala katıl
+Jump to a channel or a person	Bir kanala veya kişiye git
+Jump to latest	En son iletiye git
+Keep me signed in on this computer	Bu bilgisayarda oturumumu açık tut
+Keep these recovery codes somewhere safe. Each one signs you in once if you lose your authenticator app. They are shown only now.	Bu kurtarma kodlarını güvenli bir yerde saklayın. Kimlik doğrulayıcı uygulamanızı kaybederseniz her biri bir kez oturum açmanızı sağlar. Yalnızca şimdi gösterilirler.
+Key	Anahtar
+Keyboard shortcuts	Klavye kısayolları
+Language	Dil
+Language and time	Dil ve saat
+Last seen {}	Son görülme {}
+Leave call	Aramadan ayrıl
+Leave channel	Kanaldan ayrıl
+Leave the content type as it is and choose Send me everything. Ágora shows only what matters.	İçerik türünü olduğu gibi bırakın ve Bana her şeyi gönder'i seçin. Ágora yalnızca önemli olanı gösterir.
+Leave this workspace?	Bu çalışma alanından ayrılmak istiyor musunuz?
+Leave this workspace…	Bu çalışma alanından ayrıl…
+Leave workspace	Çalışma alanından ayrıl
+Less room between messages and between rows.	İletiler ve satırlar arasında daha az boşluk.
+Light	Açık
+Load older messages	Eski iletileri yükle
+Loading…	Yükleniyor…
+Log out	Oturumu kapat
+Log out and forget this computer	Oturumu kapat ve bu bilgisayarı unut
+Main menu	Ana menü
+Make a code that lets people join this workspace. Each use lets one person in, until the code runs out or expires.	Bu çalışma alanına katılmasını sağlayan bir kod oluşturun. Her kullanımda bir kişi girer; kod tükenene veya süresi dolana kadar.
+Manage this workspace	Bu çalışma alanını yönet
+Manage this workspace…	Bu çalışma alanını yönet…
+Maximize	Büyüt
+Member	Üye
+Members	Üyeler
+Members, files and details beside the conversation.	Üyeler, dosyalar ve ayrıntılar görüşmenin yanında.
+Mentions	Bahsetmeler
+Message #{}	#{} kanalında ileti
+Message {}	İleti {}
+Messages	İletiler
+Messages are encrypted for the people in a conversation when they are sent, so someone who joins later cannot read what came before. This sends a copy of the newest messages to everyone in it now.	İletiler gönderildiklerinde o görüşmedeki kişiler için şifrelenir; bu yüzden sonradan katılan biri önceki iletileri okuyamaz. Bu, en yeni iletilerin bir kopyasını şimdi görüşmedeki herkese gönderir.
+Messages are end-to-end encrypted with MLS: the server stores only ciphertext. Use TLS (https) for any server outside your computer.	İletiler MLS ile uçtan uca şifrelenir: sunucu yalnızca şifreli metni saklar. Bilgisayarınızın dışındaki her sunucu için TLS (https) kullanın.
+Minimize	Küçült
+Monitoring	İzleme
+More	Daha fazla
+Move between channels	Kanallar arasında taşı
+My script	Betiğim
+Name	Ad
+Name it	Bir ad verin
+Name it after the repository, for example acme/app. The name appears on every notice.	Depo adını verin, örneğin acme/app. Ad her bildirimde görünür.
+Nature	Doğa
+New device in this conversation: {}	Bu görüşmede yeni cihaz: {}
+New direct message	Yeni doğrudan ileti
+New line	Yeni satır
+New messages	Yeni iletiler
+New password	Yeni parola
+New recovery codes	Yeni kurtarma kodları
+New recovery key	Yeni kurtarma anahtarı
+No GitHub activity yet, or the integration is not configured.	Henüz GitHub etkinliği yok veya entegrasyon yapılandırılmamış.
+No camera was found.	Kamera bulunamadı.
+No channel selected	Kanal seçilmedi
+No conversation matches.	Hiçbir görüşme eşleşmiyor.
+No integrations in this channel yet.	Bu kanalda henüz entegrasyon yok.
+No messages yet. Say hello.	Henüz ileti yok. Merhaba deyin.
+No microphone was found.	Mikrofon bulunamadı.
+No organizations yet.	Henüz kuruluş yok.
+No replies yet	Henüz yanıt yok
+No results.	Sonuç yok.
+No speaker was found.	Hoparlör bulunamadı.
+No topic yet	Henüz konu yok
+No votes yet	Henüz oy yok
+Nobody else is here yet. Invite someone first.	Henüz burada kimse yok. Önce birini davet edin.
+Nodalia	Nodalia
+Nodalia controls	Nodalia denetimleri
+Not end-to-end encrypted	Uçtan uca şifreli değil
+Nothing	Hiçbiri
+Nothing is connected to this channel yet.	Bu kanala henüz hiçbir şey bağlı değil.
+Nothing is pinned here yet. Pin a message to keep it where everyone can find it.	Burada henüz sabitlenmiş bir şey yok. Herkesin bulabileceği yerde tutmak için bir ileti sabitleyin.
+Nothing matches.	Hiçbir şey eşleşmiyor.
+Nothing saved yet. Save a message to find it here, only you can see this list.	Henüz kaydedilen bir şey yok. Burada bulmak için bir ileti kaydedin; bu listeyi yalnızca siz görürsünüz.
+Nothing was heard. Check the microphone.	Hiçbir ses duyulmadı. Mikrofonu kontrol edin.
+Notices from other apps are not end-to-end encrypted: the server can read them.	Diğer uygulamalardan gelen bildirimler uçtan uca şifreli değildir: sunucu bunları okuyabilir.
+Notifications	Bildirimler
+Notifications never include message text or sender.	Bildirimler hiçbir zaman ileti metnini veya göndereni içermez.
+Notify me about	Bunlar hakkında bildir
+Notify me about new messages	Yeni iletiler hakkında bildir
+Objects	Nesneler
+Off. Add a code from an authenticator app to your password, so a stolen password is not enough to sign in.	Kapalı. Parolanıza kimlik doğrulayıcı uygulamadan bir kod ekleyin; böylece çalınan bir parola oturum açmak için yeterli olmaz.
+Offline	Çevrimdışı
+On GitHub, open the repository and go to Settings, Webhooks, then Add webhook.	GitHub'da depoyu açın, Ayarlar, Webhook'lar ve ardından Webhook ekle'ye gidin.
+On. Signing in asks for a code from your authenticator app. Recovery codes left: {}.	Açık. Oturum açarken kimlik doğrulayıcı uygulamanızdan bir kod istenir. Kalan kurtarma kodları: {}.
+Online	Çevrimiçi
+Only mentions	Yalnızca bahsetmeler
+Only people with an invitation can register.	Yalnızca davetiyesi olan kişiler kayıt olabilir.
+Only the owner can manage this organization; other organization roles have the same permissions.	Bu kuruluşu yalnızca sahip yönetebilir; diğer kuruluş rollerinin izinleri aynıdır.
+Only the people you add can see it and read it.	Yalnızca eklediğiniz kişiler bunu görebilir ve okuyabilir.
+Only these devices can read what is said here. The server cannot. Compare fingerprints in person to be sure.	Burada söylenenleri yalnızca bu cihazlar okuyabilir. Sunucu okuyamaz. Emin olmak için parmak izlerini yüz yüze karşılaştırın.
+Open	Aç
+Open a thread	İleti dizisi aç
+Open source, self-hosted team chat.	Açık kaynaklı, kendi sunucunuzda barındırılan ekip sohbeti.
+Opened	Açıldı
+Or start from this command and change the text:	Ya da bu komutla başlayın ve metni değiştirin:
+Organization members	Kuruluş üyeleri
+Organization name	Kuruluş adı
+Organizations	Kuruluşlar
+Other apps can post notices here: a Hito project, a build server, a script. Notices are not end-to-end encrypted; the server can read them.	Diğer uygulamalar buraya bildirim gönderebilir: bir Hito projesi, bir derleme sunucusu, bir betik. Bildirimler uçtan uca şifreli değildir; sunucu bunları okuyabilir.
+Other computers and sessions are signed out when you change it. Your conversations stay readable.	Bunu değiştirdiğinizde diğer bilgisayarlar ve oturumlar kapanır. Konuşmalarınız okunabilir kalır.
+Owner	Sahip
+Owners can change anyone's role. Admins manage members and guests.	Sahipler herkesin rolünü değiştirebilir. Yöneticiler üyeleri ve misafirleri yönetir.
+Panels and lists change at once, with no animation.	Paneller ve listeler animasyon olmadan anında değişir.
+Part of Nodalia · Enterprise	Nodalia'nın parçası · Enterprise
+Password	Parola
+Password and recovery	Parola ve kurtarma
+Paste this address as the Payload URL:	Bu adresi Payload URL olarak yapıştırın:
+Paste this key as the Secret:	Bu anahtarı Secret olarak yapıştırın:
+Paste this key:	Bu anahtarı yapıştırın:
+Pause	Duraklat
+People	Kişiler
+People can choose several answers	Kişiler birden fazla yanıt seçebilir
+Pick what to connect to this channel. Each one posts its notices here.	Bu kanala bağlanacak şeyi seçin. Her biri bildirimlerini buraya gönderir.
+Pin to channel	Kanala sabitle
+Pinned messages	Sabitlenmiş iletiler
+Play	Oynat
+Plugins	Eklentiler
+Position	Konum
+Post-quantum: keys are agreed with ML-KEM-768 and X25519.	Kuantum sonrası: anahtarlar ML-KEM-768 ve X25519 ile anlaşılır.
+Preferences	Tercihler
+Press Add webhook. GitHub sends a first message, and Ágora answers here that it is connected.	Webhook ekle'ye basın. GitHub ilk bir ileti gönderir ve Ágora burada bağlandığını yanıtlar.
+Private	Özel
+Private channel	Özel kanal
+Profile	Profil
+Published	Yayımlandı
+Pull request	Çekme isteği
+Pushes, pull requests, issues and releases of a repository.	Bir deponun itmeleri, çekme istekleri, sorunları ve sürümleri.
+Question	Soru
+Quick switcher	Hızlı geçiş
+Quit	Çık
+Quote	Alıntı
+Read	Okundu
+Record a voice message	Sesli ileti kaydet
+Recovery code	Kurtarma kodu
+Recovery key or code	Kurtarma anahtarı veya kodu
+Reduce motion	Hareketi azalt
+Refresh	Yenile
+Registration is closed on this server.	Bu sunucuda kayıt kapalı.
+Release	Sürüm
+Remove	Kaldır
+Remove from saved	Kayıtlılardan çıkar
+Remove the banner	Afişi kaldır
+Remove the picture	Resmi kaldır
+Remove this answer	Bu yanıtı kaldır
+Removes you from every workspace and ends every session. Messages you wrote stay, shown as from a deleted account. This cannot be undone.	Sizi her çalışma alanından çıkarır ve her oturumu sonlandırır. Yazdığınız iletiler kalır ve silinmiş bir hesaptan gelmiş gibi gösterilir. Bu geri alınamaz.
+Remove…	Kaldır…
+Rename	Yeniden adlandır
+Reopened	Yeniden açıldı
+Reply	Yanıtla
+Reply in thread	İleti dizisinde yanıtla
+Reply…	Yanıtla…
+Report an issue	Sorun bildir
+Repository change	Depo değişikliği
+Reset your password	Parolanı sıfırla
+Restore	Geri yükle
+Review	İnceleme
+Save	Kaydet
+Save file	Dosyayı kaydet
+Save for later	Daha sonra için kaydet
+Saved messages	Kaydedilen iletiler
+Saved {}.	{} kaydedildi.
+Scan this code with an authenticator app (any app that supports TOTP), or type the key. Then enter the six digits it shows.	Bu kodu bir kimlik doğrulayıcı uygulamayla tarayın (TOTP destekleyen herhangi bir uygulama) veya anahtarı yazın. Sonra gösterilen altı haneyi girin.
+Script	Betik
+Search	Ara
+Search messages	İletilerde ara
+Search results	Arama sonuçları
+Security alert	Güvenlik uyarısı
+Security and devices	Güvenlik ve cihazlar
+Send	Gönder
+Send a POST to this address with a JSON body whose text field holds the notice. Sign it with the key: the header X-Agora-Signature is sha256= and the HMAC-SHA256 of the body in hex. The key is shown only now.	Bu adrese, ileti metnini text alanında tutan bir JSON gövdesiyle POST gönderin. Anahtarla imzalayın: X-Agora-Signature başlığı sha256= ile başlar ve gövdenin onaltılı HMAC-SHA256 değeridir. Anahtar yalnızca şimdi gösterilir.
+Send a message	İleti gönder
+Send a test	Test gönder
+Send a test notice to this channel to see it arrive.	Geldiğini görmek için bu kanala bir test bildirimi gönderin.
+Send an HTTP POST with a JSON body whose text field holds the notice, to this address:	Bu adrese, bildirimi text alanında tutan bir JSON gövdesiyle HTTP POST gönderin:
+Send files	Dosya gönder
+Send poll	Anket gönder
+Send with	Şununla gönder
+Sending…	Gönderiliyor…
+Sent	Gönderildi
+Sent · delivered to {} of {}	Gönderildi · {} / {} kişiye teslim edildi
+Sent. Look for it in the channel.	Gönderildi. Kanalda arayın.
+Server	Sunucu
+Sessions	Oturumlar
+Set up	Kur
+Set up a web connection	Bir web bağlantısı kur
+Share	Paylaş
+Share earlier messages	Önceki iletileri paylaş
+Shift+Enter starts a new line.	Shift+Enter yeni bir satır başlatır.
+Short and lower case, like design or launch-plan.	design veya launch-plan gibi kısa ve küçük harfli.
+Show or hide	Göster veya gizle
+Show or hide the details panel	Ayrıntılar panelini göster veya gizle
+Show or hide the side panel	Yan paneli göster veya gizle
+Show others when I am typing	Yazarken başkalarına göster
+Shown once. Share it privately: whoever has it can join.	Yalnızca bir kez gösterilir. Gizlice paylaşın: sahip olan herkes katılabilir.
+Sign in	Oturum aç
+Sign in to Ágora	Ágora'ya oturum aç
+Sign out other sessions	Diğer oturumların oturumunu kapat
+Sign the body with this key. Send the HMAC-SHA256 in hex as sha256=… in the X-Agora-Signature header:	Gövdeyi bu anahtarla imzalayın. HMAC-SHA256 değerini onaltılı olarak sha256=… biçiminde X-Agora-Signature başlığında gönderin:
+Signed in	Oturum açıldı
+Signed out	Oturum kapatıldı
+Signed out. Sign in again.	Oturum kapatıldı. Yeniden oturum açın.
+Signs out every other computer and phone where this account is open. This computer stays signed in.	Bu hesabın açık olduğu diğer tüm bilgisayarların ve telefonların oturumunu kapatır. Bu bilgisayar oturumda kalır.
+Smileys	Smileyler
+Someone	Biri
+Someone who can read them can share them: Details, then Share earlier messages.	Bunları okuyabilen biri paylaşabilir: Ayrıntılar, ardından Önceki iletileri paylaş.
+Speed	Hız
+Start a call	Arama başlat
+Status	Durum
+Step {} of 3 · {}	{} / 3. adım · {}
+Symbols	Simgeler
+System	Sistem
+System controls	Sistem denetimleri
+Tasks and milestones of a Hito project show up here as they are completed or change.	Bir Hito projesinin görevleri ve kilometre taşları tamamlandıkça veya değiştikçe burada görünür.
+Tasks and milestones of a project, as they change.	Bir projenin görevleri ve kilometre taşları değiştikçe.
+Test notice sent. Look for it in the channel.	Test bildirimi gönderildi. Kanalda arayın.
+That already exists.	Bu zaten var.
+That code is not valid. Check the time on this computer and try again.	Bu kod geçerli değil. Bu bilgisayardaki saati kontrol edip yeniden deneyin.
+That file cannot be used as a picture.	Bu dosya resim olarak kullanılamaz.
+That is not valid.	Bu geçerli değil.
+That no longer exists, or you cannot see it.	Bu artık yok ya da göremiyorsunuz.
+The camera cannot be used: {}	Kamera kullanılamıyor: {}
+The desktop's own	Masaüstünün kendi
+The details panel	Ayrıntılar paneli
+The key is shown only now. If you lose it, remove the connection and make a new one.	Anahtar yalnızca şimdi gösterilir. Kaybederseniz bağlantıyı kaldırıp yenisini oluşturun.
+The microphone cannot be used: {}	Mikrofon kullanılamıyor: {}
+The name appears on every notice, so people know where it came from.	Ad her bildirimde görünür; insanlar nereden geldiğini bilsin.
+The password is not right.	Parola doğru değil.
+The server address is not valid.	Sunucu adresi geçerli değil.
+The server answered something unexpected. Is it running a compatible version of Ágora?	Sunucu beklenmeyen bir yanıt verdi. Uyumlu bir Ágora sürümü mü çalışıyor?
+The speaker cannot be used: {}	Hoparlör kullanılamıyor: {}
+The system notification service is unavailable.	Sistem bildirim hizmeti kullanılamıyor.
+The voice message was too short to send.	Sesli ileti göndermek için çok kısaydı.
+The window buttons on Linux.	Linux'taki pencere düğmeleri.
+Theme	Tema
+There are no messages to share yet.	Henüz paylaşılacak ileti yok.
+This account uses two-step verification.	Bu hesap iki adımlı doğrulama kullanıyor.
+This address uses http: passwords and messages travel unencrypted. Use it only on your own computer or network.	Bu adres http kullanır: parolalar ve iletiler şifrelenmeden iletilir. Yalnızca kendi bilgisayarınızda veya ağınızda kullanın.
+This call is full.	Bu arama dolu.
+This channel is archived. It is read-only.	Bu kanal arşivlendi. Salt okunurdur.
+This computer	Bu bilgisayar
+This device	Bu cihaz
+This is the name other people see next to your messages.	Bu, diğer insanların iletilerinizin yanında gördüğü addır.
+This is the start of #{}.	Bu, #{} kanalının başlangıcıdır.
+This is the start of your conversation with {}.	Bu, {} ile konuşmanızın başlangıcıdır.
+This is your recovery key. If you forget your password, choose “Forgot your password?” on the sign-in screen and enter it. Keep it somewhere safe, apart from your password. It is shown only now.	Bu sizin kurtarma anahtarınızdır. Parolanızı unutursanız oturum açma ekranında “Parolanızı mı unuttunuz?” seçeneğini seçip bunu girin. Parolanızdan ayrı, güvenli bir yerde saklayın. Yalnızca şimdi gösterilir.
+This server does not accept new accounts.	Bu sunucu yeni hesapları kabul etmiyor.
+This server stopped accepting post-quantum keys it accepted before.	Bu sunucu, daha önce kabul ettiği kuantum sonrası anahtarları kabul etmeyi bıraktı.
+This server stopped accepting post-quantum keys it accepted before. New conversations will not be protected until it is fixed.	Bu sunucu, daha önce kabul ettiği kuantum sonrası anahtarları kabul etmeyi bıraktı. Düzeltilene kadar yeni görüşmeler korunmayacak.
+This voice message cannot be played.	Bu sesli ileti oynatılamıyor.
+Thread	İleti dizisi
+Time format	Saat biçimi
+Title	Başlık
+Today	Bugün
+Too many attempts. Wait a minute.	Çok fazla deneme. Bir dakika bekleyin.
+Too many requests. Wait a moment and try again.	Çok fazla istek. Bir süre bekleyip yeniden deneyin.
+Topic	Konu
+Topic (optional)	Konu (isteğe bağlı)
+Turn off	Kapat
+Turn on	Aç
+Turn the camera off	Kamerayı kapat
+Turn the camera on	Kamerayı aç
+Turn the microphone off	Mikrofonu kapat
+Turn the microphone on	Mikrofonu aç
+Two-step verification	İki adımlı doğrulama
+Type {} to confirm	Onaylamak için {} yazın
+Unpin	Sabitlemeyi kaldır
+Unpin from channel	Kanaldan sabitlemeyi kaldır
+Until {}	{} tarihine kadar
+Use a recovery code	Bir kurtarma kodu kullan
+Use letters, numbers and hyphens, up to 80 characters.	En fazla 80 karakter olacak şekilde harf, rakam ve kısa çizgi kullanın.
+Use the authenticator app	Kimlik doğrulayıcı uygulamayı kullan
+Use the recovery key you saved, or a code from whoever runs this server.	Kaydettiğiniz kurtarma anahtarını veya bu sunucuyu yöneten kişinin verdiği kodu kullanın.
+Username	Kullanıcı adı
+Uses	Kullanımlar
+Version {}	Sürüm {}
+View	Görüntüle
+Voice message	Sesli ileti
+Webhook	Webhook
+Website	Web sitesi
+Website launch	Web sitesi lansmanı
+What are you up to?	Ne yapıyorsun?
+What do you want to ask?	Ne sormak istiyorsunuz?
+What do you want to connect?	Neyi bağlamak istiyorsunuz?
+What to connect	Bağlanacak şey
+What you do	Ne iş yapıyorsunuz
+What you do, in a few words	Ne iş yaptığınızı birkaç kelimeyle yazın
+When it is off, the session ends when the app closes.	Kapalıyken oturum uygulama kapandığında sona erer.
+Who can see it	Kimler görebilir
+Window	Pencere
+Window buttons	Pencere düğmeleri
+Working…	Çalışılıyor…
+Workspace	Çalışma alanı
+Workspace admins can add integrations.	Çalışma alanı yöneticileri entegrasyon ekleyebilir.
+Workspace admins can connect apps.	Çalışma alanı yöneticileri uygulama bağlayabilir.
+Workspace name	Çalışma alanı adı
+Workspaces	Çalışma alanları
+You are not a member of this channel.	Bu kanalın üyesi değilsiniz.
+You are not allowed to do that.	Bunu yapmanıza izin verilmiyor.
+You can't join this call.	Bu aramaya katılamazsınız.
+You don't belong to any workspace yet.	Henüz hiçbir çalışma alanına üye değilsiniz.
+You have a new message.	Yeni bir iletiniz var.
+You have a recovery key. If you forget your password, it lets you choose a new one from the sign-in screen.	Bir kurtarma anahtarınız var. Parolanızı unutursanız oturum açma ekranından yeni bir parola seçmenizi sağlar.
+You have no recovery key yet. Without one, only whoever runs this server can help you if you forget your password.	Henüz bir kurtarma anahtarınız yok. Bu olmadan, parolanızı unutursanız yalnızca bu sunucuyu yöneten kişi yardımcı olabilir.
+You joined this call from another device.	Bu aramaya başka bir cihazdan katıldınız.
+You will leave {} and lose access to its channels and messages. You can come back with a new invitation.	{} kuruluşundan ayrılacaksınız ve kanallarına ve iletilerine erişiminizi kaybedeceksiniz. Yeni bir davetle geri dönebilirsiniz.
+Your account was deleted.	Hesabınız silindi.
+Your devices	Cihazlarınız
+Your profile	Profiliniz
+Your profile and status are seen by the people in your workspaces and stored by the server. They are not end-to-end encrypted.	Profiliniz ve durumunuz, çalışma alanlarınızdaki kişiler tarafından görülür ve sunucuda saklanır. Uçtan uca şifreli değildir.
+Your session ended. Sign in again.	Oturumunuz sona erdi. Yeniden oturum açın.
+Your username	Kullanıcı adınız
+added {}	{} eklendi
+authentication failed	kimlik doğrulama başarısız
+deleted message	silinmiş ileti
+direct conversations do not take integrations	doğrudan görüşmeler entegrasyon kabul etmez
+enter the code from your authenticator app	kimlik doğrulayıcı uygulamanızdaki kodu girin
+everyone in the workspace	çalışma alanındaki herkes
+invited members only	yalnızca davet edilen üyeler
+last notice {}	son bildirim {}
+no notices yet	henüz bildirim yok
+one answer each	her biri için bir yanıt
+only admins and the channel's creator can change it	bunu yalnızca yöneticiler ve kanalın oluşturucusu değiştirebilir
+only owners and admins can invite people	kişileri yalnızca sahipler ve yöneticiler davet edebilir
+only the workspace owner can delete it	çalışma alanını yalnızca çalışma alanı sahibi silebilir
+only workspace admins can manage integrations	entegrasyonları yalnızca çalışma alanı yöneticileri yönetebilir
+only workspace owners and admins can change the icon	simgeyi yalnızca çalışma alanı sahipleri ve yöneticileri değiştirebilir
+several answers allowed	birden fazla yanıta izin verilir
+that code is not valid	bu kod geçerli değil
+that recovery code is not valid or has expired	bu kurtarma kodu geçerli değil veya süresi dolmuş
+that username is taken	bu kullanıcı adı alınmış
+type the workspace's name exactly to confirm deleting it	silinmesini onaylamak için çalışma alanının adını tam olarak yazın
+wrong username or password	yanlış kullanıcı adı veya parola
+{} (this device)	{} (bu cihaz)
+{} and everything in it will be deleted for good: every channel, message, file, task and integration, for all {} of its members. This cannot be undone.	{} ve içindeki her şey kalıcı olarak silinecek: her kanal, ileti, dosya, görev ve entegrasyon; {} üyenin tümü için. Bu geri alınamaz.
+{} devices can read this. The server cannot.	Bunu {} cihaz okuyabilir. Sunucu okuyamaz.
+{} earlier messages were encrypted before this device joined.	Bu cihaz katılmadan önce {} eski ileti şifrelenmişti.
+{} hours	{} saat
+{} is ready	{} hazır
+{} is too large to send.	{} göndermek için çok büyük.
+{} is typing…	{} yazıyor…
+{} members	{} üye
+{} mentions	{} bahsetme
+{} new messages	{} yeni ileti
+{} people are typing…	{} kişi yazıyor…
+{} people in the call	Görüşmede {} kişi
+{} people voted	{} kişi oy verdi
+{} replies	{} yanıt
+{} unread	{} okunmamış
