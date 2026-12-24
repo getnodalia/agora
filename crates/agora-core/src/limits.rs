@@ -30,3 +30,15 @@ pub const FILE_MAX_BYTES: u64 = 512 * 1024 * 1024;
 pub const PINS_PER_CHANNEL_MAX: i64 = 50;
 /// Messages one person can have saved.
 pub const SAVED_PER_USER_MAX: i64 = 500;
+/// The line under a name in a profile ("Product design").
+pub const TITLE_MAX: usize = 80;
+pub const BIO_MAX: usize = 400;
+pub const STATUS_TEXT_MAX: usize = 80;
+/// Profile colours: 0 picks one from the person's id, `1..=PROFILE_COLORS` choose one.
+pub const PROFILE_COLORS: u8 = 5;
+/// Profile pictures, as clients upload them (PNG or JPEG).
+pub const AVATAR_MAX_BYTES: usize = 256 * 1024;
+pub const AVATAR_MAX_SIDE: u32 = 512;
+pub const BANNER_MAX_BYTES: usize = 512 * 1024;
+pub const BANNER_MAX_WIDTH: u32 = 1500;
+pub const BANNER_MAX_HEIGHT: u32 = 600;

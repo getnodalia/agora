@@ -155,7 +155,7 @@ dependencies = [
 
 [[package]]
 name = "agora-client"
-version = "0.10.1"
+version = "0.16.0"
 dependencies = [
  "aes-gcm",
  "agora-core",
@@ -176,7 +176,7 @@ dependencies = [
 
 [[package]]
 name = "agora-core"
-version = "0.10.1"
+version = "0.16.0"
 dependencies = [
  "serde",
  "serde_json",
@@ -185,7 +185,7 @@ dependencies = [
 
 [[package]]
 name = "agora-desktop"
-version = "0.10.1"
+version = "0.16.0"
 dependencies = [
  "agora-client",
  "agora-core",
@@ -198,6 +198,7 @@ dependencies = [
  "eframe",
  "egui",
  "image",
+ "nodalia-caption",
  "nodalia-global-menu",
  "nodalia-theme",
  "nodalia-update",
@@ -217,7 +218,7 @@ dependencies = [
 
 [[package]]
 name = "agora-e2e"
-version = "0.10.1"
+version = "0.16.0"
 dependencies = [
  "aes-gcm",
  "agora-core",
@@ -235,7 +236,7 @@ dependencies = [
 
 [[package]]
 name = "agora-protocol"
-version = "0.10.1"
+version = "0.16.0"
 dependencies = [
  "agora-core",
  "serde",
@@ -244,7 +245,7 @@ dependencies = [
 
 [[package]]
 name = "agora-server"
-version = "0.10.1"
+version = "0.16.0"
 dependencies = [
  "aes",
  "aes-gcm",
@@ -258,6 +259,7 @@ dependencies = [
  "base64 0.22.1",
  "futures-util",
  "hmac 0.12.1",
+ "image",
  "png 0.17.16",
  "rand 0.8.8",
  "reqwest",
@@ -279,7 +281,7 @@ dependencies = [
 
 [[package]]
 name = "agora-storage"
-version = "0.10.1"
+version = "0.16.0"
 dependencies = [
  "agora-core",
  "agora-protocol",
@@ -1484,9 +1486,9 @@ dependencies = [
 
 [[package]]
 name = "curve25519-dalek"
-version = "5.0.0"
+version = "5.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b5eed333089e2e1c1ac8c6c0398e5e2497b4c9926ca6d0365ed1e099afa5bc23"
+checksum = "94c1aa5a9b7626ed65ac0cf5ea9d4f1547af89017fbac20bd4de40022fff516f"
 dependencies = [
  "cfg-if 1.0.5",
  "cpufeatures 0.3.1",
@@ -1679,8 +1681,7 @@ dependencies = [
 [[package]]
 name = "ecolor"
 version = "0.37.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "31bcbef0d4263a63eb32c4834e5d711613035ce1333468e107d928923e21e6e2"
+source = "git+https://github.com/getnodalia/nodalia-ui?rev=385be78aa19234b17c4528a0d0a690377fe1c32c#385be78aa19234b17c4528a0d0a690377fe1c32c"
 dependencies = [
  "bytemuck",
  "emath",
@@ -1714,8 +1715,7 @@ dependencies = [
 [[package]]
 name = "eframe"
 version = "0.37.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9c5642501a65ca657d05f00c643a5c14ff2346cb3818032bfe23d58e1f8e5f84"
+source = "git+https://github.com/getnodalia/nodalia-ui?rev=385be78aa19234b17c4528a0d0a690377fe1c32c#385be78aa19234b17c4528a0d0a690377fe1c32c"
 dependencies = [
  "ahash",
  "bytemuck",
@@ -1750,7 +1750,7 @@ dependencies = [
 [[package]]
 name = "egui"
 version = "0.37.0"
-source = "git+https://github.com/getnodalia/foundation?rev=6d9b65cee4a63cfe734436cc30dd68a4a02102fb#6d9b65cee4a63cfe734436cc30dd68a4a02102fb"
+source = "git+https://github.com/getnodalia/nodalia-ui?rev=385be78aa19234b17c4528a0d0a690377fe1c32c#385be78aa19234b17c4528a0d0a690377fe1c32c"
 dependencies = [
  "accesskit",
  "ahash",
@@ -1769,8 +1769,7 @@ dependencies = [
 [[package]]
 name = "egui-wgpu"
 version = "0.37.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0309cbe1febed48af5b974e4bcc424b35e9664863a4d402697147b57a488c864"
+source = "git+https://github.com/getnodalia/nodalia-ui?rev=385be78aa19234b17c4528a0d0a690377fe1c32c#385be78aa19234b17c4528a0d0a690377fe1c32c"
 dependencies = [
  "ahash",
  "bytemuck",
@@ -1789,19 +1788,20 @@ dependencies = [
 [[package]]
 name = "egui-winit"
 version = "0.37.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e4e449f4c4a2a60c7ccb4ba7fa4078417bfe1f9ddc03b5e05ce75748e33a70de"
+source = "git+https://github.com/getnodalia/nodalia-ui?rev=385be78aa19234b17c4528a0d0a690377fe1c32c#385be78aa19234b17c4528a0d0a690377fe1c32c"
 dependencies = [
  "accesskit_winit",
  "arboard",
  "block2 0.6.2",
  "bytemuck",
  "egui",
+ "image",
  "log",
  "objc2 0.6.5",
  "objc2-app-kit 0.3.2",
  "objc2-foundation 0.3.2",
  "objc2-ui-kit 0.3.2",
+ "parking_lot",
  "profiling",
  "raw-window-handle",
  "smithay-clipboard",
@@ -1813,8 +1813,7 @@ dependencies = [
 [[package]]
 name = "egui_glow"
 version = "0.37.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9275ca5cc35a6b7c94e0e8cedf22542f66cb0cf45ed8ab2657c78ff49fec7268"
+source = "git+https://github.com/getnodalia/nodalia-ui?rev=385be78aa19234b17c4528a0d0a690377fe1c32c#385be78aa19234b17c4528a0d0a690377fe1c32c"
 dependencies = [
  "bytemuck",
  "egui",
@@ -1827,8 +1826,7 @@ dependencies = [
 [[package]]
 name = "egui_system_font_provider"
 version = "0.37.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6f2a2fdfe3c05dd9f691d2b1388b2312d6dce1af502f217c22136d22d9bd76f6"
+source = "git+https://github.com/getnodalia/nodalia-ui?rev=385be78aa19234b17c4528a0d0a690377fe1c32c#385be78aa19234b17c4528a0d0a690377fe1c32c"
 dependencies = [
  "epaint",
  "fontique",
@@ -1872,8 +1870,7 @@ dependencies = [
 [[package]]
 name = "emath"
 version = "0.37.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e73ce90f54750be8672c02be0743fe47530e6f251e066f0ee2869b59eb297af5"
+source = "git+https://github.com/getnodalia/nodalia-ui?rev=385be78aa19234b17c4528a0d0a690377fe1c32c#385be78aa19234b17c4528a0d0a690377fe1c32c"
 dependencies = [
  "bytemuck",
 ]
@@ -1908,8 +1905,7 @@ dependencies = [
 [[package]]
 name = "epaint"
 version = "0.37.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "97bac86ae3dde93fc3951e790951caea739ff39a6c89d909cdaf1d9278dbb1bd"
+source = "git+https://github.com/getnodalia/nodalia-ui?rev=385be78aa19234b17c4528a0d0a690377fe1c32c#385be78aa19234b17c4528a0d0a690377fe1c32c"
 dependencies = [
  "ahash",
  "bytemuck",
@@ -1925,6 +1921,7 @@ dependencies = [
  "self_cell",
  "skrifa",
  "smallvec",
+ "unicode-bidi",
  "unicode-general-category",
  "unicode-properties",
  "unicode-segmentation",
@@ -1934,8 +1931,7 @@ dependencies = [
 [[package]]
 name = "epaint_default_fonts"
 version = "0.37.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cfc1cc505827f4c23eedc297975a0fd038268d41293f389dd8ff3b574aefab19"
+source = "git+https://github.com/getnodalia/nodalia-ui?rev=385be78aa19234b17c4528a0d0a690377fe1c32c#385be78aa19234b17c4528a0d0a690377fe1c32c"
 
 [[package]]
 name = "equivalent"
@@ -2170,9 +2166,9 @@ checksum = "aa9a19cbb55df58761df49b23516a86d432839add4af60fc256da840f66ed35b"
 
 [[package]]
 name = "form_urlencoded"
-version = "1.2.2"
+version = "1.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cb4cb245038516f5f85277875cdaa4f7d2c9a0fa0468de06ed190163b1581fcf"
+checksum = "afa489199eaffb1211795df1c6236ce1ad0d41a6fa45250add73e3b02420f06e"
 dependencies = [
  "percent-encoding",
 ]
@@ -3803,6 +3799,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "nodalia-caption"
+version = "0.1.0-alpha.1"
+source = "git+https://github.com/getnodalia/nodalia-design?rev=e862fd8e6151bde3903a45d0f659fd0087652011#e862fd8e6151bde3903a45d0f659fd0087652011"
+dependencies = [
+ "egui",
+ "windows-sys 0.59.0",
+]
+
+[[package]]
 name = "nodalia-global-menu"
 version = "0.1.0-alpha.1"
 source = "git+https://github.com/getnodalia/nodalia-design?rev=fa9f561bd22930a4f75dad023234125e4f8192ae#fa9f561bd22930a4f75dad023234125e4f8192ae"
@@ -3814,7 +3819,7 @@ dependencies = [
 [[package]]
 name = "nodalia-theme"
 version = "0.1.0-alpha.1"
-source = "git+https://github.com/getnodalia/nodalia-design?rev=8bb4b7dcbf186644ab606b806569c851056cee2c#8bb4b7dcbf186644ab606b806569c851056cee2c"
+source = "git+https://github.com/getnodalia/nodalia-design?rev=c5d6fa758d99dd209a10d31271021f1053bb43d5#c5d6fa758d99dd209a10d31271021f1053bb43d5"
 dependencies = [
  "egui",
 ]
@@ -5679,9 +5684,9 @@ dependencies = [
 
 [[package]]
 name = "serde_json"
-version = "1.0.154"
+version = "1.0.157"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e7e9cc8b1b85264074fbcc02a88680c4096b1e47df8f739dceb03bf482f04bd6"
+checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
 dependencies = [
  "itoa",
  "memchr",
@@ -6889,9 +6894,9 @@ dependencies = [
 
 [[package]]
 name = "url"
-version = "2.5.8"
+version = "2.5.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ff67a8a4397373c3ef660812acab3268222035010ab8680ec4215f38ba3d0eed"
+checksum = "f00cd2407bb42c0ef17be88d4cf020f5cceffd121665bac9b8b9493a369b3b1a"
 dependencies = [
  "form_urlencoded",
  "idna",
@@ -7812,8 +7817,7 @@ checksum = "589f6da84c646204747d1270a2a5661ea66ed1cced2631d546fdfb155959f9ec"
 [[package]]
 name = "winit"
 version = "0.30.13"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a6755fa58a9f8350bd1e472d4c3fcc25f824ec358933bba33306d0b63df5978d"
+source = "git+https://github.com/getnodalia/nodalia-ui?rev=385be78aa19234b17c4528a0d0a690377fe1c32c#385be78aa19234b17c4528a0d0a690377fe1c32c"
 dependencies = [
  "ahash",
  "android-activity",
@@ -7850,6 +7854,7 @@ dependencies = [
  "wasm-bindgen-futures",
  "wayland-backend",
  "wayland-client",
+ "wayland-cursor",
  "wayland-protocols",
  "wayland-protocols-plasma",
  "web-sys",
@@ -7981,7 +7986,7 @@ version = "3.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e7e8131a03190127fb2263afc72b322ecadae46b6ff8c6f399ff5d02f5559af6"
 dependencies = [
- "curve25519-dalek 5.0.0",
+ "curve25519-dalek 5.1.0",
  "rand_core 0.10.1",
 ]
 

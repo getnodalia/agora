@@ -19,6 +19,7 @@ mod call;
 mod chrome;
 mod dialogs;
 mod emoji;
+mod formats;
 mod i18n;
 mod icon;
 mod integrations;
@@ -28,6 +29,9 @@ mod mention;
 mod model;
 mod net;
 mod notify;
+mod people;
+mod poll;
+mod prefs;
 mod preview;
 mod scroll;
 mod security;
@@ -36,6 +40,8 @@ mod signin;
 mod switcher;
 mod updates;
 mod view;
+mod voice;
+mod voice_view;
 mod widgets;
 
 use std::process::ExitCode;
@@ -61,8 +67,8 @@ fn main() -> ExitCode {
         .init();
 
     let settings = settings::Settings::load(settings::dir().as_deref());
-    let ndl_controls = chrome::NDL_CONTROLS_POSSIBLE
-        && settings.window_controls == settings::WindowControls::Nodalia;
+    let ndl_controls =
+        chrome::draws_frame(settings.window_controls == settings::WindowControls::Nodalia);
     let mut viewport = chrome::frame(
         egui::ViewportBuilder::default()
             .with_title("Ágora")

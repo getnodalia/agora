@@ -29,8 +29,67 @@ use openmls_traits::OpenMlsProvider;
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 
-/// X25519 key agreement, AES-128-GCM, SHA-256 and Ed25519 signatures: MLS's mandatory suite.
-pub const CIPHERSUITE: Ciphersuite = Ciphersuite::MLS_128_DHKEMX25519_AES128GCM_SHA256_Ed25519;
+/// X25519 key agreement, AES-128-GCM, SHA-256 and Ed25519 signatures: MLS's mandatory suite, the
+/// one every conversation used before the hybrid suite.
+const CLASSIC: Ciphersuite = Ciphersuite::MLS_128_DHKEMX25519_AES128GCM_SHA256_Ed25519;
+
+/// ML-KEM-768 and X25519 together for key agreement (a quantum computer must break both),
+/// AES-256-GCM, SHA-384 and Ed25519 signatures: `draft-ietf-mls-pq-ciphersuites`. Its code point
+/// is still provisional (0x004E in OpenMLS), so this suite is only ever spoken between Ágora
+/// clients, and the draft is tracked in `docs/security.md`.
+const HYBRID: Ciphersuite = Ciphersuite::MLS_128_MLKEM768X25519_AES256GCM_SHA384_Ed25519;
+
+/// The MLS ciphersuite a conversation's group runs, chosen when the group is created and never
+/// changed afterwards (MLS has no way to change it).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+pub enum Suite {
+    /// X25519 only. Readable by every version of Ágora, broken by a large quantum computer
+    /// (which an attacker could use on ciphertext recorded today).
+    #[default]
+    Classic,
+    /// ML-KEM-768 + X25519. Resists both classical and quantum attackers on the key agreement.
+    Hybrid,
+}
+
+impl Suite {
+    /// The suite's IANA code point as used on the wire and in the server's tables.
+    pub fn code(self) -> u16 {
+        self.ciphersuite() as u16
+    }
+
+    pub fn from_code(code: u16) -> Option<Suite> {
+        [Suite::Classic, Suite::Hybrid]
+            .into_iter()
+            .find(|s| s.code() == code)
+    }
+
+    fn ciphersuite(self) -> Ciphersuite {
+        match self {
+            Suite::Classic => CLASSIC,
+            Suite::Hybrid => HYBRID,
+        }
+    }
+
+    /// The capabilities a leaf node advertises for this suite. OpenMLS's defaults list the hybrid
+    /// suites only when its own `draft-ietf-mls-pq-ciphersuites` feature is on (it drags in an
+    /// SQLite storage crate that clashes with the server's), so a hybrid leaf names its suite
+    /// itself. The classical suite keeps OpenMLS's defaults, byte for byte what it always sent.
+    fn capabilities(self) -> Capabilities {
+        match self {
+            Suite::Classic => Capabilities::default(),
+            Suite::Hybrid => Capabilities::new(None, Some(&[HYBRID]), None, None, None),
+        }
+    }
+
+    fn of(ciphersuite: Ciphersuite) -> Option<Suite> {
+        [Suite::Classic, Suite::Hybrid]
+            .into_iter()
+            .find(|s| s.ciphersuite() == ciphersuite)
+    }
+}
+
+/// Both suites sign with Ed25519, so one signing key serves every group.
+const SIGNATURE: SignatureScheme = SignatureScheme::ED25519;
 
 /// The version of [`Device::to_bytes`]'s format.
 const FORMAT_VERSION: u32 = 1;
@@ -103,6 +162,11 @@ pub fn inspect_group_info(bytes: &[u8]) -> Result<(Vec<u8>, u64)> {
     Ok((info.group_id().as_slice().to_vec(), info.epoch().as_u64()))
 }
 
+/// The suite a GroupInfo's group runs, without verifying its signature.
+pub fn group_info_suite(bytes: &[u8]) -> Result<Suite> {
+    Suite::of(group_info(bytes)?.ciphersuite()).ok_or(Error::Malformed)
+}
+
 fn group_info(bytes: &[u8]) -> Result<VerifiableGroupInfo> {
     match MlsMessageIn::tls_deserialize_exact(bytes)
         .map_err(|_| Error::Malformed)?
@@ -113,20 +177,22 @@ fn group_info(bytes: &[u8]) -> Result<VerifiableGroupInfo> {
     }
 }
 
-/// The person and device a key package belongs to, after checking its signature.
-pub fn inspect_key_package(bytes: &[u8]) -> Result<Leaf> {
+/// The person and device a key package belongs to and the suite it was built for, after
+/// checking its signature.
+pub fn inspect_key_package(bytes: &[u8]) -> Result<(Leaf, Suite)> {
     let kp = KeyPackageIn::tls_deserialize_exact(bytes).map_err(|_| Error::Malformed)?;
     let kp = kp
         .validate(&RustCrypto::default(), ProtocolVersion::Mls10)
         .map_err(|_| Error::Malformed)?;
-    if kp.ciphersuite() != CIPHERSUITE {
-        return Err(Error::Malformed);
-    }
+    let suite = Suite::of(kp.ciphersuite()).ok_or(Error::Malformed)?;
     let node = kp.leaf_node();
-    Ok(Leaf {
-        user: user_of(node.credential()).ok_or(Error::Malformed)?,
-        public_key: node.signature_key().as_slice().to_vec(),
-    })
+    Ok((
+        Leaf {
+            user: user_of(node.credential()).ok_or(Error::Malformed)?,
+            public_key: node.signature_key().as_slice().to_vec(),
+        },
+        suite,
+    ))
 }
 
 /// A short, readable digest of a device's signing key, for people to compare.
@@ -231,6 +297,10 @@ struct ChannelState {
 
 #[derive(Default, Serialize, Deserialize)]
 struct State {
+    /// This device's server has accepted its hybrid key packages at least once. Losing that
+    /// later is a downgrade, not an old server (see [`Device::hybrid_floor`]).
+    #[serde(default)]
+    hybrid_floor: bool,
     channels: BTreeMap<i64, ChannelState>,
     /// What this device has decrypted, by message id. MLS deletes each message key once it is
     /// used, so this is the only copy a device will ever have.
@@ -293,7 +363,7 @@ impl Device {
     /// A new device for `user`, with a fresh signing key.
     pub fn new(user: UserId) -> Result<Device> {
         let provider = Provider::default();
-        let signer = SignatureKeyPair::new(CIPHERSUITE.signature_algorithm()).map_err(mls)?;
+        let signer = SignatureKeyPair::new(SIGNATURE).map_err(mls)?;
         signer.store(provider.storage()).map_err(mls)?;
         Ok(Device {
             user,
@@ -347,12 +417,8 @@ impl Device {
             }
         }
         let public = b64().decode(saved.public_key).map_err(|_| Error::Corrupt)?;
-        let signer = SignatureKeyPair::read(
-            provider.storage(),
-            &public,
-            CIPHERSUITE.signature_algorithm(),
-        )
-        .ok_or(Error::Corrupt)?;
+        let signer =
+            SignatureKeyPair::read(provider.storage(), &public, SIGNATURE).ok_or(Error::Corrupt)?;
         Ok(Device {
             user: UserId(saved.user),
             provider,
@@ -460,12 +526,47 @@ impl Device {
         }
     }
 
-    /// Start `channel`'s group with this device alone. Returns its GroupInfo for the server;
-    /// call [`Device::abort`] if the server already has a group.
-    pub fn create(&mut self, channel: ChannelId, from_seq: i64) -> Result<Vec<u8>> {
+    /// Whether this device's server has ever accepted its post-quantum hybrid key packages.
+    /// Saved with the device. A server that predates the hybrid suite refuses them from the
+    /// start; one that accepted them and then refuses is hiding something or has been rolled
+    /// back, and the client must say so instead of quietly staying classical.
+    pub fn hybrid_floor(&self) -> bool {
+        self.state.hybrid_floor
+    }
+
+    /// Record that the server accepted hybrid key packages (see [`Device::hybrid_floor`]).
+    pub fn note_hybrid_accepted(&mut self) {
+        self.state.hybrid_floor = true;
+    }
+
+    /// The suite of `channel`'s group, if this device is in it.
+    pub fn suite(&self, channel: ChannelId) -> Option<Suite> {
+        match self.load(channel) {
+            Ok(Some(g)) if g.is_active() => Suite::of(g.ciphersuite()),
+            _ => None,
+        }
+    }
+
+    /// Run `f`, turning a panic inside the MLS libraries into an error. Other devices choose the
+    /// bytes they parse, so a slip in any of them must not take the app down. A panic leaves the
+    /// work of this call undone, never a crashed app; the caller may retry or drop the conversation's
+    /// state.
+    fn guarded<T>(&mut self, f: impl FnOnce(&mut Self) -> Result<T>) -> Result<T> {
+        match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| f(self))) {
+            Ok(result) => result,
+            Err(_) => Err(Error::Mls(
+                "the MLS library panicked on this input and it was refused".into(),
+            )),
+        }
+    }
+
+    /// Start `channel`'s group with this device alone, running `suite`. Returns its GroupInfo for
+    /// the server; call [`Device::abort`] if the server already has a group.
+    pub fn create(&mut self, channel: ChannelId, from_seq: i64, suite: Suite) -> Result<Vec<u8>> {
         self.forget(channel)?;
         let config = MlsGroupCreateConfig::builder()
-            .ciphersuite(CIPHERSUITE)
+            .ciphersuite(suite.ciphersuite())
+            .capabilities(suite.capabilities())
             .use_ratchet_tree_extension(true)
             .wire_format_policy(PURE_CIPHERTEXT_WIRE_FORMAT_POLICY)
             .max_past_epochs(0)
@@ -495,15 +596,30 @@ impl Device {
         group_info_bytes: &[u8],
         from_seq: i64,
     ) -> Result<Pending> {
+        self.guarded(|d| d.join_inner(channel, group_info_bytes, from_seq))
+    }
+
+    fn join_inner(
+        &mut self,
+        channel: ChannelId,
+        group_info_bytes: &[u8],
+        from_seq: i64,
+    ) -> Result<Pending> {
         let info = group_info(group_info_bytes)?;
         if info.group_id().as_slice() != group_id(channel).as_slice() {
             return Err(Error::WrongGroup);
         }
         self.forget(channel)?;
+        let suite = Suite::of(info.ciphersuite()).ok_or(Error::Malformed)?;
         let (group, bundle) = MlsGroup::external_commit_builder()
             .with_config(Self::join_config())
             .build_group(&self.provider, info, self.credential())
             .map_err(mls)?
+            .leaf_node_parameters(
+                LeafNodeParameters::builder()
+                    .with_capabilities(suite.capabilities())
+                    .build(),
+            )
             .load_psks(self.provider.storage())
             .map_err(mls)?
             .build(
@@ -531,13 +647,20 @@ impl Device {
         Ok(pending)
     }
 
-    /// `count` fresh key packages: what others need to add this device to a conversation while it
-    /// is offline. Each is used once; the private halves stay in this device's storage.
-    pub fn key_packages(&mut self, count: usize) -> Result<Vec<Vec<u8>>> {
+    /// `count` fresh key packages for `suite`: what others need to add this device to a
+    /// conversation while it is offline. Each is used once; the private halves stay in this
+    /// device's storage.
+    pub fn key_packages(&mut self, suite: Suite, count: usize) -> Result<Vec<Vec<u8>>> {
         (0..count)
             .map(|_| {
                 let bundle = KeyPackage::builder()
-                    .build(CIPHERSUITE, &self.provider, &self.signer, self.credential())
+                    .leaf_node_capabilities(suite.capabilities())
+                    .build(
+                        suite.ciphersuite(),
+                        &self.provider,
+                        &self.signer,
+                        self.credential(),
+                    )
                     .map_err(mls)?;
                 bundle.key_package().tls_serialize_detached().map_err(mls)
             })
@@ -548,6 +671,14 @@ impl Device {
     /// and the Welcome that lets the new devices in; `None` if no key package was usable.
     /// Each key package must belong to the user and signing key the server listed it under.
     pub fn add(
+        &mut self,
+        channel: ChannelId,
+        key_packages: &[(Leaf, Vec<u8>)],
+    ) -> Result<Option<(Pending, Vec<u8>)>> {
+        self.guarded(|d| d.add_inner(channel, key_packages))
+    }
+
+    fn add_inner(
         &mut self,
         channel: ChannelId,
         key_packages: &[(Leaf, Vec<u8>)],
@@ -576,7 +707,10 @@ impl Device {
                 },
                 public_key: node.signature_key().as_slice().to_vec(),
             };
-            if claimed != *leaf || present.contains(&claimed) || kp.ciphersuite() != CIPHERSUITE {
+            if claimed != *leaf
+                || present.contains(&claimed)
+                || kp.ciphersuite() != group.ciphersuite()
+            {
                 continue;
             }
             if valid
@@ -611,6 +745,10 @@ impl Device {
     /// Enter `channel`'s group through a Welcome that another member sent with the commit at
     /// log entry `seq`. Everything after that entry is readable.
     pub fn welcome(&mut self, channel: ChannelId, bytes: &[u8], seq: i64) -> Result<()> {
+        self.guarded(|d| d.welcome_inner(channel, bytes, seq))
+    }
+
+    fn welcome_inner(&mut self, channel: ChannelId, bytes: &[u8], seq: i64) -> Result<()> {
         let MlsMessageBodyIn::Welcome(welcome) = MlsMessageIn::tls_deserialize_exact(bytes)
             .map_err(|_| Error::Malformed)?
             .extract()
@@ -635,6 +773,14 @@ impl Device {
     /// Remove every device for which `keep` answers false (people who left the channel, devices
     /// that signed out). `None` when there is nobody to remove.
     pub fn remove(
+        &mut self,
+        channel: ChannelId,
+        keep: impl Fn(&Leaf) -> bool,
+    ) -> Result<Option<Pending>> {
+        self.guarded(|d| d.remove_inner(channel, keep))
+    }
+
+    fn remove_inner(
         &mut self,
         channel: ChannelId,
         keep: impl Fn(&Leaf) -> bool,
@@ -670,6 +816,10 @@ impl Device {
 
     /// The server accepted this device's commit (or group) as entry `seq`.
     pub fn confirm(&mut self, channel: ChannelId, seq: Option<i64>) -> Result<()> {
+        self.guarded(|d| d.confirm_inner(channel, seq))
+    }
+
+    fn confirm_inner(&mut self, channel: ChannelId, seq: Option<i64>) -> Result<()> {
         let mut group = self.group(channel)?;
         if group.pending_commit().is_some() {
             group.merge_pending_commit(&self.provider).map_err(mls)?;
@@ -749,6 +899,10 @@ impl Device {
 
     /// Process the next entry of `channel`'s log. Entries must come in order.
     pub fn process(&mut self, channel: ChannelId, entry: &Entry) -> Result<Outcome> {
+        self.guarded(|d| d.process_inner(channel, entry))
+    }
+
+    fn process_inner(&mut self, channel: ChannelId, entry: &Entry) -> Result<Outcome> {
         let state = self.channel(channel);
         if entry.seq <= state.last_seq {
             return Ok(Outcome::Skipped);

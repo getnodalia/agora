@@ -21,7 +21,12 @@ Authenticated requests carry `Authorization: Bearer <token>`. Errors are
 | `POST /auth/mfa/disable` | `{password, code}` |
 | `POST /auth/mfa/recovery-codes` | `{code}` → `{recovery_codes}`: replaces the old ones |
 | `POST /auth/logout` | Ends this session and closes its sockets |
-| `GET /me`, `PATCH /me` | The signed-in user; change the display name |
+| `GET /me`, `PATCH /me` | The signed-in user; change the profile: `{display_name, title?, bio?, color?}`, an absent field stays as it was |
+| `PUT /me/status` | `{status?: {emoji, text, until?, busy}}`: set the custom status and do not disturb (`busy`); without `status`, clear it |
+| `PUT /me/avatar`, `DELETE …` | Raw body: a PNG or JPEG of at most 512 × 512 pixels and 256 KiB, which the server decodes to check |
+| `PUT /me/banner`, `DELETE …` | The same, at most 1500 × 600 pixels and 512 KiB |
+| `GET /users/{id}` | The profile of someone who shares a workspace with the caller (`404` otherwise) |
+| `GET /users/{id}/avatar`, `/banner` | Their pictures, for the same people |
 | `GET /workspaces`, `POST /workspaces` | Workspaces the caller belongs to; create one (with `#general`) |
 | `POST /workspaces/join` | `{code}`: redeem an invitation |
 | `GET /workspaces/{id}` | One workspace |
@@ -34,6 +39,7 @@ Authenticated requests carry `Authorization: Bearer <token>`. Errors are
 | `GET /channels/{id}`, `PATCH …` | One channel; rename, set the topic, archive |
 | `POST /channels/{id}/join`, `/leave` | Join a public channel; leave a channel |
 | `POST /channels/{id}/members` | `{user_id}`: add someone to a private channel |
+| `PUT /channels/{id}/notifications` | `{notify}`: `all`, `mentions` or `nothing`, for the caller only |
 | `POST /channels/{id}/read` | `{message_id}`: move the read marker (reading counts as received) |
 | `POST /channels/{id}/delivered` | `{message_id}`: one of the caller's devices received the messages up to this one |
 | `GET /channels/{id}/receipts` | `[{user_id, delivered_id, read_id}]`: how far each member has received and read the channel |
@@ -63,12 +69,12 @@ Authenticated requests carry `Authorization: Bearer <token>`. Errors are
 |---|---|
 | `GET /devices` | The caller's devices: `[{public_key, created_at, last_seen_at, this_device, signed_in}]` |
 | `POST /devices/remove` | `{public_key}`: remove one of the caller's devices and sign it out |
-| `PUT /devices/me` | `{public_key}`: this session's device (its MLS signature key) → `{key_packages}` left |
-| `POST /devices/me/key_packages` | `{key_packages}`: publish MLS key packages of this device |
-| `GET /channels/{id}/mls?after=` | The conversation's epoch, latest GroupInfo, the devices that may read it, the log after `after`, and a Welcome waiting for this device |
+| `PUT /devices/me` | `{public_key}`: this session's device (its MLS signature key) → `{key_packages, key_packages_hybrid}` left (classical and post-quantum hybrid) |
+| `POST /devices/me/key_packages` | `{key_packages}`: publish MLS key packages of this device, of either suite (the server reads the suite from each package and keeps a stock of 200 per suite) |
+| `GET /channels/{id}/mls?after=` | The conversation's epoch, latest GroupInfo, the devices that may read it (each with `hybrid`: it can join post-quantum hybrid groups), the log after `after`, and a Welcome waiting for this device |
 | `POST /channels/{id}/mls/group` | `{group_info}`: start the conversation's group at epoch 0 (`409` if it exists) |
 | `POST /channels/{id}/mls/commit` | `{commit, group_info, welcome?, welcome_to}` made at the current epoch → `{seq, epoch}`; `stale_epoch` if another commit came first |
-| `POST /channels/{id}/mls/key_packages` | `{devices}`: claim one key package of each device that may read the conversation |
+| `POST /channels/{id}/mls/key_packages` | `{devices, suite?}`: claim one key package of each device that may read the conversation, for the MLS ciphersuite code `suite` (absent = classical; unknown = 400) |
 
 Binary fields are base64. The server checks group ids, epochs and that a key package belongs to
 the device publishing it, which it can do without any key; it never decrypts. A message or edit
@@ -80,6 +86,11 @@ result, and then sends an ordinary end-to-end encrypted message whose text names
 the file name, size and type, and the key. A message can also carry a copy of earlier messages
 for people who joined after them. The formats of both are in `agora_core::content`.
 
+A voice message is a file whose reference also carries `voice {duration_ms, waveform}`, inside the
+encrypted message; a client that does not know it shows a sound file. A poll is a message of
+readable text with numbered answers (`①` to `⑩`), and a vote is that number as a reaction. Quotes
+and forwarded messages are ordinary Markdown quotes. Older clients show all of them as text.
+
 `GET /healthz` (outside the prefix) answers `ok` for load balancers.
 
 ## WebSocket
@@ -89,7 +100,7 @@ and for calls `call_join {channel_id, audio, video}`, `call_update {channel_id, 
 `call_leave {channel_id}`.
 
 Server events: `ready {user}`, `error {code, message}`, `message_created`, `message_updated`,
-`message_deleted`, `reactions_changed`, `pins_changed {channel_id}` (refetch the pins), `workspace_changed {workspace_id}` (a rename, a role or a member left: refetch), `channel_changed`, `channel_removed`, `member_joined`,
+`message_deleted`, `reactions_changed`, `profile_changed {user}` (someone the caller shares a workspace with, or the caller, changed their profile, pictures or status), `pins_changed {channel_id}` (refetch the pins), `workspace_changed {workspace_id}` (a rename, a role or a member left: refetch), `channel_changed`, `channel_removed`, `member_joined`,
 `read_marker`, `receipt` (a member received or read more of a conversation), `integration_notice`, `typing`, `presence`, `mls_changed` (a conversation's group moved: catch up),
 `call_changed {channel_id, participants}` (who is in a channel's call; empty means it ended; sent
 to everyone who can read the channel, and after `ready` for every call going on) and `call_left

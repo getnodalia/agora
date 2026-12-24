@@ -16,7 +16,7 @@ use serde::Serialize;
 use url::Url;
 
 pub use realtime::{connect, MediaSender, Realtime, RealtimeEvent};
-pub use secure::Secure;
+pub use secure::{ChannelSecurity, Secure};
 
 #[derive(Debug, thiserror::Error)]
 pub enum ClientError {
@@ -336,11 +336,59 @@ impl Client {
         self.get("/me").await
     }
 
-    pub async fn update_profile(&self, display_name: &str) -> Result<User> {
-        let req = UpdateProfileRequest {
-            display_name: display_name.to_owned(),
+    pub async fn update_profile(&self, req: &UpdateProfileRequest) -> Result<User> {
+        self.send(Method::PATCH, self.url("/me")?, Some(req)).await
+    }
+
+    /// Set the custom status, or clear it with `None`.
+    pub async fn set_status(&self, status: Option<UserStatus>) -> Result<User> {
+        self.send(
+            Method::PUT,
+            self.url("/me/status")?,
+            Some(&SetStatusRequest { status }),
+        )
+        .await
+    }
+
+    /// The whole profile of someone who shares a workspace with this person.
+    pub async fn profile(&self, id: UserId) -> Result<Profile> {
+        self.get(&format!("/users/{id}")).await
+    }
+
+    /// Someone's profile picture or banner: a PNG or JPEG the server has checked, but still
+    /// bytes someone else chose.
+    pub async fn picture(&self, id: UserId, which: Picture) -> Result<Vec<u8>> {
+        self.execute(
+            self.http
+                .get(self.url(&format!("/users/{id}/{}", which.path()))?),
+        )
+        .await
+    }
+
+    /// Replace this person's picture or banner (a PNG or JPEG within the limits in
+    /// [`agora_core::limits`]), or remove it with `None`.
+    pub async fn set_picture(&self, which: Picture, data: Option<Vec<u8>>) -> Result<User> {
+        let url = self.url(&format!("/me/{}", which.path()))?;
+        let req = match data {
+            Some(data) => self
+                .http
+                .put(url)
+                .header(reqwest::header::CONTENT_TYPE, "application/octet-stream")
+                .body(data),
+            None => self.http.delete(url),
         };
-        self.send(Method::PATCH, self.url("/me")?, Some(&req)).await
+        let bytes = self.execute(req).await?;
+        serde_json::from_slice(&bytes).map_err(|e| ClientError::Decode(e.to_string()))
+    }
+
+    /// Choose which messages of a channel notify this person, on all their devices.
+    pub async fn set_notify(&self, channel: ChannelId, notify: Notify) -> Result<Channel> {
+        self.send(
+            Method::PUT,
+            self.url(&format!("/channels/{channel}/notifications"))?,
+            Some(&SetNotifyRequest { notify }),
+        )
+        .await
     }
 
     // Organizations --------------------------------------------------------------------------
@@ -730,15 +778,18 @@ impl Client {
     }
 
     /// Take a key package for each listed device (base64 signing keys) to add it to a
-    /// conversation. Devices without one left are missing from the answer.
+    /// conversation whose group runs `suite` (an MLS ciphersuite code; `None` is the classical
+    /// one, which also keeps the request readable by a server that predates the hybrid suite).
+    /// Devices without one left are missing from the answer.
     pub async fn claim_key_packages(
         &self,
         id: ChannelId,
         devices: Vec<String>,
+        suite: Option<u16>,
     ) -> Result<Vec<ClaimedKeyPackage>> {
         self.post(
             &format!("/channels/{id}/mls/key_packages"),
-            &ClaimKeyPackagesRequest { devices },
+            &ClaimKeyPackagesRequest { devices, suite },
         )
         .await
     }

@@ -325,7 +325,7 @@ pub fn show(ui: &mut Ui, look: &Look, dialog: &mut SecurityDialog, actions: &mut
                             ui.label(
                                 RichText::new(trf(
                                     "Last seen {}",
-                                    &[&crate::view::date(device.last_seen_at)],
+                                    &[&crate::formats::date(device.last_seen_at)],
                                 ))
                                 .size(font_size::CAPTION)
                                 .color(color(p.text_tertiary)),

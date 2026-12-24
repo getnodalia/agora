@@ -32,6 +32,10 @@ pub struct Config {
     /// File holding the 256-bit key that seals two-step verification secrets. Default: next to
     /// the database (`agora.db.mfa-key`), created on first start. Back it up with the database.
     pub mfa_key_file: Option<std::path::PathBuf>,
+    /// Refuse to start a conversation's encryption group in the classical suite: every new
+    /// conversation must be post-quantum hybrid, which needs every device that may read it to be
+    /// Ágora 0.12.0 or later. Off by default. Existing classical conversations keep working.
+    pub require_post_quantum: bool,
     /// Configured by the server operator in environment variables, never TOML.
     #[serde(skip)]
     pub github_webhook: Option<GitHubWebhook>,
@@ -142,6 +146,7 @@ impl Default for Config {
             limits: Limits::default(),
             updates: Updates::default(),
             mfa_key_file: None,
+            require_post_quantum: false,
             github_webhook: None,
         }
     }
@@ -227,6 +232,9 @@ impl Config {
         }
         if let Some(v) = get("AGORA_MFA_KEY_FILE") {
             self.mfa_key_file = Some(v.into());
+        }
+        if let Some(v) = get("AGORA_REQUIRE_POST_QUANTUM") {
+            self.require_post_quantum = matches!(v.as_str(), "1" | "true" | "yes");
         }
         if let Some(v) = get("AGORA_TRUST_PROXY") {
             self.trust_proxy = matches!(v.as_str(), "1" | "true" | "yes");

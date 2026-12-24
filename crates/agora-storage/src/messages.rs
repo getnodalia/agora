@@ -9,12 +9,16 @@ use sqlx::{QueryBuilder, Row, Sqlite};
 
 use crate::{rows, Result, Store, StoreError};
 
-pub(crate) const MESSAGE_SELECT: &str = "
+pub(crate) const MESSAGE_SELECT: &str = concat!(
+    "
     SELECT m.id, m.channel_id, m.thread_root_id, m.body, m.client_nonce, m.created_at, m.edited_at,
            m.deleted_at, m.reply_count, m.last_reply_at, m.encrypted,
            (SELECT MAX(l.seq) FROM mls_log l WHERE l.message_id = m.id) AS content_seq,
-           u.id AS u_id, u.username AS u_username, u.display_name AS u_display_name
-    FROM messages m JOIN users u ON u.id = m.author_id";
+           ",
+    rows::user_columns!("u", "u_"),
+    "
+    FROM messages m JOIN users u ON u.id = m.author_id"
+);
 
 /// Reactions listed per emoji: at most this many user ids.
 const REACTION_USERS_MAX: usize = 50;
