@@ -198,6 +198,7 @@ dependencies = [
  "eframe",
  "egui",
  "image",
+ "nodalia-app-icon",
  "nodalia-caption",
  "nodalia-global-menu",
  "nodalia-theme",
@@ -3796,6 +3797,19 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ee6cda3051665f1fb8d9e08fc35c96d5a244fb1be711a03b71118828afc9a873"
 dependencies = [
  "jni-sys 0.3.1",
+]
+
+[[package]]
+name = "nodalia-app-icon"
+version = "0.1.0-alpha.1"
+source = "git+https://github.com/getnodalia/nodalia-design?rev=78e5aad7bb3fb241d80b66b5eb6102df0c8ce9ab#78e5aad7bb3fb241d80b66b5eb6102df0c8ce9ab"
+dependencies = [
+ "egui",
+ "objc2 0.6.5",
+ "objc2-app-kit 0.3.2",
+ "objc2-foundation 0.3.2",
+ "png 0.18.1",
+ "windows-sys 0.59.0",
 ]
 
 [[package]]

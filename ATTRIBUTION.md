@@ -5,7 +5,7 @@ Every asset in this repository, with its author, source and licence. Code is `MI
 
 | Path | What | Author | Source | Licence |
 |---|---|---|---|---|
-| `assets/icons/agora-portrait-1024.png` | App icon artwork: Alexander Graham Bell, drawn by Nodalia in flat tones | Nodalia, from a portrait photograph of Bell (unidentified photographer, before 1922) held by the Smithsonian Institution Archives | [Wikimedia Commons: Portrait of Alexander Graham Bell.jpg](https://commons.wikimedia.org/wiki/File:Portrait_of_Alexander_Graham_Bell.jpg); redrawn with nodalia-design `tools/app-icon` | Photograph: public domain (published before 1931 in the United States). Artwork: MIT OR Apache-2.0 |
+| `assets/icons/agora-portrait-1024.png` | App icon artwork: Alexander Graham Bell: the face in flat shapes; the beard is a message bubble. Drawn in code by Nodalia | Nodalia | made with nodalia-design `packages/app-icon` | MIT OR Apache-2.0 |
 | `assets/icons/hicolor/*/apps/dev.danielmiguelt.Agora.png` | App icon at each size (rounded tile of the artwork above) | Nodalia | made from the artwork above | MIT OR Apache-2.0 |
 | `docs/screenshots/*.png` | Screenshots of Ágora with demo accounts and messages | Nodalia | taken from the running app | MIT OR Apache-2.0 |
 | `packaging/linux/dev.danielmiguelt.Agora.desktop` | Desktop entry | Nodalia | original work | MIT OR Apache-2.0 |

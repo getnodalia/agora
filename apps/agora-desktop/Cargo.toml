@@ -20,6 +20,7 @@ agora-client.workspace = true
 agora-e2e.workspace = true
 eframe.workspace = true
 egui.workspace = true
+nodalia-app-icon.workspace = true
 nodalia-caption.workspace = true
 nodalia-theme.workspace = true
 nodalia-update = { git = "https://github.com/getnodalia/nodalia-design", rev = "72971eb707c52d8ee30e0658f11269bb4a4eeef3", features = ["egui"] }
