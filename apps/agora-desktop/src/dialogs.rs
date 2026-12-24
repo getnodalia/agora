@@ -1080,9 +1080,8 @@ fn about(ui: &mut Ui, look: &Look) {
         links: &links,
         footer: "MIT OR Apache-2.0 · © Nodalia",
     };
-    let texture = crate::icon::texture(ui.ctx());
     let page = ndl_about::page(ui, look, &info, |ui, rect| {
-        egui::Image::new(&texture)
+        egui::Image::new(&crate::icon::texture(ui.ctx(), rect.width()))
             .fit_to_exact_size(rect.size())
             .corner_radius(egui::CornerRadius::same((rect.width() * 0.22) as u8))
             .paint_at(ui, rect);

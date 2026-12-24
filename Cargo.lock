@@ -205,7 +205,6 @@ dependencies = [
  "nodalia-update",
  "nokhwa",
  "notify-rust",
- "png 0.17.16",
  "qrcode",
  "rfd",
  "serde",

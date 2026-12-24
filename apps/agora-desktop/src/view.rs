@@ -196,7 +196,7 @@ fn top_bar(
                 actions.push(Action::LogoutForget);
             }
         });
-        ent::brand(ui, look, &crate::icon::texture(ui.ctx()), "Ágora");
+        ent::brand(ui, look, &crate::icon::texture(ui.ctx(), 22.0), "Ágora");
 
         let response = ent::bar_search(ui, look, &mut main.search, tr("Search messages"), 220.0);
         if main.focus_search {
@@ -238,7 +238,7 @@ fn connection_pill(ui: &mut Ui, look: &Look, connection: &Connection) {
 
 /// The app icon, drawn from the embedded PNG.
 pub fn logo(ui: &mut Ui, _look: &Look, size: f32) {
-    ent::logo(ui, &crate::icon::texture(ui.ctx()), size);
+    ent::logo(ui, &crate::icon::texture(ui.ctx(), size), size);
 }
 
 // --- Sidebar -----------------------------------------------------------------------------------
