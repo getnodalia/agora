@@ -50,7 +50,7 @@ tokio-tungstenite = { version = "0.26", features = ["rustls-tls-webpki-roots"] }
 url = "2"
 eframe = { version = "0.37", default-features = false, features = ["accesskit", "clipboard", "default_fonts", "glow", "system_fonts", "wayland", "x11"] }
 egui = "0.37"
-nodalia-app-icon = { git = "https://github.com/getnodalia/nodalia-design", rev = "78e5aad7bb3fb241d80b66b5eb6102df0c8ce9ab", features = ["egui"] }
+nodalia-app-icon = { git = "https://github.com/getnodalia/nodalia-design", rev = "2b2b30e6b1f6b7330fb17d3b338e4d3593668240", features = ["egui"] }
 nodalia-caption = { git = "https://github.com/getnodalia/nodalia-design", rev = "e862fd8e6151bde3903a45d0f659fd0087652011" }
 nodalia-theme = { git = "https://github.com/getnodalia/nodalia-design", rev = "c5d6fa758d99dd209a10d31271021f1053bb43d5", features = ["egui", "creator", "enterprise"] }
 directories = "6"
