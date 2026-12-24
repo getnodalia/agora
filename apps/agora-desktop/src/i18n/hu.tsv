@@ -1,0 +1,536 @@
+(edited)	(szerkesztve)
+1 earlier message was encrypted before this device joined.	1 korábbi üzenetet ezen az eszközön való csatlakozás előtt titkosítottak.
+1 hour	1 óra
+1 member	1 tag
+1 new message	1 új üzenet
+1 person in the call	1 személy a hívásban
+1 person voted	1 személy szavazott
+1 reply	1 válasz
+30 minutes	30 perc
+A new message	Új üzenet
+A voice message lasts ten minutes at most.	A hangüzenet legfeljebb tíz percig tarthat.
+About you	Rólad
+About Ágora	Az Ágora névjegye
+Accent, typefaces, icons and window controls come from the Nodalia Design Language.	A kiemelőszínt, a betűtípusokat, az ikonokat és az ablakvezérlőket a Nodalia Design Language adja.
+Account	Fiók
+Actions	Műveletek
+Add	Hozzáadás
+Add a reaction	Reakció hozzáadása
+Add an emoji	Emoji hozzáadása
+Add an integration	Integráció hozzáadása
+Address	Cím
+Admin	Adminisztrátor
+Alerts from your servers and services.	Riasztások a szervereidről és szolgáltatásaidról.
+All messages	Minden üzenet
+Another app	Másik alkalmazás
+Another app or script	Másik alkalmazás vagy szkript
+Answer {}	Válasz: {}
+Answers	Válaszok
+Any app that can send a signed web request.	Bármely alkalmazás, amely aláírt webes kérést tud küldeni.
+Anyone can create an account.	Bárki létrehozhat fiókot.
+Anything that can send a signed web request: a build server, monitoring, or your own script.	Bármi, ami aláírt webes kérést tud küldeni: buildszerver, figyelőrendszer vagy a saját szkripted.
+Anything you run yourself, from a cron job to a shell.	Bármi, amit magad futtatsz, a cron-feladattól a shellig.
+Anything your team should know about you	Bármi, amit a csapatodnak tudnia kell rólad
+Appearance	Megjelenés
+Archive channel	Csatorna archiválása
+Archived	Archivált
+At least {} characters.	Legalább {} karakter.
+Attach	Csatolás
+Automatic	Automatikus
+Back	Vissza
+Back to sign in	Vissza a bejelentkezéshez
+Bring channel back	Csatorna visszaállítása
+Build or check	Építés vagy ellenőrzés
+Build server	Buildszerver
+Builds	Buildek
+Builds and deployments: started, passed, failed.	Buildek és telepítések: elindult, sikeres, sikertelen.
+Calls are end-to-end encrypted.	A hívások végpontok közötti titkosítással működnek.
+Cancel	Mégse
+Cannot reach the server. Check the address and your connection.	Nem érhető el a szerver. Ellenőrizd a címet és a kapcsolatodat.
+Change password	Jelszó módosítása
+Change the banner	Banner módosítása
+Change the picture	Kép módosítása
+Changing an organization role does not change existing workspace access.	A szervezeti szerep módosítása nem változtat a meglévő munkaterület-hozzáféréseken.
+Channel	Csatorna
+Channel name	Csatorna neve
+Channels	Csatornák
+Channels keep a conversation about one subject in one place.	A csatornák egy témáról folytatott beszélgetést tartanak egy helyen.
+Check for updates…	Frissítések keresése…
+Check it works	Ellenőrizd, hogy működik
+Choose new password	Új jelszó megadása
+Choose Ágora and paste this address:	Válaszd az Ágorát, és illeszd be ezt a címet:
+Classical key agreement (X25519): not protected against quantum computers yet.	Klasszikus kulcscsere (X25519): még nem védett a kvantumszámítógépek ellen.
+Clear after	Törlés ennyi után
+Clear the status	Állapot törlése
+Close	Bezárás
+Close the thread	Szál lezárása
+Closed	Lezárva
+Code from your authenticator app	Kód a hitelesítő alkalmazásodból
+Color	Szín
+Color {}	{} szín
+Comment	Megjegyzés
+Compact layout	Tömör elrendezés
+Companies contain separate workspaces. Membership alone does not grant access to every workspace.	A cégek külön munkaterületeket tartalmaznak. A tagság önmagában nem ad hozzáférést minden munkaterülethez.
+Compare fingerprints	Ujjlenyomatok összehasonlítása
+Compare them in person to be sure of who is on the other end.	Személyesen hasonlítsátok össze őket, hogy biztosak legyetek abban, ki van a másik oldalon.
+Complete a mention	Említés befejezése
+Completed	Befejezve
+Connect Hito	Hito csatlakoztatása
+Connect an app	Alkalmazás csatlakoztatása
+Connect another app to this channel and its notices appear here as they happen: a Hito project, a build server, a script.	Csatlakoztass egy másik alkalmazást ehhez a csatornához, és az értesítései itt jelennek meg, amint történnek: Hito-projekt, buildszerver, szkript.
+Connect {}	{} csatlakoztatása
+Connected	Csatlakoztatva
+Connected ({})	Csatlakoztatva ({})
+Connecting…	Csatlakozás…
+Connection created: {}	Kapcsolat létrehozva: {}
+Connection test	Kapcsolat tesztelése
+Continue	Folytatás
+Conversation	Beszélgetés
+Copied.	Másolva.
+Copy	Másolás
+Copy example command	Példaparancs másolása
+Copy text	Szöveg másolása
+Copy the code	Másold ki a kódot
+Could not load GitHub activity.	A GitHub-tevékenység nem tölthető be.
+Could not load organization details. Select it to retry.	A szervezet adatai nem tölthetők be. Válaszd ki az újrapróbálkozáshoz.
+Could not load organizations. Close and try again.	A szervezetek nem tölthetők be. Zárd be, és próbáld újra.
+Create	Létrehozás
+Create a channel	Csatorna létrehozása
+Create a poll	Szavazás létrehozása
+Create a recovery key	Helyreállítási kulcs létrehozása
+Create a workspace	Munkaterület létrehozása
+Create account	Fiók létrehozása
+Create an account	Fiók létrehozása
+Create connection	Kapcsolat létrehozása
+Create organization	Szervezet létrehozása
+Create workspace in organization	Munkaterület létrehozása a szervezetben
+Created	Létrehozva
+Created {}	Létrehozva: {}
+Current password	Jelenlegi jelszó
+Dark	Sötét
+Date format	Dátumformátum
+Delete	Törlés
+Delete account	Fiók törlése
+Delete my account…	Fiókom törlése…
+Delete this message?	Törlöd ezt az üzenetet?
+Delete this workspace?	Törlöd ezt a munkaterületet?
+Delete this workspace…	Munkaterület törlése…
+Delete workspace	Munkaterület törlése
+Deleted	Törölve
+Delivered · read by {} of {}	Kézbesítve · {} / {} olvasta
+Details	Részletek
+Direct messages	Közvetlen üzenetek
+Direct messages only	Csak közvetlen üzenetek
+Discard	Elvetés
+Disconnected. Retrying in {} s.	Kapcsolat megszakadt. Újrapróbálkozás {} mp múlva.
+Display name	Megjelenített név
+Do not disturb	Ne zavarjanak
+Don't clear	Ne törölje
+Don't quote	Ne idézze
+Done	Kész
+Drop the files to send them	Húzd ide a fájlokat a küldéshez
+Each computer you sign in on can read your conversations. Logging out keeps a computer's place; remove the ones you no longer use.	Minden számítógép, amelyen bejelentkezel, olvashatja a beszélgetéseidet. A kijelentkezés megőrzi a számítógép helyét; távolítsd el azokat, amelyeket már nem használsz.
+Earlier messages shared with new members ({})	Korábbi üzenetek megosztva az új tagokkal ({})
+Edit	Szerkesztés
+Edit message	Üzenet szerkesztése
+Edit profile	Profil szerkesztése
+Edited	Szerkesztve
+Encrypted before this device could read this conversation.	Titkosítva, mielőtt ez az eszköz el tudta volna olvasni ezt a beszélgetést.
+Encrypted end to end	Végpontok közötti titkosítás
+Encryption	Titkosítás
+Encryption failed: {}	A titkosítás nem sikerült: {}
+Enter a current code. Your old recovery codes stop working.	Adj meg egy érvényes kódot. A régi helyreállítási kódjaid nem működnek tovább.
+Enter sends, Shift+Enter adds a line	Az Enter küld, a Shift+Enter új sort ad
+Enter starts a new line.	Az Enter új sort kezd.
+Enter your password and a current code to turn two-step verification off.	Add meg a jelszavadat és egy érvényes kódot a kétlépcsős azonosítás kikapcsolásához.
+Enter your password to continue.	Add meg a jelszavadat a folytatáshoz.
+Enter your password to make a new recovery key. The old one stops working.	Add meg a jelszavadat új helyreállítási kulcs létrehozásához. A régi már nem működik.
+Enter your password to sign out every other session.	Add meg a jelszavadat az összes többi munkamenet kijelentkeztetéséhez.
+Enter your password, and type your username to confirm. Workspaces you are the only owner of must be handed over or deleted first.	Add meg a jelszavadat, és írd be a felhasználóneved a megerősítéshez. Az egyedüli tulajdonosként kezelt munkaterületeket előbb át kell adnod vagy törölnöd.
+Every conversation	Minden beszélgetés
+Every device here supports post-quantum encryption, but this conversation still uses the classical one.	Az itt használt összes eszköz támogatja a kvantumbiztos titkosítást, de ez a beszélgetés még a klasszikust használja.
+Everyone in the workspace	A munkaterület minden tagja
+Everyone in the workspace can find it and join.	A munkaterület bármely tagja megtalálhatja és csatlakozhat.
+Everything that happens here stays on your server.	Minden, ami itt történik, a te szerveredén marad.
+Exit full screen	Kilépés a teljes képernyőből
+Expires after	Lejár ennyi után
+Failed to send. Click to retry.	Nem sikerült elküldeni. Kattints az újrapróbálkozáshoz.
+Finish in the other app	Befejezés a másik alkalmazásban
+Forgot your password?	Elfelejtetted a jelszavad?
+Forward	Továbbítás
+Forward to…	Továbbítás ide…
+Forwarded.	Továbbítva.
+Full screen	Teljes képernyő
+GitHub activity	GitHub-tevékenység
+GitHub activity is visible to this workspace and the server. It is not end-to-end encrypted.	A GitHub-tevékenység látható ennek a munkaterületnek és a szervernek. Nem végpontok közötti titkosítású.
+GitHub has to reach your server, so the address must be public and use https.	A GitHubnak el kell érnie a szerveredet, ezért a címnek nyilvánosnak kell lennie, és https-t kell használnia.
+GitHub in #{}	GitHub a #{} csatornában
+Go on recording	Felvétel folytatása
+Guest	Vendég
+High contrast	Magas kontraszt
+Hito in #{}	Hito a #{} csatornában
+How many messages	Hány üzenet
+I have saved it	Elmentettem
+Images	Képek
+In Hito, open the project and go to its settings, then Integrations.	A Hitóban nyisd meg a projektet, lépj a beállításaihoz, majd az Integrációkhoz.
+In Hito, open the project's settings, add an Ágora connection and paste this address and key. The key is shown only now.	A Hitóban nyisd meg a projekt beállításait, adj hozzá egy Ágora-kapcsolatot, és illeszd be ezt a címet és kulcsot. A kulcs csak most jelenik meg.
+Integrations	Integrációk
+Interface size	Felület mérete
+Invitation code	Meghívókód
+Invitation code (if you have one)	Meghívókód (ha van)
+Invite people	Emberek meghívása
+Invited members only	Csak meghívott tagok
+Issue	Probléma
+It disappears for everyone in the conversation, and replies to it keep their place. This cannot be undone.	Mindenki számára eltűnik a beszélgetésből, a rá adott válaszok pedig megtartják a helyüket. Ez nem vonható vissza.
+Join	Csatlakozás
+Join a workspace	Csatlakozás munkaterülethez
+Join call	Csatlakozás a híváshoz
+Join channel	Csatlakozás a csatornához
+Jump to a channel or a person	Ugrás csatornához vagy személyhez
+Jump to latest	Ugrás a legújabbhoz
+Keep me signed in on this computer	Maradjak bejelentkezve ezen a számítógépen
+Keep these recovery codes somewhere safe. Each one signs you in once if you lose your authenticator app. They are shown only now.	Ezeket a helyreállítási kódokat tartsd biztonságos helyen. Mindegyik egyszer be tud jelentkeztetni, ha elveszíted a hitelesítő alkalmazásodat. Csak most jelennek meg.
+Key	Kulcs
+Keyboard shortcuts	Billentyűparancsok
+Language	Nyelv
+Language and time	Nyelv és idő
+Last seen {}	Utoljára látva: {}
+Leave call	Hívás elhagyása
+Leave channel	Csatorna elhagyása
+Leave the content type as it is and choose Send me everything. Ágora shows only what matters.	Hagyd a tartalomtípust úgy, ahogy van, és válaszd a Küldjenek mindent opciót. Az Ágora csak a lényeges dolgokat mutatja.
+Leave this workspace?	Elhagyod ezt a munkaterületet?
+Leave this workspace…	Munkaterület elhagyása…
+Leave workspace	Munkaterület elhagyása
+Less room between messages and between rows.	Kevesebb hely az üzenetek és a sorok között.
+Light	Világos
+Load older messages	Régebbi üzenetek betöltése
+Loading…	Betöltés…
+Log out	Kijelentkezés
+Log out and forget this computer	Kijelentkezés és ennek a számítógépnek az elfelejtése
+Main menu	Főmenü
+Make a code that lets people join this workspace. Each use lets one person in, until the code runs out or expires.	Készíts egy kódot, amellyel mások csatlakozhatnak ehhez a munkaterülethez. Minden használat egy személyt enged be, amíg a kód el nem fogy vagy le nem jár.
+Manage this workspace	Munkaterület kezelése
+Manage this workspace…	Munkaterület kezelése…
+Maximize	Teljes méret
+Member	Tag
+Members	Tagok
+Members, files and details beside the conversation.	Tagok, fájlok és részletek a beszélgetés mellett.
+Mentions	Említések
+Message #{}	Üzenet a #{} csatornában
+Message {}	Üzenet: {}
+Messages	Üzenetek
+Messages are encrypted for the people in a conversation when they are sent, so someone who joins later cannot read what came before. This sends a copy of the newest messages to everyone in it now.	Az üzenetek küldéskor a beszélgetés tagjaira nézve titkosítódnak, így aki később csatlakozik, nem olvashatja a korábbiakat. Ez most elküldi a legújabb üzenetek másolatát mindenkinek a beszélgetésben.
+Messages are end-to-end encrypted with MLS: the server stores only ciphertext. Use TLS (https) for any server outside your computer.	Az üzenetek végpontok közötti titkosítással, MLS-sel vannak védve: a szerver csak titkosított szöveget tárol. A számítógépeden kívüli szerverekhez használj TLS-t (https).
+Minimize	Kis méret
+Monitoring	Figyelés
+More	Továbbiak
+Move between channels	Mozgás csatornák között
+My script	Saját szkriptem
+Name	Név
+Name it	Nevezd el
+Name it after the repository, for example acme/app. The name appears on every notice.	A tárolóról nevezd el, például acme/app. A név minden értesítésen megjelenik.
+Nature	Természet
+New device in this conversation: {}	Új eszköz ebben a beszélgetésben: {}
+New direct message	Új közvetlen üzenet
+New line	Új sor
+New messages	Új üzenetek
+New password	Új jelszó
+New recovery codes	Új helyreállítási kódok
+New recovery key	Új helyreállítási kulcs
+No GitHub activity yet, or the integration is not configured.	Még nincs GitHub-tevékenység, vagy az integráció nincs beállítva.
+No camera was found.	Nem található kamera.
+No channel selected	Nincs kiválasztott csatorna
+No conversation matches.	Nincs egyező beszélgetés.
+No integrations in this channel yet.	Ebben a csatornában még nincs integráció.
+No messages yet. Say hello.	Még nincs üzenet. Köszönj!
+No microphone was found.	Nem található mikrofon.
+No organizations yet.	Még nincs szervezet.
+No replies yet	Még nincs válasz
+No results.	Nincs találat.
+No speaker was found.	Nem található hangszóró.
+No topic yet	Még nincs téma
+No votes yet	Még nincs szavazat
+Nobody else is here yet. Invite someone first.	Még senki más nincs itt. Előbb hívj meg valakit.
+Nodalia	Nodalia
+Nodalia controls	Nodalia vezérlők
+Not end-to-end encrypted	Nem végpontok közötti titkosítású
+Nothing	Semmi
+Nothing is connected to this channel yet.	Ehhez a csatornához még semmi sincs csatlakoztatva.
+Nothing is pinned here yet. Pin a message to keep it where everyone can find it.	Itt még semmi sincs kitűzve. Tűzz ki egy üzenetet, hogy mindenki megtalálja.
+Nothing matches.	Nincs egyezés.
+Nothing saved yet. Save a message to find it here, only you can see this list.	Még nincs mentett elem. Ments el egy üzenetet, hogy itt megtaláld; ezt a listát csak te látod.
+Nothing was heard. Check the microphone.	Nem hallatszott semmi. Ellenőrizd a mikrofont.
+Notices from other apps are not end-to-end encrypted: the server can read them.	A más alkalmazásokból érkező értesítések nem végpontok közötti titkosításúak: a szerver olvashatja őket.
+Notifications	Értesítések
+Notifications never include message text or sender.	Az értesítések soha nem tartalmazzák az üzenet szövegét vagy feladóját.
+Notify me about	Értesíts a következőkről
+Notify me about new messages	Értesíts az új üzenetekről
+Objects	Objektumok
+Off. Add a code from an authenticator app to your password, so a stolen password is not enough to sign in.	Kikapcsolva. Adj hozzá egy kódot egy hitelesítő alkalmazásból a jelszavadhoz, hogy egy ellopott jelszó ne legyen elég a bejelentkezéshez.
+Offline	Offline
+On GitHub, open the repository and go to Settings, Webhooks, then Add webhook.	A GitHubon nyisd meg a tárolót, és lépj a Beállítások, Webhookok, majd a Webhook hozzáadása menübe.
+On. Signing in asks for a code from your authenticator app. Recovery codes left: {}.	Bekapcsolva. A bejelentkezés kódot kér a hitelesítő alkalmazásodból. Hátralévő helyreállítási kódok: {}.
+Online	Online
+Only mentions	Csak említések
+Only people with an invitation can register.	Csak meghívóval rendelkező személyek regisztrálhatnak.
+Only the owner can manage this organization; other organization roles have the same permissions.	Ezt a szervezetet csak a tulajdonos kezelheti; a többi szervezeti szerep azonos jogosultságokkal rendelkezik.
+Only the people you add can see it and read it.	Csak a hozzáadott személyek láthatják és olvashatják.
+Only these devices can read what is said here. The server cannot. Compare fingerprints in person to be sure.	Csak ezek az eszközök olvashatják, ami itt elhangzik. A szerver nem. Biztosság kedvéért személyesen hasonlítsd össze az ujjlenyomatokat.
+Open	Megnyitás
+Open a thread	Szál megnyitása
+Open source, self-hosted team chat.	Nyílt forráskódú, saját szerveren futtatható csapatcsevegés.
+Opened	Megnyitva
+Or start from this command and change the text:	Vagy kezdd ezzel a paranccsal, és változtasd meg a szöveget:
+Organization members	Szervezeti tagok
+Organization name	Szervezet neve
+Organizations	Szervezetek
+Other apps can post notices here: a Hito project, a build server, a script. Notices are not end-to-end encrypted; the server can read them.	Más alkalmazások is küldhetnek ide értesítéseket: Hito-projekt, buildszerver, szkript. Az értesítések nem végpontok közötti titkosításúak; a szerver olvashatja őket.
+Other computers and sessions are signed out when you change it. Your conversations stay readable.	Más számítógépek és munkamenetek kijelentkeznek, amikor ezt módosítod. A beszélgetéseid olvashatók maradnak.
+Owner	Tulajdonos
+Owners can change anyone's role. Admins manage members and guests.	A tulajdonosok bárki szerepét módosíthatják. Az adminisztrátorok a tagokat és a vendégeket kezelik.
+Panels and lists change at once, with no animation.	A panelek és listák azonnal változnak, animáció nélkül.
+Part of Nodalia · Enterprise	A Nodalia része · Enterprise
+Password	Jelszó
+Password and recovery	Jelszó és helyreállítás
+Paste this address as the Payload URL:	Illeszd be ezt a címet a Payload URL mezőbe:
+Paste this key as the Secret:	Illeszd be ezt a kulcsot a Secret mezőbe:
+Paste this key:	Illeszd be ezt a kulcsot:
+Pause	Szünet
+People	Emberek
+People can choose several answers	Több választ is lehet választani
+Pick what to connect to this channel. Each one posts its notices here.	Válaszd ki, mit csatlakoztass ehhez a csatornához. Mindegyik ide küldi az értesítéseit.
+Pin to channel	Kitűzés a csatornára
+Pinned messages	Kitűzött üzenetek
+Play	Lejátszás
+Plugins	Bővítmények
+Position	Pozíció
+Post-quantum: keys are agreed with ML-KEM-768 and X25519.	Kvantumbiztos: a kulcsokat ML-KEM-768 és X25519 algoritmussal cserélik.
+Preferences	Beállítások
+Press Add webhook. GitHub sends a first message, and Ágora answers here that it is connected.	Nyomd meg a Webhook hozzáadása gombot. A GitHub küld egy első üzenetet, és az Ágora itt jelzi, hogy csatlakoztatva van.
+Private	Privát
+Private channel	Privát csatorna
+Profile	Profil
+Published	Közzétéve
+Pull request	Pull request
+Pushes, pull requests, issues and releases of a repository.	Egy tároló push-jai, pull requestjei, hibajegyei és kiadásai.
+Question	Kérdés
+Quick switcher	Gyors váltó
+Quit	Kilépés
+Quote	Idézet
+Read	Olvasva
+Record a voice message	Hangüzenet rögzítése
+Recovery code	Helyreállítási kód
+Recovery key or code	Helyreállítási kulcs vagy kód
+Reduce motion	Mozgás csökkentése
+Refresh	Frissítés
+Registration is closed on this server.	A regisztráció le van zárva ezen a szerveren.
+Release	Kiadás
+Remove	Eltávolítás
+Remove from saved	Eltávolítás a mentettek közül
+Remove the banner	Banner eltávolítása
+Remove the picture	Kép eltávolítása
+Remove this answer	Válasz eltávolítása
+Removes you from every workspace and ends every session. Messages you wrote stay, shown as from a deleted account. This cannot be undone.	Eltávolít minden munkaterületről, és megszakít minden munkamenetet. Az általad írt üzenetek megmaradnak, törölt fiókból érkezettként jelölve. Ez nem vonható vissza.
+Remove…	Eltávolítás…
+Rename	Átnevezés
+Reopened	Újra megnyitva
+Reply	Válasz
+Reply in thread	Válasz szálban
+Reply…	Válasz…
+Report an issue	Probléma jelentése
+Repository change	Tároló változás
+Reset your password	Jelszó visszaállítása
+Restore	Visszaállítás
+Review	Átnézés
+Save	Mentés
+Save file	Fájl mentése
+Save for later	Mentés későbbre
+Saved messages	Mentett üzenetek
+Saved {}.	Mentve: {}.
+Scan this code with an authenticator app (any app that supports TOTP), or type the key. Then enter the six digits it shows.	Olvasd be ezt a kódot egy hitelesítő alkalmazással (bármely TOTP-t támogató alkalmazással), vagy írd be a kulcsot. Ezután add meg a megjelenő hat számjegyet.
+Script	Szkript
+Search	Keresés
+Search messages	Üzenetek keresése
+Search results	Keresési eredmények
+Security alert	Biztonsági riasztás
+Security and devices	Biztonság és eszközök
+Send	Küldés
+Send a POST to this address with a JSON body whose text field holds the notice. Sign it with the key: the header X-Agora-Signature is sha256= and the HMAC-SHA256 of the body in hex. The key is shown only now.	Küldj POST kérést erre a címre JSON törzzsel, amelynek text mezője tartalmazza az értesítést. Írd alá a kulccsal: az X-Agora-Signature fejléc értéke sha256= és a törzs HMAC-SHA256 értéke hexadecimálisan. A kulcs csak most jelenik meg.
+Send a message	Üzenet küldése
+Send a test	Teszt küldése
+Send a test notice to this channel to see it arrive.	Küldj egy teszt-értesítést ebbe a csatornába, és nézd meg, megérkezik-e.
+Send an HTTP POST with a JSON body whose text field holds the notice, to this address:	Küldj HTTP POST kérést erre a címre, JSON törzzsel, amelynek text mezője tartalmazza az értesítést:
+Send files	Fájlok küldése
+Send poll	Szavazás küldése
+Send with	Küldés ezzel
+Sending…	Küldés…
+Sent	Elküldve
+Sent · delivered to {} of {}	Elküldve · {} / {} kézbesítve
+Sent. Look for it in the channel.	Elküldve. Keresd a csatornában.
+Server	Szerver
+Sessions	Munkamenetek
+Set up	Beállítás
+Set up a web connection	Webes kapcsolat beállítása
+Share	Megosztás
+Share earlier messages	Korábbi üzenetek megosztása
+Shift+Enter starts a new line.	A Shift+Enter új sort kezd.
+Short and lower case, like design or launch-plan.	Rövid, kisbetűs, például design vagy launch-plan.
+Show or hide	Megjelenítés vagy elrejtés
+Show or hide the details panel	A részletek panel megjelenítése vagy elrejtése
+Show or hide the side panel	Az oldalsó panel megjelenítése vagy elrejtése
+Show others when I am typing	Mások értesítése, amikor gépelek
+Shown once. Share it privately: whoever has it can join.	Csak egyszer látható. Privátisan oszd meg: aki birtokolja, csatlakozhat.
+Sign in	Bejelentkezés
+Sign in to Ágora	Bejelentkezés az Ágorába
+Sign out other sessions	Kijelentkezés a többi munkamenetből
+Sign the body with this key. Send the HMAC-SHA256 in hex as sha256=… in the X-Agora-Signature header:	Írd alá a törzset ezzel a kulccsal. Az HMAC-SHA256 értéket hexadecimálisan küldd sha256=… formában az X-Agora-Signature fejlécben:
+Signed in	Bejelentkezve
+Signed out	Kijelentkezve
+Signed out. Sign in again.	Kijelentkeztél. Jelentkezz be újra.
+Signs out every other computer and phone where this account is open. This computer stays signed in.	Kijelentkezteti az összes többi számítógépet és telefont, ahol ez a fiók meg van nyitva. Ez a számítógép bejelentkezve marad.
+Smileys	Hangulatjelek
+Someone	Valaki
+Someone who can read them can share them: Details, then Share earlier messages.	Aki olvashatja őket, meg is oszthatja: Részletek, majd Korábbi üzenetek megosztása.
+Speed	Sebesség
+Start a call	Hívás indítása
+Status	Állapot
+Step {} of 3 · {}	{} / 3. lépés · {}
+Symbols	Szimbólumok
+System	Rendszer
+System controls	Rendszervezérlők
+Tasks and milestones of a Hito project show up here as they are completed or change.	Egy Hito-projekt feladatai és mérföldkövei itt jelennek meg, ahogy befejeződnek vagy változnak.
+Tasks and milestones of a project, as they change.	Egy projekt feladatai és mérföldkövei, ahogy változnak.
+Test notice sent. Look for it in the channel.	A teszt-értesítés elküldve. Keresd a csatornában.
+That already exists.	Ez már létezik.
+That code is not valid. Check the time on this computer and try again.	Ez a kód nem érvényes. Ellenőrizd a számítógépeden az időt, és próbáld újra.
+That file cannot be used as a picture.	Ez a fájl nem használható képként.
+That is not valid.	Ez nem érvényes.
+That no longer exists, or you cannot see it.	Ez már nem létezik, vagy nem láthatod.
+The camera cannot be used: {}	A kamera nem használható: {}
+The desktop's own	Az asztal saját
+The details panel	A részletek panel
+The key is shown only now. If you lose it, remove the connection and make a new one.	A kulcs csak most jelenik meg. Ha elveszíted, töröld a kapcsolatot, és hozz létre újat.
+The microphone cannot be used: {}	A mikrofon nem használható: {}
+The name appears on every notice, so people know where it came from.	A név minden értesítésen megjelenik, hogy lássák, honnan jött.
+The password is not right.	A jelszó nem megfelelő.
+The server address is not valid.	A szerver címe nem érvényes.
+The server answered something unexpected. Is it running a compatible version of Ágora?	A szerver váratlan választ küldött. Kompatibilis Ágora-verziót futtat?
+The speaker cannot be used: {}	A hangszóró nem használható: {}
+The system notification service is unavailable.	A rendszer értesítési szolgáltatása nem érhető el.
+The voice message was too short to send.	A hangüzenet túl rövid a küldéshez.
+The window buttons on Linux.	Az ablakgombok Linuxon.
+Theme	Téma
+There are no messages to share yet.	Még nincs megosztható üzenet.
+This account uses two-step verification.	Ennél a fióknál kétlépcsős azonosítás van bekapcsolva.
+This address uses http: passwords and messages travel unencrypted. Use it only on your own computer or network.	Ez a cím http-t használ: a jelszavak és az üzenetek titkosítatlanul utaznak. Csak a saját számítógépeden vagy hálózatodon használd.
+This call is full.	Ez a hívás megtelt.
+This channel is archived. It is read-only.	Ez a csatorna archiválva van. Csak olvasható.
+This computer	Ez a számítógép
+This device	Ez az eszköz
+This is the name other people see next to your messages.	Ez a név, amelyet mások látnak az üzeneteid mellett.
+This is the start of #{}.	Ez a #{} csatorna kezdete.
+This is the start of your conversation with {}.	Ez a beszélgetésed kezdete {} tagjával.
+This is your recovery key. If you forget your password, choose “Forgot your password?” on the sign-in screen and enter it. Keep it somewhere safe, apart from your password. It is shown only now.	Ez a helyreállítási kulcsod. Ha elfelejted a jelszavad, válaszd a bejelentkező képernyőn az „Elfelejtetted a jelszavad?” lehetőséget, és add meg. Tartsd biztonságos helyen, a jelszavadtól elkülönítve. Csak most jelenik meg.
+This server does not accept new accounts.	Ez a szerver nem fogad el új fiókokat.
+This server stopped accepting post-quantum keys it accepted before.	Ez a szerver már nem fogadja el a korábban elfogadott kvantumbiztos kulcsokat.
+This server stopped accepting post-quantum keys it accepted before. New conversations will not be protected until it is fixed.	Ez a szerver már nem fogadja el a korábban elfogadott kvantumbiztos kulcsokat. Az új beszélgetések nem lesznek védettek, amíg ez nincs javítva.
+This voice message cannot be played.	Ez a hangüzenet nem játszható le.
+Thread	Szál
+Time format	Időformátum
+Title	Cím
+Today	Ma
+Too many attempts. Wait a minute.	Túl sok próbálkozás. Várj egy percet.
+Too many requests. Wait a moment and try again.	Túl sok kérés. Várj egy kicsit, majd próbáld újra.
+Topic	Téma
+Topic (optional)	Téma (nem kötelező)
+Turn off	Kikapcsolás
+Turn on	Bekapcsolás
+Turn the camera off	Kamera kikapcsolása
+Turn the camera on	Kamera bekapcsolása
+Turn the microphone off	Mikrofon kikapcsolása
+Turn the microphone on	Mikrofon bekapcsolása
+Two-step verification	Kétlépcsős azonosítás
+Type {} to confirm	A megerősítéshez írd be: {}
+Unpin	Kitűzés megszüntetése
+Unpin from channel	Kitűzés eltávolítása a csatornából
+Until {}	Eddig: {}
+Use a recovery code	Helyreállítási kód használata
+Use letters, numbers and hyphens, up to 80 characters.	Használj betűket, számokat és kötőjeleket, legfeljebb 80 karakterben.
+Use the authenticator app	Hitelesítő alkalmazás használata
+Use the recovery key you saved, or a code from whoever runs this server.	Használd a mentett helyreállítási kulcsot, vagy a szerver üzemeltetőjétől kapott kódot.
+Username	Felhasználónév
+Uses	Felhasználások
+Version {}	{} verzió
+View	Nézet
+Voice message	Hangüzenet
+Webhook	Webhook
+Website	Weboldal
+Website launch	Weboldal indítása
+What are you up to?	Min dolgozol éppen?
+What do you want to ask?	Mit szeretnél kérdezni?
+What do you want to connect?	Mit szeretnél csatlakoztatni?
+What to connect	Mit csatlakoztassunk
+What you do	Mivel foglalkozol
+What you do, in a few words	Mivel foglalkozol, néhány szóban
+When it is off, the session ends when the app closes.	Ha ki van kapcsolva, a munkamenet az alkalmazás bezárásakor véget ér.
+Who can see it	Ki láthatja
+Window	Ablak
+Window buttons	Ablakgombok
+Working…	Dolgozom…
+Workspace	Munkaterület
+Workspace admins can add integrations.	A munkaterület adminisztrátorai hozzáadhatnak integrációkat.
+Workspace admins can connect apps.	A munkaterület adminisztrátorai alkalmazásokat csatlakoztathatnak.
+Workspace name	Munkaterület neve
+Workspaces	Munkaterületek
+You are not a member of this channel.	Nem vagy tagja ennek a csatornának.
+You are not allowed to do that.	Ezt nem teheted meg.
+You can't join this call.	Nem csatlakozhatsz ehhez a hívásához.
+You don't belong to any workspace yet.	Még nem tartozol egyetlen munkaterülethez sem.
+You have a new message.	Új üzeneted érkezett.
+You have a recovery key. If you forget your password, it lets you choose a new one from the sign-in screen.	Van helyreállítási kulcsod. Ha elfelejted a jelszavad, a bejelentkező képernyőn újat választhatsz vele.
+You have no recovery key yet. Without one, only whoever runs this server can help you if you forget your password.	Még nincs helyreállítási kulcsod. Ennek hiányában, ha elfelejted a jelszavad, csak a szerver üzemeltetője tud segíteni.
+You joined this call from another device.	Egy másik eszközről csatlakoztál ehhez a híváshoz.
+You will leave {} and lose access to its channels and messages. You can come back with a new invitation.	Elhagyod ezt: {} és elveszíted a csatornáihoz és üzeneteihez való hozzáférést. Új meghívóval visszatérhetsz.
+Your account was deleted.	A fiókod törölve lett.
+Your devices	Eszközeid
+Your profile	Profilod
+Your profile and status are seen by the people in your workspaces and stored by the server. They are not end-to-end encrypted.	A profilodat és állapotodat a munkaterületeid tagjai látják, és a szerver tárolja. Nem végpontok közötti titkosítású.
+Your session ended. Sign in again.	A munkameneted véget ért. Jelentkezz be újra.
+Your username	Felhasználóneved
+added {}	hozzáadva: {}
+authentication failed	a hitelesítés sikertelen
+deleted message	törölt üzenet
+direct conversations do not take integrations	a közvetlen beszélgetések nem fogadnak integrációt
+enter the code from your authenticator app	add meg a kódot a hitelesítő alkalmazásodból
+everyone in the workspace	a munkaterület minden tagja
+invited members only	csak meghívott tagok
+last notice {}	utolsó értesítés: {}
+no notices yet	még nincs értesítés
+one answer each	egy válasz mindegyikhez
+only admins and the channel's creator can change it	ezt csak az adminisztrátorok és a csatorna létrehozója módosíthatja
+only owners and admins can invite people	embereket csak a tulajdonosok és az adminisztrátorok hívhatnak meg
+only the workspace owner can delete it	a munkaterületet csak a tulajdonos törölheti
+only workspace admins can manage integrations	integrációkat csak a munkaterület adminisztrátorai kezelhetnek
+only workspace owners and admins can change the icon	az ikont csak a munkaterület tulajdonosai és adminisztrátorai módosíthatják
+several answers allowed	több válasz is megengedett
+that code is not valid	ez a kód nem érvényes
+that recovery code is not valid or has expired	ez a helyreállítási kód nem érvényes vagy lejárt
+that username is taken	ez a felhasználónév foglalt
+type the workspace's name exactly to confirm deleting it	a munkaterület törléséhez pontosan írd be a nevét a megerősítéshez
+wrong username or password	hibás felhasználónév vagy jelszó
+{} (this device)	{} (ez az eszköz)
+{} and everything in it will be deleted for good: every channel, message, file, task and integration, for all {} of its members. This cannot be undone.	{} és minden, ami benne van, véglegesen törlődik: minden csatorna, üzenet, fájl, feladat és integráció, mind a {} tag számára. Ez nem vonható vissza.
+{} devices can read this. The server cannot.	{} eszköz olvashatja ezt. A szerver nem.
+{} earlier messages were encrypted before this device joined.	{} korábbi üzenet lett titkosítva, mielőtt ez az eszköz csatlakozott.
+{} hours	{} óra
+{} is ready	{} kész
+{} is too large to send.	{} túl nagy a küldéshez.
+{} is typing…	{} éppen gépel…
+{} members	{} tag
+{} mentions	{} említés
+{} new messages	{} új üzenet
+{} people are typing…	{} ember gépel…
+{} people in the call	{} ember van a hívásban
+{} people voted	{} ember szavazott
+{} replies	{} válasz
+{} unread	{} olvasatlan

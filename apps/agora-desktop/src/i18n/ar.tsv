@@ -1,0 +1,536 @@
+(edited)	(مُعدَّلة)
+1 earlier message was encrypted before this device joined.	رسالة سابقة واحدة شُفّرت قبل أن ينضم هذا الجهاز.
+1 hour	ساعة واحدة
+1 member	عضو واحد
+1 new message	رسالة جديدة واحدة
+1 person in the call	شخص واحد في المكالمة
+1 person voted	صوّت شخص واحد
+1 reply	ردّ واحد
+30 minutes	30 دقيقة
+A new message	رسالة جديدة
+A voice message lasts ten minutes at most.	لا تتجاوز مدة الرسالة الصوتية عشر دقائق.
+About you	عنك
+About Ágora	حول Ágora
+Accent, typefaces, icons and window controls come from the Nodalia Design Language.	يأتي اللون المميز والخطوط والأيقونات وعناصر النافذة من لغة تصميم Nodalia.
+Account	الحساب
+Actions	الإجراءات
+Add	إضافة
+Add a reaction	إضافة تفاعل
+Add an emoji	إضافة رمز تعبيري
+Add an integration	إضافة تكامل
+Address	العنوان
+Admin	مسؤول
+Alerts from your servers and services.	تنبيهات من خوادمك وخدماتك.
+All messages	كل الرسائل
+Another app	تطبيق آخر
+Another app or script	تطبيق آخر أو سكربت
+Answer {}	أجب {}
+Answers	الإجابات
+Any app that can send a signed web request.	أي تطبيق يستطيع إرسال طلب ويب موقّع.
+Anyone can create an account.	يمكن لأي شخص إنشاء حساب.
+Anything that can send a signed web request: a build server, monitoring, or your own script.	أي شيء يستطيع إرسال طلب ويب موقّع: خادم بناء، أو مراقبة، أو سكربتك الخاص.
+Anything you run yourself, from a cron job to a shell.	أي شيء تشغّله بنفسك، من مهمة cron إلى الصدفة.
+Anything your team should know about you	أي شيء يجب أن يعرفه فريقك عنك
+Appearance	المظهر
+Archive channel	أرشفة القناة
+Archived	مؤرشف
+At least {} characters.	{} حرفًا على الأقل.
+Attach	إرفاق
+Automatic	تلقائي
+Back	رجوع
+Back to sign in	الرجوع إلى تسجيل الدخول
+Bring channel back	أعد القناة
+Build or check	بناء أو فحص
+Build server	خادم البناء
+Builds	البنيات
+Builds and deployments: started, passed, failed.	البنيات والنشرات: بدأت، نجحت، فشلت.
+Calls are end-to-end encrypted.	المكالمات مشفّرة من طرف إلى طرف.
+Cancel	إلغاء
+Cannot reach the server. Check the address and your connection.	تعذّر الوصول إلى الخادم. تحقّق من العنوان والاتصال.
+Change password	تغيير كلمة المرور
+Change the banner	تغيير الغلاف
+Change the picture	تغيير الصورة
+Changing an organization role does not change existing workspace access.	تغيير دور في المؤسسة لا يغيّر الوصول الحالي إلى مساحات العمل.
+Channel	القناة
+Channel name	اسم القناة
+Channels	القنوات
+Channels keep a conversation about one subject in one place.	تحافظ القنوات على محادثة حول موضوع واحد في مكان واحد.
+Check for updates…	التحقق من التحديثات…
+Check it works	تحقّق من أنه يعمل
+Choose new password	اختر كلمة مرور جديدة
+Choose Ágora and paste this address:	اختر Ágora والصق هذا العنوان:
+Classical key agreement (X25519): not protected against quantum computers yet.	اتفاقية المفاتيح الكلاسيكية (X25519): غير محمية بعد من الحواسيب الكمومية.
+Clear after	امسح بعد
+Clear the status	امسح الحالة
+Close	إغلاق
+Close the thread	أغلق الخيط
+Closed	مغلق
+Code from your authenticator app	الرمز من تطبيق المصادقة
+Color	اللون
+Color {}	اللون {}
+Comment	تعليق
+Compact layout	تخطيط مضغوط
+Companies contain separate workspaces. Membership alone does not grant access to every workspace.	تحتوي الشركات على مساحات عمل منفصلة. العضوية وحدها لا تمنح الوصول إلى كل مساحة عمل.
+Compare fingerprints	قارن البصمات
+Compare them in person to be sure of who is on the other end.	قارنها وجهًا لوجه لتتأكد من هوية الطرف الآخر.
+Complete a mention	أكمل الإشارة
+Completed	مكتمل
+Connect Hito	ربط Hito
+Connect an app	ربط تطبيق
+Connect another app to this channel and its notices appear here as they happen: a Hito project, a build server, a script.	اربط تطبيقًا آخر بهذه القناة وستظهر إشعاراته هنا فور حدوثها: مشروع Hito، أو خادم بناء، أو سكربت.
+Connect {}	ربط {}
+Connected	متصل
+Connected ({})	متصل ({})
+Connecting…	جارٍ الاتصال…
+Connection created: {}	تم إنشاء الاتصال: {}
+Connection test	اختبار الاتصال
+Continue	متابعة
+Conversation	محادثة
+Copied.	تم النسخ.
+Copy	نسخ
+Copy example command	نسخ أمر المثال
+Copy text	نسخ النص
+Copy the code	انسخ الرمز
+Could not load GitHub activity.	تعذّر تحميل نشاط GitHub.
+Could not load organization details. Select it to retry.	تعذّر تحميل تفاصيل المؤسسة. اختَرها لإعادة المحاولة.
+Could not load organizations. Close and try again.	تعذّر تحميل المؤسسات. أغلِق وحاول مرة أخرى.
+Create	إنشاء
+Create a channel	إنشاء قناة
+Create a poll	إنشاء استطلاع
+Create a recovery key	إنشاء مفتاح استعادة
+Create a workspace	إنشاء مساحة عمل
+Create account	إنشاء حساب
+Create an account	إنشاء حساب
+Create connection	إنشاء اتصال
+Create organization	إنشاء مؤسسة
+Create workspace in organization	إنشاء مساحة عمل في المؤسسة
+Created	أُنشئ
+Created {}	أُنشئ {}
+Current password	كلمة المرور الحالية
+Dark	داكن
+Date format	تنسيق التاريخ
+Delete	حذف
+Delete account	حذف الحساب
+Delete my account…	حذف حسابي…
+Delete this message?	حذف هذه الرسالة؟
+Delete this workspace?	حذف مساحة العمل هذه؟
+Delete this workspace…	حذف مساحة العمل هذه…
+Delete workspace	حذف مساحة العمل
+Deleted	محذوف
+Delivered · read by {} of {}	تم التسليم · قرأه {} من {}
+Details	التفاصيل
+Direct messages	الرسائل المباشرة
+Direct messages only	الرسائل المباشرة فقط
+Discard	تجاهل
+Disconnected. Retrying in {} s.	انقطع الاتصال. إعادة المحاولة خلال {} ث.
+Display name	الاسم المعروض
+Do not disturb	عدم الإزعاج
+Don't clear	لا تمسح
+Don't quote	لا تقتبس
+Done	تم
+Drop the files to send them	أفلت الملفات لإرسالها
+Each computer you sign in on can read your conversations. Logging out keeps a computer's place; remove the ones you no longer use.	كل حاسوب تسجّل فيه الدخول يمكنه قراءة محادثاتك. تسجيل الخروج يحفظ مكان الحاسوب؛ أزل الأجهزة التي لم تعد تستخدمها.
+Earlier messages shared with new members ({})	رسائل سابقة شُاركت مع الأعضاء الجدد ({})
+Edit	تعديل
+Edit message	تعديل الرسالة
+Edit profile	تعديل الملف الشخصي
+Edited	معدّلة
+Encrypted before this device could read this conversation.	شُفّر قبل أن يتمكن هذا الجهاز من قراءة هذه المحادثة.
+Encrypted end to end	مشفّر من طرف إلى طرف
+Encryption	التشفير
+Encryption failed: {}	فشل التشفير: {}
+Enter a current code. Your old recovery codes stop working.	أدخل رمزًا حاليًا. رموز الاستعادة القديمة لم تعد تعمل.
+Enter sends, Shift+Enter adds a line	يُرسل Enter، وShift+Enter يضيف سطرًا
+Enter starts a new line.	يبدأ Enter سطرًا جديدًا.
+Enter your password and a current code to turn two-step verification off.	أدخل كلمة المرور ورمزًا حاليًا لإيقاف التحقق بخطوتين.
+Enter your password to continue.	أدخل كلمة المرور للمتابعة.
+Enter your password to make a new recovery key. The old one stops working.	أدخل كلمة المرور لإنشاء مفتاح استعادة جديد. القديم لن يعمل.
+Enter your password to sign out every other session.	أدخل كلمة المرور لتسجيل الخروج من كل الجلسات الأخرى.
+Enter your password, and type your username to confirm. Workspaces you are the only owner of must be handed over or deleted first.	أدخل كلمة المرور واكتب اسم المستخدم للتأكيد. مساحات العمل التي أنت مالكها الوحيد يجب تسليمها أو حذفها أولًا.
+Every conversation	كل محادثة
+Every device here supports post-quantum encryption, but this conversation still uses the classical one.	كل جهاز هنا يدعم التشفير ما بعد الكمّي، لكن هذه المحادثة ما زالت تستخدم التشفير الكلاسيكي.
+Everyone in the workspace	كل أعضاء مساحة العمل
+Everyone in the workspace can find it and join.	يمكن لكل أعضاء مساحة العمل العثور عليه والانضمام إليه.
+Everything that happens here stays on your server.	كل ما يحدث هنا يبقى على خادمك.
+Exit full screen	الخروج من ملء الشاشة
+Expires after	تنتهي صلاحيته بعد
+Failed to send. Click to retry.	فشل الإرسال. انقر لإعادة المحاولة.
+Finish in the other app	أنهِ في التطبيق الآخر
+Forgot your password?	نسيت كلمة المرور؟
+Forward	إعادة توجيه
+Forward to…	إعادة توجيه إلى…
+Forwarded.	تمت إعادة التوجيه.
+Full screen	ملء الشاشة
+GitHub activity	نشاط GitHub
+GitHub activity is visible to this workspace and the server. It is not end-to-end encrypted.	نشاط GitHub مرئي لمساحة العمل والخادم. وهو غير مشفّر من طرف إلى طرف.
+GitHub has to reach your server, so the address must be public and use https.	يجب أن يصل GitHub إلى خادمك، لذا يجب أن يكون العنوان عامًا ويستخدم https.
+GitHub in #{}	GitHub في #{}
+Go on recording	متابعة التسجيل
+Guest	ضيف
+High contrast	تباين عالٍ
+Hito in #{}	Hito في #{}
+How many messages	كم عدد الرسائل
+I have saved it	حفظته
+Images	الصور
+In Hito, open the project and go to its settings, then Integrations.	في Hito، افتح المشروع وانتقل إلى إعداداته، ثم التكاملات.
+In Hito, open the project's settings, add an Ágora connection and paste this address and key. The key is shown only now.	في Hito، افتح إعدادات المشروع، وأضف اتصال Ágora، والصق هذا العنوان والمفتاح. يُعرض المفتاح الآن فقط.
+Integrations	التكاملات
+Interface size	حجم الواجهة
+Invitation code	رمز الدعوة
+Invitation code (if you have one)	رمز الدعوة (إن كان لديك)
+Invite people	ادعُ أشخاصًا
+Invited members only	الأعضاء المدعوون فقط
+Issue	مشكلة
+It disappears for everyone in the conversation, and replies to it keep their place. This cannot be undone.	تختفي لدى الجميع في المحادثة، وتحتفظ الردود عليها بمكانها. لا يمكن التراجع عن ذلك.
+Join	انضمام
+Join a workspace	انضم إلى مساحة عمل
+Join call	انضم إلى المكالمة
+Join channel	انضم إلى القناة
+Jump to a channel or a person	انتقل إلى قناة أو شخص
+Jump to latest	الانتقال إلى الأحدث
+Keep me signed in on this computer	أبقِني مسجّلًا للدخول على هذا الحاسوب
+Keep these recovery codes somewhere safe. Each one signs you in once if you lose your authenticator app. They are shown only now.	احفظ رموز الاستعادة هذه في مكان آمن. كل رمز يسجّل دخولك مرة واحدة إن فقدت تطبيق المصادقة. تُعرض الآن فقط.
+Key	المفتاح
+Keyboard shortcuts	اختصارات لوحة المفاتيح
+Language	اللغة
+Language and time	اللغة والوقت
+Last seen {}	آخر ظهور {}
+Leave call	مغادرة المكالمة
+Leave channel	مغادرة القناة
+Leave the content type as it is and choose Send me everything. Ágora shows only what matters.	اترك نوع المحتوى كما هو واختر أرسل لي كل شيء. تعرض Ágora ما يهم فقط.
+Leave this workspace?	مغادرة مساحة العمل هذه؟
+Leave this workspace…	مغادرة مساحة العمل هذه…
+Leave workspace	مغادرة مساحة العمل
+Less room between messages and between rows.	مسافة أقل بين الرسائل وبين الصفوف.
+Light	فاتح
+Load older messages	تحميل الرسائل الأقدم
+Loading…	جارٍ التحميل…
+Log out	تسجيل الخروج
+Log out and forget this computer	تسجيل الخروج ونسيان هذا الحاسوب
+Main menu	القائمة الرئيسية
+Make a code that lets people join this workspace. Each use lets one person in, until the code runs out or expires.	أنشئ رمزًا يتيح للناس الانضمام إلى مساحة العمل هذه. كل استخدام يُدخل شخصًا واحدًا، حتى ينفد الرمز أو تنتهي صلاحيته.
+Manage this workspace	إدارة مساحة العمل هذه
+Manage this workspace…	إدارة مساحة العمل هذه…
+Maximize	تكبير
+Member	عضو
+Members	الأعضاء
+Members, files and details beside the conversation.	الأعضاء والملفات والتفاصيل بجانب المحادثة.
+Mentions	الإشارات
+Message #{}	الرسالة #{}
+Message {}	الرسالة {}
+Messages	الرسائل
+Messages are encrypted for the people in a conversation when they are sent, so someone who joins later cannot read what came before. This sends a copy of the newest messages to everyone in it now.	تُشفَّر الرسائل للأشخاص في المحادثة عند إرسالها، فلا يستطيع من ينضم لاحقًا قراءة ما سبقه. هذا يرسل الآن نسخة من أحدث الرسائل إلى الجميع فيها.
+Messages are end-to-end encrypted with MLS: the server stores only ciphertext. Use TLS (https) for any server outside your computer.	تُشفَّر الرسائل من طرف إلى طرف باستخدام MLS: الخادم يخزّن النص المشفّر فقط. استخدم TLS (https) لأي خادم خارج حاسوبك.
+Minimize	تصغير
+Monitoring	المراقبة
+More	المزيد
+Move between channels	نقل بين القنوات
+My script	سكربتي
+Name	الاسم
+Name it	سمِّه
+Name it after the repository, for example acme/app. The name appears on every notice.	سمِّه باسم المستودع، مثل acme/app. يظهر الاسم في كل إشعار.
+Nature	الطبيعة
+New device in this conversation: {}	جهاز جديد في هذه المحادثة: {}
+New direct message	رسالة مباشرة جديدة
+New line	سطر جديد
+New messages	رسائل جديدة
+New password	كلمة مرور جديدة
+New recovery codes	رموز استعادة جديدة
+New recovery key	مفتاح استعادة جديد
+No GitHub activity yet, or the integration is not configured.	لا يوجد نشاط GitHub بعد، أو لم يُضبط التكامل.
+No camera was found.	لم يُعثر على كاميرا.
+No channel selected	لم تُحدَّد قناة
+No conversation matches.	لا توجد محادثة مطابقة.
+No integrations in this channel yet.	لا توجد تكاملات في هذه القناة بعد.
+No messages yet. Say hello.	لا توجد رسائل بعد. قل مرحبًا.
+No microphone was found.	لم يُعثر على ميكروفون.
+No organizations yet.	لا توجد مؤسسات بعد.
+No replies yet	لا توجد ردود بعد
+No results.	لا توجد نتائج.
+No speaker was found.	لم يُعثر على مكبّر صوت.
+No topic yet	لا يوجد موضوع بعد
+No votes yet	لا توجد أصوات بعد
+Nobody else is here yet. Invite someone first.	لم يصل أحد آخر بعد. ادعُ شخصًا أولًا.
+Nodalia	Nodalia
+Nodalia controls	عناصر تحكم Nodalia
+Not end-to-end encrypted	ليس مشفّرًا من طرف إلى طرف
+Nothing	لا شيء
+Nothing is connected to this channel yet.	لم يُربط شيء بهذه القناة بعد.
+Nothing is pinned here yet. Pin a message to keep it where everyone can find it.	لم يُثبَّت شيء هنا بعد. ثبّت رسالة لتبقى حيث يجدها الجميع.
+Nothing matches.	لا يطابق شيء.
+Nothing saved yet. Save a message to find it here, only you can see this list.	لم يُحفظ شيء بعد. احفظ رسالة لتجدها هنا؛ هذه القائمة مرئية لك وحدك.
+Nothing was heard. Check the microphone.	لم يُسمع شيء. تحقّق من الميكروفون.
+Notices from other apps are not end-to-end encrypted: the server can read them.	الإشعارات من التطبيقات الأخرى غير مشفّرة من طرف إلى طرف: يستطيع الخادم قراءتها.
+Notifications	الإشعارات
+Notifications never include message text or sender.	لا تتضمن الإشعارات أبدًا نص الرسالة أو المرسل.
+Notify me about	أخطرني بشأن
+Notify me about new messages	أخطرني بالرسائل الجديدة
+Objects	الكائنات
+Off. Add a code from an authenticator app to your password, so a stolen password is not enough to sign in.	متوقفة. أضف رمزًا من تطبيق المصادقة إلى كلمة مرورك، حتى لا تكفي كلمة مرور مسروقة لتسجيل الدخول.
+Offline	غير متصل
+On GitHub, open the repository and go to Settings, Webhooks, then Add webhook.	على GitHub، افتح المستودع وانتقل إلى الإعدادات، ثم Webhooks، ثم أضف webhook.
+On. Signing in asks for a code from your authenticator app. Recovery codes left: {}.	مفعّلة. يتطلب تسجيل الدخول رمزًا من تطبيق المصادقة. رموز الاستعادة المتبقية: {}.
+Online	متصل
+Only mentions	فقط الإشارات
+Only people with an invitation can register.	لا يمكن التسجيل إلا للأشخاص الذين لديهم دعوة.
+Only the owner can manage this organization; other organization roles have the same permissions.	يمكن للمالك وحده إدارة هذه المؤسسة؛ لأدوار المؤسسة الأخرى الصلاحيات نفسها.
+Only the people you add can see it and read it.	لا يراه ويقرؤه إلا الأشخاص الذين تضيفهم.
+Only these devices can read what is said here. The server cannot. Compare fingerprints in person to be sure.	لا يمكن لغير هذه الأجهزة قراءة ما يُقال هنا. الخادم لا يستطيع. قارن البصمات وجهًا لوجه لتتأكد.
+Open	فتح
+Open a thread	افتح خيطًا
+Open source, self-hosted team chat.	دردشة فريق مفتوحة المصدر وتُستضاف ذاتيًا.
+Opened	مفتوح
+Or start from this command and change the text:	أو ابدأ من هذا الأمر وغيّر النص:
+Organization members	أعضاء المؤسسة
+Organization name	اسم المؤسسة
+Organizations	المؤسسات
+Other apps can post notices here: a Hito project, a build server, a script. Notices are not end-to-end encrypted; the server can read them.	يمكن للتطبيقات الأخرى نشر إشعارات هنا: مشروع Hito، أو خادم بناء، أو سكربت. الإشعارات غير مشفّرة من طرف إلى طرف؛ يستطيع الخادم قراءتها.
+Other computers and sessions are signed out when you change it. Your conversations stay readable.	الأجهزة والجلسات الأخرى تُخرَج من الحساب عند تغييره. تبقى محادثاتك قابلة للقراءة.
+Owner	المالك
+Owners can change anyone's role. Admins manage members and guests.	يستطيع المالكون تغيير دور أي شخص. يدير المسؤولون الأعضاء والضيوف.
+Panels and lists change at once, with no animation.	تتغير اللوحات والقوائم فورًا، دون رسوم متحركة.
+Part of Nodalia · Enterprise	جزء من Nodalia · Enterprise
+Password	كلمة المرور
+Password and recovery	كلمة المرور والاستعادة
+Paste this address as the Payload URL:	الصق هذا العنوان بوصفه Payload URL:
+Paste this key as the Secret:	الصق هذا المفتاح بوصفه Secret:
+Paste this key:	الصق هذا المفتاح:
+Pause	إيقاف مؤقت
+People	الأشخاص
+People can choose several answers	يمكن للأشخاص اختيار عدة إجابات
+Pick what to connect to this channel. Each one posts its notices here.	اختر ما تريد ربطه بهذه القناة. كل عنصر ينشر إشعاراته هنا.
+Pin to channel	ثبّت في القناة
+Pinned messages	الرسائل المثبتة
+Play	تشغيل
+Plugins	الإضافات
+Position	الموضع
+Post-quantum: keys are agreed with ML-KEM-768 and X25519.	ما بعد الكمّي: تُتفق المفاتيح باستخدام ML-KEM-768 وX25519.
+Preferences	التفضيلات
+Press Add webhook. GitHub sends a first message, and Ágora answers here that it is connected.	اضغط Add webhook. يرسل GitHub رسالة أولى، وتجيب Ágora هنا بأنه متصل.
+Private	خاص
+Private channel	قناة خاصة
+Profile	الملف الشخصي
+Published	منشور
+Pull request	طلب سحب
+Pushes, pull requests, issues and releases of a repository.	عمليات الدفع وطلبات السحب والمشكلات والإصدارات في مستودع.
+Question	سؤال
+Quick switcher	المبدّل السريع
+Quit	إنهاء
+Quote	اقتباس
+Read	قراءة
+Record a voice message	سجّل رسالة صوتية
+Recovery code	رمز الاستعادة
+Recovery key or code	مفتاح الاستعادة أو الرمز
+Reduce motion	تقليل الحركة
+Refresh	تحديث
+Registration is closed on this server.	التسجيل مغلق على هذا الخادم.
+Release	الإصدار
+Remove	إزالة
+Remove from saved	إزالة من المحفوظات
+Remove the banner	إزالة الغلاف
+Remove the picture	إزالة الصورة
+Remove this answer	أزل هذه الإجابة
+Removes you from every workspace and ends every session. Messages you wrote stay, shown as from a deleted account. This cannot be undone.	يزيل وصولك إلى كل مساحة عمل وينهي كل جلسة. تبقى الرسائل التي كتبتها، معروضة كأنها من حساب محذوف. لا يمكن التراجع عن ذلك.
+Remove…	إزالة…
+Rename	إعادة تسمية
+Reopened	أُعيد فتحه
+Reply	رد
+Reply in thread	الرد في الخيط
+Reply…	رد…
+Report an issue	الإبلاغ عن مشكلة
+Repository change	تغيير المستودع
+Reset your password	إعادة تعيين كلمة المرور
+Restore	استعادة
+Review	المراجعة
+Save	حفظ
+Save file	حفظ الملف
+Save for later	حفظ لوقت لاحق
+Saved messages	الرسائل المحفوظة
+Saved {}.	تم حفظ {}.
+Scan this code with an authenticator app (any app that supports TOTP), or type the key. Then enter the six digits it shows.	امسح هذا الرمز بتطبيق المصادقة (أي تطبيق يدعم TOTP)، أو اكتب المفتاح. ثم أدخل الأرقام الستة التي يعرضها.
+Script	السكربت
+Search	بحث
+Search messages	بحث في الرسائل
+Search results	نتائج البحث
+Security alert	تنبيه أمني
+Security and devices	الأمان والأجهزة
+Send	إرسال
+Send a POST to this address with a JSON body whose text field holds the notice. Sign it with the key: the header X-Agora-Signature is sha256= and the HMAC-SHA256 of the body in hex. The key is shown only now.	أرسل POST إلى هذا العنوان مع نص JSON يحتوي حقل text فيه الإشعار. وقّعه بالمفتاح: ترويسة X-Agora-Signature هي sha256= وHMAC-SHA256 للنص بصيغة hex. يُعرض المفتاح الآن فقط.
+Send a message	إرسال رسالة
+Send a test	أرسل تجربة
+Send a test notice to this channel to see it arrive.	أرسل إشعار تجريبي إلى هذه القناة لترى وصوله.
+Send an HTTP POST with a JSON body whose text field holds the notice, to this address:	أرسل طلب HTTP POST إلى هذا العنوان، بنص JSON يحتوي حقل text فيه الإشعار:
+Send files	إرسال ملفات
+Send poll	إرسال استطلاع
+Send with	الإرسال مع
+Sending…	جارٍ الإرسال…
+Sent	أُرسل
+Sent · delivered to {} of {}	أُرسل · تم التسليم إلى {} من {}
+Sent. Look for it in the channel.	أُرسل. ابحث عنه في القناة.
+Server	الخادم
+Sessions	الجلسات
+Set up	إعداد
+Set up a web connection	إعداد اتصال ويب
+Share	مشاركة
+Share earlier messages	شارك الرسائل السابقة
+Shift+Enter starts a new line.	Shift+Enter يبدأ سطرًا جديدًا.
+Short and lower case, like design or launch-plan.	قصير وبأحرف صغيرة، مثل design أو launch-plan.
+Show or hide	إظهار أو إخفاء
+Show or hide the details panel	إظهار أو إخفاء لوحة التفاصيل
+Show or hide the side panel	إظهار أو إخفاء الشريط الجانبي
+Show others when I am typing	أظهر للآخرين عندما أكتب
+Shown once. Share it privately: whoever has it can join.	يُعرض مرة واحدة. شاركه بشكل خاص: من يملكه يستطيع الانضمام.
+Sign in	تسجيل الدخول
+Sign in to Ágora	تسجيل الدخول إلى Ágora
+Sign out other sessions	إنهاء الجلسات الأخرى
+Sign the body with this key. Send the HMAC-SHA256 in hex as sha256=… in the X-Agora-Signature header:	وقّع النص بهذا المفتاح. أرسل HMAC-SHA256 بصيغة hex كـ sha256=… في الترويسة X-Agora-Signature:
+Signed in	تم تسجيل الدخول
+Signed out	تم تسجيل الخروج
+Signed out. Sign in again.	تم تسجيل الخروج. سجّل الدخول مجددًا.
+Signs out every other computer and phone where this account is open. This computer stays signed in.	يُخرج كل حاسوب وهاتف آخر يُفتح عليه هذا الحساب. يبقى هذا الحاسوب مسجّل الدخول.
+Smileys	الوجوه التعبيرية
+Someone	شخص ما
+Someone who can read them can share them: Details, then Share earlier messages.	من يستطيع قراءتها يستطيع مشاركتها: التفاصيل، ثم شارك الرسائل السابقة.
+Speed	السرعة
+Start a call	ابدأ مكالمة
+Status	الحالة
+Step {} of 3 · {}	الخطوة {} من 3 · {}
+Symbols	الرموز
+System	النظام
+System controls	عناصر تحكم النظام
+Tasks and milestones of a Hito project show up here as they are completed or change.	تظهر هنا المهام والمعالم الرئيسية لمشروع Hito عند إكمالها أو تغييرها.
+Tasks and milestones of a project, as they change.	المهام والمعالم الرئيسية لمشروع، كما تتغير.
+Test notice sent. Look for it in the channel.	تم إرسال الإشعار التجريبي. ابحث عنه في القناة.
+That already exists.	هذا موجود بالفعل.
+That code is not valid. Check the time on this computer and try again.	ذلك الرمز غير صالح. تحقّق من الوقت على هذا الحاسوب وحاول مرة أخرى.
+That file cannot be used as a picture.	لا يمكن استخدام هذا الملف كصورة.
+That is not valid.	هذا غير صالح.
+That no longer exists, or you cannot see it.	لم يعد هذا موجودًا، أو لا يمكنك رؤيته.
+The camera cannot be used: {}	تعذّر استخدام الكاميرا: {}
+The desktop's own	الإعداد الخاص بسطح المكتب
+The details panel	لوحة التفاصيل
+The key is shown only now. If you lose it, remove the connection and make a new one.	المفتاح لا يُعرض إلا الآن. إن فقدته، أزل الاتصال وأنشئ اتصالًا جديدًا.
+The microphone cannot be used: {}	تعذّر استخدام الميكروفون: {}
+The name appears on every notice, so people know where it came from.	يظهر الاسم في كل إشعار، ليعرف الناس مصدره.
+The password is not right.	كلمة المرور غير صحيحة.
+The server address is not valid.	عنوان الخادم غير صالح.
+The server answered something unexpected. Is it running a compatible version of Ágora?	أجاب الخادم بشيء غير متوقع. هل يعمل بإصدار متوافق من Ágora؟
+The speaker cannot be used: {}	تعذّر استخدام مكبّر الصوت: {}
+The system notification service is unavailable.	خدمة إشعارات النظام غير متاحة.
+The voice message was too short to send.	الرسالة الصوتية قصيرة جدًا للإرسال.
+The window buttons on Linux.	أزرار النافذة على Linux.
+Theme	السمة
+There are no messages to share yet.	لا توجد رسائل للمشاركة بعد.
+This account uses two-step verification.	يستخدم هذا الحساب التحقق بخطوتين.
+This address uses http: passwords and messages travel unencrypted. Use it only on your own computer or network.	يستخدم هذا العنوان http: فكلمات المرور والرسائل تنتقل دون تشفير. استخدمه فقط على حاسوبك أو شبكتك الخاصة.
+This call is full.	هذه المكالمة ممتلئة.
+This channel is archived. It is read-only.	هذه القناة مؤرشفة. وهي للقراءة فقط.
+This computer	هذا الحاسوب
+This device	هذا الجهاز
+This is the name other people see next to your messages.	هذا هو الاسم الذي يراه الآخرون بجانب رسائلك.
+This is the start of #{}.	هذه بداية #{}.
+This is the start of your conversation with {}.	هذه بداية محادثتك مع {}.
+This is your recovery key. If you forget your password, choose “Forgot your password?” on the sign-in screen and enter it. Keep it somewhere safe, apart from your password. It is shown only now.	هذا هو مفتاح استعادتك. إن نسيت كلمة المرور، فاختر «نسيت كلمة المرور؟» في شاشة تسجيل الدخول وأدخله. احفظه في مكان آمن، بعيدًا عن كلمة المرور. يُعرض الآن فقط.
+This server does not accept new accounts.	لا يقبل هذا الخادم حسابات جديدة.
+This server stopped accepting post-quantum keys it accepted before.	توقّف هذا الخادم عن قبول مفاتيح ما بعد الكمّي التي قبلها من قبل.
+This server stopped accepting post-quantum keys it accepted before. New conversations will not be protected until it is fixed.	توقّف هذا الخادم عن قبول مفاتيح ما بعد الكمّي التي قبلها من قبل. لن تكون المحادثات الجديدة محمية حتى يُصلح ذلك.
+This voice message cannot be played.	تعذّر تشغيل هذه الرسالة الصوتية.
+Thread	الخيط
+Time format	تنسيق الوقت
+Title	العنوان
+Today	اليوم
+Too many attempts. Wait a minute.	محاولات كثيرة جدًا. انتظر دقيقة.
+Too many requests. Wait a moment and try again.	طلبات كثيرة جدًا. انتظر لحظة ثم حاول مجددًا.
+Topic	الموضوع
+Topic (optional)	الموضوع (اختياري)
+Turn off	إيقاف
+Turn on	تشغيل
+Turn the camera off	إيقاف الكاميرا
+Turn the camera on	تشغيل الكاميرا
+Turn the microphone off	إيقاف الميكروفون
+Turn the microphone on	تشغيل الميكروفون
+Two-step verification	التحقق بخطوتين
+Type {} to confirm	اكتب {} للتأكيد
+Unpin	إلغاء التثبيت
+Unpin from channel	إلغاء التثبيت من القناة
+Until {}	حتى {}
+Use a recovery code	استخدم رمز استعادة
+Use letters, numbers and hyphens, up to 80 characters.	استخدم أحرفًا وأرقامًا وشرطات، حتى 80 حرفًا.
+Use the authenticator app	استخدم تطبيق المصادقة
+Use the recovery key you saved, or a code from whoever runs this server.	استخدم مفتاح الاستعادة الذي حفظته، أو رمزًا من الشخص الذي يدير هذا الخادم.
+Username	اسم المستخدم
+Uses	الاستخدامات
+Version {}	الإصدار {}
+View	العرض
+Voice message	رسالة صوتية
+Webhook	Webhook
+Website	الموقع
+Website launch	إطلاق الموقع
+What are you up to?	بماذا تنشغل؟
+What do you want to ask?	ماذا تريد أن تسأل؟
+What do you want to connect?	ماذا تريد أن تربط؟
+What to connect	ما الذي يُربط
+What you do	ما تعمله
+What you do, in a few words	ما تعمله، في بضع كلمات
+When it is off, the session ends when the app closes.	عند إيقافه، تنتهي الجلسة عند إغلاق التطبيق.
+Who can see it	من يستطيع رؤيته
+Window	النافذة
+Window buttons	أزرار النافذة
+Working…	جارٍ العمل…
+Workspace	مساحة عمل
+Workspace admins can add integrations.	يستطيع مسؤولو مساحة العمل إضافة التكاملات.
+Workspace admins can connect apps.	يستطيع مسؤولو مساحة العمل ربط التطبيقات.
+Workspace name	اسم مساحة العمل
+Workspaces	مساحات العمل
+You are not a member of this channel.	أنت لست عضوًا في هذه القناة.
+You are not allowed to do that.	لا يُسمح لك بفعل ذلك.
+You can't join this call.	لا يمكنك الانضمام إلى هذه المكالمة.
+You don't belong to any workspace yet.	لست عضوًا في أي مساحة عمل بعد.
+You have a new message.	لديك رسالة جديدة.
+You have a recovery key. If you forget your password, it lets you choose a new one from the sign-in screen.	لديك مفتاح استعادة. إن نسيت كلمة المرور، يتيح لك اختيار كلمة جديدة من شاشة تسجيل الدخول.
+You have no recovery key yet. Without one, only whoever runs this server can help you if you forget your password.	ليس لديك مفتاح استعادة بعد. بدونه، لا يستطيع أحد سوى من يدير هذا الخادم مساعدتك إن نسيت كلمة المرور.
+You joined this call from another device.	انضممت إلى هذه المكالمة من جهاز آخر.
+You will leave {} and lose access to its channels and messages. You can come back with a new invitation.	ستغادر {} وتفقد الوصول إلى قنواتها ورسائلها. يمكنك العودة بدعوة جديدة.
+Your account was deleted.	تم حذف حسابك.
+Your devices	أجهزتك
+Your profile	ملفك الشخصي
+Your profile and status are seen by the people in your workspaces and stored by the server. They are not end-to-end encrypted.	يرى الأشخاص في مساحات عملك ملفك الشخصي وحالتك، ويخزّنها الخادم. وهي غير مشفّرة من طرف إلى طرف.
+Your session ended. Sign in again.	انتهت جلستك. سجّل الدخول مجددًا.
+Your username	اسم المستخدم الخاص بك
+added {}	أُضيف {}
+authentication failed	فشلت المصادقة
+deleted message	رسالة محذوفة
+direct conversations do not take integrations	المحادثات المباشرة لا تقبل التكاملات
+enter the code from your authenticator app	أدخل الرمز من تطبيق المصادقة
+everyone in the workspace	كل أعضاء مساحة العمل
+invited members only	الأعضاء المدعوون فقط
+last notice {}	آخر إشعار {}
+no notices yet	لا توجد إشعارات بعد
+one answer each	إجابة واحدة لكل شخص
+only admins and the channel's creator can change it	يستطيع المسؤولون ومنشئ القناة فقط تغييره
+only owners and admins can invite people	يستطيع المالكون والمسؤولون فقط دعوة أشخاص
+only the workspace owner can delete it	يستطيع مالك مساحة العمل فقط حذفها
+only workspace admins can manage integrations	يستطيع مسؤولو مساحة العمل فقط إدارة التكاملات
+only workspace owners and admins can change the icon	يستطيع مالكو مساحة العمل ومسؤولوها فقط تغيير الأيقونة
+several answers allowed	إجابات متعددة مسموحة
+that code is not valid	ذلك الرمز غير صالح
+that recovery code is not valid or has expired	رمز الاستعادة غير صالح أو انتهت صلاحيته
+that username is taken	اسم المستخدم مأخوذ
+type the workspace's name exactly to confirm deleting it	اكتب اسم مساحة العمل بالضبط لتأكيد حذفها
+wrong username or password	اسم المستخدم أو كلمة المرور غير صحيحة
+{} (this device)	{} (هذا الجهاز)
+{} and everything in it will be deleted for good: every channel, message, file, task and integration, for all {} of its members. This cannot be undone.	{} وكل ما فيه سيُحذف نهائيًا: كل قناة ورسالة وملف ومهمة وتكامل، لجميع الأعضاء الـ{}. لا يمكن التراجع عن ذلك.
+{} devices can read this. The server cannot.	يستطيع {} جهازًا قراءة هذا. الخادم لا يستطيع.
+{} earlier messages were encrypted before this device joined.	{} من الرسائل السابقة شُفّرت قبل أن ينضم هذا الجهاز.
+{} hours	{} ساعات
+{} is ready	{} جاهز
+{} is too large to send.	{} طويل جدًا للإرسال.
+{} is typing…	{} يكتب…
+{} members	{} أعضاء
+{} mentions	{} إشارات
+{} new messages	{} رسائل جديدة
+{} people are typing…	{} أشخاص يكتبون…
+{} people in the call	{} أشخاص في المكالمة
+{} people voted	صوّت {} أشخاص
+{} replies	{} ردود
+{} unread	{} غير مقروءة

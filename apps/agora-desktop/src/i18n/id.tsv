@@ -1,0 +1,536 @@
+(edited)	(diedit)
+1 earlier message was encrypted before this device joined.	1 pesan sebelumnya dienkripsi sebelum perangkat ini bergabung.
+1 hour	1 jam
+1 member	1 anggota
+1 new message	1 pesan baru
+1 person in the call	1 orang dalam panggilan
+1 person voted	1 orang memberikan suara
+1 reply	1 balasan
+30 minutes	30 menit
+A new message	Pesan baru
+A voice message lasts ten minutes at most.	Pesan suara berdurasi paling lama sepuluh menit.
+About you	Tentang kamu
+About Ágora	Tentang Ágora
+Accent, typefaces, icons and window controls come from the Nodalia Design Language.	Aksen, jenis huruf, ikon, dan kontrol jendela berasal dari Nodalia Design Language.
+Account	Akun
+Actions	Tindakan
+Add	Tambah
+Add a reaction	Tambahkan reaksi
+Add an emoji	Tambahkan emoji
+Add an integration	Tambahkan integrasi
+Address	Alamat
+Admin	Admin
+Alerts from your servers and services.	Peringatan dari server dan layanan kamu.
+All messages	Semua pesan
+Another app	Aplikasi lain
+Another app or script	Aplikasi atau skrip lain
+Answer {}	Balas {}
+Answers	Balasan
+Any app that can send a signed web request.	Aplikasi apa pun yang dapat mengirim permintaan web bertanda tangan.
+Anyone can create an account.	Siapa saja dapat membuat akun.
+Anything that can send a signed web request: a build server, monitoring, or your own script.	Apa pun yang dapat mengirim permintaan web bertanda tangan: server build, pemantauan, atau skrip milikmu sendiri.
+Anything you run yourself, from a cron job to a shell.	Apa pun yang kamu jalankan sendiri, dari cron job hingga shell.
+Anything your team should know about you	Apa pun yang perlu diketahui tim tentang dirimu
+Appearance	Tampilan
+Archive channel	Arsipkan kanal
+Archived	Diarsipkan
+At least {} characters.	Minimal {} karakter.
+Attach	Lampirkan
+Automatic	Otomatis
+Back	Kembali
+Back to sign in	Kembali ke masuk
+Bring channel back	Kembalikan kanal
+Build or check	Build atau periksa
+Build server	Server build
+Builds	Build
+Builds and deployments: started, passed, failed.	Build dan deployment: dimulai, berhasil, gagal.
+Calls are end-to-end encrypted.	Panggilan dienkripsi secara end-to-end.
+Cancel	Batal
+Cannot reach the server. Check the address and your connection.	Tidak dapat terhubung ke server. Periksa alamat dan koneksimu.
+Change password	Ubah kata sandi
+Change the banner	Ubah spanduk
+Change the picture	Ubah gambar
+Changing an organization role does not change existing workspace access.	Mengubah peran organisasi tidak mengubah akses ruang kerja yang ada.
+Channel	Kanal
+Channel name	Nama kanal
+Channels	Kanal
+Channels keep a conversation about one subject in one place.	Kanal menyimpan percakapan tentang satu topik di satu tempat.
+Check for updates…	Periksa pembaruan…
+Check it works	Periksa apakah berfungsi
+Choose new password	Pilih kata sandi baru
+Choose Ágora and paste this address:	Pilih Ágora dan tempel alamat ini:
+Classical key agreement (X25519): not protected against quantum computers yet.	Kesepakatan kunci klasik (X25519): belum terlindungi dari komputer kuantum.
+Clear after	Bersihkan setelah
+Clear the status	Hapus status
+Close	Tutup
+Close the thread	Tutup utas
+Closed	Ditutup
+Code from your authenticator app	Kode dari aplikasi autentikator
+Color	Warna
+Color {}	Warna {}
+Comment	Komentar
+Compact layout	Tata letak ringkas
+Companies contain separate workspaces. Membership alone does not grant access to every workspace.	Perusahaan berisi ruang kerja yang terpisah. Keanggotaan saja tidak memberi akses ke setiap ruang kerja.
+Compare fingerprints	Bandingkan sidik jari
+Compare them in person to be sure of who is on the other end.	Bandingkan secara langsung untuk memastikan siapa yang ada di seberang.
+Complete a mention	Lengkapi sebutan
+Completed	Selesai
+Connect Hito	Hubungkan Hito
+Connect an app	Hubungkan aplikasi
+Connect another app to this channel and its notices appear here as they happen: a Hito project, a build server, a script.	Hubungkan aplikasi lain ke kanal ini dan pemberitahuannya akan muncul di sini saat terjadi: proyek Hito, server build, skrip.
+Connect {}	Hubungkan {}
+Connected	Terhubung
+Connected ({})	Terhubung ({})
+Connecting…	Menghubungkan…
+Connection created: {}	Koneksi dibuat: {}
+Connection test	Uji koneksi
+Continue	Lanjutkan
+Conversation	Percakapan
+Copied.	Disalin.
+Copy	Salin
+Copy example command	Salin contoh perintah
+Copy text	Salin teks
+Copy the code	Salin kodenya
+Could not load GitHub activity.	Tidak dapat memuat aktivitas GitHub.
+Could not load organization details. Select it to retry.	Tidak dapat memuat detail organisasi. Pilih untuk mencoba lagi.
+Could not load organizations. Close and try again.	Tidak dapat memuat organisasi. Tutup dan coba lagi.
+Create	Buat
+Create a channel	Buat kanal
+Create a poll	Buat jajak pendapat
+Create a recovery key	Buat kunci pemulihan
+Create a workspace	Buat ruang kerja
+Create account	Buat akun
+Create an account	Buat akun
+Create connection	Buat koneksi
+Create organization	Buat organisasi
+Create workspace in organization	Buat ruang kerja dalam organisasi
+Created	Dibuat
+Created {}	Dibuat {}
+Current password	Kata sandi saat ini
+Dark	Gelap
+Date format	Format tanggal
+Delete	Hapus
+Delete account	Hapus akun
+Delete my account…	Hapus akun saya…
+Delete this message?	Hapus pesan ini?
+Delete this workspace?	Hapus ruang kerja ini?
+Delete this workspace…	Hapus ruang kerja ini…
+Delete workspace	Hapus ruang kerja
+Deleted	Dihapus
+Delivered · read by {} of {}	Terkirim · dibaca oleh {} dari {}
+Details	Rincian
+Direct messages	Pesan langsung
+Direct messages only	Hanya pesan langsung
+Discard	Buang
+Disconnected. Retrying in {} s.	Terputus. Mencoba lagi dalam {} dtk.
+Display name	Nama tampilan
+Do not disturb	Jangan ganggu
+Don't clear	Jangan hapus
+Don't quote	Jangan kutip
+Done	Selesai
+Drop the files to send them	Lepaskan berkas untuk mengirimnya
+Each computer you sign in on can read your conversations. Logging out keeps a computer's place; remove the ones you no longer use.	Setiap komputer tempat kamu masuk dapat membaca percakapanmu. Keluar menyimpan posisi komputer; hapus yang tidak lagi kamu gunakan.
+Earlier messages shared with new members ({})	Pesan sebelumnya yang dibagikan kepada anggota baru ({})
+Edit	Edit
+Edit message	Edit pesan
+Edit profile	Edit profil
+Edited	Diedit
+Encrypted before this device could read this conversation.	Dienkripsi sebelum perangkat ini dapat membaca percakapan ini.
+Encrypted end to end	Dienkripsi secara end-to-end
+Encryption	Enkripsi
+Encryption failed: {}	Enkripsi gagal: {}
+Enter a current code. Your old recovery codes stop working.	Masukkan kode yang berlaku. Kode pemulihan lamamu tidak berfungsi lagi.
+Enter sends, Shift+Enter adds a line	Enter mengirim, Shift+Enter menambah baris
+Enter starts a new line.	Enter memulai baris baru.
+Enter your password and a current code to turn two-step verification off.	Masukkan kata sandi dan kode yang berlaku untuk mematikan verifikasi dua langkah.
+Enter your password to continue.	Masukkan kata sandi untuk melanjutkan.
+Enter your password to make a new recovery key. The old one stops working.	Masukkan kata sandi untuk membuat kunci pemulihan baru. Yang lama tidak berfungsi lagi.
+Enter your password to sign out every other session.	Masukkan kata sandi untuk keluar dari semua sesi lain.
+Enter your password, and type your username to confirm. Workspaces you are the only owner of must be handed over or deleted first.	Masukkan kata sandi, lalu ketik nama pengguna untuk konfirmasi. Ruang kerja yang kamu satu-satunya pemiliknya harus diserahkan atau dihapus lebih dulu.
+Every conversation	Setiap percakapan
+Every device here supports post-quantum encryption, but this conversation still uses the classical one.	Semua perangkat di sini mendukung enkripsi pascakuantum, tetapi percakapan ini masih memakai enkripsi klasik.
+Everyone in the workspace	Semua orang di ruang kerja
+Everyone in the workspace can find it and join.	Semua orang di ruang kerja dapat menemukannya dan bergabung.
+Everything that happens here stays on your server.	Semua yang terjadi di sini tetap berada di server kamu.
+Exit full screen	Keluar dari layar penuh
+Expires after	Berakhir setelah
+Failed to send. Click to retry.	Gagal mengirim. Klik untuk mencoba lagi.
+Finish in the other app	Selesaikan di aplikasi lain
+Forgot your password?	Lupa kata sandi?
+Forward	Teruskan
+Forward to…	Teruskan ke…
+Forwarded.	Diteruskan.
+Full screen	Layar penuh
+GitHub activity	Aktivitas GitHub
+GitHub activity is visible to this workspace and the server. It is not end-to-end encrypted.	Aktivitas GitHub terlihat oleh ruang kerja ini dan server. Aktivitas ini tidak dienkripsi secara end-to-end.
+GitHub has to reach your server, so the address must be public and use https.	GitHub harus dapat menjangkau server kamu, jadi alamatnya harus publik dan menggunakan https.
+GitHub in #{}	GitHub di #{}
+Go on recording	Lanjutkan merekam
+Guest	Tamu
+High contrast	Kontras tinggi
+Hito in #{}	Hito di #{}
+How many messages	Berapa banyak pesan
+I have saved it	Saya sudah menyimpannya
+Images	Gambar
+In Hito, open the project and go to its settings, then Integrations.	Di Hito, buka proyek lalu buka pengaturannya, kemudian Integrasi.
+In Hito, open the project's settings, add an Ágora connection and paste this address and key. The key is shown only now.	Di Hito, buka pengaturan proyek, tambahkan koneksi Ágora, lalu tempel alamat dan kunci ini. Kunci hanya ditampilkan sekarang.
+Integrations	Integrasi
+Interface size	Ukuran antarmuka
+Invitation code	Kode undangan
+Invitation code (if you have one)	Kode undangan (jika ada)
+Invite people	Undang orang
+Invited members only	Hanya anggota yang diundang
+Issue	Masalah
+It disappears for everyone in the conversation, and replies to it keep their place. This cannot be undone.	Pesan ini hilang untuk semua orang dalam percakapan, dan balasannya tetap di posisinya. Tindakan ini tidak dapat dibatalkan.
+Join	Gabung
+Join a workspace	Gabung ruang kerja
+Join call	Gabung panggilan
+Join channel	Gabung kanal
+Jump to a channel or a person	Lompat ke kanal atau orang
+Jump to latest	Lompat ke yang terbaru
+Keep me signed in on this computer	Tetap masuk di komputer ini
+Keep these recovery codes somewhere safe. Each one signs you in once if you lose your authenticator app. They are shown only now.	Simpan kode pemulihan ini di tempat yang aman. Setiap kode dapat digunakan untuk masuk sekali jika kamu kehilangan aplikasi autentikator. Kode hanya ditampilkan sekarang.
+Key	Kunci
+Keyboard shortcuts	Pintasan keyboard
+Language	Bahasa
+Language and time	Bahasa dan waktu
+Last seen {}	Terakhir dilihat {}
+Leave call	Tinggalkan panggilan
+Leave channel	Tinggalkan kanal
+Leave the content type as it is and choose Send me everything. Ágora shows only what matters.	Biarkan jenis konten seperti semula dan pilih Kirimkan semuanya kepada saya. Ágora hanya menampilkan yang penting.
+Leave this workspace?	Tinggalkan ruang kerja ini?
+Leave this workspace…	Tinggalkan ruang kerja ini…
+Leave workspace	Tinggalkan ruang kerja
+Less room between messages and between rows.	Ruang lebih sedikit antarpesan dan antarbaris.
+Light	Terang
+Load older messages	Muat pesan yang lebih lama
+Loading…	Memuat…
+Log out	Keluar
+Log out and forget this computer	Keluar dan lupakan komputer ini
+Main menu	Menu utama
+Make a code that lets people join this workspace. Each use lets one person in, until the code runs out or expires.	Buat kode yang memungkinkan orang bergabung ke ruang kerja ini. Setiap penggunaan mengizinkan satu orang masuk, sampai kode habis atau kedaluwarsa.
+Manage this workspace	Kelola ruang kerja ini
+Manage this workspace…	Kelola ruang kerja ini…
+Maximize	Maksimalkan
+Member	Anggota
+Members	Anggota
+Members, files and details beside the conversation.	Anggota, berkas, dan rincian di samping percakapan.
+Mentions	Sebutan
+Message #{}	Pesan di #{}
+Message {}	Pesan {}
+Messages	Pesan
+Messages are encrypted for the people in a conversation when they are sent, so someone who joins later cannot read what came before. This sends a copy of the newest messages to everyone in it now.	Pesan dienkripsi untuk orang-orang dalam percakapan saat dikirim, sehingga siapa pun yang bergabung nanti tidak dapat membaca yang sebelumnya. Ini mengirimkan salinan pesan terbaru kepada semua orang di dalamnya sekarang.
+Messages are end-to-end encrypted with MLS: the server stores only ciphertext. Use TLS (https) for any server outside your computer.	Pesan dienkripsi secara end-to-end dengan MLS: server hanya menyimpan ciphertext. Gunakan TLS (https) untuk server apa pun di luar komputermu.
+Minimize	Perkecil
+Monitoring	Pemantauan
+More	Lainnya
+Move between channels	Pindah antarkanal
+My script	Skrip saya
+Name	Nama
+Name it	Beri nama
+Name it after the repository, for example acme/app. The name appears on every notice.	Beri nama sesuai repositori, misalnya acme/app. Nama muncul di setiap pemberitahuan.
+Nature	Alam
+New device in this conversation: {}	Perangkat baru dalam percakapan ini: {}
+New direct message	Pesan langsung baru
+New line	Baris baru
+New messages	Pesan baru
+New password	Kata sandi baru
+New recovery codes	Kode pemulihan baru
+New recovery key	Kunci pemulihan baru
+No GitHub activity yet, or the integration is not configured.	Belum ada aktivitas GitHub, atau integrasinya belum dikonfigurasi.
+No camera was found.	Kamera tidak ditemukan.
+No channel selected	Tidak ada kanal yang dipilih
+No conversation matches.	Tidak ada percakapan yang cocok.
+No integrations in this channel yet.	Belum ada integrasi di kanal ini.
+No messages yet. Say hello.	Belum ada pesan. Sapa dulu.
+No microphone was found.	Mikrofon tidak ditemukan.
+No organizations yet.	Belum ada organisasi.
+No replies yet	Belum ada balasan
+No results.	Tidak ada hasil.
+No speaker was found.	Speaker tidak ditemukan.
+No topic yet	Belum ada topik
+No votes yet	Belum ada suara
+Nobody else is here yet. Invite someone first.	Belum ada orang lain di sini. Undang seseorang dulu.
+Nodalia	Nodalia
+Nodalia controls	Kontrol Nodalia
+Not end-to-end encrypted	Tidak dienkripsi secara end-to-end
+Nothing	Tidak ada
+Nothing is connected to this channel yet.	Belum ada yang terhubung ke kanal ini.
+Nothing is pinned here yet. Pin a message to keep it where everyone can find it.	Belum ada yang disematkan di sini. Sematkan pesan agar tetap berada di tempat yang mudah ditemukan semua orang.
+Nothing matches.	Tidak ada yang cocok.
+Nothing saved yet. Save a message to find it here, only you can see this list.	Belum ada yang disimpan. Simpan pesan untuk menemukannya di sini; hanya kamu yang bisa melihat daftar ini.
+Nothing was heard. Check the microphone.	Tidak ada suara yang terdengar. Periksa mikrofon.
+Notices from other apps are not end-to-end encrypted: the server can read them.	Pemberitahuan dari aplikasi lain tidak dienkripsi secara end-to-end: server dapat membacanya.
+Notifications	Notifikasi
+Notifications never include message text or sender.	Notifikasi tidak pernah menyertakan teks pesan atau pengirim.
+Notify me about	Beri tahu saya tentang
+Notify me about new messages	Beri tahu saya tentang pesan baru
+Objects	Objek
+Off. Add a code from an authenticator app to your password, so a stolen password is not enough to sign in.	Mati. Tambahkan kode dari aplikasi autentikator ke kata sandimu, sehingga kata sandi yang dicuri tidak cukup untuk masuk.
+Offline	Luring
+On GitHub, open the repository and go to Settings, Webhooks, then Add webhook.	Di GitHub, buka repositori lalu masuk ke Settings, Webhooks, kemudian Add webhook.
+On. Signing in asks for a code from your authenticator app. Recovery codes left: {}.	Aktif. Saat masuk akan diminta kode dari aplikasi autentikator. Kode pemulihan yang tersisa: {}.
+Online	Daring
+Only mentions	Hanya sebutan
+Only people with an invitation can register.	Hanya orang yang memiliki undangan yang dapat mendaftar.
+Only the owner can manage this organization; other organization roles have the same permissions.	Hanya pemilik yang dapat mengelola organisasi ini; peran organisasi lain memiliki izin yang sama.
+Only the people you add can see it and read it.	Hanya orang yang kamu tambahkan yang dapat melihat dan membacanya.
+Only these devices can read what is said here. The server cannot. Compare fingerprints in person to be sure.	Hanya perangkat ini yang dapat membaca apa yang dikatakan di sini. Server tidak bisa. Bandingkan sidik jari secara langsung untuk memastikannya.
+Open	Buka
+Open a thread	Buka utas
+Open source, self-hosted team chat.	Chat tim sumber terbuka yang dihosting sendiri.
+Opened	Dibuka
+Or start from this command and change the text:	Atau mulai dari perintah ini dan ubah teksnya:
+Organization members	Anggota organisasi
+Organization name	Nama organisasi
+Organizations	Organisasi
+Other apps can post notices here: a Hito project, a build server, a script. Notices are not end-to-end encrypted; the server can read them.	Aplikasi lain dapat memposting pemberitahuan di sini: proyek Hito, server build, skrip. Pemberitahuan tidak dienkripsi secara end-to-end; server dapat membacanya.
+Other computers and sessions are signed out when you change it. Your conversations stay readable.	Komputer dan sesi lain akan dikeluarkan saat kamu mengubahnya. Percakapanmu tetap dapat dibaca.
+Owner	Pemilik
+Owners can change anyone's role. Admins manage members and guests.	Pemilik dapat mengubah peran siapa pun. Admin mengelola anggota dan tamu.
+Panels and lists change at once, with no animation.	Panel dan daftar berubah sekaligus, tanpa animasi.
+Part of Nodalia · Enterprise	Bagian dari Nodalia · Enterprise
+Password	Kata sandi
+Password and recovery	Kata sandi dan pemulihan
+Paste this address as the Payload URL:	Tempel alamat ini sebagai Payload URL:
+Paste this key as the Secret:	Tempel kunci ini sebagai Secret:
+Paste this key:	Tempel kunci ini:
+Pause	Jeda
+People	Orang
+People can choose several answers	Orang dapat memilih beberapa jawaban
+Pick what to connect to this channel. Each one posts its notices here.	Pilih apa yang akan dihubungkan ke kanal ini. Masing-masing akan memposting pemberitahuannya di sini.
+Pin to channel	Sematkan ke kanal
+Pinned messages	Pesan tersemat
+Play	Putar
+Plugins	Plugin
+Position	Posisi
+Post-quantum: keys are agreed with ML-KEM-768 and X25519.	Pascakuantum: kunci disepakati dengan ML-KEM-768 dan X25519.
+Preferences	Preferensi
+Press Add webhook. GitHub sends a first message, and Ágora answers here that it is connected.	Tekan Add webhook. GitHub mengirim pesan pertama, dan Ágora menjawab di sini bahwa sudah terhubung.
+Private	Privat
+Private channel	Kanal privat
+Profile	Profil
+Published	Diterbitkan
+Pull request	Pull request
+Pushes, pull requests, issues and releases of a repository.	Push, pull request, isu, dan rilis dari sebuah repositori.
+Question	Pertanyaan
+Quick switcher	Pengalih cepat
+Quit	Keluar
+Quote	Kutipan
+Read	Dibaca
+Record a voice message	Rekam pesan suara
+Recovery code	Kode pemulihan
+Recovery key or code	Kunci atau kode pemulihan
+Reduce motion	Kurangi animasi
+Refresh	Muat ulang
+Registration is closed on this server.	Pendaftaran ditutup di server ini.
+Release	Rilis
+Remove	Hapus
+Remove from saved	Hapus dari yang disimpan
+Remove the banner	Hapus spanduk
+Remove the picture	Hapus gambar
+Remove this answer	Hapus balasan ini
+Removes you from every workspace and ends every session. Messages you wrote stay, shown as from a deleted account. This cannot be undone.	Menghapus akses kamu dari setiap ruang kerja dan mengakhiri setiap sesi. Pesan yang kamu tulis tetap ada, ditampilkan sebagai dari akun yang dihapus. Tindakan ini tidak dapat dibatalkan.
+Remove…	Hapus…
+Rename	Ganti nama
+Reopened	Dibuka kembali
+Reply	Balas
+Reply in thread	Balas di utas
+Reply…	Balas…
+Report an issue	Laporkan masalah
+Repository change	Perubahan repositori
+Reset your password	Atur ulang kata sandi
+Restore	Pulihkan
+Review	Tinjauan
+Save	Simpan
+Save file	Simpan berkas
+Save for later	Simpan untuk nanti
+Saved messages	Pesan tersimpan
+Saved {}.	Tersimpan: {}.
+Scan this code with an authenticator app (any app that supports TOTP), or type the key. Then enter the six digits it shows.	Pindai kode ini dengan aplikasi autentikator (aplikasi apa pun yang mendukung TOTP), atau ketik kuncinya. Lalu masukkan enam digit yang ditampilkannya.
+Script	Skrip
+Search	Cari
+Search messages	Cari pesan
+Search results	Hasil pencarian
+Security alert	Peringatan keamanan
+Security and devices	Keamanan dan perangkat
+Send	Kirim
+Send a POST to this address with a JSON body whose text field holds the notice. Sign it with the key: the header X-Agora-Signature is sha256= and the HMAC-SHA256 of the body in hex. The key is shown only now.	Kirim POST ke alamat ini dengan isi JSON yang bidang text-nya berisi pemberitahuan. Tanda tangani dengan kunci: header X-Agora-Signature berisi sha256= diikuti HMAC-SHA256 dari isi dalam heksadesimal. Kunci hanya ditampilkan sekarang.
+Send a message	Kirim pesan
+Send a test	Kirim uji coba
+Send a test notice to this channel to see it arrive.	Kirim pemberitahuan uji ke kanal ini untuk melihat apakah sampai.
+Send an HTTP POST with a JSON body whose text field holds the notice, to this address:	Kirim HTTP POST dengan isi JSON yang bidang text-nya berisi pemberitahuan, ke alamat ini:
+Send files	Kirim berkas
+Send poll	Kirim jajak pendapat
+Send with	Kirim dengan
+Sending…	Mengirim…
+Sent	Terkirim
+Sent · delivered to {} of {}	Terkirim · dikirim ke {} dari {}
+Sent. Look for it in the channel.	Terkirim. Cari di kanal.
+Server	Server
+Sessions	Sesi
+Set up	Siapkan
+Set up a web connection	Siapkan koneksi web
+Share	Bagikan
+Share earlier messages	Bagikan pesan sebelumnya
+Shift+Enter starts a new line.	Shift+Enter memulai baris baru.
+Short and lower case, like design or launch-plan.	Pendek dan huruf kecil, seperti design atau launch-plan.
+Show or hide	Tampilkan atau sembunyikan
+Show or hide the details panel	Tampilkan atau sembunyikan panel rincian
+Show or hide the side panel	Tampilkan atau sembunyikan panel samping
+Show others when I am typing	Tampilkan kepada orang lain saat saya mengetik
+Shown once. Share it privately: whoever has it can join.	Ditampilkan sekali. Bagikan secara pribadi: siapa pun yang memilikinya dapat bergabung.
+Sign in	Masuk
+Sign in to Ágora	Masuk ke Ágora
+Sign out other sessions	Keluarkan sesi lain
+Sign the body with this key. Send the HMAC-SHA256 in hex as sha256=… in the X-Agora-Signature header:	Tanda tangani isi dengan kunci ini. Kirim HMAC-SHA256 dalam heksadesimal sebagai sha256=… di header X-Agora-Signature:
+Signed in	Sudah masuk
+Signed out	Sudah keluar
+Signed out. Sign in again.	Sudah keluar. Silakan masuk lagi.
+Signs out every other computer and phone where this account is open. This computer stays signed in.	Mengeluarkan setiap komputer dan ponsel lain tempat akun ini terbuka. Komputer ini tetap masuk.
+Smileys	Emotikon
+Someone	Seseorang
+Someone who can read them can share them: Details, then Share earlier messages.	Siapa pun yang dapat membacanya dapat membagikannya: Rincian, lalu Bagikan pesan sebelumnya.
+Speed	Kecepatan
+Start a call	Mulai panggilan
+Status	Status
+Step {} of 3 · {}	Langkah {} dari 3 · {}
+Symbols	Simbol
+System	Sistem
+System controls	Kontrol sistem
+Tasks and milestones of a Hito project show up here as they are completed or change.	Tugas dan tonggak sebuah proyek Hito muncul di sini saat selesai atau berubah.
+Tasks and milestones of a project, as they change.	Tugas dan tonggak sebuah proyek, saat berubah.
+Test notice sent. Look for it in the channel.	Pemberitahuan uji terkirim. Cari di kanal.
+That already exists.	Itu sudah ada.
+That code is not valid. Check the time on this computer and try again.	Kode itu tidak valid. Periksa waktu di komputer ini dan coba lagi.
+That file cannot be used as a picture.	Berkas itu tidak dapat digunakan sebagai gambar.
+That is not valid.	Itu tidak valid.
+That no longer exists, or you cannot see it.	Itu sudah tidak ada, atau kamu tidak dapat melihatnya.
+The camera cannot be used: {}	Kamera tidak dapat digunakan: {}
+The desktop's own	Milik desktop
+The details panel	Panel rincian
+The key is shown only now. If you lose it, remove the connection and make a new one.	Kunci hanya ditampilkan sekarang. Jika kehilangannya, hapus koneksi dan buat yang baru.
+The microphone cannot be used: {}	Mikrofon tidak dapat digunakan: {}
+The name appears on every notice, so people know where it came from.	Nama muncul di setiap pemberitahuan, sehingga orang tahu dari mana asalnya.
+The password is not right.	Kata sandi tidak benar.
+The server address is not valid.	Alamat server tidak valid.
+The server answered something unexpected. Is it running a compatible version of Ágora?	Server memberikan jawaban yang tidak diharapkan. Apakah server menjalankan versi Ágora yang kompatibel?
+The speaker cannot be used: {}	Speaker tidak dapat digunakan: {}
+The system notification service is unavailable.	Layanan notifikasi sistem tidak tersedia.
+The voice message was too short to send.	Pesan suara terlalu singkat untuk dikirim.
+The window buttons on Linux.	Tombol jendela di Linux.
+Theme	Tema
+There are no messages to share yet.	Belum ada pesan untuk dibagikan.
+This account uses two-step verification.	Akun ini menggunakan verifikasi dua langkah.
+This address uses http: passwords and messages travel unencrypted. Use it only on your own computer or network.	Alamat ini menggunakan http: kata sandi dan pesan dikirim tanpa enkripsi. Gunakan hanya di komputer atau jaringanmu sendiri.
+This call is full.	Panggilan ini penuh.
+This channel is archived. It is read-only.	Kanal ini diarsipkan. Hanya bisa dibaca.
+This computer	Komputer ini
+This device	Perangkat ini
+This is the name other people see next to your messages.	Ini adalah nama yang dilihat orang lain di samping pesanmu.
+This is the start of #{}.	Ini adalah awal dari #{}.
+This is the start of your conversation with {}.	Ini adalah awal percakapanmu dengan {}.
+This is your recovery key. If you forget your password, choose “Forgot your password?” on the sign-in screen and enter it. Keep it somewhere safe, apart from your password. It is shown only now.	Ini adalah kunci pemulihanmu. Jika kamu lupa kata sandi, pilih “Lupa kata sandi?” di layar masuk dan masukkan kunci ini. Simpan di tempat yang aman, terpisah dari kata sandimu. Kunci hanya ditampilkan sekarang.
+This server does not accept new accounts.	Server ini tidak menerima akun baru.
+This server stopped accepting post-quantum keys it accepted before.	Server ini berhenti menerima kunci pascakuantum yang sebelumnya diterimanya.
+This server stopped accepting post-quantum keys it accepted before. New conversations will not be protected until it is fixed.	Server ini berhenti menerima kunci pascakuantum yang sebelumnya diterimanya. Percakapan baru tidak akan terlindungi sampai ini diperbaiki.
+This voice message cannot be played.	Pesan suara ini tidak dapat diputar.
+Thread	Utas
+Time format	Format waktu
+Title	Judul
+Today	Hari ini
+Too many attempts. Wait a minute.	Terlalu banyak percobaan. Tunggu satu menit.
+Too many requests. Wait a moment and try again.	Terlalu banyak permintaan. Tunggu sebentar lalu coba lagi.
+Topic	Topik
+Topic (optional)	Topik (opsional)
+Turn off	Matikan
+Turn on	Nyalakan
+Turn the camera off	Matikan kamera
+Turn the camera on	Nyalakan kamera
+Turn the microphone off	Matikan mikrofon
+Turn the microphone on	Nyalakan mikrofon
+Two-step verification	Verifikasi dua langkah
+Type {} to confirm	Ketik {} untuk konfirmasi
+Unpin	Lepas sematan
+Unpin from channel	Lepas sematan dari kanal
+Until {}	Hingga {}
+Use a recovery code	Gunakan kode pemulihan
+Use letters, numbers and hyphens, up to 80 characters.	Gunakan huruf, angka, dan tanda hubung, hingga 80 karakter.
+Use the authenticator app	Gunakan aplikasi autentikator
+Use the recovery key you saved, or a code from whoever runs this server.	Gunakan kunci pemulihan yang kamu simpan, atau kode dari orang yang mengelola server ini.
+Username	Nama pengguna
+Uses	Penggunaan
+Version {}	Versi {}
+View	Tampilan
+Voice message	Pesan suara
+Webhook	Webhook
+Website	Situs web
+Website launch	Peluncuran situs web
+What are you up to?	Sedang apa?
+What do you want to ask?	Apa yang ingin kamu tanyakan?
+What do you want to connect?	Apa yang ingin kamu hubungkan?
+What to connect	Yang akan dihubungkan
+What you do	Pekerjaanmu
+What you do, in a few words	Pekerjaanmu, dalam beberapa kata
+When it is off, the session ends when the app closes.	Saat dimatikan, sesi berakhir saat aplikasi ditutup.
+Who can see it	Siapa yang dapat melihat
+Window	Jendela
+Window buttons	Tombol jendela
+Working…	Sedang bekerja…
+Workspace	Ruang kerja
+Workspace admins can add integrations.	Admin ruang kerja dapat menambahkan integrasi.
+Workspace admins can connect apps.	Admin ruang kerja dapat menghubungkan aplikasi.
+Workspace name	Nama ruang kerja
+Workspaces	Ruang kerja
+You are not a member of this channel.	Kamu bukan anggota kanal ini.
+You are not allowed to do that.	Kamu tidak diizinkan melakukan itu.
+You can't join this call.	Kamu tidak dapat bergabung ke panggilan ini.
+You don't belong to any workspace yet.	Kamu belum tergabung di ruang kerja mana pun.
+You have a new message.	Kamu punya pesan baru.
+You have a recovery key. If you forget your password, it lets you choose a new one from the sign-in screen.	Kamu punya kunci pemulihan. Jika lupa kata sandi, kunci ini memungkinkanmu memilih yang baru dari layar masuk.
+You have no recovery key yet. Without one, only whoever runs this server can help you if you forget your password.	Kamu belum punya kunci pemulihan. Tanpanya, hanya orang yang mengelola server ini yang dapat membantu jika kamu lupa kata sandi.
+You joined this call from another device.	Kamu bergabung ke panggilan ini dari perangkat lain.
+You will leave {} and lose access to its channels and messages. You can come back with a new invitation.	Kamu akan keluar dari {} dan kehilangan akses ke kanal dan pesannya. Kamu bisa kembali dengan undangan baru.
+Your account was deleted.	Akunmu telah dihapus.
+Your devices	Perangkatmu
+Your profile	Profilmu
+Your profile and status are seen by the people in your workspaces and stored by the server. They are not end-to-end encrypted.	Profil dan statusmu terlihat oleh orang di ruang kerjamu dan disimpan oleh server. Keduanya tidak dienkripsi secara end-to-end.
+Your session ended. Sign in again.	Sesimu telah berakhir. Silakan masuk lagi.
+Your username	Nama penggunamu
+added {}	menambahkan {}
+authentication failed	autentikasi gagal
+deleted message	pesan yang dihapus
+direct conversations do not take integrations	percakapan langsung tidak menerima integrasi
+enter the code from your authenticator app	masukkan kode dari aplikasi autentikatormu
+everyone in the workspace	semua orang di ruang kerja
+invited members only	hanya anggota yang diundang
+last notice {}	pemberitahuan terakhir {}
+no notices yet	belum ada pemberitahuan
+one answer each	satu jawaban untuk setiap
+only admins and the channel's creator can change it	hanya admin dan pembuat kanal yang dapat mengubahnya
+only owners and admins can invite people	hanya pemilik dan admin yang dapat mengundang orang
+only the workspace owner can delete it	hanya pemilik ruang kerja yang dapat menghapusnya
+only workspace admins can manage integrations	hanya admin ruang kerja yang dapat mengelola integrasi
+only workspace owners and admins can change the icon	hanya pemilik dan admin ruang kerja yang dapat mengubah ikon
+several answers allowed	beberapa jawaban diizinkan
+that code is not valid	kode itu tidak valid
+that recovery code is not valid or has expired	kode pemulihan itu tidak valid atau sudah kedaluwarsa
+that username is taken	nama pengguna itu sudah dipakai
+type the workspace's name exactly to confirm deleting it	ketik nama ruang kerja dengan tepat untuk mengonfirmasi penghapusannya
+wrong username or password	nama pengguna atau kata sandi salah
+{} (this device)	{} (perangkat ini)
+{} and everything in it will be deleted for good: every channel, message, file, task and integration, for all {} of its members. This cannot be undone.	{} dan semua isinya akan dihapus permanen: setiap kanal, pesan, berkas, tugas, dan integrasi, untuk seluruh {} anggotanya. Tindakan ini tidak dapat dibatalkan.
+{} devices can read this. The server cannot.	{} perangkat dapat membacanya. Server tidak bisa.
+{} earlier messages were encrypted before this device joined.	{} pesan sebelumnya dienkripsi sebelum perangkat ini bergabung.
+{} hours	{} jam
+{} is ready	{} siap
+{} is too large to send.	{} terlalu besar untuk dikirim.
+{} is typing…	{} sedang mengetik…
+{} members	{} anggota
+{} mentions	{} sebutan
+{} new messages	{} pesan baru
+{} people are typing…	{} orang sedang mengetik…
+{} people in the call	{} orang dalam panggilan
+{} people voted	{} orang memberikan suara
+{} replies	{} balasan
+{} unread	{} belum dibaca

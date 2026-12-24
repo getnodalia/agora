@@ -1,0 +1,536 @@
+(edited)	(đã chỉnh sửa)
+1 earlier message was encrypted before this device joined.	1 tin nhắn trước đó đã được mã hóa trước khi thiết bị này tham gia.
+1 hour	1 giờ
+1 member	1 thành viên
+1 new message	1 tin nhắn mới
+1 person in the call	1 người trong cuộc gọi
+1 person voted	1 người đã bình chọn
+1 reply	1 phản hồi
+30 minutes	30 phút
+A new message	Tin nhắn mới
+A voice message lasts ten minutes at most.	Tin nhắn thoại dài tối đa mười phút.
+About you	Về bạn
+About Ágora	Giới thiệu về Ágora
+Accent, typefaces, icons and window controls come from the Nodalia Design Language.	Màu nhấn, phông chữ, biểu tượng và nút điều khiển cửa sổ đến từ Nodalia Design Language.
+Account	Tài khoản
+Actions	Thao tác
+Add	Thêm
+Add a reaction	Thêm biểu cảm
+Add an emoji	Thêm emoji
+Add an integration	Thêm tích hợp
+Address	Địa chỉ
+Admin	Quản trị viên
+Alerts from your servers and services.	Cảnh báo từ máy chủ và dịch vụ của bạn.
+All messages	Tất cả tin nhắn
+Another app	Ứng dụng khác
+Another app or script	Ứng dụng hoặc tập lệnh khác
+Answer {}	Trả lời {}
+Answers	Câu trả lời
+Any app that can send a signed web request.	Bất kỳ ứng dụng nào có thể gửi yêu cầu web đã ký.
+Anyone can create an account.	Bất kỳ ai cũng có thể tạo tài khoản.
+Anything that can send a signed web request: a build server, monitoring, or your own script.	Bất kỳ thứ gì có thể gửi yêu cầu web đã ký: máy chủ build, hệ thống giám sát hoặc tập lệnh của riêng bạn.
+Anything you run yourself, from a cron job to a shell.	Bất cứ thứ gì bạn tự chạy, từ tác vụ cron đến shell.
+Anything your team should know about you	Bất cứ điều gì đội của bạn nên biết về bạn
+Appearance	Giao diện
+Archive channel	Lưu trữ kênh
+Archived	Đã lưu trữ
+At least {} characters.	Ít nhất {} ký tự.
+Attach	Đính kèm
+Automatic	Tự động
+Back	Quay lại
+Back to sign in	Quay lại đăng nhập
+Bring channel back	Khôi phục kênh
+Build or check	Build hoặc kiểm tra
+Build server	Máy chủ build
+Builds	Các bản build
+Builds and deployments: started, passed, failed.	Các bản build và triển khai: đã bắt đầu, đã thành công, đã thất bại.
+Calls are end-to-end encrypted.	Cuộc gọi được mã hóa đầu cuối.
+Cancel	Hủy
+Cannot reach the server. Check the address and your connection.	Không thể kết nối tới máy chủ. Hãy kiểm tra địa chỉ và kết nối của bạn.
+Change password	Đổi mật khẩu
+Change the banner	Đổi ảnh bìa
+Change the picture	Đổi ảnh đại diện
+Changing an organization role does not change existing workspace access.	Thay đổi vai trò trong tổ chức không làm thay đổi quyền truy cập không gian làm việc hiện có.
+Channel	Kênh
+Channel name	Tên kênh
+Channels	Kênh
+Channels keep a conversation about one subject in one place.	Kênh giữ một cuộc trò chuyện về một chủ đề ở cùng một chỗ.
+Check for updates…	Kiểm tra cập nhật…
+Check it works	Kiểm tra xem hoạt động không
+Choose new password	Chọn mật khẩu mới
+Choose Ágora and paste this address:	Chọn Ágora và dán địa chỉ này:
+Classical key agreement (X25519): not protected against quantum computers yet.	Thỏa thuận khóa cổ điển (X25519): chưa được bảo vệ trước máy tính lượng tử.
+Clear after	Xóa sau
+Clear the status	Xóa trạng thái
+Close	Đóng
+Close the thread	Đóng luồng
+Closed	Đã đóng
+Code from your authenticator app	Mã từ ứng dụng xác thực của bạn
+Color	Màu
+Color {}	Màu {}
+Comment	Bình luận
+Compact layout	Bố cục gọn
+Companies contain separate workspaces. Membership alone does not grant access to every workspace.	Công ty chứa các không gian làm việc riêng biệt. Chỉ là thành viên không cấp quyền truy cập vào mọi không gian làm việc.
+Compare fingerprints	So sánh dấu vân tay
+Compare them in person to be sure of who is on the other end.	Hãy so sánh trực tiếp để chắc chắn ai đang ở đầu bên kia.
+Complete a mention	Hoàn tất một lượt nhắc tên
+Completed	Đã hoàn thành
+Connect Hito	Kết nối Hito
+Connect an app	Kết nối một ứng dụng
+Connect another app to this channel and its notices appear here as they happen: a Hito project, a build server, a script.	Kết nối ứng dụng khác với kênh này và thông báo của nó sẽ hiện ở đây khi xảy ra: một dự án Hito, một máy chủ build, một tập lệnh.
+Connect {}	Kết nối {}
+Connected	Đã kết nối
+Connected ({})	Đã kết nối ({})
+Connecting…	Đang kết nối…
+Connection created: {}	Đã tạo kết nối: {}
+Connection test	Kiểm tra kết nối
+Continue	Tiếp tục
+Conversation	Cuộc trò chuyện
+Copied.	Đã sao chép.
+Copy	Sao chép
+Copy example command	Sao chép lệnh mẫu
+Copy text	Sao chép văn bản
+Copy the code	Sao chép mã
+Could not load GitHub activity.	Không thể tải hoạt động GitHub.
+Could not load organization details. Select it to retry.	Không thể tải chi tiết tổ chức. Chọn để thử lại.
+Could not load organizations. Close and try again.	Không thể tải tổ chức. Đóng và thử lại.
+Create	Tạo
+Create a channel	Tạo kênh
+Create a poll	Tạo bình chọn
+Create a recovery key	Tạo khóa khôi phục
+Create a workspace	Tạo không gian làm việc
+Create account	Tạo tài khoản
+Create an account	Tạo tài khoản
+Create connection	Tạo kết nối
+Create organization	Tạo tổ chức
+Create workspace in organization	Tạo không gian làm việc trong tổ chức
+Created	Đã tạo
+Created {}	Đã tạo {}
+Current password	Mật khẩu hiện tại
+Dark	Tối
+Date format	Định dạng ngày
+Delete	Xóa
+Delete account	Xóa tài khoản
+Delete my account…	Xóa tài khoản của tôi…
+Delete this message?	Xóa tin nhắn này?
+Delete this workspace?	Xóa không gian làm việc này?
+Delete this workspace…	Xóa không gian làm việc này…
+Delete workspace	Xóa không gian làm việc
+Deleted	Đã xóa
+Delivered · read by {} of {}	Đã gửi · {} trên {} người đã đọc
+Details	Chi tiết
+Direct messages	Tin nhắn trực tiếp
+Direct messages only	Chỉ tin nhắn trực tiếp
+Discard	Bỏ
+Disconnected. Retrying in {} s.	Mất kết nối. Thử lại sau {} giây.
+Display name	Tên hiển thị
+Do not disturb	Không làm phiền
+Don't clear	Đừng xóa
+Don't quote	Đừng trích dẫn
+Done	Xong
+Drop the files to send them	Thả tệp vào đây để gửi
+Each computer you sign in on can read your conversations. Logging out keeps a computer's place; remove the ones you no longer use.	Mỗi máy tính bạn đăng nhập đều có thể đọc các cuộc trò chuyện của bạn. Đăng xuất sẽ giữ vị trí của máy tính; hãy xóa những máy bạn không còn dùng.
+Earlier messages shared with new members ({})	Các tin nhắn trước đó đã chia sẻ với thành viên mới ({})
+Edit	Sửa
+Edit message	Sửa tin nhắn
+Edit profile	Sửa hồ sơ
+Edited	Đã chỉnh sửa
+Encrypted before this device could read this conversation.	Được mã hóa trước khi thiết bị này có thể đọc cuộc trò chuyện này.
+Encrypted end to end	Được mã hóa đầu cuối
+Encryption	Mã hóa
+Encryption failed: {}	Mã hóa thất bại: {}
+Enter a current code. Your old recovery codes stop working.	Nhập mã hiện tại. Các mã khôi phục cũ của bạn sẽ không còn hoạt động.
+Enter sends, Shift+Enter adds a line	Enter để gửi, Shift+Enter để xuống dòng
+Enter starts a new line.	Enter để bắt đầu dòng mới.
+Enter your password and a current code to turn two-step verification off.	Nhập mật khẩu và mã hiện tại để tắt xác minh hai bước.
+Enter your password to continue.	Nhập mật khẩu để tiếp tục.
+Enter your password to make a new recovery key. The old one stops working.	Nhập mật khẩu để tạo khóa khôi phục mới. Khóa cũ sẽ không còn hoạt động.
+Enter your password to sign out every other session.	Nhập mật khẩu để đăng xuất khỏi mọi phiên khác.
+Enter your password, and type your username to confirm. Workspaces you are the only owner of must be handed over or deleted first.	Nhập mật khẩu, rồi gõ tên người dùng để xác nhận. Các không gian làm việc mà bạn là chủ sở hữu duy nhất phải được chuyển giao hoặc xóa trước.
+Every conversation	Mọi cuộc trò chuyện
+Every device here supports post-quantum encryption, but this conversation still uses the classical one.	Mọi thiết bị ở đây đều hỗ trợ mã hóa hậu lượng tử, nhưng cuộc trò chuyện này vẫn dùng mã hóa cổ điển.
+Everyone in the workspace	Mọi người trong không gian làm việc
+Everyone in the workspace can find it and join.	Mọi người trong không gian làm việc đều có thể tìm thấy và tham gia.
+Everything that happens here stays on your server.	Mọi thứ diễn ra ở đây đều nằm trên máy chủ của bạn.
+Exit full screen	Thoát toàn màn hình
+Expires after	Hết hạn sau
+Failed to send. Click to retry.	Gửi thất bại. Nhấp để thử lại.
+Finish in the other app	Hoàn tất trong ứng dụng khác
+Forgot your password?	Quên mật khẩu?
+Forward	Chuyển tiếp
+Forward to…	Chuyển tiếp đến…
+Forwarded.	Đã chuyển tiếp.
+Full screen	Toàn màn hình
+GitHub activity	Hoạt động GitHub
+GitHub activity is visible to this workspace and the server. It is not end-to-end encrypted.	Hoạt động GitHub hiển thị với không gian làm việc này và máy chủ. Nội dung không được mã hóa đầu cuối.
+GitHub has to reach your server, so the address must be public and use https.	GitHub cần kết nối được tới máy chủ của bạn, nên địa chỉ phải công khai và dùng https.
+GitHub in #{}	GitHub trong #{}
+Go on recording	Tiếp tục ghi âm
+Guest	Khách
+High contrast	Độ tương phản cao
+Hito in #{}	Hito trong #{}
+How many messages	Bao nhiêu tin nhắn
+I have saved it	Tôi đã lưu rồi
+Images	Hình ảnh
+In Hito, open the project and go to its settings, then Integrations.	Trong Hito, mở dự án rồi vào phần cài đặt, sau đó chọn Tích hợp.
+In Hito, open the project's settings, add an Ágora connection and paste this address and key. The key is shown only now.	Trong Hito, mở cài đặt dự án, thêm một kết nối Ágora và dán địa chỉ và khóa này. Khóa chỉ hiển thị lúc này.
+Integrations	Tích hợp
+Interface size	Kích thước giao diện
+Invitation code	Mã mời
+Invitation code (if you have one)	Mã mời (nếu có)
+Invite people	Mời mọi người
+Invited members only	Chỉ thành viên được mời
+Issue	Vấn đề
+It disappears for everyone in the conversation, and replies to it keep their place. This cannot be undone.	Nó sẽ biến mất với mọi người trong cuộc trò chuyện, và các câu trả lời cho nó vẫn giữ vị trí. Không thể hoàn tác.
+Join	Tham gia
+Join a workspace	Tham gia một không gian làm việc
+Join call	Tham gia cuộc gọi
+Join channel	Tham gia kênh
+Jump to a channel or a person	Chuyển tới một kênh hoặc người
+Jump to latest	Chuyển tới mới nhất
+Keep me signed in on this computer	Giữ tôi đăng nhập trên máy tính này
+Keep these recovery codes somewhere safe. Each one signs you in once if you lose your authenticator app. They are shown only now.	Hãy giữ các mã khôi phục này ở nơi an toàn. Mỗi mã cho phép bạn đăng nhập một lần nếu mất ứng dụng xác thực. Chúng chỉ hiển thị lúc này.
+Key	Khóa
+Keyboard shortcuts	Phím tắt
+Language	Ngôn ngữ
+Language and time	Ngôn ngữ và thời gian
+Last seen {}	Lần cuối hoạt động {}
+Leave call	Rời cuộc gọi
+Leave channel	Rời kênh
+Leave the content type as it is and choose Send me everything. Ágora shows only what matters.	Giữ nguyên loại nội dung và chọn Gửi cho tôi mọi thứ. Ágora chỉ hiển thị những gì quan trọng.
+Leave this workspace?	Rời khỏi không gian làm việc này?
+Leave this workspace…	Rời khỏi không gian làm việc này…
+Leave workspace	Rời không gian làm việc
+Less room between messages and between rows.	Ít khoảng cách hơn giữa các tin nhắn và giữa các hàng.
+Light	Sáng
+Load older messages	Tải tin nhắn cũ hơn
+Loading…	Đang tải…
+Log out	Đăng xuất
+Log out and forget this computer	Đăng xuất và quên máy tính này
+Main menu	Menu chính
+Make a code that lets people join this workspace. Each use lets one person in, until the code runs out or expires.	Tạo một mã để mọi người tham gia không gian làm việc này. Mỗi lần dùng cho phép một người vào, cho đến khi mã hết lượt hoặc hết hạn.
+Manage this workspace	Quản lý không gian làm việc này
+Manage this workspace…	Quản lý không gian làm việc này…
+Maximize	Phóng to
+Member	Thành viên
+Members	Thành viên
+Members, files and details beside the conversation.	Thành viên, tệp và chi tiết nằm cạnh cuộc trò chuyện.
+Mentions	Lượt nhắc tên
+Message #{}	Tin nhắn trong #{}
+Message {}	Tin nhắn {}
+Messages	Tin nhắn
+Messages are encrypted for the people in a conversation when they are sent, so someone who joins later cannot read what came before. This sends a copy of the newest messages to everyone in it now.	Tin nhắn được mã hóa cho những người trong cuộc trò chuyện tại thời điểm gửi, nên người tham gia sau này không thể đọc những gì đã có trước đó. Thao tác này sẽ gửi một bản sao các tin nhắn mới nhất cho mọi người trong cuộc trò chuyện ngay bây giờ.
+Messages are end-to-end encrypted with MLS: the server stores only ciphertext. Use TLS (https) for any server outside your computer.	Tin nhắn được mã hóa đầu cuối bằng MLS: máy chủ chỉ lưu bản mã. Hãy dùng TLS (https) cho mọi máy chủ nằm ngoài máy tính của bạn.
+Minimize	Thu nhỏ
+Monitoring	Giám sát
+More	Khác
+Move between channels	Chuyển giữa các kênh
+My script	Tập lệnh của tôi
+Name	Tên
+Name it	Đặt tên
+Name it after the repository, for example acme/app. The name appears on every notice.	Đặt tên theo kho mã, ví dụ acme/app. Tên sẽ hiện trên mọi thông báo.
+Nature	Thiên nhiên
+New device in this conversation: {}	Thiết bị mới trong cuộc trò chuyện này: {}
+New direct message	Tin nhắn trực tiếp mới
+New line	Dòng mới
+New messages	Tin nhắn mới
+New password	Mật khẩu mới
+New recovery codes	Mã khôi phục mới
+New recovery key	Khóa khôi phục mới
+No GitHub activity yet, or the integration is not configured.	Chưa có hoạt động GitHub nào, hoặc tích hợp chưa được cấu hình.
+No camera was found.	Không tìm thấy camera.
+No channel selected	Chưa chọn kênh
+No conversation matches.	Không có cuộc trò chuyện nào khớp.
+No integrations in this channel yet.	Chưa có tích hợp nào trong kênh này.
+No messages yet. Say hello.	Chưa có tin nhắn nào. Hãy chào hỏi.
+No microphone was found.	Không tìm thấy micrô.
+No organizations yet.	Chưa có tổ chức nào.
+No replies yet	Chưa có phản hồi nào
+No results.	Không có kết quả.
+No speaker was found.	Không tìm thấy loa.
+No topic yet	Chưa có chủ đề nào
+No votes yet	Chưa có bình chọn nào
+Nobody else is here yet. Invite someone first.	Chưa có ai khác ở đây. Hãy mời ai đó trước.
+Nodalia	Nodalia
+Nodalia controls	Điều khiển Nodalia
+Not end-to-end encrypted	Không được mã hóa đầu cuối
+Nothing	Không có gì
+Nothing is connected to this channel yet.	Chưa có gì được kết nối với kênh này.
+Nothing is pinned here yet. Pin a message to keep it where everyone can find it.	Chưa có gì được ghim ở đây. Hãy ghim một tin nhắn để mọi người dễ tìm thấy.
+Nothing matches.	Không có gì khớp.
+Nothing saved yet. Save a message to find it here, only you can see this list.	Chưa lưu gì. Hãy lưu một tin nhắn để tìm thấy ở đây; chỉ bạn mới thấy danh sách này.
+Nothing was heard. Check the microphone.	Không nghe thấy gì. Hãy kiểm tra micrô.
+Notices from other apps are not end-to-end encrypted: the server can read them.	Thông báo từ ứng dụng khác không được mã hóa đầu cuối: máy chủ có thể đọc chúng.
+Notifications	Thông báo
+Notifications never include message text or sender.	Thông báo không bao giờ bao gồm nội dung tin nhắn hoặc người gửi.
+Notify me about	Thông báo cho tôi về
+Notify me about new messages	Thông báo cho tôi về tin nhắn mới
+Objects	Đối tượng
+Off. Add a code from an authenticator app to your password, so a stolen password is not enough to sign in.	Đang tắt. Hãy thêm mã từ ứng dụng xác thực vào mật khẩu, để mật khẩu bị đánh cắp không đủ để đăng nhập.
+Offline	Ngoại tuyến
+On GitHub, open the repository and go to Settings, Webhooks, then Add webhook.	Trên GitHub, mở kho mã, vào Settings, Webhooks, rồi chọn Add webhook.
+On. Signing in asks for a code from your authenticator app. Recovery codes left: {}.	Đang bật. Đăng nhập sẽ yêu cầu mã từ ứng dụng xác thực. Mã khôi phục còn lại: {}.
+Online	Trực tuyến
+Only mentions	Chỉ lượt nhắc tên
+Only people with an invitation can register.	Chỉ những người có lời mời mới có thể đăng ký.
+Only the owner can manage this organization; other organization roles have the same permissions.	Chỉ chủ sở hữu mới quản lý được tổ chức này; các vai trò khác trong tổ chức có cùng quyền.
+Only the people you add can see it and read it.	Chỉ những người bạn thêm mới thấy và đọc được.
+Only these devices can read what is said here. The server cannot. Compare fingerprints in person to be sure.	Chỉ các thiết bị này mới đọc được những gì được nói ở đây. Máy chủ thì không. Hãy so sánh dấu vân tay trực tiếp để chắc chắn.
+Open	Mở
+Open a thread	Mở luồng
+Open source, self-hosted team chat.	Chat nhóm mã nguồn mở, tự lưu trữ.
+Opened	Đã mở
+Or start from this command and change the text:	Hoặc bắt đầu từ lệnh này và đổi nội dung:
+Organization members	Thành viên tổ chức
+Organization name	Tên tổ chức
+Organizations	Tổ chức
+Other apps can post notices here: a Hito project, a build server, a script. Notices are not end-to-end encrypted; the server can read them.	Các ứng dụng khác có thể đăng thông báo ở đây: một dự án Hito, một máy chủ build, một tập lệnh. Thông báo không được mã hóa đầu cuối; máy chủ có thể đọc chúng.
+Other computers and sessions are signed out when you change it. Your conversations stay readable.	Các máy tính và phiên khác sẽ bị đăng xuất khi bạn thay đổi cài đặt này. Cuộc trò chuyện của bạn vẫn đọc được.
+Owner	Chủ sở hữu
+Owners can change anyone's role. Admins manage members and guests.	Chủ sở hữu có thể đổi vai trò của bất kỳ ai. Quản trị viên quản lý thành viên và khách.
+Panels and lists change at once, with no animation.	Bảng điều khiển và danh sách thay đổi ngay lập tức, không có hiệu ứng chuyển động.
+Part of Nodalia · Enterprise	Thuộc Nodalia · Enterprise
+Password	Mật khẩu
+Password and recovery	Mật khẩu và khôi phục
+Paste this address as the Payload URL:	Dán địa chỉ này làm Payload URL:
+Paste this key as the Secret:	Dán khóa này làm Secret:
+Paste this key:	Dán khóa này:
+Pause	Tạm dừng
+People	Mọi người
+People can choose several answers	Mọi người có thể chọn nhiều đáp án
+Pick what to connect to this channel. Each one posts its notices here.	Chọn những gì sẽ kết nối với kênh này. Mỗi mục sẽ đăng thông báo của nó ở đây.
+Pin to channel	Ghim vào kênh
+Pinned messages	Tin nhắn đã ghim
+Play	Phát
+Plugins	Plugin
+Position	Vị trí
+Post-quantum: keys are agreed with ML-KEM-768 and X25519.	Hậu lượng tử: các khóa được thỏa thuận bằng ML-KEM-768 và X25519.
+Preferences	Tùy chọn
+Press Add webhook. GitHub sends a first message, and Ágora answers here that it is connected.	Nhấn Add webhook. GitHub sẽ gửi một tin nhắn đầu tiên, và Ágora sẽ trả lời ở đây rằng đã kết nối.
+Private	Riêng tư
+Private channel	Kênh riêng tư
+Profile	Hồ sơ
+Published	Đã xuất bản
+Pull request	Pull request
+Pushes, pull requests, issues and releases of a repository.	Các lần push, pull request, vấn đề và bản phát hành của một kho mã.
+Question	Câu hỏi
+Quick switcher	Chuyển nhanh
+Quit	Thoát
+Quote	Trích dẫn
+Read	Đã đọc
+Record a voice message	Ghi âm tin nhắn thoại
+Recovery code	Mã khôi phục
+Recovery key or code	Khóa hoặc mã khôi phục
+Reduce motion	Giảm chuyển động
+Refresh	Làm mới
+Registration is closed on this server.	Đăng ký đã bị đóng trên máy chủ này.
+Release	Bản phát hành
+Remove	Gỡ bỏ
+Remove from saved	Bỏ khỏi đã lưu
+Remove the banner	Gỡ ảnh bìa
+Remove the picture	Gỡ ảnh đại diện
+Remove this answer	Gỡ câu trả lời này
+Removes you from every workspace and ends every session. Messages you wrote stay, shown as from a deleted account. This cannot be undone.	Sẽ xóa bạn khỏi mọi không gian làm việc và kết thúc mọi phiên. Các tin nhắn bạn đã viết vẫn còn, hiển thị như từ một tài khoản đã xóa. Không thể hoàn tác.
+Remove…	Gỡ bỏ…
+Rename	Đổi tên
+Reopened	Đã mở lại
+Reply	Trả lời
+Reply in thread	Trả lời trong luồng
+Reply…	Trả lời…
+Report an issue	Báo cáo sự cố
+Repository change	Thay đổi kho mã
+Reset your password	Đặt lại mật khẩu
+Restore	Khôi phục
+Review	Đánh giá
+Save	Lưu
+Save file	Lưu tệp
+Save for later	Lưu để xem sau
+Saved messages	Tin nhắn đã lưu
+Saved {}.	Đã lưu {}.
+Scan this code with an authenticator app (any app that supports TOTP), or type the key. Then enter the six digits it shows.	Quét mã này bằng ứng dụng xác thực (bất kỳ ứng dụng nào hỗ trợ TOTP), hoặc nhập khóa. Sau đó nhập sáu chữ số hiển thị.
+Script	Tập lệnh
+Search	Tìm kiếm
+Search messages	Tìm tin nhắn
+Search results	Kết quả tìm kiếm
+Security alert	Cảnh báo bảo mật
+Security and devices	Bảo mật và thiết bị
+Send	Gửi
+Send a POST to this address with a JSON body whose text field holds the notice. Sign it with the key: the header X-Agora-Signature is sha256= and the HMAC-SHA256 of the body in hex. The key is shown only now.	Gửi POST tới địa chỉ này với nội dung JSON có trường text chứa thông báo. Ký bằng khóa: tiêu đề X-Agora-Signature là sha256= cộng với HMAC-SHA256 của nội dung dạng thập lục phân. Khóa chỉ hiển thị lúc này.
+Send a message	Gửi tin nhắn
+Send a test	Gửi thử
+Send a test notice to this channel to see it arrive.	Gửi một thông báo thử tới kênh này để xem nó có đến không.
+Send an HTTP POST with a JSON body whose text field holds the notice, to this address:	Gửi HTTP POST với nội dung JSON có trường text chứa thông báo, tới địa chỉ này:
+Send files	Gửi tệp
+Send poll	Gửi bình chọn
+Send with	Gửi với
+Sending…	Đang gửi…
+Sent	Đã gửi
+Sent · delivered to {} of {}	Đã gửi · đã chuyển tới {} trên {} người
+Sent. Look for it in the channel.	Đã gửi. Hãy tìm trong kênh.
+Server	Máy chủ
+Sessions	Phiên
+Set up	Thiết lập
+Set up a web connection	Thiết lập kết nối web
+Share	Chia sẻ
+Share earlier messages	Chia sẻ các tin nhắn trước đó
+Shift+Enter starts a new line.	Shift+Enter để bắt đầu dòng mới.
+Short and lower case, like design or launch-plan.	Ngắn và viết thường, như design hoặc launch-plan.
+Show or hide	Hiện hoặc ẩn
+Show or hide the details panel	Hiện hoặc ẩn bảng chi tiết
+Show or hide the side panel	Hiện hoặc ẩn thanh bên
+Show others when I am typing	Hiện cho người khác khi tôi đang gõ
+Shown once. Share it privately: whoever has it can join.	Chỉ hiển thị một lần. Hãy chia sẻ riêng tư: ai có mã có thể tham gia.
+Sign in	Đăng nhập
+Sign in to Ágora	Đăng nhập vào Ágora
+Sign out other sessions	Đăng xuất các phiên khác
+Sign the body with this key. Send the HMAC-SHA256 in hex as sha256=… in the X-Agora-Signature header:	Ký nội dung bằng khóa này. Gửi HMAC-SHA256 dạng thập lục phân dưới dạng sha256=… trong tiêu đề X-Agora-Signature:
+Signed in	Đã đăng nhập
+Signed out	Đã đăng xuất
+Signed out. Sign in again.	Đã đăng xuất. Hãy đăng nhập lại.
+Signs out every other computer and phone where this account is open. This computer stays signed in.	Đăng xuất mọi máy tính và điện thoại khác đang mở tài khoản này. Máy tính này vẫn đăng nhập.
+Smileys	Biểu tượng cảm xúc
+Someone	Ai đó
+Someone who can read them can share them: Details, then Share earlier messages.	Ai có thể đọc chúng cũng có thể chia sẻ: Chi tiết, rồi Chia sẻ các tin nhắn trước đó.
+Speed	Tốc độ
+Start a call	Bắt đầu cuộc gọi
+Status	Trạng thái
+Step {} of 3 · {}	Bước {} trên 3 · {}
+Symbols	Ký hiệu
+System	Hệ thống
+System controls	Điều khiển hệ thống
+Tasks and milestones of a Hito project show up here as they are completed or change.	Nhiệm vụ và cột mốc của một dự án Hito hiển thị ở đây khi chúng hoàn thành hoặc thay đổi.
+Tasks and milestones of a project, as they change.	Nhiệm vụ và cột mốc của một dự án, khi chúng thay đổi.
+Test notice sent. Look for it in the channel.	Đã gửi thông báo thử. Hãy tìm trong kênh.
+That already exists.	Điều đó đã tồn tại.
+That code is not valid. Check the time on this computer and try again.	Mã đó không hợp lệ. Hãy kiểm tra thời gian trên máy tính này rồi thử lại.
+That file cannot be used as a picture.	Tệp đó không thể dùng làm ảnh đại diện.
+That is not valid.	Điều đó không hợp lệ.
+That no longer exists, or you cannot see it.	Điều đó không còn tồn tại, hoặc bạn không thể xem.
+The camera cannot be used: {}	Không thể dùng camera: {}
+The desktop's own	Của máy tính
+The details panel	Bảng chi tiết
+The key is shown only now. If you lose it, remove the connection and make a new one.	Khóa chỉ hiển thị lúc này. Nếu làm mất, hãy xóa kết nối và tạo kết nối mới.
+The microphone cannot be used: {}	Không thể dùng micrô: {}
+The name appears on every notice, so people know where it came from.	Tên sẽ hiện trên mọi thông báo, để mọi người biết nó đến từ đâu.
+The password is not right.	Mật khẩu không đúng.
+The server address is not valid.	Địa chỉ máy chủ không hợp lệ.
+The server answered something unexpected. Is it running a compatible version of Ágora?	Máy chủ trả về một phản hồi không mong đợi. Có phải máy chủ đang chạy phiên bản Ágora tương thích không?
+The speaker cannot be used: {}	Không thể dùng loa: {}
+The system notification service is unavailable.	Dịch vụ thông báo của hệ thống không khả dụng.
+The voice message was too short to send.	Tin nhắn thoại quá ngắn để gửi.
+The window buttons on Linux.	Các nút cửa sổ trên Linux.
+Theme	Giao diện
+There are no messages to share yet.	Chưa có tin nhắn nào để chia sẻ.
+This account uses two-step verification.	Tài khoản này đang dùng xác minh hai bước.
+This address uses http: passwords and messages travel unencrypted. Use it only on your own computer or network.	Địa chỉ này dùng http: mật khẩu và tin nhắn được truyền không mã hóa. Chỉ dùng trên máy tính hoặc mạng của riêng bạn.
+This call is full.	Cuộc gọi này đã đầy.
+This channel is archived. It is read-only.	Kênh này đã được lưu trữ. Chỉ đọc.
+This computer	Máy tính này
+This device	Thiết bị này
+This is the name other people see next to your messages.	Đây là tên người khác thấy bên cạnh tin nhắn của bạn.
+This is the start of #{}.	Đây là phần đầu của #{}.
+This is the start of your conversation with {}.	Đây là phần đầu cuộc trò chuyện của bạn với {}.
+This is your recovery key. If you forget your password, choose “Forgot your password?” on the sign-in screen and enter it. Keep it somewhere safe, apart from your password. It is shown only now.	Đây là khóa khôi phục của bạn. Nếu quên mật khẩu, hãy chọn “Quên mật khẩu?” trên màn hình đăng nhập và nhập khóa này. Giữ nó ở nơi an toàn, tách biệt với mật khẩu. Chỉ hiển thị lúc này.
+This server does not accept new accounts.	Máy chủ này không chấp nhận tài khoản mới.
+This server stopped accepting post-quantum keys it accepted before.	Máy chủ này đã ngừng chấp nhận các khóa hậu lượng tử mà trước đây nó từng chấp nhận.
+This server stopped accepting post-quantum keys it accepted before. New conversations will not be protected until it is fixed.	Máy chủ này đã ngừng chấp nhận các khóa hậu lượng tử mà trước đây nó từng chấp nhận. Các cuộc trò chuyện mới sẽ không được bảo vệ cho đến khi được sửa.
+This voice message cannot be played.	Tin nhắn thoại này không thể phát.
+Thread	Luồng
+Time format	Định dạng giờ
+Title	Tiêu đề
+Today	Hôm nay
+Too many attempts. Wait a minute.	Quá nhiều lần thử. Hãy đợi một phút.
+Too many requests. Wait a moment and try again.	Quá nhiều yêu cầu. Hãy đợi một lát rồi thử lại.
+Topic	Chủ đề
+Topic (optional)	Chủ đề (không bắt buộc)
+Turn off	Tắt
+Turn on	Bật
+Turn the camera off	Tắt camera
+Turn the camera on	Bật camera
+Turn the microphone off	Tắt micrô
+Turn the microphone on	Bật micrô
+Two-step verification	Xác minh hai bước
+Type {} to confirm	Nhập {} để xác nhận
+Unpin	Bỏ ghim
+Unpin from channel	Bỏ ghim khỏi kênh
+Until {}	Đến {}
+Use a recovery code	Dùng mã khôi phục
+Use letters, numbers and hyphens, up to 80 characters.	Dùng chữ cái, số và dấu gạch ngang, tối đa 80 ký tự.
+Use the authenticator app	Dùng ứng dụng xác thực
+Use the recovery key you saved, or a code from whoever runs this server.	Dùng khóa khôi phục bạn đã lưu, hoặc mã từ người quản lý máy chủ này.
+Username	Tên người dùng
+Uses	Lượt dùng
+Version {}	Phiên bản {}
+View	Xem
+Voice message	Tin nhắn thoại
+Webhook	Webhook
+Website	Trang web
+Website launch	Ra mắt trang web
+What are you up to?	Bạn đang làm gì vậy?
+What do you want to ask?	Bạn muốn hỏi điều gì?
+What do you want to connect?	Bạn muốn kết nối gì?
+What to connect	Những gì cần kết nối
+What you do	Bạn làm gì
+What you do, in a few words	Bạn làm gì, trong vài từ
+When it is off, the session ends when the app closes.	Khi tắt, phiên sẽ kết thúc khi ứng dụng đóng.
+Who can see it	Ai có thể xem
+Window	Cửa sổ
+Window buttons	Các nút cửa sổ
+Working…	Đang làm việc…
+Workspace	Không gian làm việc
+Workspace admins can add integrations.	Quản trị viên không gian làm việc có thể thêm tích hợp.
+Workspace admins can connect apps.	Quản trị viên không gian làm việc có thể kết nối ứng dụng.
+Workspace name	Tên không gian làm việc
+Workspaces	Không gian làm việc
+You are not a member of this channel.	Bạn không phải thành viên của kênh này.
+You are not allowed to do that.	Bạn không được phép làm điều đó.
+You can't join this call.	Bạn không thể tham gia cuộc gọi này.
+You don't belong to any workspace yet.	Bạn chưa thuộc không gian làm việc nào.
+You have a new message.	Bạn có một tin nhắn mới.
+You have a recovery key. If you forget your password, it lets you choose a new one from the sign-in screen.	Bạn có khóa khôi phục. Nếu quên mật khẩu, khóa này cho phép bạn chọn mật khẩu mới từ màn hình đăng nhập.
+You have no recovery key yet. Without one, only whoever runs this server can help you if you forget your password.	Bạn chưa có khóa khôi phục. Nếu không có khóa, khi quên mật khẩu chỉ người quản lý máy chủ này mới có thể giúp bạn.
+You joined this call from another device.	Bạn đã tham gia cuộc gọi này từ thiết bị khác.
+You will leave {} and lose access to its channels and messages. You can come back with a new invitation.	Bạn sẽ rời {} và mất quyền truy cập vào các kênh và tin nhắn của nơi đó. Bạn có thể quay lại bằng một lời mời mới.
+Your account was deleted.	Tài khoản của bạn đã bị xóa.
+Your devices	Thiết bị của bạn
+Your profile	Hồ sơ của bạn
+Your profile and status are seen by the people in your workspaces and stored by the server. They are not end-to-end encrypted.	Hồ sơ và trạng thái của bạn được những người trong không gian làm việc của bạn thấy và được máy chủ lưu trữ. Chúng không được mã hóa đầu cuối.
+Your session ended. Sign in again.	Phiên của bạn đã kết thúc. Hãy đăng nhập lại.
+Your username	Tên người dùng của bạn
+added {}	đã thêm {}
+authentication failed	xác thực thất bại
+deleted message	tin nhắn đã xóa
+direct conversations do not take integrations	cuộc trò chuyện trực tiếp không nhận tích hợp
+enter the code from your authenticator app	nhập mã từ ứng dụng xác thực của bạn
+everyone in the workspace	mọi người trong không gian làm việc
+invited members only	chỉ thành viên được mời
+last notice {}	thông báo gần nhất {}
+no notices yet	chưa có thông báo nào
+one answer each	mỗi câu một đáp án
+only admins and the channel's creator can change it	chỉ quản trị viên và người tạo kênh mới có thể thay đổi
+only owners and admins can invite people	chỉ chủ sở hữu và quản trị viên mới có thể mời người
+only the workspace owner can delete it	chỉ chủ sở hữu không gian làm việc mới có thể xóa
+only workspace admins can manage integrations	chỉ quản trị viên không gian làm việc mới có thể quản lý tích hợp
+only workspace owners and admins can change the icon	chỉ chủ sở hữu và quản trị viên không gian làm việc mới có thể đổi biểu tượng
+several answers allowed	cho phép nhiều đáp án
+that code is not valid	mã đó không hợp lệ
+that recovery code is not valid or has expired	mã khôi phục đó không hợp lệ hoặc đã hết hạn
+that username is taken	tên người dùng đó đã có người dùng
+type the workspace's name exactly to confirm deleting it	hãy nhập đúng tên không gian làm việc để xác nhận xóa
+wrong username or password	sai tên người dùng hoặc mật khẩu
+{} (this device)	{} (thiết bị này)
+{} and everything in it will be deleted for good: every channel, message, file, task and integration, for all {} of its members. This cannot be undone.	{} và mọi thứ trong đó sẽ bị xóa vĩnh viễn: mọi kênh, tin nhắn, tệp, nhiệm vụ và tích hợp, cho tất cả {} thành viên. Không thể hoàn tác.
+{} devices can read this. The server cannot.	{} thiết bị có thể đọc được điều này. Máy chủ thì không.
+{} earlier messages were encrypted before this device joined.	{} tin nhắn trước đó đã được mã hóa trước khi thiết bị này tham gia.
+{} hours	{} giờ
+{} is ready	{} đã sẵn sàng
+{} is too large to send.	{} quá lớn để gửi.
+{} is typing…	{} đang gõ…
+{} members	{} thành viên
+{} mentions	{} lượt nhắc tên
+{} new messages	{} tin nhắn mới
+{} people are typing…	{} người đang gõ…
+{} people in the call	{} người trong cuộc gọi
+{} people voted	{} người đã bình chọn
+{} replies	{} phản hồi
+{} unread	{} chưa đọc

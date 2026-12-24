@@ -134,6 +134,13 @@ fn appearance(ui: &mut Ui, settings: &mut Settings, look: &Look) {
     );
 }
 
+/// "System" and every language, by its own name.
+fn languages() -> Vec<(Option<Lang>, &'static str)> {
+    std::iter::once((None, tr("System")))
+        .chain(Lang::ALL.iter().map(|&l| (Some(l), l.name())))
+        .collect()
+}
+
 fn language(ui: &mut Ui, settings: &mut Settings, look: &Look) {
     office::settings(ui, "language", |ui| {
         choice(
@@ -141,11 +148,7 @@ fn language(ui: &mut Ui, settings: &mut Settings, look: &Look) {
             look,
             tr("Language"),
             &mut settings.language,
-            &[
-                (None, tr("System")),
-                (Some(Lang::Es), Lang::Es.name()),
-                (Some(Lang::En), Lang::En.name()),
-            ],
+            &languages(),
         );
         choice(
             ui,

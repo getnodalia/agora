@@ -155,8 +155,8 @@ stores only ciphertext.
 - **Unread counts and mentions** per channel and workspace, with a "New messages" line.
 - **Search** in the messages you can read, on your own device.
 - **Desktop app**: three panes (workspaces and channels, the conversation, a details/thread/search
-  panel), light, dark and high-contrast themes, reduced motion, keyboard shortcuts, Spanish and
-  English, NDL window controls on Linux and native ones on macOS and Windows.
+  panel), light, dark and high-contrast themes, reduced motion, keyboard shortcuts, 30 languages,
+  NDL window controls on Linux and native ones on macOS and Windows.
 
 Not yet: screen sharing, a web client,
 mobile apps, PostgreSQL, federation, verified device identities. See [ROADMAP.md](ROADMAP.md).

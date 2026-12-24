@@ -1,0 +1,536 @@
+(edited)	(bewerkt)
+1 earlier message was encrypted before this device joined.	1 eerder bericht is versleuteld voordat dit apparaat meedeed.
+1 hour	1 uur geleden
+1 member	1 lid
+1 new message	1 nieuw bericht
+1 person in the call	1 persoon in het gesprek
+1 person voted	1 persoon heeft gestemd
+1 reply	1 antwoord
+30 minutes	30 minuten
+A new message	Een nieuw bericht
+A voice message lasts ten minutes at most.	Een spraakbericht duurt maximaal tien minuten.
+About you	Over jou
+About Ágora	Over Ágora
+Accent, typefaces, icons and window controls come from the Nodalia Design Language.	Accent, lettertypen, pictogrammen en vensterbediening komen uit de Nodalia Design Language.
+Account	Account
+Actions	Acties
+Add	Toevoegen
+Add a reaction	Een reactie toevoegen
+Add an emoji	Een emoji toevoegen
+Add an integration	Een integratie toevoegen
+Address	Adres
+Admin	Beheerder
+Alerts from your servers and services.	Meldingen van je servers en diensten.
+All messages	Alle berichten
+Another app	Een andere app
+Another app or script	Een andere app of een script
+Answer {}	Beantwoord {}
+Answers	Antwoorden
+Any app that can send a signed web request.	Elke app die een ondertekend webverzoek kan sturen.
+Anyone can create an account.	Iedereen kan een account aanmaken.
+Anything that can send a signed web request: a build server, monitoring, or your own script.	Alles wat een ondertekend webverzoek kan sturen: een buildserver, monitoring of je eigen script.
+Anything you run yourself, from a cron job to a shell.	Alles wat je zelf uitvoert, van een cronjob tot een shell.
+Anything your team should know about you	Alles wat je team over jou moet weten
+Appearance	Weergave
+Archive channel	Kanaal archiveren
+Archived	Gearchiveerd
+At least {} characters.	Minstens {} tekens.
+Attach	Bijvoegen
+Automatic	Automatisch
+Back	Terug
+Back to sign in	Terug naar inloggen
+Bring channel back	Kanaal terugzetten
+Build or check	Build of controle
+Build server	Buildserver
+Builds	Builds
+Builds and deployments: started, passed, failed.	Builds en implementaties: gestart, geslaagd, mislukt.
+Calls are end-to-end encrypted.	Gesprekken zijn end-to-end versleuteld.
+Cancel	Annuleren
+Cannot reach the server. Check the address and your connection.	De server is niet bereikbaar. Controleer het adres en je verbinding.
+Change password	Wachtwoord wijzigen
+Change the banner	De banner wijzigen
+Change the picture	De foto wijzigen
+Changing an organization role does not change existing workspace access.	Het wijzigen van een organisatierol verandert niets aan bestaande toegang tot werkruimten.
+Channel	Kanaal
+Channel name	Kanaalnaam
+Channels	Kanalen
+Channels keep a conversation about one subject in one place.	Kanalen houden een gesprek over één onderwerp op één plek.
+Check for updates…	Controleren op updates…
+Check it works	Controleer of het werkt
+Choose new password	Nieuw wachtwoord kiezen
+Choose Ágora and paste this address:	Kies Ágora en plak dit adres:
+Classical key agreement (X25519): not protected against quantum computers yet.	Klassieke sleuteluitwisseling (X25519): nog niet beschermd tegen quantumcomputers.
+Clear after	Wissen na
+Clear the status	De status wissen
+Close	Sluiten
+Close the thread	De thread sluiten
+Closed	Gesloten
+Code from your authenticator app	Code uit je authenticatie-app
+Color	Kleur
+Color {}	Kleur {}
+Comment	Reactie
+Compact layout	Compacte weergave
+Companies contain separate workspaces. Membership alone does not grant access to every workspace.	Bedrijven bevatten aparte werkruimten. Lidmaatschap geeft niet automatisch toegang tot elke werkruimte.
+Compare fingerprints	Vingerafdrukken vergelijken
+Compare them in person to be sure of who is on the other end.	Vergelijk ze persoonlijk om zeker te weten wie er aan de andere kant zit.
+Complete a mention	Een vermelding afmaken
+Completed	Afgerond
+Connect Hito	Hito verbinden
+Connect an app	Een app verbinden
+Connect another app to this channel and its notices appear here as they happen: a Hito project, a build server, a script.	Verbind een andere app met dit kanaal, dan verschijnen de meldingen ervan hier zodra ze binnenkomen: een Hito-project, een buildserver, een script.
+Connect {}	{} verbinden
+Connected	Verbonden
+Connected ({})	Verbonden ({})
+Connecting…	Verbinden…
+Connection created: {}	Verbinding aangemaakt: {}
+Connection test	Verbindingstest
+Continue	Doorgaan
+Conversation	Gesprek
+Copied.	Gekopieerd.
+Copy	Kopiëren
+Copy example command	Voorbeeldopdracht kopiëren
+Copy text	Tekst kopiëren
+Copy the code	Kopieer de code
+Could not load GitHub activity.	GitHub-activiteit kon niet worden geladen.
+Could not load organization details. Select it to retry.	De organisatiegegevens konden niet worden geladen. Selecteer de organisatie om opnieuw te proberen.
+Could not load organizations. Close and try again.	Organisaties konden niet worden geladen. Sluit het venster en probeer opnieuw.
+Create	Maken
+Create a channel	Een kanaal maken
+Create a poll	Een poll maken
+Create a recovery key	Een herstelsleutel maken
+Create a workspace	Een werkruimte maken
+Create account	Account maken
+Create an account	Een account maken
+Create connection	Verbinding maken
+Create organization	Organisatie maken
+Create workspace in organization	Werkruimte maken in organisatie
+Created	Aangemaakt
+Created {}	Aangemaakt {}
+Current password	Huidig wachtwoord
+Dark	Donker
+Date format	Datumnotatie
+Delete	Verwijderen
+Delete account	Account verwijderen
+Delete my account…	Mijn account verwijderen…
+Delete this message?	Dit bericht verwijderen?
+Delete this workspace?	Deze werkruimte verwijderen?
+Delete this workspace…	Deze werkruimte verwijderen…
+Delete workspace	Werkruimte verwijderen
+Deleted	Verwijderd
+Delivered · read by {} of {}	Bezorgd · gelezen door {} van {}
+Details	Details
+Direct messages	Directe berichten
+Direct messages only	Alleen directe berichten
+Discard	Weggooien
+Disconnected. Retrying in {} s.	Verbroken. Nieuwe poging over {} s.
+Display name	Weergavenaam
+Do not disturb	Niet storen
+Don't clear	Niet wissen
+Don't quote	Niet citeren
+Done	Klaar
+Drop the files to send them	Sleep de bestanden hierheen om ze te versturen
+Each computer you sign in on can read your conversations. Logging out keeps a computer's place; remove the ones you no longer use.	Elke computer waarop je inlogt kan je gesprekken lezen. Uitloggen bewaart de plek van een computer; verwijder de computers die je niet meer gebruikt.
+Earlier messages shared with new members ({})	Eerdere berichten gedeeld met nieuwe leden ({})
+Edit	Bewerken
+Edit message	Bericht bewerken
+Edit profile	Profiel bewerken
+Edited	Bewerkt
+Encrypted before this device could read this conversation.	Versleuteld voordat dit apparaat dit gesprek kon lezen.
+Encrypted end to end	Eind-tot-eind versleuteld
+Encryption	Versleuteling
+Encryption failed: {}	Versleutelen mislukt: {}
+Enter a current code. Your old recovery codes stop working.	Voer een actuele code in. Je oude herstelcodes werken niet meer.
+Enter sends, Shift+Enter adds a line	Enter verstuurt, Shift+Enter voegt een regel toe
+Enter starts a new line.	Enter begint een nieuwe regel.
+Enter your password and a current code to turn two-step verification off.	Voer je wachtwoord en een actuele code in om tweestapsverificatie uit te zetten.
+Enter your password to continue.	Voer je wachtwoord in om door te gaan.
+Enter your password to make a new recovery key. The old one stops working.	Voer je wachtwoord in om een nieuwe herstelsleutel te maken. De oude werkt niet meer.
+Enter your password to sign out every other session.	Voer je wachtwoord in om alle andere sessies uit te loggen.
+Enter your password, and type your username to confirm. Workspaces you are the only owner of must be handed over or deleted first.	Voer je wachtwoord in en typ je gebruikersnaam ter bevestiging. Werkruimten waarvan je de enige eigenaar bent, moeten eerst worden overgedragen of verwijderd.
+Every conversation	Elk gesprek
+Every device here supports post-quantum encryption, but this conversation still uses the classical one.	Elk apparaat hier ondersteunt post-quantumversleuteling, maar dit gesprek gebruikt nog de klassieke versleuteling.
+Everyone in the workspace	Iedereen in de werkruimte
+Everyone in the workspace can find it and join.	Iedereen in de werkruimte kan het vinden en er lid van worden.
+Everything that happens here stays on your server.	Alles wat hier gebeurt, blijft op je eigen server.
+Exit full screen	Volledig scherm verlaten
+Expires after	Verloopt na
+Failed to send. Click to retry.	Verzenden mislukt. Klik om opnieuw te proberen.
+Finish in the other app	Afronden in de andere app
+Forgot your password?	Wachtwoord vergeten?
+Forward	Doorsturen
+Forward to…	Doorsturen naar…
+Forwarded.	Doorgestuurd.
+Full screen	Volledig scherm
+GitHub activity	GitHub-activiteit
+GitHub activity is visible to this workspace and the server. It is not end-to-end encrypted.	GitHub-activiteit is zichtbaar voor deze werkruimte en de server. Ze is niet eind-tot-eind versleuteld.
+GitHub has to reach your server, so the address must be public and use https.	GitHub moet je server kunnen bereiken, dus het adres moet openbaar zijn en https gebruiken.
+GitHub in #{}	GitHub in #{}
+Go on recording	Blijven opnemen
+Guest	Gast
+High contrast	Hoog contrast
+Hito in #{}	Hito in #{}
+How many messages	Hoeveel berichten
+I have saved it	Ik heb het opgeslagen
+Images	Afbeeldingen
+In Hito, open the project and go to its settings, then Integrations.	Open in Hito het project, ga naar de instellingen en daarna naar Integraties.
+In Hito, open the project's settings, add an Ágora connection and paste this address and key. The key is shown only now.	Open in Hito de projectinstellingen, voeg een Ágora-verbinding toe en plak dit adres en deze sleutel. De sleutel wordt alleen nu getoond.
+Integrations	Integraties
+Interface size	Grootte van de interface
+Invitation code	Uitnodigingscode
+Invitation code (if you have one)	Uitnodigingscode (als je er een hebt)
+Invite people	Mensen uitnodigen
+Invited members only	Alleen uitgenodigde leden
+Issue	Probleem
+It disappears for everyone in the conversation, and replies to it keep their place. This cannot be undone.	Het verdwijnt voor iedereen in het gesprek, en antwoorden erop houden hun plek. Dit kan niet ongedaan worden gemaakt.
+Join	Deelnemen
+Join a workspace	Lid worden van een werkruimte
+Join call	Deelnemen aan gesprek
+Join channel	Kanaal betreden
+Jump to a channel or a person	Naar een kanaal of persoon gaan
+Jump to latest	Naar de nieuwste
+Keep me signed in on this computer	Op deze computer ingelogd blijven
+Keep these recovery codes somewhere safe. Each one signs you in once if you lose your authenticator app. They are shown only now.	Bewaar deze herstelcodes op een veilige plek. Elk daarvan laat je één keer inloggen als je je authenticatie-app kwijtraakt. Ze worden alleen nu getoond.
+Key	Sleutel
+Keyboard shortcuts	Sneltoetsen
+Language	Taal
+Language and time	Taal en tijd
+Last seen {}	Laatst gezien {}
+Leave call	Gesprek verlaten
+Leave channel	Kanaal verlaten
+Leave the content type as it is and choose Send me everything. Ágora shows only what matters.	Laat het inhoudstype zoals het is en kies Alles naar mij sturen. Ágora toont alleen wat ertoe doet.
+Leave this workspace?	Deze werkruimte verlaten?
+Leave this workspace…	Deze werkruimte verlaten…
+Leave workspace	Werkruimte verlaten
+Less room between messages and between rows.	Minder ruimte tussen berichten en tussen rijen.
+Light	Licht
+Load older messages	Oudere berichten laden
+Loading…	Laden…
+Log out	Uitloggen
+Log out and forget this computer	Uitloggen en deze computer vergeten
+Main menu	Hoofdmenu
+Make a code that lets people join this workspace. Each use lets one person in, until the code runs out or expires.	Maak een code waarmee mensen deze werkruimte kunnen betreden. Elk gebruik laat één persoon binnen, tot de code op is of verloopt.
+Manage this workspace	Deze werkruimte beheren
+Manage this workspace…	Deze werkruimte beheren…
+Maximize	Maximaliseren
+Member	Lid
+Members	Leden
+Members, files and details beside the conversation.	Leden, bestanden en details naast het gesprek.
+Mentions	Vermeldingen
+Message #{}	Bericht #{}
+Message {}	Bericht {}
+Messages	Berichten
+Messages are encrypted for the people in a conversation when they are sent, so someone who joins later cannot read what came before. This sends a copy of the newest messages to everyone in it now.	Berichten worden bij het verzenden versleuteld voor de mensen in een gesprek, zodat iemand die later meedoet niet kan lezen wat eerder kwam. Dit stuurt nu een kopie van de nieuwste berichten naar iedereen erin.
+Messages are end-to-end encrypted with MLS: the server stores only ciphertext. Use TLS (https) for any server outside your computer.	Berichten zijn eind-tot-eind versleuteld met MLS: de server bewaart alleen ciphertext. Gebruik TLS (https) voor elke server buiten je eigen computer.
+Minimize	Minimaliseren
+Monitoring	Monitoring
+More	Meer
+Move between channels	Tussen kanalen wisselen
+My script	Mijn script
+Name	Naam
+Name it	Geef het een naam
+Name it after the repository, for example acme/app. The name appears on every notice.	Noem het naar de repository, bijvoorbeeld acme/app. De naam verschijnt bij elke melding.
+Nature	Natuur
+New device in this conversation: {}	Nieuw apparaat in dit gesprek: {}
+New direct message	Nieuw direct bericht
+New line	Nieuwe regel
+New messages	Nieuwe berichten
+New password	Nieuw wachtwoord
+New recovery codes	Nieuwe herstelcodes
+New recovery key	Nieuwe herstelsleutel
+No GitHub activity yet, or the integration is not configured.	Nog geen GitHub-activiteit, of de integratie is niet ingesteld.
+No camera was found.	Geen camera gevonden.
+No channel selected	Geen kanaal geselecteerd
+No conversation matches.	Geen gesprek komt overeen.
+No integrations in this channel yet.	Nog geen integraties in dit kanaal.
+No messages yet. Say hello.	Nog geen berichten. Zeg hallo.
+No microphone was found.	Geen microfoon gevonden.
+No organizations yet.	Nog geen organisaties.
+No replies yet	Nog geen antwoorden
+No results.	Geen resultaten.
+No speaker was found.	Geen luidspreker gevonden.
+No topic yet	Nog geen onderwerp
+No votes yet	Nog geen stemmen
+Nobody else is here yet. Invite someone first.	Er is hier nog niemand anders. Nodig eerst iemand uit.
+Nodalia	Nodalia
+Nodalia controls	Nodalia-bediening
+Not end-to-end encrypted	Niet eind-tot-eind versleuteld
+Nothing	Niets
+Nothing is connected to this channel yet.	Er is nog niets aan dit kanaal gekoppeld.
+Nothing is pinned here yet. Pin a message to keep it where everyone can find it.	Hier is nog niets vastgezet. Zet een bericht vast zodat iedereen het kan vinden.
+Nothing matches.	Niets komt overeen.
+Nothing saved yet. Save a message to find it here, only you can see this list.	Nog niets opgeslagen. Sla een bericht op om het hier terug te vinden; alleen jij ziet deze lijst.
+Nothing was heard. Check the microphone.	Er is niets gehoord. Controleer de microfoon.
+Notices from other apps are not end-to-end encrypted: the server can read them.	Meldingen van andere apps zijn niet eind-tot-eind versleuteld: de server kan ze lezen.
+Notifications	Meldingen
+Notifications never include message text or sender.	Meldingen bevatten nooit de berichttekst of de afzender.
+Notify me about	Mij melden over
+Notify me about new messages	Mij melden over nieuwe berichten
+Objects	Objecten
+Off. Add a code from an authenticator app to your password, so a stolen password is not enough to sign in.	Uit. Voeg aan je wachtwoord een code uit een authenticatie-app toe, zodat een gestolen wachtwoord niet genoeg is om in te loggen.
+Offline	Offline
+On GitHub, open the repository and go to Settings, Webhooks, then Add webhook.	Open op GitHub de repository, ga naar Instellingen, daarna Webhooks en klik op Webhook toevoegen.
+On. Signing in asks for a code from your authenticator app. Recovery codes left: {}.	Aan. Inloggen vraagt om een code uit je authenticatie-app. Resterende herstelcodes: {}.
+Online	Online
+Only mentions	Alleen vermeldingen
+Only people with an invitation can register.	Alleen mensen met een uitnodiging kunnen zich registreren.
+Only the owner can manage this organization; other organization roles have the same permissions.	Alleen de eigenaar kan deze organisatie beheren; andere organisatierollen hebben dezelfde rechten.
+Only the people you add can see it and read it.	Alleen de mensen die je toevoegt kunnen het zien en lezen.
+Only these devices can read what is said here. The server cannot. Compare fingerprints in person to be sure.	Alleen deze apparaten kunnen lezen wat hier wordt gezegd. De server niet. Vergelijk vingerafdrukken persoonlijk om zeker te zijn.
+Open	Openen
+Open a thread	Een thread openen
+Open source, self-hosted team chat.	Open-source, zelf gehoste teamchat.
+Opened	Geopend
+Or start from this command and change the text:	Of begin met dit commando en pas de tekst aan:
+Organization members	Organisatieleden
+Organization name	Naam van de organisatie
+Organizations	Organisaties
+Other apps can post notices here: a Hito project, a build server, a script. Notices are not end-to-end encrypted; the server can read them.	Andere apps kunnen hier meldingen plaatsen: een Hito-project, een buildserver, een script. Meldingen zijn niet eind-tot-eind versleuteld; de server kan ze lezen.
+Other computers and sessions are signed out when you change it. Your conversations stay readable.	Andere computers en sessies worden uitgelogd als je dit wijzigt. Je gesprekken blijven leesbaar.
+Owner	Eigenaar
+Owners can change anyone's role. Admins manage members and guests.	Eigenaren kunnen de rol van iedereen wijzigen. Beheerders beheren leden en gasten.
+Panels and lists change at once, with no animation.	Panelen en lijsten veranderen meteen, zonder animatie.
+Part of Nodalia · Enterprise	Onderdeel van Nodalia · Enterprise
+Password	Wachtwoord
+Password and recovery	Wachtwoord en herstel
+Paste this address as the Payload URL:	Plak dit adres als Payload URL:
+Paste this key as the Secret:	Plak deze sleutel als Secret:
+Paste this key:	Plak deze sleutel:
+Pause	Pauzeren
+People	Mensen
+People can choose several answers	Mensen kunnen meerdere antwoorden kiezen
+Pick what to connect to this channel. Each one posts its notices here.	Kies wat je aan dit kanaal wilt koppelen. Elk daarvan plaatst hier zijn meldingen.
+Pin to channel	Vastzetten in kanaal
+Pinned messages	Vastgezette berichten
+Play	Afspelen
+Plugins	Plug-ins
+Position	Positie
+Post-quantum: keys are agreed with ML-KEM-768 and X25519.	Post-quantum: sleutels worden uitgewisseld met ML-KEM-768 en X25519.
+Preferences	Voorkeuren
+Press Add webhook. GitHub sends a first message, and Ágora answers here that it is connected.	Klik op Webhook toevoegen. GitHub stuurt een eerste bericht, en Ágora antwoordt hier dat het verbonden is.
+Private	Privé
+Private channel	Privékanaal
+Profile	Profiel
+Published	Gepubliceerd
+Pull request	Pull request
+Pushes, pull requests, issues and releases of a repository.	Pushes, pull requests, issues en releases van een repository.
+Question	Vraag
+Quick switcher	Snel wisselen
+Quit	Afsluiten
+Quote	Citeren
+Read	Gelezen
+Record a voice message	Een spraakbericht opnemen
+Recovery code	Herstelcode
+Recovery key or code	Herstelsleutel of -code
+Reduce motion	Beweging verminderen
+Refresh	Vernieuwen
+Registration is closed on this server.	Registratie is gesloten op deze server.
+Release	Uitgave
+Remove	Verwijderen
+Remove from saved	Uit opgeslagen verwijderen
+Remove the banner	De banner verwijderen
+Remove the picture	De foto verwijderen
+Remove this answer	Dit antwoord verwijderen
+Removes you from every workspace and ends every session. Messages you wrote stay, shown as from a deleted account. This cannot be undone.	Verwijdert je uit elke werkruimte en beëindigt elke sessie. Berichten die je schreef blijven staan, getoond als van een verwijderd account. Dit kan niet ongedaan worden gemaakt.
+Remove…	Verwijderen…
+Rename	Hernoemen
+Reopened	Heropend
+Reply	Antwoorden
+Reply in thread	Antwoorden in thread
+Reply…	Antwoorden…
+Report an issue	Een probleem melden
+Repository change	Wijziging in repository
+Reset your password	Je wachtwoord opnieuw instellen
+Restore	Herstellen
+Review	Beoordelen
+Save	Opslaan
+Save file	Bestand opslaan
+Save for later	Voor later opslaan
+Saved messages	Opgeslagen berichten
+Saved {}.	{} opgeslagen.
+Scan this code with an authenticator app (any app that supports TOTP), or type the key. Then enter the six digits it shows.	Scan deze code met een authenticatie-app (elke app die TOTP ondersteunt), of typ de sleutel. Voer daarna de zes cijfers in die worden getoond.
+Script	Script
+Search	Zoeken
+Search messages	Berichten zoeken
+Search results	Zoekresultaten
+Security alert	Beveiligingswaarschuwing
+Security and devices	Beveiliging en apparaten
+Send	Verzenden
+Send a POST to this address with a JSON body whose text field holds the notice. Sign it with the key: the header X-Agora-Signature is sha256= and the HMAC-SHA256 of the body in hex. The key is shown only now.	Stuur een POST naar dit adres met een JSON-body waarin het veld text de melding bevat. Onderteken hem met de sleutel: de header X-Agora-Signature is sha256= gevolgd door de HMAC-SHA256 van de body in hex. De sleutel wordt alleen nu getoond.
+Send a message	Een bericht sturen
+Send a test	Een test sturen
+Send a test notice to this channel to see it arrive.	Stuur een testmelding naar dit kanaal om te zien of hij aankomt.
+Send an HTTP POST with a JSON body whose text field holds the notice, to this address:	Stuur een HTTP POST met een JSON-body waarin het veld text de melding bevat, naar dit adres:
+Send files	Bestanden verzenden
+Send poll	Poll verzenden
+Send with	Verzenden met
+Sending…	Verzenden…
+Sent	Verzonden
+Sent · delivered to {} of {}	Verzonden · bezorgd bij {} van {}
+Sent. Look for it in the channel.	Verzonden. Zoek het in het kanaal.
+Server	Server
+Sessions	Sessies
+Set up	Instellen
+Set up a web connection	Een webverbinding instellen
+Share	Delen
+Share earlier messages	Eerdere berichten delen
+Shift+Enter starts a new line.	Shift+Enter begint een nieuwe regel.
+Short and lower case, like design or launch-plan.	Kort en in kleine letters, zoals design of launch-plan.
+Show or hide	Tonen of verbergen
+Show or hide the details panel	Het detailpaneel tonen of verbergen
+Show or hide the side panel	Het zijpaneel tonen of verbergen
+Show others when I am typing	Anderen tonen wanneer ik typ
+Shown once. Share it privately: whoever has it can join.	Eén keer getoond. Deel hem privé: wie hem heeft kan lid worden.
+Sign in	Inloggen
+Sign in to Ágora	Inloggen bij Ágora
+Sign out other sessions	Andere sessies uitloggen
+Sign the body with this key. Send the HMAC-SHA256 in hex as sha256=… in the X-Agora-Signature header:	Onderteken de body met deze sleutel. Stuur de HMAC-SHA256 in hex als sha256=… in de header X-Agora-Signature:
+Signed in	Ingelogd
+Signed out	Uitgelogd
+Signed out. Sign in again.	Uitgelogd. Log opnieuw in.
+Signs out every other computer and phone where this account is open. This computer stays signed in.	Logt elke andere computer en telefoon uit waarop dit account open is. Deze computer blijft ingelogd.
+Smileys	Smileys
+Someone	Iemand
+Someone who can read them can share them: Details, then Share earlier messages.	Wie ze kan lezen, kan ze delen: Details, dan Eerdere berichten delen.
+Speed	Snelheid
+Start a call	Een gesprek starten
+Status	Status
+Step {} of 3 · {}	Stap {} van 3 · {}
+Symbols	Symbolen
+System	Systeem
+System controls	Systeembediening
+Tasks and milestones of a Hito project show up here as they are completed or change.	Taken en mijlpalen van een Hito-project verschijnen hier zodra ze worden afgerond of wijzigen.
+Tasks and milestones of a project, as they change.	Taken en mijlpalen van een project, zodra ze wijzigen.
+Test notice sent. Look for it in the channel.	Testmelding verzonden. Zoek hem in het kanaal.
+That already exists.	Dat bestaat al.
+That code is not valid. Check the time on this computer and try again.	Die code is niet geldig. Controleer de tijd op deze computer en probeer opnieuw.
+That file cannot be used as a picture.	Dat bestand kan niet als afbeelding worden gebruikt.
+That is not valid.	Dat is niet geldig.
+That no longer exists, or you cannot see it.	Dat bestaat niet meer, of je kunt het niet zien.
+The camera cannot be used: {}	De camera kan niet worden gebruikt: {}
+The desktop's own	Die van het bureaublad zelf
+The details panel	Het detailpaneel
+The key is shown only now. If you lose it, remove the connection and make a new one.	De sleutel wordt alleen nu getoond. Als je hem kwijtraakt, verwijder je de verbinding en maak je een nieuwe.
+The microphone cannot be used: {}	De microfoon kan niet worden gebruikt: {}
+The name appears on every notice, so people know where it came from.	De naam verschijnt bij elke melding, zodat mensen weten waar hij vandaan komt.
+The password is not right.	Het wachtwoord klopt niet.
+The server address is not valid.	Het serveradres is niet geldig.
+The server answered something unexpected. Is it running a compatible version of Ágora?	De server antwoordde met iets onverwachts. Draait er een compatibele versie van Ágora?
+The speaker cannot be used: {}	De luidspreker kan niet worden gebruikt: {}
+The system notification service is unavailable.	De systeemmeldingsdienst is niet beschikbaar.
+The voice message was too short to send.	Het spraakbericht was te kort om te versturen.
+The window buttons on Linux.	De vensterknoppen op Linux.
+Theme	Thema
+There are no messages to share yet.	Er zijn nog geen berichten om te delen.
+This account uses two-step verification.	Dit account gebruikt tweestapsverificatie.
+This address uses http: passwords and messages travel unencrypted. Use it only on your own computer or network.	Dit adres gebruikt http: wachtwoorden en berichten gaan onversleuteld. Gebruik het alleen op je eigen computer of netwerk.
+This call is full.	Dit gesprek is vol.
+This channel is archived. It is read-only.	Dit kanaal is gearchiveerd. Het is alleen-lezen.
+This computer	Deze computer
+This device	Dit apparaat
+This is the name other people see next to your messages.	Dit is de naam die anderen naast je berichten zien.
+This is the start of #{}.	Dit is het begin van #{}.
+This is the start of your conversation with {}.	Dit is het begin van je gesprek met {}.
+This is your recovery key. If you forget your password, choose “Forgot your password?” on the sign-in screen and enter it. Keep it somewhere safe, apart from your password. It is shown only now.	Dit is je herstelsleutel. Als je je wachtwoord vergeet, kies je op het inlogscherm “Wachtwoord vergeten?” en voer je hem in. Bewaar hem op een veilige plek, los van je wachtwoord. Hij wordt alleen nu getoond.
+This server does not accept new accounts.	Deze server accepteert geen nieuwe accounts.
+This server stopped accepting post-quantum keys it accepted before.	Deze server accepteert niet langer post-quantumsleutels die hij eerder wel accepteerde.
+This server stopped accepting post-quantum keys it accepted before. New conversations will not be protected until it is fixed.	Deze server accepteert niet langer post-quantumsleutels die hij eerder wel accepteerde. Nieuwe gesprekken zijn niet beschermd totdat dit is opgelost.
+This voice message cannot be played.	Dit spraakbericht kan niet worden afgespeeld.
+Thread	Thread
+Time format	Tijdnotatie
+Title	Titel
+Today	Vandaag
+Too many attempts. Wait a minute.	Te veel pogingen. Wacht een minuut.
+Too many requests. Wait a moment and try again.	Te veel verzoeken. Wacht even en probeer het opnieuw.
+Topic	Onderwerp
+Topic (optional)	Onderwerp (optioneel)
+Turn off	Uitzetten
+Turn on	Aanzetten
+Turn the camera off	Camera uitzetten
+Turn the camera on	Camera aanzetten
+Turn the microphone off	Microfoon uitzetten
+Turn the microphone on	Microfoon aanzetten
+Two-step verification	Tweestapsverificatie
+Type {} to confirm	Typ {} ter bevestiging
+Unpin	Losmaken
+Unpin from channel	Losmaken van kanaal
+Until {}	Tot {}
+Use a recovery code	Een herstelcode gebruiken
+Use letters, numbers and hyphens, up to 80 characters.	Gebruik letters, cijfers en koppeltekens, tot 80 tekens.
+Use the authenticator app	De authenticatie-app gebruiken
+Use the recovery key you saved, or a code from whoever runs this server.	Gebruik de herstelsleutel die je hebt opgeslagen, of een code van degene die deze server beheert.
+Username	Gebruikersnaam
+Uses	Gebruik
+Version {}	Versie {}
+View	Weergave
+Voice message	Spraakbericht
+Webhook	Webhook
+Website	Website
+Website launch	Lancering van de website
+What are you up to?	Waar ben je mee bezig?
+What do you want to ask?	Wat wil je vragen?
+What do you want to connect?	Wat wil je verbinden?
+What to connect	Wat verbinden
+What you do	Wat je doet
+What you do, in a few words	Wat je doet, in een paar woorden
+When it is off, the session ends when the app closes.	Als dit uit staat, eindigt de sessie wanneer de app wordt gesloten.
+Who can see it	Wie het kan zien
+Window	Venster
+Window buttons	Vensterknoppen
+Working…	Bezig…
+Workspace	Werkruimte
+Workspace admins can add integrations.	Beheerders van de werkruimte kunnen integraties toevoegen.
+Workspace admins can connect apps.	Beheerders van de werkruimte kunnen apps verbinden.
+Workspace name	Naam van de werkruimte
+Workspaces	Werkruimten
+You are not a member of this channel.	Je bent geen lid van dit kanaal.
+You are not allowed to do that.	Je mag dat niet doen.
+You can't join this call.	Je kunt niet deelnemen aan dit gesprek.
+You don't belong to any workspace yet.	Je hoort nog bij geen enkele werkruimte.
+You have a new message.	Je hebt een nieuw bericht.
+You have a recovery key. If you forget your password, it lets you choose a new one from the sign-in screen.	Je hebt een herstelsleutel. Als je je wachtwoord vergeet, kun je daarmee op het inlogscherm een nieuw kiezen.
+You have no recovery key yet. Without one, only whoever runs this server can help you if you forget your password.	Je hebt nog geen herstelsleutel. Zonder die sleutel kan alleen degene die deze server beheert je helpen als je je wachtwoord vergeet.
+You joined this call from another device.	Je bent aan dit gesprek van een ander apparaat deelgenomen.
+You will leave {} and lose access to its channels and messages. You can come back with a new invitation.	Je verlaat {} en verliest de toegang tot de kanalen en berichten. Je kunt terugkomen met een nieuwe uitnodiging.
+Your account was deleted.	Je account is verwijderd.
+Your devices	Je apparaten
+Your profile	Je profiel
+Your profile and status are seen by the people in your workspaces and stored by the server. They are not end-to-end encrypted.	Je profiel en status zijn zichtbaar voor de mensen in je werkruimten en worden door de server opgeslagen. Ze zijn niet eind-tot-eind versleuteld.
+Your session ended. Sign in again.	Je sessie is beëindigd. Log opnieuw in.
+Your username	Je gebruikersnaam
+added {}	{} toegevoegd
+authentication failed	authenticatie mislukt
+deleted message	verwijderd bericht
+direct conversations do not take integrations	directe gesprekken ondersteunen geen integraties
+enter the code from your authenticator app	voer de code uit je authenticatie-app in
+everyone in the workspace	iedereen in de werkruimte
+invited members only	alleen uitgenodigde leden
+last notice {}	laatste melding {}
+no notices yet	nog geen meldingen
+one answer each	elk één antwoord
+only admins and the channel's creator can change it	alleen beheerders en de maker van het kanaal kunnen dit wijzigen
+only owners and admins can invite people	alleen eigenaren en beheerders kunnen mensen uitnodigen
+only the workspace owner can delete it	alleen de eigenaar van de werkruimte kan die verwijderen
+only workspace admins can manage integrations	alleen beheerders van de werkruimte kunnen integraties beheren
+only workspace owners and admins can change the icon	alleen eigenaren en beheerders van de werkruimte kunnen het pictogram wijzigen
+several answers allowed	meerdere antwoorden toegestaan
+that code is not valid	die code is niet geldig
+that recovery code is not valid or has expired	die herstelcode is niet geldig of verlopen
+that username is taken	die gebruikersnaam is al bezet
+type the workspace's name exactly to confirm deleting it	typ de naam van de werkruimte exact om het verwijderen te bevestigen
+wrong username or password	verkeerde gebruikersnaam of wachtwoord
+{} (this device)	{} (dit apparaat)
+{} and everything in it will be deleted for good: every channel, message, file, task and integration, for all {} of its members. This cannot be undone.	{} en alles erin wordt definitief verwijderd: elk kanaal, bericht, bestand, elke taak en integratie, voor alle {} leden. Dit kan niet ongedaan worden gemaakt.
+{} devices can read this. The server cannot.	{} apparaten kunnen dit lezen. De server niet.
+{} earlier messages were encrypted before this device joined.	{} eerdere berichten zijn versleuteld voordat dit apparaat meedeed.
+{} hours	{} uur
+{} is ready	{} is klaar
+{} is too large to send.	{} is te groot om te versturen.
+{} is typing…	{} is aan het typen…
+{} members	{} leden
+{} mentions	{} vermeldingen
+{} new messages	{} nieuwe berichten
+{} people are typing…	{} mensen zijn aan het typen…
+{} people in the call	{} mensen in het gesprek
+{} people voted	{} mensen hebben gestemd
+{} replies	{} antwoorden
+{} unread	{} ongelezen

@@ -1,0 +1,536 @@
+(edited)	(змінено)
+1 earlier message was encrypted before this device joined.	1 попереднє повідомлення було зашифроване до того, як цей пристрій приєднався.
+1 hour	1 година
+1 member	1 учасник
+1 new message	1 нове повідомлення
+1 person in the call	1 учасник у дзвінку
+1 person voted	1 людина проголосувала
+1 reply	1 відповідь
+30 minutes	30 хвилин
+A new message	Нове повідомлення
+A voice message lasts ten minutes at most.	Голосове повідомлення триває не більше десяти хвилин.
+About you	Про вас
+About Ágora	Про Ágora
+Accent, typefaces, icons and window controls come from the Nodalia Design Language.	Акцент, шрифти, значки та кнопки вікна походять із мови дизайну Nodalia.
+Account	Обліковий запис
+Actions	Дії
+Add	Додати
+Add a reaction	Додати реакцію
+Add an emoji	Додати емодзі
+Add an integration	Додати інтеграцію
+Address	Адреса
+Admin	Адміністратор
+Alerts from your servers and services.	Сповіщення з ваших серверів і сервісів.
+All messages	Усі повідомлення
+Another app	Інший застосунок
+Another app or script	Інший застосунок або скрипт
+Answer {}	Відповідь {}
+Answers	Відповіді
+Any app that can send a signed web request.	Будь-який застосунок, який може надіслати підписаний веб-запит.
+Anyone can create an account.	Створити обліковий запис може кожен.
+Anything that can send a signed web request: a build server, monitoring, or your own script.	Усе, що може надіслати підписаний веб-запит: сервер збірки, моніторинг або ваш скрипт.
+Anything you run yourself, from a cron job to a shell.	Усе, що ви запускаєте самі, від завдання cron до командного рядка.
+Anything your team should know about you	Усе, що команді варто знати про вас
+Appearance	Оформлення
+Archive channel	Архівувати канал
+Archived	В архіві
+At least {} characters.	Щонайменше {} символів.
+Attach	Прикріпити
+Automatic	Автоматично
+Back	Назад
+Back to sign in	Назад до входу
+Bring channel back	Повернути канал
+Build or check	Зібрати або перевірити
+Build server	Сервер збірки
+Builds	Збірки
+Builds and deployments: started, passed, failed.	Збірки й розгортання: запущено, успішно, з помилкою.
+Calls are end-to-end encrypted.	Дзвінки шифруються наскрізним шифруванням.
+Cancel	Скасувати
+Cannot reach the server. Check the address and your connection.	Не вдається з'єднатися з сервером. Перевірте адресу та з'єднання.
+Change password	Змінити пароль
+Change the banner	Змінити банер
+Change the picture	Змінити зображення
+Changing an organization role does not change existing workspace access.	Зміна ролі в організації не змінює наявний доступ до робочих просторів.
+Channel	Канал
+Channel name	Назва каналу
+Channels	Канали
+Channels keep a conversation about one subject in one place.	Канали тримають розмову про одну тему в одному місці.
+Check for updates…	Перевірити оновлення…
+Check it works	Перевірте, що працює
+Choose new password	Виберіть новий пароль
+Choose Ágora and paste this address:	Виберіть Ágora і вставте цю адресу:
+Classical key agreement (X25519): not protected against quantum computers yet.	Класичний обмін ключами (X25519): поки не захищений від квантових комп'ютерів.
+Clear after	Очистити через
+Clear the status	Очистити статус
+Close	Закрити
+Close the thread	Закрити гілку
+Closed	Закрито
+Code from your authenticator app	Код із застосунку-автентифікатора
+Color	Колір
+Color {}	Колір {}
+Comment	Коментар
+Compact layout	Компактне компонування
+Companies contain separate workspaces. Membership alone does not grant access to every workspace.	Організації містять окремі робочі простори. Саме членство не дає доступу до кожного простору.
+Compare fingerprints	Порівняти відбитки
+Compare them in person to be sure of who is on the other end.	Перевірте їх особисто, щоб точно знати, хто на іншому боці.
+Complete a mention	Завершити згадку
+Completed	Завершено
+Connect Hito	Під'єднати Hito
+Connect an app	Під'єднати застосунок
+Connect another app to this channel and its notices appear here as they happen: a Hito project, a build server, a script.	Під'єднайте до цього каналу інший застосунок, і його сповіщення з'являтимуться тут щойно: проєкт Hito, сервер збірки, скрипт.
+Connect {}	Під'єднати {}
+Connected	Під'єднано
+Connected ({})	Під'єднано ({})
+Connecting…	Під'єднання…
+Connection created: {}	Під'єднання створено: {}
+Connection test	Перевірка з'єднання
+Continue	Продовжити
+Conversation	Розмова
+Copied.	Скопійовано.
+Copy	Копіювати
+Copy example command	Копіювати приклад команди
+Copy text	Копіювати текст
+Copy the code	Скопіюйте код
+Could not load GitHub activity.	Не вдалося завантажити активність GitHub.
+Could not load organization details. Select it to retry.	Не вдалося завантажити дані організації. Виберіть її, щоб повторити.
+Could not load organizations. Close and try again.	Не вдалося завантажити організації. Закрийте вікно і спробуйте знову.
+Create	Створити
+Create a channel	Створити канал
+Create a poll	Створити опитування
+Create a recovery key	Створити ключ відновлення
+Create a workspace	Створити робочий простір
+Create account	Створити обліковий запис
+Create an account	Створити обліковий запис
+Create connection	Створити з'єднання
+Create organization	Створити організацію
+Create workspace in organization	Створити робочий простір в організації
+Created	Створено
+Created {}	Створено {}
+Current password	Поточний пароль
+Dark	Темна
+Date format	Формат дати
+Delete	Видалити
+Delete account	Видалити обліковий запис
+Delete my account…	Видалити мій обліковий запис…
+Delete this message?	Видалити це повідомлення?
+Delete this workspace?	Видалити цей робочий простір?
+Delete this workspace…	Видалити цей робочий простір…
+Delete workspace	Видалити робочий простір
+Deleted	Видалено
+Delivered · read by {} of {}	Доставлено · прочитали {} з {}
+Details	Подробиці
+Direct messages	Особисті повідомлення
+Direct messages only	Лише особисті повідомлення
+Discard	Відхилити
+Disconnected. Retrying in {} s.	З'єднання втрачено. Повтор через {} с.
+Display name	Відображуване ім'я
+Do not disturb	Не турбувати
+Don't clear	Не очищати
+Don't quote	Не цитувати
+Done	Готово
+Drop the files to send them	Перетягніть файли, щоб надіслати їх
+Each computer you sign in on can read your conversations. Logging out keeps a computer's place; remove the ones you no longer use.	Кожен комп'ютер, на якому ви входите, може читати ваші розмови. Вихід зберігає місце комп'ютера в списку; видаліть ті, якими більше не користуєтеся.
+Earlier messages shared with new members ({})	Попередні повідомлення, доступні новим учасникам ({})
+Edit	Редагувати
+Edit message	Редагувати повідомлення
+Edit profile	Редагувати профіль
+Edited	Змінено
+Encrypted before this device could read this conversation.	Зашифровано раніше, ніж цей пристрій міг прочитати розмову.
+Encrypted end to end	Наскрізне шифрування
+Encryption	Шифрування
+Encryption failed: {}	Помилка шифрування: {}
+Enter a current code. Your old recovery codes stop working.	Введіть поточний код. Ваші старі коди відновлення перестануть працювати.
+Enter sends, Shift+Enter adds a line	Enter надсилає, Shift+Enter додає рядок
+Enter starts a new line.	Enter починає новий рядок.
+Enter your password and a current code to turn two-step verification off.	Введіть пароль і поточний код, щоб вимкнути двоетапну перевірку.
+Enter your password to continue.	Введіть пароль, щоб продовжити.
+Enter your password to make a new recovery key. The old one stops working.	Введіть пароль, щоб створити новий ключ відновлення. Старий перестане працювати.
+Enter your password to sign out every other session.	Введіть пароль, щоб вийти з усіх інших сеансів.
+Enter your password, and type your username to confirm. Workspaces you are the only owner of must be handed over or deleted first.	Введіть пароль і ім'я користувача для підтвердження. Робочі простори, власником яких ви є єдиним, спершу треба передати або видалити.
+Every conversation	Усі розмови
+Every device here supports post-quantum encryption, but this conversation still uses the classical one.	Усі пристрої тут підтримують постквантове шифрування, але ця розмова ще використовує класичне.
+Everyone in the workspace	Усі в робочому просторі
+Everyone in the workspace can find it and join.	Усі в робочому просторі можуть знайти його та приєднатися.
+Everything that happens here stays on your server.	Усе, що відбувається тут, зберігається на вашому сервері.
+Exit full screen	Вийти з повноекранного режиму
+Expires after	Спливає через
+Failed to send. Click to retry.	Не вдалося надіслати. Натисніть, щоб повторити.
+Finish in the other app	Завершіть в іншому застосунку
+Forgot your password?	Забули пароль?
+Forward	Переслати
+Forward to…	Переслати…
+Forwarded.	Переслано.
+Full screen	Повноекранний режим
+GitHub activity	Активність GitHub
+GitHub activity is visible to this workspace and the server. It is not end-to-end encrypted.	Активність GitHub видима цьому робочому простору та серверу. Вона не захищена наскрізним шифруванням.
+GitHub has to reach your server, so the address must be public and use https.	GitHub має достукатися до вашого сервера, тож адреса має бути публічною й використовувати https.
+GitHub in #{}	GitHub у #{}
+Go on recording	Продовжити запис
+Guest	Гість
+High contrast	Висока контрастність
+Hito in #{}	Hito у #{}
+How many messages	Скільки повідомлень
+I have saved it	Я зберіг(ла)
+Images	Зображення
+In Hito, open the project and go to its settings, then Integrations.	У Hito відкрийте проєкт, перейдіть до його налаштувань, далі до Інтеграцій.
+In Hito, open the project's settings, add an Ágora connection and paste this address and key. The key is shown only now.	У Hito відкрийте налаштування проєкту, додайте з'єднання з Ágora й вставте цю адресу та ключ. Ключ показується лише зараз.
+Integrations	Інтеграції
+Interface size	Розмір інтерфейсу
+Invitation code	Код запрошення
+Invitation code (if you have one)	Код запрошення (якщо є)
+Invite people	Запросити людей
+Invited members only	Лише запрошені учасники
+Issue	Проблема
+It disappears for everyone in the conversation, and replies to it keep their place. This cannot be undone.	Воно зникне для всіх у розмові, а відповіді на нього збережуть своє місце. Це не можна скасувати.
+Join	Приєднатися
+Join a workspace	Приєднатися до робочого простору
+Join call	Приєднатися до дзвінка
+Join channel	Приєднатися до каналу
+Jump to a channel or a person	Перейти до каналу або людини
+Jump to latest	До найновіших
+Keep me signed in on this computer	Залишатися ввійшовши на цьому комп'ютері
+Keep these recovery codes somewhere safe. Each one signs you in once if you lose your authenticator app. They are shown only now.	Збережіть ці коди відновлення в надійному місці. Кожен дає змогу ввійти один раз, якщо ви втратите застосунок-автентифікатор. Вони показуються лише зараз.
+Key	Ключ
+Keyboard shortcuts	Комбінації клавіш
+Language	Мова
+Language and time	Мова й час
+Last seen {}	Був(ла) у мережі {}
+Leave call	Покинути дзвінок
+Leave channel	Покинути канал
+Leave the content type as it is and choose Send me everything. Ágora shows only what matters.	Залиште тип вмісту як є й виберіть «Надсилати все». Ágora покаже лише важливе.
+Leave this workspace?	Покинути цей робочий простір?
+Leave this workspace…	Покинути цей робочий простір…
+Leave workspace	Покинути робочий простір
+Less room between messages and between rows.	Менше місця між повідомленнями та рядками.
+Light	Світла
+Load older messages	Завантажити давніші повідомлення
+Loading…	Завантаження…
+Log out	Вийти
+Log out and forget this computer	Вийти й забути цей комп'ютер
+Main menu	Головне меню
+Make a code that lets people join this workspace. Each use lets one person in, until the code runs out or expires.	Створіть код, за яким люди зможуть приєднатися до цього робочого простору. Кожне використання пускає одну людину, доки код не закінчиться або не сплине.
+Manage this workspace	Керувати цим робочим простором
+Manage this workspace…	Керувати цим робочим простором…
+Maximize	Розгорнути
+Member	Учасник
+Members	Учасники
+Members, files and details beside the conversation.	Учасники, файли та подробиці поруч із розмовою.
+Mentions	Згадки
+Message #{}	Повідомлення в #{}
+Message {}	Повідомлення {}
+Messages	Повідомлення
+Messages are encrypted for the people in a conversation when they are sent, so someone who joins later cannot read what came before. This sends a copy of the newest messages to everyone in it now.	Повідомлення шифруються для людей у розмові під час надсилання, тож хто приєднається пізніше, не прочитає попередні. Це зараз надішле копію найновіших повідомлень усім у розмові.
+Messages are end-to-end encrypted with MLS: the server stores only ciphertext. Use TLS (https) for any server outside your computer.	Повідомлення шифруються наскрізним шифруванням за MLS: сервер зберігає лише шифротекст. Для будь-якого сервера поза вашим комп'ютером використовуйте TLS (https).
+Minimize	Згорнути
+Monitoring	Моніторинг
+More	Ще
+Move between channels	Перехід між каналами
+My script	Мій скрипт
+Name	Ім'я
+Name it	Назвіть його
+Name it after the repository, for example acme/app. The name appears on every notice.	Назвіть за репозиторієм, наприклад acme/app. Назва з'явиться в кожному сповіщенні.
+Nature	Природа
+New device in this conversation: {}	Новий пристрій у цій розмові: {}
+New direct message	Нове особисте повідомлення
+New line	Новий рядок
+New messages	Нові повідомлення
+New password	Новий пароль
+New recovery codes	Нові коди відновлення
+New recovery key	Новий ключ відновлення
+No GitHub activity yet, or the integration is not configured.	Активності GitHub ще немає, або інтеграцію не налаштовано.
+No camera was found.	Камеру не знайдено.
+No channel selected	Канал не вибрано
+No conversation matches.	Жодна розмова не відповідає.
+No integrations in this channel yet.	У цьому каналі ще немає інтеграцій.
+No messages yet. Say hello.	Повідомлень ще немає. Привітайтеся.
+No microphone was found.	Мікрофон не знайдено.
+No organizations yet.	Організацій ще немає.
+No replies yet	Відповідей ще немає
+No results.	Нічого не знайдено.
+No speaker was found.	Динаміка не знайдено.
+No topic yet	Теми ще немає
+No votes yet	Голосів ще немає
+Nobody else is here yet. Invite someone first.	Тут ще нікого немає. Спершу запросіть когось.
+Nodalia	Nodalia
+Nodalia controls	Елементи керування Nodalia
+Not end-to-end encrypted	Не захищено наскрізним шифруванням
+Nothing	Нічого
+Nothing is connected to this channel yet.	До цього каналу ще нічого не під'єднано.
+Nothing is pinned here yet. Pin a message to keep it where everyone can find it.	Тут ще нічого не закріплено. Закріпіть повідомлення, щоб його було видно всім.
+Nothing matches.	Нічого не підходить.
+Nothing saved yet. Save a message to find it here, only you can see this list.	Ще нічого не збережено. Збережіть повідомлення, щоб знайти його тут; цей список бачите лише ви.
+Nothing was heard. Check the microphone.	Нічого не чутно. Перевірте мікрофон.
+Notices from other apps are not end-to-end encrypted: the server can read them.	Сповіщення з інших застосунків не захищені наскрізним шифруванням: сервер може їх прочитати.
+Notifications	Сповіщення
+Notifications never include message text or sender.	Сповіщення ніколи не містять текст повідомлення або відправника.
+Notify me about	Сповіщати мене про
+Notify me about new messages	Сповіщати мене про нові повідомлення
+Objects	Об'єкти
+Off. Add a code from an authenticator app to your password, so a stolen password is not enough to sign in.	Вимкнено. Додайте до пароля код із застосунку-автентифікатора, щоб викраденого пароля не вистачало для входу.
+Offline	Не в мережі
+On GitHub, open the repository and go to Settings, Webhooks, then Add webhook.	На GitHub відкрийте репозиторій, перейдіть до Settings, Webhooks і натисніть Add webhook.
+On. Signing in asks for a code from your authenticator app. Recovery codes left: {}.	Увімкнено. Вхід вимагає код із застосунку-автентифікатора. Залишилось кодів відновлення: {}.
+Online	У мережі
+Only mentions	Лише згадки
+Only people with an invitation can register.	Реєструватися можуть лише люди із запрошенням.
+Only the owner can manage this organization; other organization roles have the same permissions.	Керувати цією організацією може лише власник; інші ролі в організації мають ті самі права.
+Only the people you add can see it and read it.	Бачити й читати це зможуть лише додані вами люди.
+Only these devices can read what is said here. The server cannot. Compare fingerprints in person to be sure.	Читати сказане тут можуть лише ці пристрої. Сервер — ні. Для певності звірте відбитки особисто.
+Open	Відкрити
+Open a thread	Відкрити гілку
+Open source, self-hosted team chat.	Командний чат з відкритим кодом, який ви розгортаєте самі.
+Opened	Відкрито
+Or start from this command and change the text:	Або почніть з цієї команди й змініть текст:
+Organization members	Учасники організації
+Organization name	Назва організації
+Organizations	Організації
+Other apps can post notices here: a Hito project, a build server, a script. Notices are not end-to-end encrypted; the server can read them.	Інші застосунки можуть публікувати тут сповіщення: проєкт Hito, сервер збірки, скрипт. Сповіщення не захищені наскрізним шифруванням; сервер може їх прочитати.
+Other computers and sessions are signed out when you change it. Your conversations stay readable.	Під час зміни інші комп'ютери та сеанси виходять із системи. Ваші розмови залишаються доступними для читання.
+Owner	Власник
+Owners can change anyone's role. Admins manage members and guests.	Власники можуть змінювати роль будь-кому. Адміністратори керують учасниками та гостями.
+Panels and lists change at once, with no animation.	Панелі та списки змінюються одразу, без анімації.
+Part of Nodalia · Enterprise	Частина Nodalia · Enterprise
+Password	Пароль
+Password and recovery	Пароль і відновлення
+Paste this address as the Payload URL:	Вставте цю адресу як Payload URL:
+Paste this key as the Secret:	Вставте цей ключ як Secret:
+Paste this key:	Вставте цей ключ:
+Pause	Пауза
+People	Люди
+People can choose several answers	Можна вибрати кілька відповідей
+Pick what to connect to this channel. Each one posts its notices here.	Виберіть, що під'єднати до цього каналу. Кожне з них публікуватиме тут свої сповіщення.
+Pin to channel	Закріпити в каналі
+Pinned messages	Закріплені повідомлення
+Play	Відтворити
+Plugins	Плагіни
+Position	Позиція
+Post-quantum: keys are agreed with ML-KEM-768 and X25519.	Постквантове: ключі узгоджуються через ML-KEM-768 і X25519.
+Preferences	Налаштування
+Press Add webhook. GitHub sends a first message, and Ágora answers here that it is connected.	Натисніть Add webhook. GitHub надішле перше повідомлення, і Ágora відповість тут, що з'єднання встановлено.
+Private	Особисте
+Private channel	Приватний канал
+Profile	Профіль
+Published	Опубліковано
+Pull request	Pull request
+Pushes, pull requests, issues and releases of a repository.	Надсилання, pull request, issues і релізи репозиторію.
+Question	Запитання
+Quick switcher	Швидкий перемикач
+Quit	Вихід
+Quote	Цитата
+Read	Прочитано
+Record a voice message	Записати голосове повідомлення
+Recovery code	Код відновлення
+Recovery key or code	Ключ або код відновлення
+Reduce motion	Зменшити рух
+Refresh	Оновити
+Registration is closed on this server.	На цьому сервері реєстрацію закрито.
+Release	Випуск
+Remove	Видалити
+Remove from saved	Прибрати зі збережених
+Remove the banner	Прибрати банер
+Remove the picture	Прибрати зображення
+Remove this answer	Видалити цю відповідь
+Removes you from every workspace and ends every session. Messages you wrote stay, shown as from a deleted account. This cannot be undone.	Вилучає вас із усіх робочих просторів і завершує всі сеанси. Написані вами повідомлення залишаться, показані як від видаленого облікового запису. Це не можна скасувати.
+Remove…	Видалити…
+Rename	Перейменувати
+Reopened	Знову відкрито
+Reply	Відповісти
+Reply in thread	Відповісти в гілці
+Reply…	Відповісти…
+Report an issue	Повідомити про проблему
+Repository change	Зміна репозиторію
+Reset your password	Скинути пароль
+Restore	Відновити
+Review	Перегляд
+Save	Зберегти
+Save file	Зберегти файл
+Save for later	Зберегти на потім
+Saved messages	Збережені повідомлення
+Saved {}.	Збережено: {}.
+Scan this code with an authenticator app (any app that supports TOTP), or type the key. Then enter the six digits it shows.	Відскануйте цей код застосунком-автентифікатором (будь-яким, що підтримує TOTP), або введіть ключ. Потім введіть шість цифр, які він покаже.
+Script	Скрипт
+Search	Пошук
+Search messages	Пошук повідомлень
+Search results	Результати пошуку
+Security alert	Сповіщення безпеки
+Security and devices	Безпека та пристрої
+Send	Надіслати
+Send a POST to this address with a JSON body whose text field holds the notice. Sign it with the key: the header X-Agora-Signature is sha256= and the HMAC-SHA256 of the body in hex. The key is shown only now.	Надішліть POST на цю адресу з JSON-тілом, у полі text якого лежить сповіщення. Підпишіть його ключем: заголовок X-Agora-Signature має вигляд sha256= і HMAC-SHA256 тіла в шістнадцятковому вигляді. Ключ показується лише зараз.
+Send a message	Написати повідомлення
+Send a test	Надіслати тест
+Send a test notice to this channel to see it arrive.	Надішліть тестове сповіщення в цей канал, щоб переконатися, що воно приходить.
+Send an HTTP POST with a JSON body whose text field holds the notice, to this address:	Надішліть HTTP POST із JSON-тілом, у полі text якого лежить сповіщення, на цю адресу:
+Send files	Надіслати файли
+Send poll	Надіслати опитування
+Send with	Надіслати з
+Sending…	Надсилання…
+Sent	Надіслано
+Sent · delivered to {} of {}	Надіслано · доставлено {} з {}
+Sent. Look for it in the channel.	Надіслано. Шукайте в каналі.
+Server	Сервер
+Sessions	Сеанси
+Set up	Налаштувати
+Set up a web connection	Налаштувати веб-з'єднання
+Share	Поділитися
+Share earlier messages	Поділитися давнішими повідомленнями
+Shift+Enter starts a new line.	Shift+Enter починає новий рядок.
+Short and lower case, like design or launch-plan.	Коротко й малими літерами, наприклад design або launch-plan.
+Show or hide	Показати або приховати
+Show or hide the details panel	Показати або приховати панель подробиць
+Show or hide the side panel	Показати або приховати бічну панель
+Show others when I am typing	Показувати іншим, коли я друкую
+Shown once. Share it privately: whoever has it can join.	Показується один раз. Передавайте його особисто: кожен, хто його має, може приєднатися.
+Sign in	Увійти
+Sign in to Ágora	Увійти в Ágora
+Sign out other sessions	Вийти з інших сеансів
+Sign the body with this key. Send the HMAC-SHA256 in hex as sha256=… in the X-Agora-Signature header:	Підпишіть тіло цим ключем. Надішліть HMAC-SHA256 у шістнадцятковому вигляді як sha256=… в заголовку X-Agora-Signature:
+Signed in	Вхід виконано
+Signed out	Вихід виконано
+Signed out. Sign in again.	Ви вийшли з системи. Увійдіть знову.
+Signs out every other computer and phone where this account is open. This computer stays signed in.	Виходить з системи на всіх інших комп'ютерах і телефонах, де відкрито цей обліковий запис. Цей комп'ютер залишиться ввійденим.
+Smileys	Смайли
+Someone	Хтось
+Someone who can read them can share them: Details, then Share earlier messages.	Поділитися можуть ті, хто їх бачить: «Подробиці», далі «Поділитися давнішими повідомленнями».
+Speed	Швидкість
+Start a call	Почати дзвінок
+Status	Статус
+Step {} of 3 · {}	Крок {} з 3 · {}
+Symbols	Символи
+System	Система
+System controls	Системні елементи керування
+Tasks and milestones of a Hito project show up here as they are completed or change.	Завдання та віхи проєкту Hito з'являються тут, коли їх виконують або змінюють.
+Tasks and milestones of a project, as they change.	Завдання та віхи проєкту, у міру їх змін.
+Test notice sent. Look for it in the channel.	Тестове сповіщення надіслано. Шукайте його в каналі.
+That already exists.	Це вже існує.
+That code is not valid. Check the time on this computer and try again.	Цей код недійсний. Перевірте час на цьому комп'ютері й спробуйте знову.
+That file cannot be used as a picture.	Цей файл не можна використати як зображення.
+That is not valid.	Це недійсно.
+That no longer exists, or you cannot see it.	Цього більше немає або ви не можете це бачити.
+The camera cannot be used: {}	Камера недоступна: {}
+The desktop's own	Системний
+The details panel	Панель подробиць
+The key is shown only now. If you lose it, remove the connection and make a new one.	Ключ показується лише зараз. Якщо ви його втратите, видаліть з'єднання й створіть нове.
+The microphone cannot be used: {}	Мікрофон недоступний: {}
+The name appears on every notice, so people know where it came from.	Назва з'являється в кожному сповіщенні, щоб було зрозуміло, звідки воно.
+The password is not right.	Пароль неправильний.
+The server address is not valid.	Адреса сервера недійсна.
+The server answered something unexpected. Is it running a compatible version of Ágora?	Сервер відповів неочікувано. Чи працює на ньому сумісна версія Ágora?
+The speaker cannot be used: {}	Динамік недоступний: {}
+The system notification service is unavailable.	Служба системних сповіщень недоступна.
+The voice message was too short to send.	Голосове повідомлення занадто коротке для надсилання.
+The window buttons on Linux.	Кнопки вікна в Linux.
+Theme	Тема
+There are no messages to share yet.	Повідомлень для показу ще немає.
+This account uses two-step verification.	Цей обліковий запис використовує двоетапну перевірку.
+This address uses http: passwords and messages travel unencrypted. Use it only on your own computer or network.	Ця адреса використовує http: паролі й повідомлення передаються без шифрування. Використовуйте її лише на своєму комп'ютері або в своїй мережі.
+This call is full.	Дзвінок заповнений.
+This channel is archived. It is read-only.	Цей канал в архіві. Він лише для читання.
+This computer	Цей комп'ютер
+This device	Цей пристрій
+This is the name other people see next to your messages.	Це ім'я, яке інші бачать поруч із вашими повідомленнями.
+This is the start of #{}.	Це початок #{}.
+This is the start of your conversation with {}.	Це початок вашої розмови з {}.
+This is your recovery key. If you forget your password, choose “Forgot your password?” on the sign-in screen and enter it. Keep it somewhere safe, apart from your password. It is shown only now.	Це ваш ключ відновлення. Якщо ви забудете пароль, на екрані входу оберіть «Забули пароль?» і введіть його. Зберігайте його в надійному місці окремо від пароля. Показується лише зараз.
+This server does not accept new accounts.	Цей сервер не приймає нових облікових записів.
+This server stopped accepting post-quantum keys it accepted before.	Цей сервер перестав приймати постквантові ключі, які приймав раніше.
+This server stopped accepting post-quantum keys it accepted before. New conversations will not be protected until it is fixed.	Цей сервер перестав приймати постквантові ключі, які приймав раніше. Нові розмови не будуть захищені, доки це не виправлять.
+This voice message cannot be played.	Це голосове повідомлення не можна відтворити.
+Thread	Гілка
+Time format	Формат часу
+Title	Заголовок
+Today	Сьогодні
+Too many attempts. Wait a minute.	Забагато спроб. Зачекайте хвилину.
+Too many requests. Wait a moment and try again.	Забагато запитів. Зачекайте трохи й спробуйте знову.
+Topic	Тема
+Topic (optional)	Тема (необов'язково)
+Turn off	Вимкнути
+Turn on	Увімкнути
+Turn the camera off	Вимкнути камеру
+Turn the camera on	Увімкнути камеру
+Turn the microphone off	Вимкнути мікрофон
+Turn the microphone on	Увімкнути мікрофон
+Two-step verification	Двоетапна перевірка
+Type {} to confirm	Введіть {} для підтвердження
+Unpin	Відкріпити
+Unpin from channel	Відкріпити від каналу
+Until {}	До {}
+Use a recovery code	Використати код відновлення
+Use letters, numbers and hyphens, up to 80 characters.	Використовуйте літери, цифри й дефіси, до 80 символів.
+Use the authenticator app	Використати застосунок-автентифікатор
+Use the recovery key you saved, or a code from whoever runs this server.	Використайте збережений ключ відновлення або код від того, хто керує цим сервером.
+Username	Ім'я користувача
+Uses	Використань
+Version {}	Версія {}
+View	Вигляд
+Voice message	Голосове повідомлення
+Webhook	Вебхук
+Website	Сайт
+Website launch	Запуск сайту
+What are you up to?	Чим ви зараз займаєтеся?
+What do you want to ask?	Про що хочете запитати?
+What do you want to connect?	Що хочете під'єднати?
+What to connect	Що під'єднати
+What you do	Чим ви займаєтеся
+What you do, in a few words	Чим ви займаєтеся, кількома словами
+When it is off, the session ends when the app closes.	Якщо вимкнено, сеанс завершиться після закриття застосунку.
+Who can see it	Хто може це бачити
+Window	Вікно
+Window buttons	Кнопки вікна
+Working…	Виконується…
+Workspace	Робочий простір
+Workspace admins can add integrations.	Адміністратори робочого простору можуть додавати інтеграції.
+Workspace admins can connect apps.	Адміністратори робочого простору можуть під'єднувати застосунки.
+Workspace name	Назва робочого простору
+Workspaces	Робочі простори
+You are not a member of this channel.	Ви не є учасником цього каналу.
+You are not allowed to do that.	Вам не дозволено це робити.
+You can't join this call.	Ви не можете приєднатися до цього дзвінка.
+You don't belong to any workspace yet.	Ви ще не належите до жодного робочого простору.
+You have a new message.	У вас нове повідомлення.
+You have a recovery key. If you forget your password, it lets you choose a new one from the sign-in screen.	У вас є ключ відновлення. Якщо ви забудете пароль, він дозволить обрати новий на екрані входу.
+You have no recovery key yet. Without one, only whoever runs this server can help you if you forget your password.	У вас ще немає ключа відновлення. Без нього, якщо ви забудете пароль, допомогти зможе лише той, хто керує цим сервером.
+You joined this call from another device.	Ви приєдналися до цього дзвінка з іншого пристрою.
+You will leave {} and lose access to its channels and messages. You can come back with a new invitation.	Ви покинете {} і втратите доступ до його каналів і повідомлень. Ви можете повернутися за новим запрошенням.
+Your account was deleted.	Ваш обліковий запис видалено.
+Your devices	Ваші пристрої
+Your profile	Ваш профіль
+Your profile and status are seen by the people in your workspaces and stored by the server. They are not end-to-end encrypted.	Ваш профіль і статус бачать люди у ваших робочих просторах, і їх зберігає сервер. Вони не захищені наскрізним шифруванням.
+Your session ended. Sign in again.	Ваш сеанс завершився. Увійдіть знову.
+Your username	Ваше ім'я користувача
+added {}	додано {}
+authentication failed	автентифікацію не пройдено
+deleted message	видалене повідомлення
+direct conversations do not take integrations	особисті розмови не приймають інтеграцій
+enter the code from your authenticator app	введіть код із застосунку-автентифікатора
+everyone in the workspace	усі в робочому просторі
+invited members only	лише запрошені учасники
+last notice {}	останнє сповіщення {}
+no notices yet	сповіщень ще немає
+one answer each	по одній відповіді кожному
+only admins and the channel's creator can change it	змінити це можуть лише адміністратори та творець каналу
+only owners and admins can invite people	запрошувати людей можуть лише власники й адміністратори
+only the workspace owner can delete it	видалити його може лише власник робочого простору
+only workspace admins can manage integrations	керувати інтеграціями можуть лише адміністратори робочого простору
+only workspace owners and admins can change the icon	змінювати значок можуть лише власники й адміністратори робочого простору
+several answers allowed	дозволено кілька відповідей
+that code is not valid	цей код недійсний
+that recovery code is not valid or has expired	цей код відновлення недійсний або минув
+that username is taken	це ім'я користувача вже зайняте
+type the workspace's name exactly to confirm deleting it	щоб підтвердити видалення, введіть назву робочого простору точно
+wrong username or password	неправильне ім'я користувача або пароль
+{} (this device)	{} (цей пристрій)
+{} and everything in it will be deleted for good: every channel, message, file, task and integration, for all {} of its members. This cannot be undone.	{} і все в ньому буде видалено назавжди: кожен канал, повідомлення, файл, завдання й інтеграція для всіх {} учасників. Це не можна скасувати.
+{} devices can read this. The server cannot.	Це можуть прочитати {} пристроїв. Сервер — ні.
+{} earlier messages were encrypted before this device joined.	{} попередніх повідомлень було зашифровано до того, як цей пристрій приєднався.
+{} hours	{} год.
+{} is ready	{} готово
+{} is too large to send.	{} завеликий для надсилання.
+{} is typing…	{} друкує…
+{} members	{} учасників
+{} mentions	{} згадок
+{} new messages	{} нових повідомлень
+{} people are typing…	{} людей друкують…
+{} people in the call	{} людей у дзвінку
+{} people voted	{} людей проголосували
+{} replies	{} відповідей
+{} unread	{} непрочитаних

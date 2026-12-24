@@ -1,0 +1,536 @@
+(edited)	(編集済み)
+1 earlier message was encrypted before this device joined.	このデバイスが参加する前に暗号化された過去のメッセージが 1 件あります。
+1 hour	1時間
+1 member	メンバー 1 人
+1 new message	新しいメッセージ 1 件
+1 person in the call	通話中 1 人
+1 person voted	1 人が投票しました
+1 reply	返信 1 件
+30 minutes	30分
+A new message	新しいメッセージ
+A voice message lasts ten minutes at most.	ボイスメッセージは最長10分です。
+About you	あなたについて
+About Ágora	Ágora について
+Accent, typefaces, icons and window controls come from the Nodalia Design Language.	アクセント、書体、アイコン、ウィンドウ操作ボタンは Nodalia Design Language によるものです。
+Account	アカウント
+Actions	操作
+Add	追加
+Add a reaction	リアクションを追加
+Add an emoji	絵文字を追加
+Add an integration	連携を追加
+Address	アドレス
+Admin	管理者
+Alerts from your servers and services.	サーバーとサービスからのアラート。
+All messages	すべてのメッセージ
+Another app	別のアプリ
+Another app or script	別のアプリまたはスクリプト
+Answer {}	{} に回答
+Answers	回答
+Any app that can send a signed web request.	署名付きの Web リクエストを送信できるアプリ。
+Anyone can create an account.	誰でもアカウントを作成できます。
+Anything that can send a signed web request: a build server, monitoring, or your own script.	署名付きの Web リクエストを送信できるもの（ビルドサーバー、監視、独自のスクリプトなど）。
+Anything you run yourself, from a cron job to a shell.	cron ジョブからシェルまで、自分で実行するもの。
+Anything your team should know about you	チームがあなたについて知っておくべきこと
+Appearance	外観
+Archive channel	チャンネルをアーカイブ
+Archived	アーカイブ済み
+At least {} characters.	{} 文字以上。
+Attach	添付
+Automatic	自動
+Back	戻る
+Back to sign in	サインインに戻る
+Bring channel back	チャンネルを復元
+Build or check	ビルドまたは確認
+Build server	ビルドサーバー
+Builds	ビルド
+Builds and deployments: started, passed, failed.	ビルドとデプロイ：開始、成功、失敗。
+Calls are end-to-end encrypted.	通話はエンドツーエンドで暗号化されています。
+Cancel	キャンセル
+Cannot reach the server. Check the address and your connection.	サーバーに接続できません。アドレスと接続を確認してください。
+Change password	パスワードを変更
+Change the banner	バナーを変更
+Change the picture	画像を変更
+Changing an organization role does not change existing workspace access.	組織のロールを変更しても、既存のワークスペースへのアクセス権は変わりません。
+Channel	チャンネル
+Channel name	チャンネル名
+Channels	チャンネル
+Channels keep a conversation about one subject in one place.	チャンネルでは、1 つのテーマに関する会話を 1 か所にまとめられます。
+Check for updates…	アップデートを確認…
+Check it works	動作を確認する
+Choose new password	新しいパスワードを設定
+Choose Ágora and paste this address:	Ágora を選んで、このアドレスを貼り付けてください：
+Classical key agreement (X25519): not protected against quantum computers yet.	従来の鍵合意（X25519）：まだ量子コンピューターに対しては保護されていません。
+Clear after	後にクリア
+Clear the status	ステータスをクリア
+Close	閉じる
+Close the thread	スレッドを閉じる
+Closed	クローズ済み
+Code from your authenticator app	認証アプリのコード
+Color	色
+Color {}	色 {}
+Comment	コメント
+Compact layout	コンパクトなレイアウト
+Companies contain separate workspaces. Membership alone does not grant access to every workspace.	会社には別々のワークスペースが含まれます。メンバーであるだけでは、すべてのワークスペースへのアクセス権は得られません。
+Compare fingerprints	フィンガープリントを比較
+Compare them in person to be sure of who is on the other end.	相手が誰か確実に確認するため、直接会って比較してください。
+Complete a mention	メンションを完成させる
+Completed	完了
+Connect Hito	Hito を接続
+Connect an app	アプリを接続
+Connect another app to this channel and its notices appear here as they happen: a Hito project, a build server, a script.	別のアプリをこのチャンネルに接続すると、その通知が発生するとここに表示されます：Hito プロジェクト、ビルドサーバー、スクリプトなど。
+Connect {}	{} を接続
+Connected	接続済み
+Connected ({})	接続済み（{}）
+Connecting…	接続中…
+Connection created: {}	接続を作成しました：{}
+Connection test	接続テスト
+Continue	続行
+Conversation	会話
+Copied.	コピーしました。
+Copy	コピー
+Copy example command	コマンド例をコピー
+Copy text	テキストをコピー
+Copy the code	コードをコピー
+Could not load GitHub activity.	GitHub のアクティビティを読み込めませんでした。
+Could not load organization details. Select it to retry.	組織の詳細を読み込めませんでした。選択して再試行してください。
+Could not load organizations. Close and try again.	組織を読み込めませんでした。閉じてから再試行してください。
+Create	作成
+Create a channel	チャンネルを作成
+Create a poll	投票を作成
+Create a recovery key	リカバリーキーを作成
+Create a workspace	ワークスペースを作成
+Create account	アカウントを作成
+Create an account	アカウントを作成
+Create connection	接続を作成
+Create organization	組織を作成
+Create workspace in organization	組織にワークスペースを作成
+Created	作成日
+Created {}	作成日：{}
+Current password	現在のパスワード
+Dark	ダーク
+Date format	日付の形式
+Delete	削除
+Delete account	アカウントを削除
+Delete my account…	アカウントを削除…
+Delete this message?	このメッセージを削除しますか？
+Delete this workspace?	このワークスペースを削除しますか？
+Delete this workspace…	このワークスペースを削除…
+Delete workspace	ワークスペースを削除
+Deleted	削除済み
+Delivered · read by {} of {}	配信済み · {} 人中 {} 人が既読
+Details	詳細
+Direct messages	ダイレクトメッセージ
+Direct messages only	ダイレクトメッセージのみ
+Discard	破棄
+Disconnected. Retrying in {} s.	切断されました。{} 秒後に再試行します。
+Display name	表示名
+Do not disturb	通知オフ
+Don't clear	クリアしない
+Don't quote	引用しない
+Done	完了
+Drop the files to send them	ファイルをドロップして送信
+Each computer you sign in on can read your conversations. Logging out keeps a computer's place; remove the ones you no longer use.	サインインしたコンピューターはどれも、あなたの会話を読むことができます。ログアウトしても、そのコンピューターは一覧に残ります。使わなくなったものは削除してください。
+Earlier messages shared with new members ({})	新しいメンバーと共有された過去のメッセージ（{}）
+Edit	編集
+Edit message	メッセージを編集
+Edit profile	プロフィールを編集
+Edited	編集済み
+Encrypted before this device could read this conversation.	このデバイスがこの会話を読めるようになる前に暗号化されていました。
+Encrypted end to end	エンドツーエンド暗号化
+Encryption	暗号化
+Encryption failed: {}	暗号化に失敗しました：{}
+Enter a current code. Your old recovery codes stop working.	現在のコードを入力してください。古いリカバリーコードは使えなくなります。
+Enter sends, Shift+Enter adds a line	Enter で送信、Shift+Enter で改行
+Enter starts a new line.	Enter で新しい行を開始します。
+Enter your password and a current code to turn two-step verification off.	2 段階認証を無効にするには、パスワードと現在のコードを入力してください。
+Enter your password to continue.	続行するにはパスワードを入力してください。
+Enter your password to make a new recovery key. The old one stops working.	新しいリカバリーキーを作成するにはパスワードを入力してください。古いキーは使えなくなります。
+Enter your password to sign out every other session.	他のすべてのセッションからサインアウトするにはパスワードを入力してください。
+Enter your password, and type your username to confirm. Workspaces you are the only owner of must be handed over or deleted first.	パスワードを入力し、確認のためユーザー名を入力してください。あなたが唯一のオーナーであるワークスペースは、先に引き継ぐか削除する必要があります。
+Every conversation	すべての会話
+Every device here supports post-quantum encryption, but this conversation still uses the classical one.	ここのすべてのデバイスは耐量子暗号に対応していますが、この会話は従来の暗号をまだ使用しています。
+Everyone in the workspace	ワークスペースの全員
+Everyone in the workspace can find it and join.	ワークスペースの全員が見つけて参加できます。
+Everything that happens here stays on your server.	ここで起きることはすべて、あなたのサーバーに残ります。
+Exit full screen	全画面表示を終了
+Expires after	有効期限
+Failed to send. Click to retry.	送信できませんでした。クリックして再試行してください。
+Finish in the other app	別のアプリで完了
+Forgot your password?	パスワードをお忘れですか？
+Forward	転送
+Forward to…	転送先…
+Forwarded.	転送しました。
+Full screen	全画面表示
+GitHub activity	GitHub のアクティビティ
+GitHub activity is visible to this workspace and the server. It is not end-to-end encrypted.	GitHub のアクティビティは、このワークスペースとサーバーから閲覧できます。エンドツーエンド暗号化されていません。
+GitHub has to reach your server, so the address must be public and use https.	GitHub がサーバーに接続できる必要があるため、アドレスは公開されていて https を使う必要があります。
+GitHub in #{}	#{} の GitHub
+Go on recording	録音を続ける
+Guest	ゲスト
+High contrast	ハイコントラスト
+Hito in #{}	#{} の Hito
+How many messages	メッセージ数
+I have saved it	保存しました
+Images	画像
+In Hito, open the project and go to its settings, then Integrations.	Hito でプロジェクトを開き、設定から「連携」に進んでください。
+In Hito, open the project's settings, add an Ágora connection and paste this address and key. The key is shown only now.	Hito でプロジェクトの設定を開き、Ágora の接続を追加して、このアドレスとキーを貼り付けてください。キーは今だけ表示されます。
+Integrations	連携
+Interface size	表示サイズ
+Invitation code	招待コード
+Invitation code (if you have one)	招待コード（お持ちの場合）
+Invite people	メンバーを招待
+Invited members only	招待されたメンバーのみ
+Issue	課題
+It disappears for everyone in the conversation, and replies to it keep their place. This cannot be undone.	会話内の全員から消えますが、それへの返信は位置を保ちます。この操作は元に戻せません。
+Join	参加
+Join a workspace	ワークスペースに参加
+Join call	通話に参加
+Join channel	チャンネルに参加
+Jump to a channel or a person	チャンネルまたは相手に移動
+Jump to latest	最新に移動
+Keep me signed in on this computer	このコンピューターでサインインを維持
+Keep these recovery codes somewhere safe. Each one signs you in once if you lose your authenticator app. They are shown only now.	このリカバリーコードは安全な場所に保管してください。認証アプリを紛失した場合、コードはそれぞれ 1 回ずつサインインに使えます。今だけ表示されます。
+Key	キー
+Keyboard shortcuts	キーボードショートカット
+Language	言語
+Language and time	言語と時刻
+Last seen {}	最終確認 {}
+Leave call	通話を退出
+Leave channel	チャンネルを退出
+Leave the content type as it is and choose Send me everything. Ágora shows only what matters.	コンテンツの種類はそのままにして「すべて送信」を選んでください。Ágora は重要なものだけを表示します。
+Leave this workspace?	このワークスペースから退出しますか？
+Leave this workspace…	このワークスペースから退出…
+Leave workspace	ワークスペースから退出
+Less room between messages and between rows.	メッセージと行の間隔を狭めます。
+Light	ライト
+Load older messages	過去のメッセージを読み込む
+Loading…	読み込み中…
+Log out	ログアウト
+Log out and forget this computer	ログアウトしてこのコンピューターを忘れる
+Main menu	メインメニュー
+Make a code that lets people join this workspace. Each use lets one person in, until the code runs out or expires.	このワークスペースに参加できるコードを作成します。コードは 1 回の使用ごとに 1 人が参加でき、使用上限または期限に達するまで有効です。
+Manage this workspace	このワークスペースを管理
+Manage this workspace…	このワークスペースを管理…
+Maximize	最大化
+Member	メンバー
+Members	メンバー
+Members, files and details beside the conversation.	会話の横に、メンバー、ファイル、詳細を表示します。
+Mentions	メンション
+Message #{}	#{} へのメッセージ
+Message {}	{} へのメッセージ
+Messages	メッセージ
+Messages are encrypted for the people in a conversation when they are sent, so someone who joins later cannot read what came before. This sends a copy of the newest messages to everyone in it now.	メッセージは送信時に会話の参加者向けに暗号化されるため、後から参加した人は以前のメッセージを読めません。この操作では、最新のメッセージのコピーを今の全員に送信します。
+Messages are end-to-end encrypted with MLS: the server stores only ciphertext. Use TLS (https) for any server outside your computer.	メッセージは MLS でエンドツーエンド暗号化されます。サーバーは暗号文のみを保存します。コンピューター外のサーバーには TLS（https）を使用してください。
+Minimize	最小化
+Monitoring	監視
+More	その他
+Move between channels	チャンネル間を移動
+My script	自分のスクリプト
+Name	名前
+Name it	名前を付ける
+Name it after the repository, for example acme/app. The name appears on every notice.	リポジトリ名にしてください（例：acme/app）。この名前はすべての通知に表示されます。
+Nature	自然
+New device in this conversation: {}	この会話の新しいデバイス：{}
+New direct message	新しいダイレクトメッセージ
+New line	改行
+New messages	新しいメッセージ
+New password	新しいパスワード
+New recovery codes	新しいリカバリーコード
+New recovery key	新しいリカバリーキー
+No GitHub activity yet, or the integration is not configured.	GitHub のアクティビティはまだありません。または連携が設定されていません。
+No camera was found.	カメラが見つかりませんでした。
+No channel selected	チャンネルが選択されていません
+No conversation matches.	一致する会話はありません。
+No integrations in this channel yet.	このチャンネルにはまだ連携がありません。
+No messages yet. Say hello.	まだメッセージはありません。挨拶してみましょう。
+No microphone was found.	マイクが見つかりませんでした。
+No organizations yet.	まだ組織はありません。
+No replies yet	まだ返信はありません
+No results.	結果はありません。
+No speaker was found.	スピーカーが見つかりませんでした。
+No topic yet	まだトピックはありません
+No votes yet	まだ投票はありません
+Nobody else is here yet. Invite someone first.	ほかに誰もいません。まずメンバーを招待してください。
+Nodalia	Nodalia
+Nodalia controls	Nodalia のコントロール
+Not end-to-end encrypted	エンドツーエンド暗号化なし
+Nothing	なし
+Nothing is connected to this channel yet.	このチャンネルにはまだ何も接続されていません。
+Nothing is pinned here yet. Pin a message to keep it where everyone can find it.	ここにはまだ固定された項目がありません。メッセージを固定すると、全員が見つけやすい場所に残せます。
+Nothing matches.	一致する項目はありません。
+Nothing saved yet. Save a message to find it here, only you can see this list.	保存された項目はまだありません。メッセージを保存すると、ここから見つけられます。この一覧はあなたにしか表示されません。
+Nothing was heard. Check the microphone.	音声が検出されませんでした。マイクを確認してください。
+Notices from other apps are not end-to-end encrypted: the server can read them.	他のアプリからの通知はエンドツーエンド暗号化されていません。サーバーが読むことができます。
+Notifications	通知
+Notifications never include message text or sender.	通知にメッセージ本文や送信者が含まれることはありません。
+Notify me about	次の通知を受け取る
+Notify me about new messages	新しいメッセージを通知
+Objects	オブジェクト
+Off. Add a code from an authenticator app to your password, so a stolen password is not enough to sign in.	オフ。パスワードに加えて認証アプリのコードを使うと、パスワードが盗まれてもサインインされません。
+Offline	オフライン
+On GitHub, open the repository and go to Settings, Webhooks, then Add webhook.	GitHub でリポジトリを開き、Settings、Webhooks の順に進んで Add webhook をクリックしてください。
+On. Signing in asks for a code from your authenticator app. Recovery codes left: {}.	オン。サインイン時に認証アプリのコードを求めます。残りのリカバリーコード：{}。
+Online	オンライン
+Only mentions	メンションのみ
+Only people with an invitation can register.	招待された人のみ登録できます。
+Only the owner can manage this organization; other organization roles have the same permissions.	この組織を管理できるのはオーナーのみです。他の組織ロールも同じ権限を持ちます。
+Only the people you add can see it and read it.	追加した人のみが閲覧して読めます。
+Only these devices can read what is said here. The server cannot. Compare fingerprints in person to be sure.	ここでの会話を読めるのはこれらのデバイスだけです。サーバーは読めません。確実に確認するため、直接会ってフィンガープリントを比較してください。
+Open	開く
+Open a thread	スレッドを開く
+Open source, self-hosted team chat.	オープンソースのセルフホスト型チームチャット。
+Opened	開いた
+Or start from this command and change the text:	またはこのコマンドから始めて、テキストを変更してください：
+Organization members	組織のメンバー
+Organization name	組織名
+Organizations	組織
+Other apps can post notices here: a Hito project, a build server, a script. Notices are not end-to-end encrypted; the server can read them.	他のアプリもここに通知を投稿できます：Hito プロジェクト、ビルドサーバー、スクリプトなど。通知はエンドツーエンド暗号化されておらず、サーバーが読むことができます。
+Other computers and sessions are signed out when you change it. Your conversations stay readable.	変更すると、他のコンピューターとセッションからサインアウトされます。会話は引き続き読めます。
+Owner	オーナー
+Owners can change anyone's role. Admins manage members and guests.	オーナーは全員のロールを変更できます。管理者はメンバーとゲストを管理します。
+Panels and lists change at once, with no animation.	パネルとリストはアニメーションなしで即座に切り替わります。
+Part of Nodalia · Enterprise	Nodalia · Enterprise の一部
+Password	パスワード
+Password and recovery	パスワードと復旧
+Paste this address as the Payload URL:	このアドレスを Payload URL に貼り付けてください：
+Paste this key as the Secret:	このキーを Secret に貼り付けてください：
+Paste this key:	このキーを貼り付けてください：
+Pause	一時停止
+People	ユーザー
+People can choose several answers	複数の回答を選べます
+Pick what to connect to this channel. Each one posts its notices here.	このチャンネルに接続するものを選んでください。それぞれの通知がここに投稿されます。
+Pin to channel	チャンネルに固定
+Pinned messages	固定されたメッセージ
+Play	再生
+Plugins	プラグイン
+Position	位置
+Post-quantum: keys are agreed with ML-KEM-768 and X25519.	耐量子：鍵は ML-KEM-768 と X25519 で合意されます。
+Preferences	環境設定
+Press Add webhook. GitHub sends a first message, and Ágora answers here that it is connected.	Add webhook を押してください。GitHub が最初のメッセージを送信し、Ágora がここで接続済みと応答します。
+Private	非公開
+Private channel	非公開チャンネル
+Profile	プロフィール
+Published	公開済み
+Pull request	プルリクエスト
+Pushes, pull requests, issues and releases of a repository.	リポジトリのプッシュ、プルリクエスト、Issue、リリース。
+Question	質問
+Quick switcher	クイック切り替え
+Quit	終了
+Quote	引用
+Read	既読
+Record a voice message	ボイスメッセージを録音
+Recovery code	リカバリーコード
+Recovery key or code	リカバリーキーまたはコード
+Reduce motion	アニメーションを減らす
+Refresh	更新
+Registration is closed on this server.	このサーバーでは登録が停止されています。
+Release	リリース
+Remove	削除
+Remove from saved	保存済みから削除
+Remove the banner	バナーを削除
+Remove the picture	画像を削除
+Remove this answer	この回答を削除
+Removes you from every workspace and ends every session. Messages you wrote stay, shown as from a deleted account. This cannot be undone.	すべてのワークスペースからあなたを削除し、すべてのセッションを終了します。あなたが書いたメッセージは残り、削除済みアカウントからのものとして表示されます。この操作は元に戻せません。
+Remove…	削除…
+Rename	名前を変更
+Reopened	再開
+Reply	返信
+Reply in thread	スレッドで返信
+Reply…	返信…
+Report an issue	問題を報告
+Repository change	リポジトリの変更
+Reset your password	パスワードを再設定
+Restore	復元
+Review	レビュー
+Save	保存
+Save file	ファイルを保存
+Save for later	あとで読むために保存
+Saved messages	保存済みメッセージ
+Saved {}.	{} を保存しました。
+Scan this code with an authenticator app (any app that supports TOTP), or type the key. Then enter the six digits it shows.	認証アプリ（TOTP に対応したアプリなら何でも可）でこのコードを読み取るか、キーを入力してください。次に、表示された 6 桁の数字を入力してください。
+Script	スクリプト
+Search	検索
+Search messages	メッセージを検索
+Search results	検索結果
+Security alert	セキュリティ通知
+Security and devices	セキュリティとデバイス
+Send	送信
+Send a POST to this address with a JSON body whose text field holds the notice. Sign it with the key: the header X-Agora-Signature is sha256= and the HMAC-SHA256 of the body in hex. The key is shown only now.	通知を text フィールドに含む JSON 本文を付けて、このアドレスに POST を送信してください。キーで署名します。ヘッダー X-Agora-Signature には、本文の HMAC-SHA256（16 進数）を sha256= の形式で指定します。キーは今だけ表示されます。
+Send a message	メッセージを送信
+Send a test	テストを送信
+Send a test notice to this channel to see it arrive.	このチャンネルにテスト通知を送信して、届くか確認してください。
+Send an HTTP POST with a JSON body whose text field holds the notice, to this address:	通知を text フィールドに含む JSON 本文の HTTP POST を、このアドレスに送信してください：
+Send files	ファイルを送信
+Send poll	投票を送信
+Send with	送信キー
+Sending…	送信中…
+Sent	送信済み
+Sent · delivered to {} of {}	送信済み · {} 人中 {} 人に配信
+Sent. Look for it in the channel.	送信しました。チャンネルで確認してください。
+Server	サーバー
+Sessions	セッション
+Set up	セットアップ
+Set up a web connection	Web 接続を設定
+Share	共有
+Share earlier messages	過去のメッセージを共有
+Shift+Enter starts a new line.	Shift+Enter で新しい行を開始します。
+Short and lower case, like design or launch-plan.	design や launch-plan のような、短い小文字。
+Show or hide	表示または非表示
+Show or hide the details panel	詳細パネルを表示または非表示
+Show or hide the side panel	サイドパネルを表示または非表示
+Show others when I am typing	入力中であることを他の人に表示
+Shown once. Share it privately: whoever has it can join.	1 回だけ表示されます。非公開で共有してください。持っている人は誰でも参加できます。
+Sign in	サインイン
+Sign in to Ágora	Ágora にサインイン
+Sign out other sessions	他のセッションからサインアウト
+Sign the body with this key. Send the HMAC-SHA256 in hex as sha256=… in the X-Agora-Signature header:	このキーで本文に署名してください。HMAC-SHA256 を 16 進数で、X-Agora-Signature ヘッダーに sha256=… の形式で送信してください：
+Signed in	サインイン済み
+Signed out	サインアウト済み
+Signed out. Sign in again.	サインアウトしました。もう一度サインインしてください。
+Signs out every other computer and phone where this account is open. This computer stays signed in.	このアカウントが開かれている他のすべてのコンピューターとスマートフォンからサインアウトします。このコンピューターはサインインしたままです。
+Smileys	顔文字
+Someone	誰か
+Someone who can read them can share them: Details, then Share earlier messages.	読める人は共有できます：詳細、過去のメッセージを共有の順に選んでください。
+Speed	速度
+Start a call	通話を開始
+Status	ステータス
+Step {} of 3 · {}	ステップ {} / 3 · {}
+Symbols	記号
+System	システム
+System controls	システムのコントロール
+Tasks and milestones of a Hito project show up here as they are completed or change.	Hito プロジェクトのタスクとマイルストーンは、完了または変更されるとここに表示されます。
+Tasks and milestones of a project, as they change.	プロジェクトのタスクとマイルストーンの変更。
+Test notice sent. Look for it in the channel.	テスト通知を送信しました。チャンネルで確認してください。
+That already exists.	すでに存在します。
+That code is not valid. Check the time on this computer and try again.	そのコードは無効です。このコンピューターの時刻を確認して、もう一度お試しください。
+That file cannot be used as a picture.	そのファイルは画像として使用できません。
+That is not valid.	無効です。
+That no longer exists, or you cannot see it.	存在しないか、閲覧できません。
+The camera cannot be used: {}	カメラを使用できません：{}
+The desktop's own	デスクトップの標準
+The details panel	詳細パネル
+The key is shown only now. If you lose it, remove the connection and make a new one.	キーは今だけ表示されます。紛失した場合は、接続を削除して新しく作成してください。
+The microphone cannot be used: {}	マイクを使用できません：{}
+The name appears on every notice, so people know where it came from.	名前はすべての通知に表示されるため、誰からの通知か分かります。
+The password is not right.	パスワードが正しくありません。
+The server address is not valid.	サーバーのアドレスが無効です。
+The server answered something unexpected. Is it running a compatible version of Ágora?	サーバーから予期しない応答がありました。対応バージョンの Ágora が動作していますか？
+The speaker cannot be used: {}	スピーカーを使用できません：{}
+The system notification service is unavailable.	システム通知サービスを利用できません。
+The voice message was too short to send.	ボイスメッセージが短すぎて送信できません。
+The window buttons on Linux.	Linux のウィンドウボタン。
+Theme	テーマ
+There are no messages to share yet.	共有できるメッセージはまだありません。
+This account uses two-step verification.	このアカウントは 2 段階認証を使用しています。
+This address uses http: passwords and messages travel unencrypted. Use it only on your own computer or network.	このアドレスは http を使用しているため、パスワードとメッセージは暗号化されずに送信されます。自分のコンピューターまたはネットワーク内でのみ使用してください。
+This call is full.	この通話は満員です。
+This channel is archived. It is read-only.	このチャンネルはアーカイブされています。閲覧のみ可能です。
+This computer	このコンピューター
+This device	このデバイス
+This is the name other people see next to your messages.	メッセージの横に他の人に表示される名前です。
+This is the start of #{}.	#{} の始まりです。
+This is the start of your conversation with {}.	{} とのトーク履歴の始まりです。
+This is your recovery key. If you forget your password, choose “Forgot your password?” on the sign-in screen and enter it. Keep it somewhere safe, apart from your password. It is shown only now.	これはリカバリーキーです。パスワードを忘れた場合は、サインイン画面で「パスワードをお忘れですか？」を選び、このキーを入力してください。パスワードとは別の安全な場所に保管してください。今だけ表示されます。
+This server does not accept new accounts.	このサーバーは新しいアカウントを受け付けていません。
+This server stopped accepting post-quantum keys it accepted before.	このサーバーは、以前受け付けていた耐量子鍵の受け付けを停止しました。
+This server stopped accepting post-quantum keys it accepted before. New conversations will not be protected until it is fixed.	このサーバーは、以前受け付けていた耐量子鍵の受け付けを停止しました。修正されるまで、新しい会話は保護されません。
+This voice message cannot be played.	このボイスメッセージは再生できません。
+Thread	スレッド
+Time format	時刻の形式
+Title	タイトル
+Today	今日
+Too many attempts. Wait a minute.	試行回数が多すぎます。1 分ほど待ってください。
+Too many requests. Wait a moment and try again.	リクエストが多すぎます。少し待ってから再試行してください。
+Topic	トピック
+Topic (optional)	トピック（任意）
+Turn off	オフにする
+Turn on	オンにする
+Turn the camera off	カメラをオフにする
+Turn the camera on	カメラをオンにする
+Turn the microphone off	マイクをオフにする
+Turn the microphone on	マイクをオンにする
+Two-step verification	2 段階認証
+Type {} to confirm	確認のため {} と入力
+Unpin	固定を解除
+Unpin from channel	チャンネルの固定を解除
+Until {}	{} まで
+Use a recovery code	リカバリーコードを使用
+Use letters, numbers and hyphens, up to 80 characters.	英字、数字、ハイフンを使用し、80 文字以内にしてください。
+Use the authenticator app	認証アプリを使用
+Use the recovery key you saved, or a code from whoever runs this server.	保存したリカバリーキー、またはこのサーバーを運用している人から受け取ったコードを使用してください。
+Username	ユーザー名
+Uses	使用回数
+Version {}	バージョン {}
+View	表示
+Voice message	ボイスメッセージ
+Webhook	Webhook
+Website	ウェブサイト
+Website launch	ウェブサイトのリリース
+What are you up to?	最近どうですか？
+What do you want to ask?	何を質問しますか？
+What do you want to connect?	何を接続しますか？
+What to connect	接続するもの
+What you do	担当業務
+What you do, in a few words	担当業務を一言で
+When it is off, the session ends when the app closes.	オフの場合、アプリを閉じるとセッションが終了します。
+Who can see it	閲覧できる人
+Window	ウィンドウ
+Window buttons	ウィンドウボタン
+Working…	処理中…
+Workspace	ワークスペース
+Workspace admins can add integrations.	ワークスペースの管理者が連携を追加できます。
+Workspace admins can connect apps.	ワークスペースの管理者がアプリを接続できます。
+Workspace name	ワークスペース名
+Workspaces	ワークスペース
+You are not a member of this channel.	あなたはこのチャンネルのメンバーではありません。
+You are not allowed to do that.	その操作は許可されていません。
+You can't join this call.	この通話には参加できません。
+You don't belong to any workspace yet.	まだどのワークスペースにも所属していません。
+You have a new message.	新しいメッセージがあります。
+You have a recovery key. If you forget your password, it lets you choose a new one from the sign-in screen.	リカバリーキーがあります。パスワードを忘れた場合、サインイン画面から新しいパスワードを設定できます。
+You have no recovery key yet. Without one, only whoever runs this server can help you if you forget your password.	リカバリーキーがまだありません。ない場合、パスワードを忘れたときはこのサーバーの運用者のみが対応できます。
+You joined this call from another device.	この通話には別のデバイスから参加しています。
+You will leave {} and lose access to its channels and messages. You can come back with a new invitation.	{} から退出し、そのチャンネルとメッセージへのアクセス権を失います。新しい招待で再び参加できます。
+Your account was deleted.	アカウントが削除されました。
+Your devices	お使いのデバイス
+Your profile	あなたのプロフィール
+Your profile and status are seen by the people in your workspaces and stored by the server. They are not end-to-end encrypted.	プロフィールとステータスは、ワークスペースのメンバーに表示され、サーバーに保存されます。エンドツーエンド暗号化されていません。
+Your session ended. Sign in again.	セッションが終了しました。もう一度サインインしてください。
+Your username	あなたのユーザー名
+added {}	{} を追加しました
+authentication failed	認証に失敗しました
+deleted message	削除されたメッセージ
+direct conversations do not take integrations	ダイレクト会話では連携を利用できません
+enter the code from your authenticator app	認証アプリのコードを入力してください
+everyone in the workspace	ワークスペースの全員
+invited members only	招待されたメンバーのみ
+last notice {}	最後の通知 {}
+no notices yet	まだ通知はありません
+one answer each	回答は 1 つずつ
+only admins and the channel's creator can change it	変更できるのは管理者とチャンネルの作成者のみです
+only owners and admins can invite people	メンバーを招待できるのはオーナーと管理者のみです
+only the workspace owner can delete it	削除できるのはワークスペースのオーナーのみです
+only workspace admins can manage integrations	連携を管理できるのはワークスペースの管理者のみです
+only workspace owners and admins can change the icon	アイコンを変更できるのはワークスペースのオーナーと管理者のみです
+several answers allowed	複数の回答が可能
+that code is not valid	そのコードは無効です
+that recovery code is not valid or has expired	そのリカバリーコードは無効か、期限切れです
+that username is taken	そのユーザー名はすでに使われています
+type the workspace's name exactly to confirm deleting it	削除を確認するため、ワークスペース名を正確に入力してください
+wrong username or password	ユーザー名またはパスワードが違います
+{} (this device)	{}（このデバイス）
+{} and everything in it will be deleted for good: every channel, message, file, task and integration, for all {} of its members. This cannot be undone.	{} とその中のすべては完全に削除されます。すべてのチャンネル、メッセージ、ファイル、タスク、連携が対象で、{} 人のメンバー全員に影響します。この操作は元に戻せません。
+{} devices can read this. The server cannot.	{} 台のデバイスがこれを読めます。サーバーは読めません。
+{} earlier messages were encrypted before this device joined.	このデバイスが参加する前に暗号化された過去のメッセージが {} 件あります。
+{} hours	{} 時間
+{} is ready	{} の準備ができました
+{} is too large to send.	{} は大きすぎて送信できません。
+{} is typing…	{} が入力中…
+{} members	メンバー {} 人
+{} mentions	メンション {} 件
+{} new messages	新しいメッセージ {} 件
+{} people are typing…	{} 人が入力中…
+{} people in the call	通話中 {} 人
+{} people voted	{} 人が投票
+{} replies	返信 {} 件
+{} unread	未読 {} 件

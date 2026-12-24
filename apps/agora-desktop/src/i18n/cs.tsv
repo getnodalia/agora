@@ -1,0 +1,536 @@
+(edited)	(upraveno)
+1 earlier message was encrypted before this device joined.	1 starší zpráva byla zašifrována dříve, než se k šifrování připojilo toto zařízení.
+1 hour	1 hodina
+1 member	1 člen
+1 new message	1 nová zpráva
+1 person in the call	1 člověk v hovoru
+1 person voted	1 člověk hlasoval
+1 reply	1 odpověď
+30 minutes	30 minut
+A new message	Nová zpráva
+A voice message lasts ten minutes at most.	Hlasová zpráva může trvat nejvýše deset minut.
+About you	O vás
+About Ágora	O aplikaci Ágora
+Accent, typefaces, icons and window controls come from the Nodalia Design Language.	Akcenty, písma, ikony a ovládání oken pocházejí z jazyka návrhu Nodalia.
+Account	Účet
+Actions	Akce
+Add	Přidat
+Add a reaction	Přidat reakci
+Add an emoji	Přidat emoji
+Add an integration	Přidat integraci
+Address	Adresa
+Admin	Správce
+Alerts from your servers and services.	Upozornění z vašich serverů a služeb.
+All messages	Všechny zprávy
+Another app	Jiná aplikace
+Another app or script	Jiná aplikace nebo skript
+Answer {}	Odpověď {}
+Answers	Odpovědi
+Any app that can send a signed web request.	Libovolná aplikace, která umí odeslat podepsaný webový požadavek.
+Anyone can create an account.	Účet si může vytvořit kdokoli.
+Anything that can send a signed web request: a build server, monitoring, or your own script.	Cokoli, co umí odeslat podepsaný webový požadavek: build server, monitoring nebo váš vlastní skript.
+Anything you run yourself, from a cron job to a shell.	Cokoli, co spouštíte sami, od úlohy cron po shell.
+Anything your team should know about you	Cokoli, co by o vás měl tým vědět
+Appearance	Vzhled
+Archive channel	Archivovat kanál
+Archived	Archivováno
+At least {} characters.	Alespoň {} znaků.
+Attach	Připojit
+Automatic	Automaticky
+Back	Zpět
+Back to sign in	Zpět na přihlášení
+Bring channel back	Obnovit kanál
+Build or check	Sestavit nebo zkontrolovat
+Build server	Build server
+Builds	Sestavení
+Builds and deployments: started, passed, failed.	Sestavení a nasazení: spuštěno, úspěšné, neúspěšné.
+Calls are end-to-end encrypted.	Hovory jsou šifrované od konce ke konci.
+Cancel	Zrušit
+Cannot reach the server. Check the address and your connection.	Server nelze kontaktovat. Zkontrolujte adresu a připojení.
+Change password	Změnit heslo
+Change the banner	Změnit banner
+Change the picture	Změnit obrázek
+Changing an organization role does not change existing workspace access.	Změna role v organizaci nemění stávající přístup k pracovním prostorům.
+Channel	Kanál
+Channel name	Název kanálu
+Channels	Kanály
+Channels keep a conversation about one subject in one place.	Kanály drží konverzaci o jednom tématu na jednom místě.
+Check for updates…	Hledat aktualizace…
+Check it works	Ověřte, že to funguje
+Choose new password	Zvolte nové heslo
+Choose Ágora and paste this address:	Vyberte Ágoru a vložte tuto adresu:
+Classical key agreement (X25519): not protected against quantum computers yet.	Klasická dohoda klíčů (X25519): zatím není chráněna proti kvantovým počítačům.
+Clear after	Vymazat po
+Clear the status	Vymazat stav
+Close	Zavřít
+Close the thread	Zavřít vlákno
+Closed	Uzavřeno
+Code from your authenticator app	Kód z aplikace pro ověřování
+Color	Barva
+Color {}	Barva {}
+Comment	Komentář
+Compact layout	Kompaktní rozložení
+Companies contain separate workspaces. Membership alone does not grant access to every workspace.	Organizace obsahují samostatné pracovní prostory. Samotné členství nedává přístup ke každému prostoru.
+Compare fingerprints	Porovnat otisky
+Compare them in person to be sure of who is on the other end.	Porovnejte je osobně, abyste měli jistotu, kdo je na druhé straně.
+Complete a mention	Dokončit zmínku
+Completed	Dokončeno
+Connect Hito	Připojit Hito
+Connect an app	Připojit aplikaci
+Connect another app to this channel and its notices appear here as they happen: a Hito project, a build server, a script.	Připojte k tomuto kanálu další aplikaci a její oznámení se zde budou objevovat, jakmile nastanou: projekt Hito, build server, skript.
+Connect {}	Připojit {}
+Connected	Připojeno
+Connected ({})	Připojeno ({})
+Connecting…	Připojování…
+Connection created: {}	Připojení vytvořeno: {}
+Connection test	Test připojení
+Continue	Pokračovat
+Conversation	Konverzace
+Copied.	Zkopírováno.
+Copy	Kopírovat
+Copy example command	Kopírovat příklad příkazu
+Copy text	Kopírovat text
+Copy the code	Zkopírujte kód
+Could not load GitHub activity.	Aktivitu GitHubu nelze načíst.
+Could not load organization details. Select it to retry.	Podrobnosti organizace nelze načíst. Pro nový pokus ji vyberte.
+Could not load organizations. Close and try again.	Organizace nelze načíst. Zavřete a zkuste to znovu.
+Create	Vytvořit
+Create a channel	Vytvořit kanál
+Create a poll	Vytvořit anketu
+Create a recovery key	Vytvořit obnovovací klíč
+Create a workspace	Vytvořit pracovní prostor
+Create account	Vytvořit účet
+Create an account	Vytvořit účet
+Create connection	Vytvořit připojení
+Create organization	Vytvořit organizaci
+Create workspace in organization	Vytvořit pracovní prostor v organizaci
+Created	Vytvořeno
+Created {}	Vytvořeno {}
+Current password	Současné heslo
+Dark	Tmavý
+Date format	Formát data
+Delete	Smazat
+Delete account	Smazat účet
+Delete my account…	Smazat můj účet…
+Delete this message?	Smazat tuto zprávu?
+Delete this workspace?	Smazat tento pracovní prostor?
+Delete this workspace…	Smazat tento pracovní prostor…
+Delete workspace	Smazat pracovní prostor
+Deleted	Smazáno
+Delivered · read by {} of {}	Doručeno · přečetlo {} z {}
+Details	Podrobnosti
+Direct messages	Přímé zprávy
+Direct messages only	Pouze přímé zprávy
+Discard	Zahodit
+Disconnected. Retrying in {} s.	Odpojeno. Nový pokus za {} s.
+Display name	Zobrazované jméno
+Do not disturb	Nerušit
+Don't clear	Nevymazat
+Don't quote	Necitovat
+Done	Hotovo
+Drop the files to send them	Pro odeslání přetáhněte soubory
+Each computer you sign in on can read your conversations. Logging out keeps a computer's place; remove the ones you no longer use.	Každý počítač, na kterém jste přihlášeni, může číst vaše konverzace. Odhlášení si místo počítače ponechá; odeberte ty, které už nepoužíváte.
+Earlier messages shared with new members ({})	Starší zprávy sdílené s novými členy ({})
+Edit	Upravit
+Edit message	Upravit zprávu
+Edit profile	Upravit profil
+Edited	Upraveno
+Encrypted before this device could read this conversation.	Zašifrováno dříve, než toto zařízení mohlo tuto konverzaci číst.
+Encrypted end to end	Šifrováno od konce ke konci
+Encryption	Šifrování
+Encryption failed: {}	Šifrování selhalo: {}
+Enter a current code. Your old recovery codes stop working.	Zadejte aktuální kód. Vaše staré obnovovací kódy přestanou fungovat.
+Enter sends, Shift+Enter adds a line	Enter odešle, Shift+Enter přidá řádek
+Enter starts a new line.	Enter spustí nový řádek.
+Enter your password and a current code to turn two-step verification off.	Zadejte heslo a aktuální kód, aby se dvoufázové ověření vypnulo.
+Enter your password to continue.	Pro pokračování zadejte heslo.
+Enter your password to make a new recovery key. The old one stops working.	Zadejte heslo a vytvořte nový obnovovací klíč. Starý přestane fungovat.
+Enter your password to sign out every other session.	Zadejte heslo k odhlášení všech ostatních relací.
+Enter your password, and type your username to confirm. Workspaces you are the only owner of must be handed over or deleted first.	Zadejte heslo a potvrďte napsáním uživatelského jména. Pracovní prostory, jejichž jste jediným vlastníkem, je nejdřív nutné předat nebo smazat.
+Every conversation	Každá konverzace
+Every device here supports post-quantum encryption, but this conversation still uses the classical one.	Všechna zařízení zde podporují šifrování odolné vůči kvantovým počítačům, ale tato konverzace stále používá klasické.
+Everyone in the workspace	Všichni v pracovním prostoru
+Everyone in the workspace can find it and join.	Všichni v pracovním prostoru to mohou najít a připojit se.
+Everything that happens here stays on your server.	Vše, co se tu děje, zůstává na vašem serveru.
+Exit full screen	Ukončit celou obrazovku
+Expires after	Vyprší po
+Failed to send. Click to retry.	Odeslání selhalo. Klikněte pro nový pokus.
+Finish in the other app	Dokončete v jiné aplikaci
+Forgot your password?	Zapomněli jste heslo?
+Forward	Přeposlat
+Forward to…	Přeposlat…
+Forwarded.	Přeposláno.
+Full screen	Celá obrazovka
+GitHub activity	Aktivita na GitHubu
+GitHub activity is visible to this workspace and the server. It is not end-to-end encrypted.	Aktivita na GitHubu je viditelná pro tento pracovní prostor a server. Není šifrovaná od konce ke konci.
+GitHub has to reach your server, so the address must be public and use https.	GitHub musí mít přístup k vašemu serveru, takže adresa musí být veřejná a používat https.
+GitHub in #{}	GitHub v #{}
+Go on recording	Pokračovat v nahrávání
+Guest	Host
+High contrast	Vysoký kontrast
+Hito in #{}	Hito v #{}
+How many messages	Kolik zpráv
+I have saved it	Uložil(a) jsem to
+Images	Obrázky
+In Hito, open the project and go to its settings, then Integrations.	V Hito otevřete projekt, přejděte do jeho nastavení a pak na Integrace.
+In Hito, open the project's settings, add an Ágora connection and paste this address and key. The key is shown only now.	V Hito otevřete nastavení projektu, přidejte připojení k Ágoře a vložte tuto adresu a klíč. Klíč se zobrazí jen teď.
+Integrations	Integrace
+Interface size	Velikost rozhraní
+Invitation code	Kód pozvánky
+Invitation code (if you have one)	Kód pozvánky (pokud ho máte)
+Invite people	Pozvat lidi
+Invited members only	Pouze pozvaní členové
+Issue	Problém
+It disappears for everyone in the conversation, and replies to it keep their place. This cannot be undone.	Zmizí u všech v konverzaci a odpovědi na ni si zachovají své místo. Tuto akci nelze vrátit.
+Join	Připojit se
+Join a workspace	Připojit se k pracovnímu prostoru
+Join call	Připojit se k hovoru
+Join channel	Připojit se ke kanálu
+Jump to a channel or a person	Přejděte na kanál nebo osobu
+Jump to latest	Přejít na nejnovější
+Keep me signed in on this computer	Zůstat přihlášen na tomto počítači
+Keep these recovery codes somewhere safe. Each one signs you in once if you lose your authenticator app. They are shown only now.	Tyto obnovovací kódy uložte na bezpečné místo. Každý vás jednou přihlásí, když ztratíte aplikaci pro ověřování. Zobrazí se jen teď.
+Key	Klíč
+Keyboard shortcuts	Klávesové zkratky
+Language	Jazyk
+Language and time	Jazyk a čas
+Last seen {}	Naposledy viděn {}
+Leave call	Opustit hovor
+Leave channel	Opustit kanál
+Leave the content type as it is and choose Send me everything. Ágora shows only what matters.	Ponechte typ obsahu tak, jak je, a zvolte Posílat mi vše. Ágora zobrazí jen to, na čem záleží.
+Leave this workspace?	Opustit tento pracovní prostor?
+Leave this workspace…	Opustit tento pracovní prostor…
+Leave workspace	Opustit pracovní prostor
+Less room between messages and between rows.	Méně místa mezi zprávami a mezi řádky.
+Light	Světlý
+Load older messages	Načíst starší zprávy
+Loading…	Načítání…
+Log out	Odhlásit se
+Log out and forget this computer	Odhlásit se a zapomenout toto zařízení
+Main menu	Hlavní nabídka
+Make a code that lets people join this workspace. Each use lets one person in, until the code runs out or expires.	Vytvořte kód, který umožní lidem připojit se k tomuto pracovnímu prostoru. Každým použitím se připojí jeden člověk, dokud kód nedojde nebo nevyprší.
+Manage this workspace	Spravovat tento pracovní prostor
+Manage this workspace…	Spravovat tento pracovní prostor…
+Maximize	Maximalizovat
+Member	Člen
+Members	Členové
+Members, files and details beside the conversation.	Členové, soubory a podrobnosti vedle konverzace.
+Mentions	Zmínky
+Message #{}	Zpráva #{}
+Message {}	Zpráva {}
+Messages	Zprávy
+Messages are encrypted for the people in a conversation when they are sent, so someone who joins later cannot read what came before. This sends a copy of the newest messages to everyone in it now.	Zprávy se šifrují pro lidi v konverzaci v okamžiku odeslání, takže ten, kdo se připojí později, nemůže číst to, co přišlo dřív. Tím se nyní pošle kopie nejnovějších zpráv všem v konverzaci.
+Messages are end-to-end encrypted with MLS: the server stores only ciphertext. Use TLS (https) for any server outside your computer.	Zprávy jsou šifrovány od konce ke konci pomocí MLS: server ukládá jen šifrovaný text. Pro každý server mimo váš počítač používejte TLS (https).
+Minimize	Minimalizovat
+Monitoring	Monitorování
+More	Více
+Move between channels	Přesun mezi kanály
+My script	Můj skript
+Name	Název
+Name it	Pojmenujte to
+Name it after the repository, for example acme/app. The name appears on every notice.	Pojmenujte ho podle repozitáře, například acme/app. Název se zobrazí u každého oznámení.
+Nature	Příroda
+New device in this conversation: {}	Nové zařízení v této konverzaci: {}
+New direct message	Nová přímá zpráva
+New line	Nový řádek
+New messages	Nové zprávy
+New password	Nové heslo
+New recovery codes	Nové obnovovací kódy
+New recovery key	Nový obnovovací klíč
+No GitHub activity yet, or the integration is not configured.	Zatím žádná aktivita na GitHubu, nebo integrace není nastavena.
+No camera was found.	Nenalezena žádná kamera.
+No channel selected	Není vybrán žádný kanál
+No conversation matches.	Žádná konverzace neodpovídá.
+No integrations in this channel yet.	V tomto kanálu zatím nejsou žádné integrace.
+No messages yet. Say hello.	Zatím žádné zprávy. Pozdravte.
+No microphone was found.	Nenalezen žádný mikrofon.
+No organizations yet.	Zatím žádné organizace.
+No replies yet	Zatím žádné odpovědi
+No results.	Žádné výsledky.
+No speaker was found.	Nenalezen žádný reproduktor.
+No topic yet	Zatím žádné téma
+No votes yet	Zatím žádné hlasy
+Nobody else is here yet. Invite someone first.	Zatím tu nikdo není. Nejdřív někoho pozvěte.
+Nodalia	Nodalia
+Nodalia controls	Ovládání Nodalia
+Not end-to-end encrypted	Není šifrováno od konce ke konci
+Nothing	Nic
+Nothing is connected to this channel yet.	K tomuto kanálu zatím nic není připojeno.
+Nothing is pinned here yet. Pin a message to keep it where everyone can find it.	Zatím tu nic není připnuto. Připněte zprávu, aby ji všichni snadno našli.
+Nothing matches.	Nic neodpovídá.
+Nothing saved yet. Save a message to find it here, only you can see this list.	Zatím nic uloženo nebylo. Uložte zprávu, ať ji tu najdete; tento seznam vidíte jen vy.
+Nothing was heard. Check the microphone.	Nic nebylo slyšet. Zkontrolujte mikrofon.
+Notices from other apps are not end-to-end encrypted: the server can read them.	Oznámení z jiných aplikací nejsou šifrována od konce ke konci: server je může číst.
+Notifications	Oznámení
+Notifications never include message text or sender.	Oznámení nikdy neobsahují text zprávy ani odesílatele.
+Notify me about	Upozornit mě na
+Notify me about new messages	Upozornit mě na nové zprávy
+Objects	Objekty
+Off. Add a code from an authenticator app to your password, so a stolen password is not enough to sign in.	Vypnuto. Přidejte k heslu kód z aplikace pro ověřování, aby k přihlášení nestačilo ukradené heslo.
+Offline	Offline
+On GitHub, open the repository and go to Settings, Webhooks, then Add webhook.	Na GitHubu otevřete repozitář, přejděte do Settings, Webhooks a zvolte Add webhook.
+On. Signing in asks for a code from your authenticator app. Recovery codes left: {}.	Zapnuto. Přihlášení vyžaduje kód z aplikace pro ověřování. Zbývající obnovovací kódy: {}.
+Online	Online
+Only mentions	Jen zmínky
+Only people with an invitation can register.	Registrovat se mohou jen lidé s pozvánkou.
+Only the owner can manage this organization; other organization roles have the same permissions.	Tuto organizaci spravuje jen vlastník; ostatní role v organizaci mají stejná oprávnění.
+Only the people you add can see it and read it.	Vidět a číst to mohou jen lidé, které přidáte.
+Only these devices can read what is said here. The server cannot. Compare fingerprints in person to be sure.	Tady mohou číst, co se říká, jen tato zařízení. Server ne. Pro jistotu porovnejte otisky osobně.
+Open	Otevřít
+Open a thread	Otevřít vlákno
+Open source, self-hosted team chat.	Týmový chat s otevřeným zdrojovým kódem, provozovaný na vlastním serveru.
+Opened	Otevřeno
+Or start from this command and change the text:	Nebo začněte tímto příkazem a změňte text:
+Organization members	Členové organizace
+Organization name	Název organizace
+Organizations	Organizace
+Other apps can post notices here: a Hito project, a build server, a script. Notices are not end-to-end encrypted; the server can read them.	Další aplikace sem mohou posílat oznámení: projekt Hito, build server, skript. Oznámení nejsou šifrována od konce ke konci; server je může číst.
+Other computers and sessions are signed out when you change it. Your conversations stay readable.	Při změně se odhlásí ostatní počítače a relace. Vaše konverzace zůstanou čitelné.
+Owner	Vlastník
+Owners can change anyone's role. Admins manage members and guests.	Vlastníci mohou měnit role kohokoli. Správci spravují členy a hosty.
+Panels and lists change at once, with no animation.	Panely a seznamy se mění okamžitě, bez animace.
+Part of Nodalia · Enterprise	Součást Nodalia · Enterprise
+Password	Heslo
+Password and recovery	Heslo a obnovení
+Paste this address as the Payload URL:	Tuto adresu vložte jako Payload URL:
+Paste this key as the Secret:	Tento klíč vložte jako Secret:
+Paste this key:	Vložte tento klíč:
+Pause	Pozastavit
+People	Lidé
+People can choose several answers	Lidé mohou vybrat více odpovědí
+Pick what to connect to this channel. Each one posts its notices here.	Vyberte, co připojit k tomuto kanálu. Každá položka sem bude posílat svá oznámení.
+Pin to channel	Připnout do kanálu
+Pinned messages	Připnuté zprávy
+Play	Přehrát
+Plugins	Pluginy
+Position	Pozice
+Post-quantum: keys are agreed with ML-KEM-768 and X25519.	Post-kvantové: klíče se dohodnou pomocí ML-KEM-768 a X25519.
+Preferences	Předvolby
+Press Add webhook. GitHub sends a first message, and Ágora answers here that it is connected.	Stiskněte Add webhook. GitHub pošle první zprávu a Ágora zde potvrdí, že je připojeno.
+Private	Soukromé
+Private channel	Soukromý kanál
+Profile	Profil
+Published	Publikováno
+Pull request	Pull request
+Pushes, pull requests, issues and releases of a repository.	Pushe, pull requesty, issues a vydání repozitáře.
+Question	Otázka
+Quick switcher	Rychlý přepínač
+Quit	Ukončit
+Quote	Citace
+Read	Přečteno
+Record a voice message	Nahrát hlasovou zprávu
+Recovery code	Obnovovací kód
+Recovery key or code	Obnovovací klíč nebo kód
+Reduce motion	Omezit pohyb
+Refresh	Obnovit
+Registration is closed on this server.	Na tomto serveru je registrace uzavřena.
+Release	Vydání
+Remove	Odebrat
+Remove from saved	Odebrat z uložených
+Remove the banner	Odebrat banner
+Remove the picture	Odebrat obrázek
+Remove this answer	Odebrat tuto odpověď
+Removes you from every workspace and ends every session. Messages you wrote stay, shown as from a deleted account. This cannot be undone.	Odebere váš přístup ke všem pracovním prostorům a ukončí všechny relace. Zprávy, které jste napsal(a), zůstanou, zobrazené jako od smazaného účtu. Tuto akci nelze vrátit.
+Remove…	Odebrat…
+Rename	Přejmenovat
+Reopened	Znovu otevřeno
+Reply	Odpovědět
+Reply in thread	Odpovědět ve vlákně
+Reply…	Odpovědět…
+Report an issue	Nahlásit problém
+Repository change	Změna repozitáře
+Reset your password	Obnovit heslo
+Restore	Obnovit
+Review	Revize
+Save	Uložit
+Save file	Uložit soubor
+Save for later	Uložit na později
+Saved messages	Uložené zprávy
+Saved {}.	Uloženo: {}.
+Scan this code with an authenticator app (any app that supports TOTP), or type the key. Then enter the six digits it shows.	Naskenujte tento kód aplikací pro ověřování (libovolná podporující TOTP), nebo zadejte klíč. Pak zadejte šest číslic, které zobrazí.
+Script	Skript
+Search	Hledat
+Search messages	Hledat zprávy
+Search results	Výsledky hledání
+Security alert	Bezpečnostní upozornění
+Security and devices	Zabezpečení a zařízení
+Send	Odeslat
+Send a POST to this address with a JSON body whose text field holds the notice. Sign it with the key: the header X-Agora-Signature is sha256= and the HMAC-SHA256 of the body in hex. The key is shown only now.	Pošlete POST na tuto adresu s tělem JSON, jehož pole text obsahuje oznámení. Podepište ho klíčem: hlavička X-Agora-Signature má hodnotu sha256= a HMAC-SHA256 těla v hexadecimální podobě. Klíč se zobrazí jen teď.
+Send a message	Napsat zprávu
+Send a test	Poslat test
+Send a test notice to this channel to see it arrive.	Pošlete do tohoto kanálu zkušební oznámení a uvidíte, že dorazí.
+Send an HTTP POST with a JSON body whose text field holds the notice, to this address:	Pošlete HTTP POST s tělem JSON, jehož pole text obsahuje oznámení, na tuto adresu:
+Send files	Odeslat soubory
+Send poll	Odeslat anketu
+Send with	Odeslat pomocí
+Sending…	Odesílání…
+Sent	Odesláno
+Sent · delivered to {} of {}	Odesláno · doručeno {} z {}
+Sent. Look for it in the channel.	Odesláno. Najděte to v kanálu.
+Server	Server
+Sessions	Relace
+Set up	Nastavit
+Set up a web connection	Nastavit webové připojení
+Share	Sdílet
+Share earlier messages	Sdílet starší zprávy
+Shift+Enter starts a new line.	Shift+Enter spustí nový řádek.
+Short and lower case, like design or launch-plan.	Krátké a malými písmeny, např. design nebo launch-plan.
+Show or hide	Zobrazit nebo skrýt
+Show or hide the details panel	Zobrazit nebo skrýt panel podrobností
+Show or hide the side panel	Zobrazit nebo skrýt boční panel
+Show others when I am typing	Ukazovat ostatním, když píšu
+Shown once. Share it privately: whoever has it can join.	Zobrazí se jednou. Sdílejte ho soukromě: každý, kdo ho má, se může připojit.
+Sign in	Přihlásit se
+Sign in to Ágora	Přihlásit se do Ágory
+Sign out other sessions	Odhlásit ostatní relace
+Sign the body with this key. Send the HMAC-SHA256 in hex as sha256=… in the X-Agora-Signature header:	Podepište tělo tímto klíčem. Pošlete HMAC-SHA256 v hexadecimálním tvaru jako sha256=… v hlavičce X-Agora-Signature:
+Signed in	Přihlášeno
+Signed out	Odhlášeno
+Signed out. Sign in again.	Odhlášeno. Přihlaste se znovu.
+Signs out every other computer and phone where this account is open. This computer stays signed in.	Odhlásí každý další počítač a telefon, kde je tento účet otevřený. Tento počítač zůstane přihlášen.
+Smileys	Smajlíci
+Someone	Někdo
+Someone who can read them can share them: Details, then Share earlier messages.	Mohou je sdílet ti, kdo je mohou číst: Podrobnosti a potom Sdílet starší zprávy.
+Speed	Rychlost
+Start a call	Zahájit hovor
+Status	Stav
+Step {} of 3 · {}	Krok {} z 3 · {}
+Symbols	Symboly
+System	Systém
+System controls	Ovládání systému
+Tasks and milestones of a Hito project show up here as they are completed or change.	Úkoly a milníky projektu Hito se zde zobrazují, jakmile jsou dokončeny nebo změněny.
+Tasks and milestones of a project, as they change.	Úkoly a milníky projektu, jak se mění.
+Test notice sent. Look for it in the channel.	Zkušební oznámení odesláno. Najděte ho v kanálu.
+That already exists.	To už existuje.
+That code is not valid. Check the time on this computer and try again.	Tento kód není platný. Zkontrolujte čas v tomto počítači a zkuste to znovu.
+That file cannot be used as a picture.	Tento soubor nelze použít jako obrázek.
+That is not valid.	To není platné.
+That no longer exists, or you cannot see it.	To už neexistuje, nebo to nemůžete vidět.
+The camera cannot be used: {}	Kamera nelze použít: {}
+The desktop's own	Výchozí pro plochu
+The details panel	Panel podrobností
+The key is shown only now. If you lose it, remove the connection and make a new one.	Klíč se zobrazí jen teď. Pokud ho ztratíte, odeberte připojení a vytvořte nové.
+The microphone cannot be used: {}	Mikrofon nelze použít: {}
+The name appears on every notice, so people know where it came from.	Název se zobrazí u každého oznámení, aby bylo jasné, odkud pochází.
+The password is not right.	Heslo není správné.
+The server address is not valid.	Adresa serveru není platná.
+The server answered something unexpected. Is it running a compatible version of Ágora?	Server odpověděl neočekávaně. Běží na něm kompatibilní verze Ágory?
+The speaker cannot be used: {}	Reproduktor nelze použít: {}
+The system notification service is unavailable.	Systémová služba oznámení není dostupná.
+The voice message was too short to send.	Hlasová zpráva byla příliš krátká na odeslání.
+The window buttons on Linux.	Tlačítka okna v Linuxu.
+Theme	Motiv
+There are no messages to share yet.	Zatím nejsou žádné zprávy ke sdílení.
+This account uses two-step verification.	Tento účet používá dvoufázové ověření.
+This address uses http: passwords and messages travel unencrypted. Use it only on your own computer or network.	Tato adresa používá http: hesla a zprávy putují nešifrovaně. Používejte ji jen na vlastním počítači nebo síti.
+This call is full.	Tento hovor je plný.
+This channel is archived. It is read-only.	Tento kanál je archivován. Je jen pro čtení.
+This computer	Tento počítač
+This device	Toto zařízení
+This is the name other people see next to your messages.	Toto je jméno, které ostatní vidí vedle vašich zpráv.
+This is the start of #{}.	Toto je začátek #{}.
+This is the start of your conversation with {}.	Toto je začátek vaší konverzace s {}.
+This is your recovery key. If you forget your password, choose “Forgot your password?” on the sign-in screen and enter it. Keep it somewhere safe, apart from your password. It is shown only now.	Toto je váš obnovovací klíč. Pokud zapomenete heslo, na přihlašovací obrazovce zvolte „Zapomněli jste heslo?“ a zadejte ho. Uchovejte ho na bezpečném místě odděleně od hesla. Zobrazí se jen teď.
+This server does not accept new accounts.	Tento server nepřijímá nové účty.
+This server stopped accepting post-quantum keys it accepted before.	Tento server přestal přijímat post-kvantové klíče, které dříve přijímal.
+This server stopped accepting post-quantum keys it accepted before. New conversations will not be protected until it is fixed.	Tento server přestal přijímat post-kvantové klíče, které dříve přijímal. Nové konverzace nebudou chráněny, dokud se to neopraví.
+This voice message cannot be played.	Tuto hlasovou zprávu nelze přehrát.
+Thread	Vlákno
+Time format	Formát času
+Title	Nadpis
+Today	Dnes
+Too many attempts. Wait a minute.	Příliš mnoho pokusů. Počkejte minutu.
+Too many requests. Wait a moment and try again.	Příliš mnoho požadavků. Chvíli počkejte a zkuste to znovu.
+Topic	Téma
+Topic (optional)	Téma (nepovinné)
+Turn off	Vypnout
+Turn on	Zapnout
+Turn the camera off	Vypnout kameru
+Turn the camera on	Zapnout kameru
+Turn the microphone off	Vypnout mikrofon
+Turn the microphone on	Zapnout mikrofon
+Two-step verification	Dvoufázové ověření
+Type {} to confirm	Pro potvrzení napište {}
+Unpin	Odepnout
+Unpin from channel	Odepnout z kanálu
+Until {}	Do {}
+Use a recovery code	Použít obnovovací kód
+Use letters, numbers and hyphens, up to 80 characters.	Používejte písmena, čísla a pomlčky, nejvýše 80 znaků.
+Use the authenticator app	Použít aplikaci pro ověřování
+Use the recovery key you saved, or a code from whoever runs this server.	Použijte uložený obnovovací klíč nebo kód od správce tohoto serveru.
+Username	Uživatelské jméno
+Uses	Použití
+Version {}	Verze {}
+View	Zobrazení
+Voice message	Hlasová zpráva
+Webhook	Webhook
+Website	Webová stránka
+Website launch	Spuštění webu
+What are you up to?	Co právě děláte?
+What do you want to ask?	Na co se chcete zeptat?
+What do you want to connect?	Co chcete připojit?
+What to connect	Co připojit
+What you do	Čím se živíte
+What you do, in a few words	Čím se živíte, několika slovy
+When it is off, the session ends when the app closes.	Pokud je vypnuto, relace skončí po zavření aplikace.
+Who can see it	Kdo to může vidět
+Window	Okno
+Window buttons	Tlačítka okna
+Working…	Probíhá…
+Workspace	Pracovní prostor
+Workspace admins can add integrations.	Správci pracovního prostoru mohou přidávat integrace.
+Workspace admins can connect apps.	Správci pracovního prostoru mohou připojovat aplikace.
+Workspace name	Název pracovního prostoru
+Workspaces	Pracovní prostory
+You are not a member of this channel.	Nejste členem tohoto kanálu.
+You are not allowed to do that.	To nesmíte udělat.
+You can't join this call.	K tomuto hovoru se nemůžete připojit.
+You don't belong to any workspace yet.	Zatím nepatříte do žádného pracovního prostoru.
+You have a new message.	Máte novou zprávu.
+You have a recovery key. If you forget your password, it lets you choose a new one from the sign-in screen.	Máte obnovovací klíč. Pokud zapomenete heslo, umožní vám na přihlašovací obrazovce zvolit nové.
+You have no recovery key yet. Without one, only whoever runs this server can help you if you forget your password.	Zatím nemáte obnovovací klíč. Bez něj vám při zapomenutém hesle může pomoci jen správce tohoto serveru.
+You joined this call from another device.	K tomuto hovoru jste se připojili z jiného zařízení.
+You will leave {} and lose access to its channels and messages. You can come back with a new invitation.	Opustíte {} a ztratíte přístup k jeho kanálům a zprávám. Můžete se vrátit s novou pozvánkou.
+Your account was deleted.	Váš účet byl smazán.
+Your devices	Vaše zařízení
+Your profile	Váš profil
+Your profile and status are seen by the people in your workspaces and stored by the server. They are not end-to-end encrypted.	Váš profil a stav vidí lidé ve vašich pracovních prostorech a ukládá je server. Nejsou šifrovány od konce ke konci.
+Your session ended. Sign in again.	Vaše relace skončila. Přihlaste se znovu.
+Your username	Vaše uživatelské jméno
+added {}	přidán(a) {}
+authentication failed	ověření selhalo
+deleted message	smazaná zpráva
+direct conversations do not take integrations	přímé konverzace nepřijímají integrace
+enter the code from your authenticator app	zadejte kód z aplikace pro ověřování
+everyone in the workspace	všichni v pracovním prostoru
+invited members only	pouze pozvaní členové
+last notice {}	poslední oznámení {}
+no notices yet	zatím žádná oznámení
+one answer each	jedna odpověď na každého
+only admins and the channel's creator can change it	změnit to mohou jen správci a tvůrce kanálu
+only owners and admins can invite people	lidi mohou zvát jen vlastníci a správci
+only the workspace owner can delete it	smazat jej může jen vlastník pracovního prostoru
+only workspace admins can manage integrations	integrace spravují jen správci pracovního prostoru
+only workspace owners and admins can change the icon	ikonu mohou měnit jen vlastníci a správci pracovního prostoru
+several answers allowed	povoleno více odpovědí
+that code is not valid	tento kód není platný
+that recovery code is not valid or has expired	tento obnovovací kód není platný nebo vypršel
+that username is taken	toto uživatelské jméno je obsazeno
+type the workspace's name exactly to confirm deleting it	pro potvrzení smazání napište přesný název pracovního prostoru
+wrong username or password	špatné uživatelské jméno nebo heslo
+{} (this device)	{} (toto zařízení)
+{} and everything in it will be deleted for good: every channel, message, file, task and integration, for all {} of its members. This cannot be undone.	{} a vše v něm bude trvale smazáno: každý kanál, zpráva, soubor, úkol a integrace, pro všech {} členů. Tuto akci nelze vrátit.
+{} devices can read this. The server cannot.	Toto mohou číst {} zařízení. Server ne.
+{} earlier messages were encrypted before this device joined.	{} starších zpráv bylo zašifrováno dříve, než se k tomu připojilo toto zařízení.
+{} hours	{} hodin
+{} is ready	{} je připraveno
+{} is too large to send.	{} je příliš velké na odeslání.
+{} is typing…	{} píše…
+{} members	{} členů
+{} mentions	{} zmínek
+{} new messages	{} nových zpráv
+{} people are typing…	{} lidí píše…
+{} people in the call	{} lidí v hovoru
+{} people voted	{} lidí hlasovalo
+{} replies	{} odpovědí
+{} unread	{} nepřečtených

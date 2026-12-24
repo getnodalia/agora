@@ -1,0 +1,536 @@
+(edited)	(uređeno)
+1 earlier message was encrypted before this device joined.	1 ranija poruka je šifrovana prije nego što se ovaj uređaj pridružio.
+1 hour	1 sat
+1 member	1 član
+1 new message	1 nova poruka
+1 person in the call	1 osoba u pozivu
+1 person voted	1 osoba je glasala
+1 reply	1 odgovor
+30 minutes	30 minuta
+A new message	Nova poruka
+A voice message lasts ten minutes at most.	Glasovna poruka može trajati najviše deset minuta.
+About you	O vama
+About Ágora	O aplikaciji Ágora
+Accent, typefaces, icons and window controls come from the Nodalia Design Language.	Akcenat, fontovi, ikone i kontrole prozora dolaze iz Nodalia jezika dizajna.
+Account	Račun
+Actions	Akcije
+Add	Dodaj
+Add a reaction	Dodaj reakciju
+Add an emoji	Dodaj emoji
+Add an integration	Dodaj integraciju
+Address	Adresa
+Admin	Administrator
+Alerts from your servers and services.	Obavještenja sa vaših servera i usluga.
+All messages	Sve poruke
+Another app	Druga aplikacija
+Another app or script	Druga aplikacija ili skripta
+Answer {}	Odgovor {}
+Answers	Odgovori
+Any app that can send a signed web request.	Bilo koja aplikacija koja može poslati potpisani web zahtjev.
+Anyone can create an account.	Svako može napraviti račun.
+Anything that can send a signed web request: a build server, monitoring, or your own script.	Sve što može poslati potpisani web zahtjev: server za izgradnju, praćenje ili vaša skripta.
+Anything you run yourself, from a cron job to a shell.	Sve što pokrećete sami, od cron zadatka do shella.
+Anything your team should know about you	Sve što tim treba da zna o vama
+Appearance	Izgled
+Archive channel	Arhiviraj kanal
+Archived	Arhivirano
+At least {} characters.	Najmanje {} znakova.
+Attach	Priloži
+Automatic	Automatski
+Back	Nazad
+Back to sign in	Nazad na prijavu
+Bring channel back	Vrati kanal
+Build or check	Izgradite ili provjerite
+Build server	Server za izgradnju
+Builds	Izgradnje
+Builds and deployments: started, passed, failed.	Izgradnje i objave: pokrenute, uspješne, neuspješne.
+Calls are end-to-end encrypted.	Pozivi su šifrovani od kraja do kraja.
+Cancel	Otkaži
+Cannot reach the server. Check the address and your connection.	Ne mogu dosegnuti server. Provjerite adresu i vezu.
+Change password	Promijeni lozinku
+Change the banner	Promijeni baner
+Change the picture	Promijeni sliku
+Changing an organization role does not change existing workspace access.	Promjena uloge u organizaciji ne mijenja postojeći pristup radnim prostorima.
+Channel	Kanal
+Channel name	Naziv kanala
+Channels	Kanali
+Channels keep a conversation about one subject in one place.	Kanali drže razgovor o jednoj temi na jednom mjestu.
+Check for updates…	Provjeri ažuriranja…
+Check it works	Provjerite da radi
+Choose new password	Odaberite novu lozinku
+Choose Ágora and paste this address:	Odaberite Ágoru i nalijepite ovu adresu:
+Classical key agreement (X25519): not protected against quantum computers yet.	Klasični dogovor o ključevima (X25519): još nije zaštićen od kvantnih računara.
+Clear after	Očisti nakon
+Clear the status	Očisti status
+Close	Zatvori
+Close the thread	Zatvori nit
+Closed	Zatvoreno
+Code from your authenticator app	Kod iz aplikacije za autentifikaciju
+Color	Boja
+Color {}	Boja {}
+Comment	Komentar
+Compact layout	Kompaktni raspored
+Companies contain separate workspaces. Membership alone does not grant access to every workspace.	Organizacije sadrže zasebne radne prostore. Samo članstvo ne daje pristup svakom prostoru.
+Compare fingerprints	Uporedi otiske
+Compare them in person to be sure of who is on the other end.	Uporedite ih lično da budete sigurni ko je na drugoj strani.
+Complete a mention	Završi spominjanje
+Completed	Završeno
+Connect Hito	Poveži Hito
+Connect an app	Poveži aplikaciju
+Connect another app to this channel and its notices appear here as they happen: a Hito project, a build server, a script.	Povežite drugu aplikaciju s ovim kanalom i njena obavještenja će se pojavljivati ovdje čim nastanu: projekat u Hitu, server za izgradnju, skripta.
+Connect {}	Poveži {}
+Connected	Povezano
+Connected ({})	Povezano ({})
+Connecting…	Povezivanje…
+Connection created: {}	Veza kreirana: {}
+Connection test	Test veze
+Continue	Nastavi
+Conversation	Razgovor
+Copied.	Kopirano.
+Copy	Kopiraj
+Copy example command	Kopiraj primjer naredbe
+Copy text	Kopiraj tekst
+Copy the code	Kopirajte kod
+Could not load GitHub activity.	Nije moguće učitati aktivnost na GitHubu.
+Could not load organization details. Select it to retry.	Nije moguće učitati podatke o organizaciji. Odaberite je da pokušate ponovo.
+Could not load organizations. Close and try again.	Nije moguće učitati organizacije. Zatvorite i pokušajte ponovo.
+Create	Kreiraj
+Create a channel	Kreiraj kanal
+Create a poll	Kreiraj anketu
+Create a recovery key	Kreiraj ključ za oporavak
+Create a workspace	Kreiraj radni prostor
+Create account	Kreiraj račun
+Create an account	Kreiraj račun
+Create connection	Kreiraj vezu
+Create organization	Kreiraj organizaciju
+Create workspace in organization	Kreiraj radni prostor u organizaciji
+Created	Kreirano
+Created {}	Kreirano {}
+Current password	Trenutna lozinka
+Dark	Tamna
+Date format	Format datuma
+Delete	Obriši
+Delete account	Obriši račun
+Delete my account…	Obriši moj račun…
+Delete this message?	Obrisati ovu poruku?
+Delete this workspace?	Obrisati ovaj radni prostor?
+Delete this workspace…	Obrišite ovaj radni prostor…
+Delete workspace	Obriši radni prostor
+Deleted	Obrisano
+Delivered · read by {} of {}	Isporučeno · pročitalo {} od {}
+Details	Detalji
+Direct messages	Direktne poruke
+Direct messages only	Samo direktne poruke
+Discard	Odbaci
+Disconnected. Retrying in {} s.	Veza je prekinuta. Novi pokušaj za {} s.
+Display name	Prikazano ime
+Do not disturb	Ne ometaj
+Don't clear	Ne briši
+Don't quote	Ne citiraj
+Done	Gotovo
+Drop the files to send them	Prevucite datoteke da ih pošaljete
+Each computer you sign in on can read your conversations. Logging out keeps a computer's place; remove the ones you no longer use.	Svaki računar na kojem se prijavite može čitati vaše razgovore. Odjava čuva mjesto računara; uklonite one koje više ne koristite.
+Earlier messages shared with new members ({})	Ranije poruke podijeljene s novim članovima ({})
+Edit	Uredi
+Edit message	Uredi poruku
+Edit profile	Uredi profil
+Edited	Uređeno
+Encrypted before this device could read this conversation.	Šifrovano prije nego što je ovaj uređaj mogao čitati razgovor.
+Encrypted end to end	Šifrovano od kraja do kraja
+Encryption	Šifrovanje
+Encryption failed: {}	Šifrovanje nije uspjelo: {}
+Enter a current code. Your old recovery codes stop working.	Unesite aktuelan kod. Vaši stari kodovi za oporavak prestaju raditi.
+Enter sends, Shift+Enter adds a line	Enter šalje, Shift+Enter dodaje red
+Enter starts a new line.	Enter počinje novi red.
+Enter your password and a current code to turn two-step verification off.	Unesite lozinku i aktuelan kod da isključite dvostepenu verifikaciju.
+Enter your password to continue.	Unesite lozinku da nastavite.
+Enter your password to make a new recovery key. The old one stops working.	Unesite lozinku da napravite novi ključ za oporavak. Stari prestaje raditi.
+Enter your password to sign out every other session.	Unesite lozinku da odjavite sve ostale sesije.
+Enter your password, and type your username to confirm. Workspaces you are the only owner of must be handed over or deleted first.	Unesite lozinku i upišite korisničko ime za potvrdu. Radne prostore čiji ste jedini vlasnik prvo treba predati ili obrisati.
+Every conversation	Svi razgovori
+Every device here supports post-quantum encryption, but this conversation still uses the classical one.	Svi uređaji ovdje podržavaju postkvantno šifrovanje, ali ovaj razgovor i dalje koristi klasično.
+Everyone in the workspace	Svi u radnom prostoru
+Everyone in the workspace can find it and join.	Svi u radnom prostoru mogu ga pronaći i pridružiti mu se.
+Everything that happens here stays on your server.	Sve što se ovdje dešava ostaje na vašem serveru.
+Exit full screen	Izađi iz cijelog ekrana
+Expires after	Ističe nakon
+Failed to send. Click to retry.	Slanje nije uspjelo. Kliknite da pokušate ponovo.
+Finish in the other app	Završite u drugoj aplikaciji
+Forgot your password?	Zaboravili ste lozinku?
+Forward	Proslijedi
+Forward to…	Proslijedi…
+Forwarded.	Proslijeđeno.
+Full screen	Cijeli ekran
+GitHub activity	Aktivnost na GitHubu
+GitHub activity is visible to this workspace and the server. It is not end-to-end encrypted.	Aktivnost na GitHubu vidljiva je ovom radnom prostoru i serveru. Nije šifrovana od kraja do kraja.
+GitHub has to reach your server, so the address must be public and use https.	GitHub mora doći do vašeg servera, pa adresa mora biti javna i koristiti https.
+GitHub in #{}	GitHub u #{}
+Go on recording	Nastavi snimanje
+Guest	Gost
+High contrast	Visok kontrast
+Hito in #{}	Hito u #{}
+How many messages	Koliko poruka
+I have saved it	Sačuvao/la sam
+Images	Slike
+In Hito, open the project and go to its settings, then Integrations.	U Hitu otvorite projekat, idite na njegove postavke, pa na Integracije.
+In Hito, open the project's settings, add an Ágora connection and paste this address and key. The key is shown only now.	U Hitu otvorite postavke projekta, dodajte vezu s Ágorom i nalijepite ovu adresu i ključ. Ključ se prikazuje samo sada.
+Integrations	Integracije
+Interface size	Veličina sučelja
+Invitation code	Kod za pozivnicu
+Invitation code (if you have one)	Kod za pozivnicu (ako ga imate)
+Invite people	Pozovite ljude
+Invited members only	Samo pozvani članovi
+Issue	Problem
+It disappears for everyone in the conversation, and replies to it keep their place. This cannot be undone.	Nestaje za sve u razgovoru, a odgovori na nju zadržavaju svoje mjesto. Ovo se ne može poništiti.
+Join	Pridruži se
+Join a workspace	Pridruži se radnom prostoru
+Join call	Pridruži se pozivu
+Join channel	Pridruži se kanalu
+Jump to a channel or a person	Idite na kanal ili osobu
+Jump to latest	Na najnovije
+Keep me signed in on this computer	Ostani prijavljen na ovom računaru
+Keep these recovery codes somewhere safe. Each one signs you in once if you lose your authenticator app. They are shown only now.	Sačuvajte ove kodove za oporavak na sigurnom mjestu. Svaki vas prijavi jednom ako izgubite aplikaciju za autentifikaciju. Prikazuju se samo sada.
+Key	Ključ
+Keyboard shortcuts	Prečice na tastaturi
+Language	Jezik
+Language and time	Jezik i vrijeme
+Last seen {}	Posljednji put viđen {}
+Leave call	Napusti poziv
+Leave channel	Napusti kanal
+Leave the content type as it is and choose Send me everything. Ágora shows only what matters.	Ostavite vrstu sadržaja kakva jeste i izaberite „Šalji mi sve“. Ágora prikazuje samo ono što je važno.
+Leave this workspace?	Napustiti ovaj radni prostor?
+Leave this workspace…	Napustite ovaj radni prostor…
+Leave workspace	Napusti radni prostor
+Less room between messages and between rows.	Manje prostora između poruka i redova.
+Light	Svijetla
+Load older messages	Učitaj starije poruke
+Loading…	Učitavanje…
+Log out	Odjava
+Log out and forget this computer	Odjavi se i zaboravi ovaj računar
+Main menu	Glavni meni
+Make a code that lets people join this workspace. Each use lets one person in, until the code runs out or expires.	Napravite kod kojim se ljudi mogu pridružiti ovom radnom prostoru. Svaka upotreba pušta jednu osobu, dok kod ne istekne ili ne ponestane upotreba.
+Manage this workspace	Upravljaj ovim radnim prostorom
+Manage this workspace…	Upravljaj ovim radnim prostorom…
+Maximize	Maksimiziraj
+Member	Član
+Members	Članovi
+Members, files and details beside the conversation.	Članovi, datoteke i detalji pored razgovora.
+Mentions	Spominjanja
+Message #{}	Poruka u #{}
+Message {}	Poruka {}
+Messages	Poruke
+Messages are encrypted for the people in a conversation when they are sent, so someone who joins later cannot read what came before. This sends a copy of the newest messages to everyone in it now.	Poruke se šifruju za ljude u razgovoru kad se pošalju, pa neko ko se pridruži kasnije ne može pročitati ono što je prije stiglo. Ovo sada šalje kopiju najnovijih poruka svima u razgovoru.
+Messages are end-to-end encrypted with MLS: the server stores only ciphertext. Use TLS (https) for any server outside your computer.	Poruke su šifrovane od kraja do kraja pomoću MLS-a: server čuva samo šifrovani tekst. Za svaki server van vašeg računara koristite TLS (https).
+Minimize	Minimiziraj
+Monitoring	Praćenje
+More	Više
+Move between channels	Prelazak između kanala
+My script	Moja skripta
+Name	Ime
+Name it	Imenujte ga
+Name it after the repository, for example acme/app. The name appears on every notice.	Nazovite ga po repozitoriju, na primjer acme/app. Naziv se pojavljuje u svakom obavještenju.
+Nature	Priroda
+New device in this conversation: {}	Novi uređaj u ovom razgovoru: {}
+New direct message	Nova direktna poruka
+New line	Novi red
+New messages	Nove poruke
+New password	Nova lozinka
+New recovery codes	Novi kodovi za oporavak
+New recovery key	Novi ključ za oporavak
+No GitHub activity yet, or the integration is not configured.	Još nema aktivnosti na GitHubu, ili integracija nije podešena.
+No camera was found.	Kamera nije pronađena.
+No channel selected	Nije odabran kanal
+No conversation matches.	Nijedan razgovor ne odgovara.
+No integrations in this channel yet.	U ovom kanalu još nema integracija.
+No messages yet. Say hello.	Još nema poruka. Pozdravite.
+No microphone was found.	Mikrofon nije pronađen.
+No organizations yet.	Još nema organizacija.
+No replies yet	Još nema odgovora
+No results.	Nema rezultata.
+No speaker was found.	Zvučnik nije pronađen.
+No topic yet	Još nema teme
+No votes yet	Još nema glasova
+Nobody else is here yet. Invite someone first.	Još nikog nema ovdje. Prvo pozovite nekoga.
+Nodalia	Nodalia
+Nodalia controls	Nodalia kontrole
+Not end-to-end encrypted	Nije šifrovano od kraja do kraja
+Nothing	Ništa
+Nothing is connected to this channel yet.	Ništa još nije povezano s ovim kanalom.
+Nothing is pinned here yet. Pin a message to keep it where everyone can find it.	Ovdje još ništa nije prikačeno. Prikačite poruku da bude tamo gdje je svi mogu naći.
+Nothing matches.	Ništa ne odgovara.
+Nothing saved yet. Save a message to find it here, only you can see this list.	Još ništa nije sačuvano. Sačuvajte poruku da je ovdje nađete; ovu listu vidite samo vi.
+Nothing was heard. Check the microphone.	Ništa se nije čulo. Provjerite mikrofon.
+Notices from other apps are not end-to-end encrypted: the server can read them.	Obavještenja iz drugih aplikacija nisu šifrovana od kraja do kraja: server ih može čitati.
+Notifications	Obavještenja
+Notifications never include message text or sender.	Obavještenja nikada ne sadrže tekst poruke ni pošiljaoca.
+Notify me about	Obavijesti me o
+Notify me about new messages	Obavijesti me o novim porukama
+Objects	Objekti
+Off. Add a code from an authenticator app to your password, so a stolen password is not enough to sign in.	Isključeno. Dodajte lozinci kod iz aplikacije za autentifikaciju, da ukradena lozinka nije dovoljna za prijavu.
+Offline	Van mreže
+On GitHub, open the repository and go to Settings, Webhooks, then Add webhook.	Na GitHubu otvorite repozitorij, idite na Settings, Webhooks i odaberite Add webhook.
+On. Signing in asks for a code from your authenticator app. Recovery codes left: {}.	Uključeno. Prijava traži kod iz aplikacije za autentifikaciju. Preostalo kodova za oporavak: {}.
+Online	Na mreži
+Only mentions	Samo spominjanja
+Only people with an invitation can register.	Registrovati se mogu samo ljudi s pozivnicom.
+Only the owner can manage this organization; other organization roles have the same permissions.	Samo vlasnik može upravljati ovom organizacijom; ostale uloge u organizaciji imaju ista prava.
+Only the people you add can see it and read it.	Samo ljudi koje dodate mogu to vidjeti i čitati.
+Only these devices can read what is said here. The server cannot. Compare fingerprints in person to be sure.	Samo ovi uređaji mogu čitati što se ovdje kaže. Server ne može. Lično uporedite otiske da budete sigurni.
+Open	Otvori
+Open a thread	Otvori nit
+Open source, self-hosted team chat.	Timski chat otvorenog koda, koji sami hostujete.
+Opened	Otvoreno
+Or start from this command and change the text:	Ili počnite s ovom naredbom i promijenite tekst:
+Organization members	Članovi organizacije
+Organization name	Naziv organizacije
+Organizations	Organizacije
+Other apps can post notices here: a Hito project, a build server, a script. Notices are not end-to-end encrypted; the server can read them.	Druge aplikacije mogu ovdje objavljivati obavještenja: projekat u Hitu, server za izgradnju, skripta. Obavještenja nisu šifrovana od kraja do kraja; server ih može čitati.
+Other computers and sessions are signed out when you change it. Your conversations stay readable.	Kad to promijenite, ostali računari i sesije se odjavljuju. Vaši razgovori ostaju čitljivi.
+Owner	Vlasnik
+Owners can change anyone's role. Admins manage members and guests.	Vlasnici mogu mijenjati uloge bilo kome. Administratori upravljaju članovima i gostima.
+Panels and lists change at once, with no animation.	Paneli i liste se mijenjaju odmah, bez animacije.
+Part of Nodalia · Enterprise	Dio Nodalia · Enterprise
+Password	Lozinka
+Password and recovery	Lozinka i oporavak
+Paste this address as the Payload URL:	Nalijepite ovu adresu kao Payload URL:
+Paste this key as the Secret:	Nalijepite ovaj ključ kao Secret:
+Paste this key:	Nalijepite ovaj ključ:
+Pause	Pauza
+People	Ljudi
+People can choose several answers	Može se izabrati više odgovora
+Pick what to connect to this channel. Each one posts its notices here.	Odaberite šta da povežete s ovim kanalom. Svako od njih će ovdje objavljivati svoja obavještenja.
+Pin to channel	Prikači u kanal
+Pinned messages	Prikačene poruke
+Play	Reprodukuj
+Plugins	Dodaci
+Position	Pozicija
+Post-quantum: keys are agreed with ML-KEM-768 and X25519.	Postkvantno: ključevi se dogovaraju pomoću ML-KEM-768 i X25519.
+Preferences	Postavke
+Press Add webhook. GitHub sends a first message, and Ágora answers here that it is connected.	Pritisnite Add webhook. GitHub će poslati prvu poruku, a Ágora će ovdje odgovoriti da je povezano.
+Private	Lično
+Private channel	Privatni kanal
+Profile	Profil
+Published	Objavljeno
+Pull request	Pull request
+Pushes, pull requests, issues and releases of a repository.	Pushevi, pull requestovi, issues i izdanja repozitorija.
+Question	Pitanje
+Quick switcher	Brzi prebacivač
+Quit	Izlaz
+Quote	Citat
+Read	Pročitano
+Record a voice message	Snimi glasovnu poruku
+Recovery code	Kod za oporavak
+Recovery key or code	Ključ ili kod za oporavak
+Reduce motion	Smanji pokret
+Refresh	Osvježi
+Registration is closed on this server.	Registracija je zatvorena na ovom serveru.
+Release	Izdanje
+Remove	Ukloni
+Remove from saved	Ukloni iz sačuvanih
+Remove the banner	Ukloni baner
+Remove the picture	Ukloni sliku
+Remove this answer	Ukloni ovaj odgovor
+Removes you from every workspace and ends every session. Messages you wrote stay, shown as from a deleted account. This cannot be undone.	Uklanja vas iz svih radnih prostora i prekida sve sesije. Poruke koje ste napisali ostaju, prikazane kao od obrisanog računa. Ovo se ne može poništiti.
+Remove…	Ukloni…
+Rename	Preimenuj
+Reopened	Ponovo otvoreno
+Reply	Odgovori
+Reply in thread	Odgovori u niti
+Reply…	Odgovori…
+Report an issue	Prijavi problem
+Repository change	Promjena repozitorija
+Reset your password	Resetuj lozinku
+Restore	Vrati
+Review	Pregled
+Save	Sačuvaj
+Save file	Sačuvaj datoteku
+Save for later	Sačuvaj za kasnije
+Saved messages	Sačuvane poruke
+Saved {}.	Sačuvano: {}.
+Scan this code with an authenticator app (any app that supports TOTP), or type the key. Then enter the six digits it shows.	Skenirajte ovaj kod aplikacijom za autentifikaciju (bilo kojom koja podržava TOTP) ili unesite ključ. Zatim unesite šest cifara koje prikaže.
+Script	Skripta
+Search	Pretraga
+Search messages	Pretraži poruke
+Search results	Rezultati pretrage
+Security alert	Sigurnosno upozorenje
+Security and devices	Sigurnost i uređaji
+Send	Pošalji
+Send a POST to this address with a JSON body whose text field holds the notice. Sign it with the key: the header X-Agora-Signature is sha256= and the HMAC-SHA256 of the body in hex. The key is shown only now.	Pošaljite POST na ovu adresu s JSON tijelom čije polje text sadrži obavještenje. Potpišite ga ključem: zaglavlje X-Agora-Signature je sha256= i HMAC-SHA256 tijela u heksadecimalnom obliku. Ključ se prikazuje samo sada.
+Send a message	Pošaljite poruku
+Send a test	Pošalji test
+Send a test notice to this channel to see it arrive.	Pošaljite testno obavještenje u ovaj kanal da vidite da stiže.
+Send an HTTP POST with a JSON body whose text field holds the notice, to this address:	Pošaljite HTTP POST s JSON tijelom čije polje text sadrži obavještenje, na ovu adresu:
+Send files	Pošalji datoteke
+Send poll	Pošalji anketu
+Send with	Pošalji s
+Sending…	Slanje…
+Sent	Poslano
+Sent · delivered to {} of {}	Poslano · isporučeno {} od {}
+Sent. Look for it in the channel.	Poslano. Potražite u kanalu.
+Server	Server
+Sessions	Sesije
+Set up	Podesi
+Set up a web connection	Podesi web vezu
+Share	Podijeli
+Share earlier messages	Podijeli ranije poruke
+Shift+Enter starts a new line.	Shift+Enter počinje novi red.
+Short and lower case, like design or launch-plan.	Kratko i malim slovima, na primjer design ili launch-plan.
+Show or hide	Prikaži ili sakrij
+Show or hide the details panel	Prikaži ili sakrij panel s detaljima
+Show or hide the side panel	Prikaži ili sakrij bočni panel
+Show others when I am typing	Pokaži drugima kad kucam
+Shown once. Share it privately: whoever has it can join.	Prikazuje se jednom. Podijelite privatno: ko ga ima, može se pridružiti.
+Sign in	Prijava
+Sign in to Ágora	Prijava u Ágoru
+Sign out other sessions	Odjavi ostale sesije
+Sign the body with this key. Send the HMAC-SHA256 in hex as sha256=… in the X-Agora-Signature header:	Potpišite tijelo ovim ključem. Pošaljite HMAC-SHA256 u heksadecimalnom obliku kao sha256=… u zaglavlju X-Agora-Signature:
+Signed in	Prijavljeni ste
+Signed out	Odjavljeni ste
+Signed out. Sign in again.	Odjavljeni ste. Prijavite se ponovo.
+Signs out every other computer and phone where this account is open. This computer stays signed in.	Odjavljuje svaki drugi računar i telefon na kojem je ovaj račun otvoren. Ovaj računar ostaje prijavljen.
+Smileys	Smajlići
+Someone	Neko
+Someone who can read them can share them: Details, then Share earlier messages.	Mogu ih dijeliti oni koji ih mogu čitati: Detalji, zatim Podijeli ranije poruke.
+Speed	Brzina
+Start a call	Pokreni poziv
+Status	Status
+Step {} of 3 · {}	Korak {} od 3 · {}
+Symbols	Simboli
+System	Sistem
+System controls	Sistemske kontrole
+Tasks and milestones of a Hito project show up here as they are completed or change.	Zadaci i prekretnice projekta u Hitu pojavljuju se ovdje čim se završe ili promijene.
+Tasks and milestones of a project, as they change.	Zadaci i prekretnice projekta kako se mijenjaju.
+Test notice sent. Look for it in the channel.	Testno obavještenje je poslano. Potražite ga u kanalu.
+That already exists.	To već postoji.
+That code is not valid. Check the time on this computer and try again.	Taj kod nije valjan. Provjerite vrijeme na ovom računaru i pokušajte ponovo.
+That file cannot be used as a picture.	Ta datoteka ne može se koristiti kao slika.
+That is not valid.	To nije valjano.
+That no longer exists, or you cannot see it.	To više ne postoji ili ga ne možete vidjeti.
+The camera cannot be used: {}	Kamera se ne može koristiti: {}
+The desktop's own	Sistemski
+The details panel	Panel s detaljima
+The key is shown only now. If you lose it, remove the connection and make a new one.	Ključ se prikazuje samo sada. Ako ga izgubite, uklonite vezu i napravite novu.
+The microphone cannot be used: {}	Mikrofon se ne može koristiti: {}
+The name appears on every notice, so people know where it came from.	Naziv se pojavljuje u svakom obavještenju, da se zna odakle dolazi.
+The password is not right.	Lozinka nije tačna.
+The server address is not valid.	Adresa servera nije valjana.
+The server answered something unexpected. Is it running a compatible version of Ágora?	Server je odgovorio nešto neočekivano. Radi li na njemu kompatibilna verzija Ágore?
+The speaker cannot be used: {}	Zvučnik se ne može koristiti: {}
+The system notification service is unavailable.	Usluga sistemskih obavještenja nije dostupna.
+The voice message was too short to send.	Glasovna poruka je prekratka za slanje.
+The window buttons on Linux.	Dugmad prozora na Linuxu.
+Theme	Tema
+There are no messages to share yet.	Još nema poruka za dijeljenje.
+This account uses two-step verification.	Ovaj račun koristi dvostepenu verifikaciju.
+This address uses http: passwords and messages travel unencrypted. Use it only on your own computer or network.	Ova adresa koristi http: lozinke i poruke putuju nešifrovano. Koristite je samo na svom računaru ili mreži.
+This call is full.	Ovaj poziv je pun.
+This channel is archived. It is read-only.	Ovaj kanal je arhiviran. Samo za čitanje je.
+This computer	Ovaj računar
+This device	Ovaj uređaj
+This is the name other people see next to your messages.	Ovo je ime koje drugi vide pored vaših poruka.
+This is the start of #{}.	Ovo je početak #{}.
+This is the start of your conversation with {}.	Ovo je početak vašeg razgovora s {}.
+This is your recovery key. If you forget your password, choose “Forgot your password?” on the sign-in screen and enter it. Keep it somewhere safe, apart from your password. It is shown only now.	Ovo je vaš ključ za oporavak. Ako zaboravite lozinku, na ekranu za prijavu odaberite „Zaboravili ste lozinku?“ i unesite ga. Čuvajte ga na sigurnom mjestu, odvojeno od lozinke. Prikazuje se samo sada.
+This server does not accept new accounts.	Ovaj server ne prihvata nove račune.
+This server stopped accepting post-quantum keys it accepted before.	Ovaj server je prestao prihvatati postkvantne ključeve koje je prihvatao ranije.
+This server stopped accepting post-quantum keys it accepted before. New conversations will not be protected until it is fixed.	Ovaj server je prestao prihvatati postkvantne ključeve koje je prihvatao ranije. Novi razgovori neće biti zaštićeni dok se to ne popravi.
+This voice message cannot be played.	Ova glasovna poruka ne može se reproducirati.
+Thread	Nit
+Time format	Format vremena
+Title	Naslov
+Today	Danas
+Too many attempts. Wait a minute.	Previše pokušaja. Sačekajte minut.
+Too many requests. Wait a moment and try again.	Previše zahtjeva. Sačekajte malo i pokušajte ponovo.
+Topic	Tema
+Topic (optional)	Tema (opcionalno)
+Turn off	Isključi
+Turn on	Uključi
+Turn the camera off	Isključi kameru
+Turn the camera on	Uključi kameru
+Turn the microphone off	Isključi mikrofon
+Turn the microphone on	Uključi mikrofon
+Two-step verification	Dvostepena verifikacija
+Type {} to confirm	Upišite {} za potvrdu
+Unpin	Otkači
+Unpin from channel	Otkači iz kanala
+Until {}	Do {}
+Use a recovery code	Koristi kod za oporavak
+Use letters, numbers and hyphens, up to 80 characters.	Koristite slova, brojeve i crtice, do 80 znakova.
+Use the authenticator app	Koristi aplikaciju za autentifikaciju
+Use the recovery key you saved, or a code from whoever runs this server.	Koristite sačuvani ključ za oporavak ili kod od onoga ko upravlja ovim serverom.
+Username	Korisničko ime
+Uses	Korištenja
+Version {}	Verzija {}
+View	Prikaz
+Voice message	Glasovna poruka
+Webhook	Webhook
+Website	Web stranica
+Website launch	Lansiranje sajta
+What are you up to?	Čime se bavite?
+What do you want to ask?	Šta želite da pitate?
+What do you want to connect?	Šta želite da povežete?
+What to connect	Šta povezati
+What you do	Čime se bavite
+What you do, in a few words	Čime se bavite, u nekoliko riječi
+When it is off, the session ends when the app closes.	Kad je isključeno, sesija se završava kad se aplikacija zatvori.
+Who can see it	Ko to može vidjeti
+Window	Prozor
+Window buttons	Dugmad prozora
+Working…	U toku…
+Workspace	Radni prostor
+Workspace admins can add integrations.	Administratori radnog prostora mogu dodavati integracije.
+Workspace admins can connect apps.	Administratori radnog prostora mogu povezivati aplikacije.
+Workspace name	Naziv radnog prostora
+Workspaces	Radni prostori
+You are not a member of this channel.	Niste član ovog kanala.
+You are not allowed to do that.	Ne smijete to uraditi.
+You can't join this call.	Ne možete se pridružiti ovom pozivu.
+You don't belong to any workspace yet.	Još ne pripadate nijednom radnom prostoru.
+You have a new message.	Imate novu poruku.
+You have a recovery key. If you forget your password, it lets you choose a new one from the sign-in screen.	Imate ključ za oporavak. Ako zaboravite lozinku, on vam omogućava da izaberete novu na ekranu za prijavu.
+You have no recovery key yet. Without one, only whoever runs this server can help you if you forget your password.	Još nemate ključ za oporavak. Bez njega, ako zaboravite lozinku, može pomoći samo onaj ko upravlja ovim serverom.
+You joined this call from another device.	Pridružili ste se ovom pozivu s drugog uređaja.
+You will leave {} and lose access to its channels and messages. You can come back with a new invitation.	Napustićete {} i izgubiti pristup njegovim kanalima i porukama. Možete se vratiti novom pozivnicom.
+Your account was deleted.	Vaš račun je obrisan.
+Your devices	Vaši uređaji
+Your profile	Vaš profil
+Your profile and status are seen by the people in your workspaces and stored by the server. They are not end-to-end encrypted.	Vaš profil i status vide ljudi u vašim radnim prostorima, a čuva ih server. Nisu šifrovani od kraja do kraja.
+Your session ended. Sign in again.	Sesija vam je istekla. Prijavite se ponovo.
+Your username	Vaše korisničko ime
+added {}	dodao/la {}
+authentication failed	autentifikacija nije uspjela
+deleted message	obrisana poruka
+direct conversations do not take integrations	direktni razgovori ne prihvataju integracije
+enter the code from your authenticator app	unesite kod iz aplikacije za autentifikaciju
+everyone in the workspace	svi u radnom prostoru
+invited members only	samo pozvani članovi
+last notice {}	posljednje obavještenje {}
+no notices yet	još nema obavještenja
+one answer each	po jedan odgovor svakome
+only admins and the channel's creator can change it	mogu mijenjati samo administratori i kreator kanala
+only owners and admins can invite people	samo vlasnici i administratori mogu pozivati ljude
+only the workspace owner can delete it	samo vlasnik radnog prostora može ga obrisati
+only workspace admins can manage integrations	samo administratori radnog prostora mogu upravljati integracijama
+only workspace owners and admins can change the icon	samo vlasnici i administratori radnog prostora mogu mijenjati ikonu
+several answers allowed	dozvoljeno je više odgovora
+that code is not valid	taj kod nije valjan
+that recovery code is not valid or has expired	taj kod za oporavak nije valjan ili je istekao
+that username is taken	to korisničko ime je zauzeto
+type the workspace's name exactly to confirm deleting it	za potvrdu brisanja tačno upišite naziv radnog prostora
+wrong username or password	pogrešno korisničko ime ili lozinka
+{} (this device)	{} (ovaj uređaj)
+{} and everything in it will be deleted for good: every channel, message, file, task and integration, for all {} of its members. This cannot be undone.	{} i sve u njemu bit će trajno obrisano: svaki kanal, poruka, datoteka, zadatak i integracija, za svih {} njegovih članova. Ovo se ne može poništiti.
+{} devices can read this. The server cannot.	Ovo mogu čitati {} uređaja. Server ne može.
+{} earlier messages were encrypted before this device joined.	{} ranijih poruka bilo je šifrovano prije nego što se ovaj uređaj pridružio.
+{} hours	{} sati
+{} is ready	{} je spremno
+{} is too large to send.	{} je prevelik za slanje.
+{} is typing…	{} kuca…
+{} members	{} članova
+{} mentions	{} spominjanja
+{} new messages	{} novih poruka
+{} people are typing…	{} ljudi kuca…
+{} people in the call	{} ljudi u pozivu
+{} people voted	{} ljudi je glasalo
+{} replies	{} odgovora
+{} unread	{} nepročitanih

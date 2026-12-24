@@ -3827,7 +3827,7 @@ dependencies = [
 [[package]]
 name = "nodalia-update"
 version = "0.1.0-alpha.1"
-source = "git+https://github.com/getnodalia/nodalia-design?rev=ab812bf438e0b089d6bf0ef39e7925a4dc9f7b00#ab812bf438e0b089d6bf0ef39e7925a4dc9f7b00"
+source = "git+https://github.com/getnodalia/nodalia-design?rev=72971eb707c52d8ee30e0658f11269bb4a4eeef3#72971eb707c52d8ee30e0658f11269bb4a4eeef3"
 dependencies = [
  "egui",
  "serde_json",
