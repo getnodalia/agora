@@ -254,8 +254,22 @@ fn open_microphone(
 
 /// Play what `mixer` holds on the default speaker.
 pub fn speaker(mixer: Arc<Mutex<Mixer>>, report: Report) -> Worker {
+    play(
+        move |out, channels, rate| {
+            mixer
+                .lock()
+                .unwrap_or_else(PoisonError::into_inner)
+                .pull(out, channels, rate);
+        },
+        report,
+    )
+}
+
+/// Play what `pull` writes on the default speaker. It gets the interleaved samples to fill, how
+/// many channels they have and the device's samples per second.
+pub fn play(pull: impl FnMut(&mut [f32], usize, u32) + Send + 'static, report: Report) -> Worker {
     Worker::spawn(move |stop| {
-        let stream = match open_speaker(mixer) {
+        let stream = match open_speaker(pull) {
             Ok(stream) => stream,
             Err(why) => {
                 report(why);
@@ -268,7 +282,9 @@ pub fn speaker(mixer: Arc<Mutex<Mixer>>, report: Report) -> Worker {
     })
 }
 
-fn open_speaker(mixer: Arc<Mutex<Mixer>>) -> Result<Stream, Problem> {
+fn open_speaker(
+    mut fill: impl FnMut(&mut [f32], usize, u32) + Send + 'static,
+) -> Result<Stream, Problem> {
     let device = cpal::default_host()
         .default_output_device()
         .ok_or(Problem::missing(Device::Speaker))?;
@@ -277,12 +293,7 @@ fn open_speaker(mixer: Arc<Mutex<Mixer>>) -> Result<Stream, Problem> {
         .map_err(|e| Problem::because(Device::Speaker, e))?;
     let (rate, channels) = (config.sample_rate().0, usize::from(config.channels()));
     let on_error = |e| tracing::warn!("speaker: {e}");
-    let pull = move |out: &mut [f32]| {
-        mixer
-            .lock()
-            .unwrap_or_else(PoisonError::into_inner)
-            .pull(out, channels, rate);
-    };
+    let mut pull = move |out: &mut [f32]| fill(out, channels, rate);
     let stream = match config.sample_format() {
         SampleFormat::F32 => device.build_output_stream(
             &config.config(),

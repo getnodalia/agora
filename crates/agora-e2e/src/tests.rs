@@ -479,22 +479,52 @@ fn the_hybrid_floor_is_saved_and_files_from_before_it_still_load() {
 }
 
 #[test]
-fn libcrux_kem_0_0_9_panics_on_a_short_hybrid_key() {
-    // RUSTSEC-2026-0330 and -0331: the hybrid KEM's decoder indexes a short key and panics. When
-    // the dependency moves to a patched libcrux-kem this stops panicking: replace the assertion
-    // with "returns an error" and drop the guard's reason in `Device::guarded`.
+fn a_hybrid_key_of_the_wrong_length_is_refused_without_panicking() {
+    // Other devices choose these bytes: the public key in a key package or a leaf, and the KEM
+    // output of a welcome or a commit. Every length but the right one must be an error. This
+    // goes to the provider directly, past `Device::guarded`, so a panic fails the test.
     use openmls_traits::crypto::OpenMlsCrypto;
+    use openmls_traits::types::HpkeCiphertext;
+
     let provider = RustCrypto::default();
-    let config = HYBRID.hpke_config();
-    let outcome = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        provider.hpke_seal(config, &[7u8; 10], b"info", b"aad", b"secret")
-    }));
-    match outcome {
-        Err(_) => {}
-        Ok(result) => assert!(
-            result.is_err(),
-            "a 10-byte hybrid key must never encrypt anything"
-        ),
+    let config = || HYBRID.hpke_config();
+    let pair = provider.derive_hpke_keypair(config(), &[1u8; 32]).unwrap();
+    let sealed = provider
+        .hpke_seal(config(), &pair.public, b"info", b"aad", b"secret")
+        .unwrap();
+    // X-Wing: a 1216-byte public key, a 1120-byte KEM output and a 32-byte private seed.
+    assert_eq!(pair.public.len(), 1216);
+    assert_eq!(sealed.kem_output.as_slice().len(), 1120);
+    assert_eq!(pair.private.len(), 32);
+
+    for len in [
+        0, 1, 10, 31, 32, 33, 1119, 1120, 1121, 1183, 1184, 1215, 1217,
+    ] {
+        let bytes = vec![7u8; len];
+        assert!(
+            provider
+                .hpke_seal(config(), &bytes, b"info", b"aad", b"secret")
+                .is_err(),
+            "sealed to a {len}-byte public key"
+        );
+        let forged = HpkeCiphertext {
+            kem_output: bytes.clone().into(),
+            ciphertext: sealed.ciphertext.clone(),
+        };
+        assert!(
+            provider
+                .hpke_open(config(), &forged, &pair.private, b"info", b"aad")
+                .is_err(),
+            "opened a {len}-byte KEM output"
+        );
+        if len != pair.private.len() {
+            assert!(
+                provider
+                    .hpke_open(config(), &sealed, &bytes, b"info", b"aad")
+                    .is_err(),
+                "opened with a {len}-byte private key"
+            );
+        }
     }
 }
 
@@ -508,7 +538,7 @@ fn a_panic_inside_the_mls_library_becomes_an_error_and_leaves_the_device_usable(
 
     let failed: Result<()> = ana.guarded(|_| -> Result<()> {
         let bytes: &[u8] = &[];
-        // The same kind of indexing slip as in the dependency.
+        // An indexing slip, as a dependency could have one.
         let _ = bytes[std::hint::black_box(3)];
         Ok(())
     });

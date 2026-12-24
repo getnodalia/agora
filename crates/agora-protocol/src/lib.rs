@@ -91,6 +91,98 @@ pub struct User {
     pub id: UserId,
     pub username: String,
     pub display_name: String,
+    /// The version of the profile picture: it changes with the picture, and 0 is none.
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub avatar: i64,
+    /// The version of the banner, like `avatar`.
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub banner: i64,
+    /// The profile colour, `1..=PROFILE_COLORS`; 0 lets clients pick one from the id.
+    #[serde(default, skip_serializing_if = "is_no_color")]
+    pub color: u8,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub status: Option<UserStatus>,
+}
+
+fn is_zero(v: &i64) -> bool {
+    *v == 0
+}
+
+fn is_no_color(v: &u8) -> bool {
+    *v == 0
+}
+
+impl User {
+    /// An account with nothing added to its profile.
+    pub fn new(id: UserId, username: impl Into<String>, display_name: impl Into<String>) -> User {
+        User {
+            id,
+            username: username.into(),
+            display_name: display_name.into(),
+            avatar: 0,
+            banner: 0,
+            color: 0,
+            status: None,
+        }
+    }
+
+    /// The custom status, unless it has ended. The server keeps an ended status until the person
+    /// sets another, so every client asks this.
+    pub fn status_at(&self, now: Timestamp) -> Option<&UserStatus> {
+        self.status
+            .as_ref()
+            .filter(|s| s.until.is_none_or(|until| until > now))
+    }
+}
+
+/// What a person says they are doing.
+#[derive(Clone, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub struct UserStatus {
+    #[serde(default)]
+    pub emoji: String,
+    #[serde(default)]
+    pub text: String,
+    /// When it ends; `None` keeps it until it is changed.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub until: Option<Timestamp>,
+    /// Do not disturb: this person's devices show no notifications while it lasts.
+    #[serde(default)]
+    pub busy: bool,
+}
+
+/// Set the caller's custom status, or clear it with `None`.
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
+pub struct SetStatusRequest {
+    #[serde(default)]
+    pub status: Option<UserStatus>,
+}
+
+/// One of a person's two pictures.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum Picture {
+    Avatar,
+    Banner,
+}
+
+impl Picture {
+    /// Its name in the API's paths: `/users/{id}/avatar`.
+    pub fn path(self) -> &'static str {
+        match self {
+            Picture::Avatar => "avatar",
+            Picture::Banner => "banner",
+        }
+    }
+}
+
+/// A person's whole profile. Seen by themselves and by whoever shares a workspace with them.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Profile {
+    pub user: User,
+    /// The line under the name ("Product design").
+    #[serde(default)]
+    pub title: String,
+    #[serde(default)]
+    pub bio: String,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -221,6 +313,13 @@ pub struct SessionResponse {
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct UpdateProfileRequest {
     pub display_name: String,
+    /// Left as it is when absent, like the two below.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub title: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub bio: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub color: Option<u8>,
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -443,6 +542,39 @@ pub struct JoinWorkspaceRequest {
 // ---------------------------------------------------------------------------------------------
 // Channels
 
+/// Which messages of a channel notify a member.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Notify {
+    #[default]
+    All,
+    /// Only messages that mention them.
+    Mentions,
+    Nothing,
+}
+
+impl Notify {
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Notify::All => "all",
+            Notify::Mentions => "mentions",
+            Notify::Nothing => "nothing",
+        }
+    }
+
+    pub fn parse(s: &str) -> Option<Notify> {
+        [Notify::All, Notify::Mentions, Notify::Nothing]
+            .into_iter()
+            .find(|n| n.as_str() == s)
+    }
+}
+
+/// Choose which messages of a channel notify the caller, on all their devices.
+#[derive(Clone, Copy, Debug, Serialize, Deserialize)]
+pub struct SetNotifyRequest {
+    pub notify: Notify,
+}
+
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Channel {
     pub id: ChannelId,
@@ -463,6 +595,9 @@ pub struct Channel {
     pub mentions: u32,
     pub last_message_id: Option<MessageId>,
     pub member_count: u32,
+    /// Which of its messages notify the caller.
+    #[serde(default)]
+    pub notify: Notify,
     /// For a direct conversation, the other person.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub peer: Option<User>,
@@ -845,6 +980,11 @@ pub enum ServerEvent {
         channel_id: ChannelId,
         message_id: MessageId,
         thread_root_id: Option<MessageId>,
+    },
+    /// Someone the caller shares a workspace with (or the caller) changed their name, picture,
+    /// colour or status.
+    ProfileChanged {
+        user: User,
     },
     ReactionsChanged {
         channel_id: ChannelId,

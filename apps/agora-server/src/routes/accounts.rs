@@ -3,7 +3,7 @@ use std::net::SocketAddr;
 use agora_core::validate;
 use agora_protocol::{
     ErrorCode, LoginRequest, RegisterRequest, RevokeOtherSessionsRequest, ServerInfo,
-    SessionResponse, UpdateProfileRequest, User,
+    SessionResponse, User,
 };
 use agora_storage::StoreError;
 use axum::extract::{ConnectInfo, State};
@@ -282,22 +282,6 @@ pub async fn revoke_other_sessions(
 
 pub async fn me(auth: Auth) -> Json<User> {
     Json(auth.user)
-}
-
-pub async fn update_me(
-    State(state): State<AppState>,
-    auth: Auth,
-    Json(req): Json<UpdateProfileRequest>,
-) -> AppResult<Json<User>> {
-    let display_name = validate::display_name(&req.display_name)?;
-    state
-        .store
-        .set_display_name(auth.user.id, &display_name)
-        .await?;
-    Ok(Json(User {
-        display_name,
-        ..auth.user
-    }))
 }
 
 /// `POST /me/delete`: delete the caller's account after the password and the username are typed

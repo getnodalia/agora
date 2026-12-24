@@ -66,6 +66,15 @@ End-to-end encryption hides the text, not the rest:
   member who can read a conversation sees everyone's receipts in it (the ticks beside a message);
   there is no setting to hide them yet.
 - the devices of each person and when they change.
+- profiles: name, title, biography, colour, custom status, do not disturb, picture and banner are
+  stored without end-to-end encryption, and are shown only to people who share a workspace with
+  you. The desktop app re-encodes pictures before sending them, so the photo's own metadata (such
+  as where it was taken) does not travel;
+- how each person wants to be notified about each conversation;
+- votes in a poll: a vote is a reaction with the number of an answer, so the server sees who chose
+  which number. It does not see the question or the answers.
+- voice messages are encrypted files: the server sees their size, which hints at their length, but
+  not the sound, the exact length or the waveform.
 - workspace icons: optional PNG images are stored without end-to-end encryption and are visible
   to workspace members and the server. The icon API is not yet connected to the desktop app.
 - GitHub event metadata in the optional server-side inbox is server-readable and visible to all
@@ -149,6 +158,15 @@ renumbering would need a migration, not an interoperability fix. The primitives 
 crate and X25519, both inside `hpke-rs` as OpenMLS uses them; Ágora implements none of them.
 There is no independent audit of these crates' post-quantum code, and OpenMLS offers a
 `libcrux` provider (formally verified ML-KEM) that Ágora may move to.
+
+**RUSTSEC-2026-0330 and -0331.** `cargo audit` reports these panics in `libcrux-kem 0.0.9`
+because `Cargo.lock` names that crate: `hpke-rs` lists its `libcrux` backend as an optional
+dependency. Ágora does not turn it on and no build compiles it
+(`cargo tree -i libcrux-kem --target all` finds nothing to print), so the advisories do not apply. The
+hybrid key agreement is RustCrypto's `x-wing`, which answers a key of the wrong length with an
+error; a test checks that. The lockfile entry goes away, or moves to a fixed version, with
+OpenMLS 0.10. That release also renumbers the hybrid suite (0x004E to 0x0011), so taking it
+needs a plan for the hybrid conversations that already exist.
 
 ## What Ágora is not
 

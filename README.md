@@ -70,6 +70,17 @@ stores only ciphertext.
     <td colspan="2"><img src="docs/screenshots/image-previews.png" alt="A picture sent to a channel shows as a preview in the message, with its name, size and caption"><br><sub><b>Image previews</b>: a picture is decrypted on your device and drawn in the message; a click saves the original.</sub></td>
   </tr>
   <tr>
+    <td colspan="2"><img src="docs/screenshots/voice-message.png" alt="A voice message playing in a direct conversation, beside the other person's profile with their picture, banner and status"><br><sub><b>Voice messages and profiles</b>: record from the composer, listen in the conversation; each person has a picture, a banner and a status.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/profile.png" alt="The Your profile window with picture, banner, name, title, about, colour and status"></td>
+    <td width="50%"><img src="docs/screenshots/poll.png" alt="A poll with three answers and their votes in a channel"></td>
+  </tr>
+  <tr>
+    <td><sub><b>Your profile</b>: picture, banner, what you do, a colour, a status and do not disturb.</sub></td>
+    <td><sub><b>Polls</b>: ask the channel, with one or several choices.</sub></td>
+  </tr>
+  <tr>
     <td width="50%"><img src="docs/screenshots/quick-switcher.png" alt="The quick switcher open over a channel, listing channels with their unread counts, direct messages and people"></td>
     <td width="50%"><img src="docs/screenshots/mentions.png" alt="Typing @ma in the composer offers Marta Iglesias to complete the mention"></td>
   </tr>
@@ -101,6 +112,14 @@ stores only ciphertext.
   code, roles (owner, admin, member, guest). Workspaces are isolated from each other.
 - **Channels**: public and private, topics, join and leave, archived channels are read-only.
 - **Direct messages** between two people of a workspace.
+- **Profiles**: your picture, a banner, what you do, a few lines about you and a colour, a custom
+  status that can clear itself, and do not disturb. A click on a person opens their profile. The
+  server can read profiles, unlike messages.
+- **Voice messages**: record from the composer, pause, discard or send. They play in the
+  conversation with a waveform to jump in and at 1×, 1.5× or 2× without changing the voice's pitch,
+  encrypted like any other file.
+- **Polls** with one or several choices, and **quote, forward or copy** any message.
+- **Notifications per conversation**: everything, mentions only or nothing.
 - **Messages**: sent once even when the client retries (idempotent with a client nonce), edited,
   deleted, with reactions, `@mentions`, threads, and a small Markdown subset (bold, italic,
   strike, code, code blocks, quotes, links). Nothing is ever rendered as HTML.
@@ -250,8 +269,8 @@ and what is still moving to Nodalia Design is in [`NODALIA_MIGRATION.md`](NODALI
 ## App icon
 
 Alexander Graham Bell, who made the voice travel down a wire and so started the long history of
-talking at a distance. The portrait comes from a photograph in the Smithsonian Institution
-Archives, cut out in black and white on Ágora's teal like every Nodalia app icon. Sources, sizes and licence are in
+talking at a distance. The drawing is made after a photograph in the Smithsonian Institution
+Archives. Sources, sizes and licence are in
 [ATTRIBUTION.md](ATTRIBUTION.md).
 
 ## The Nodalia suite

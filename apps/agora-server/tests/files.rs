@@ -55,6 +55,7 @@ async fn a_file_reaches_the_channel_encrypted() {
             "Firmado",
             &new_nonce(),
             None,
+            None,
         )
         .await
         .unwrap();

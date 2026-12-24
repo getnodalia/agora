@@ -1,7 +1,7 @@
 use agora_core::{roles, validate, ChannelId, ChannelKind, WorkspaceId};
 use agora_protocol::{
     AddChannelMemberRequest, Channel, CreateChannelRequest, MarkReadRequest, OpenDirectRequest,
-    Receipt, ServerEvent, UpdateChannelRequest,
+    Receipt, ServerEvent, SetNotifyRequest, UpdateChannelRequest,
 };
 use agora_storage::ChannelRow;
 use axum::extract::{Path, State};
@@ -235,6 +235,31 @@ pub async fn open_direct(
         .ok_or_else(AppError::internal)?;
     announce(&state, &row).await?;
     view(&state, channel, &auth).await
+}
+
+/// Which messages of a channel notify the caller. Only its members have the choice.
+pub async fn set_notify(
+    State(state): State<AppState>,
+    auth: Auth,
+    Path(id): Path<i64>,
+    Json(req): Json<SetNotifyRequest>,
+) -> AppResult<Json<Channel>> {
+    let access = channel_access(&state, ChannelId(id), auth.user.id).await?;
+    if !state
+        .store
+        .set_notify(access.channel.id, auth.user.id, req.notify)
+        .await?
+    {
+        return Err(AppError::forbidden("join the channel first"));
+    }
+    state.hub.send(
+        &[auth.user.id],
+        &ServerEvent::ChannelChanged {
+            workspace_id: access.channel.workspace_id,
+            channel_id: access.channel.id,
+        },
+    );
+    view(&state, access.channel.id, &auth).await
 }
 
 pub async fn mark_read(

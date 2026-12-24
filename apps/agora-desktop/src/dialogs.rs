@@ -10,11 +10,9 @@ use nodalia_theme::font_size;
 use nodalia_theme::for_egui::color;
 
 use crate::app::{Action, Main};
-use crate::chrome;
-use crate::i18n::{self, tr, trf, Lang};
-use crate::settings::{Settings, Theme, WindowControls};
-use crate::view;
-use crate::widgets::avatar;
+use crate::i18n::{self, tr, trf};
+use crate::people::{self, avatar};
+use crate::settings::Settings;
 
 #[derive(Clone, Debug)]
 pub struct OrganizationDialog {
@@ -71,11 +69,17 @@ pub enum Dialog {
         name: String,
         pending: bool,
     },
-    /// The person's own name, as others see it.
-    Profile {
-        name: String,
-        pending: bool,
+    /// The person's own profile, as others see it.
+    Profile(Box<people::Editor>),
+    /// Someone's profile.
+    Person(UserId),
+    /// Choose where to send what a message carries.
+    Forward {
+        body: String,
+        author: String,
+        filter: String,
     },
+    Poll(crate::poll::Draft),
     Invite {
         invite: Option<Invite>,
         uses: u32,
@@ -130,7 +134,10 @@ impl Dialog {
             Dialog::DeleteWorkspace { .. } => tr("Delete this workspace?"),
             Dialog::Workspace { .. } => tr("Manage this workspace"),
             Dialog::LeaveWorkspace { .. } => tr("Leave this workspace?"),
-            Dialog::Profile { .. } => tr("Your profile"),
+            Dialog::Profile(_) => tr("Your profile"),
+            Dialog::Person(_) => tr("Profile"),
+            Dialog::Forward { .. } => tr("Forward to…"),
+            Dialog::Poll(_) => tr("Create a poll"),
             Dialog::Invite { .. } => tr("Invite people"),
             Dialog::NewDirect { .. } => tr("New direct message"),
             Dialog::Topic { .. } => tr("Topic"),
@@ -166,13 +173,12 @@ pub fn show(
     let response = egui::Modal::new(Id::unique("agora-dialog"))
         .frame(frame)
         .show(ctx, |ui| {
-            ui.set_width(
-                if matches!(dialog, Dialog::Integrations(_) | Dialog::Workspace { .. }) {
-                    460.0
-                } else {
-                    380.0
-                },
-            );
+            ui.set_width(match dialog {
+                Dialog::Integrations(_) | Dialog::Workspace { .. } | Dialog::Profile(_) => 460.0,
+                Dialog::Person(_) | Dialog::Poll(_) => 420.0,
+                Dialog::Preferences => crate::prefs::WIDTH.min(ctx.content_rect().width() - 60.0),
+                _ => 380.0,
+            });
             ui.horizontal(|ui| {
                 ui.label(
                     RichText::new(dialog.title())
@@ -193,10 +199,12 @@ pub fn show(
             ui.add_space(12.0);
             if matches!(
                 dialog,
-                Dialog::Organizations(_)
+                Dialog::Preferences
+                    | Dialog::Organizations(_)
                     | Dialog::Security(_)
                     | Dialog::Integrations(_)
                     | Dialog::Workspace { .. }
+                    | Dialog::Profile(_)
             ) {
                 let max_height = (ctx.content_rect().height() - 140.0).max(120.0);
                 // The body is as tall as it needs, up to the window. egui sizes the scroller from
@@ -209,6 +217,10 @@ pub fn show(
                     .max_height(max_height)
                     .min_scrolled_height(known.min(max_height))
                     .show(ui, |ui| {
+                        // Beside the scroll bar, not under it.
+                        if known > max_height {
+                            ui.set_max_width(ui.available_width() - 14.0);
+                        }
                         body(ui, main, settings, look, &mut dialog, actions, &mut close);
                     });
                 ctx.data_mut(|d| d.insert_temp(key, out.content_size.y));
@@ -320,6 +332,61 @@ fn github_action_label(action: &str) -> &str {
     }
 }
 
+/// The conversations a message can be sent on to, as a list to click.
+fn forward_targets(
+    ui: &mut Ui,
+    main: &Main,
+    look: &Look,
+    body: &str,
+    author: &str,
+    filter: &str,
+    actions: &mut Vec<Action>,
+) {
+    let p = &look.palette;
+    let needle = filter.trim().to_lowercase();
+    let (rooms, direct) = main.model.sidebar();
+    let targets: Vec<_> = rooms
+        .into_iter()
+        .chain(direct)
+        .filter(|c| !c.archived)
+        .filter(|c| {
+            needle.is_empty() || crate::model::peer_name(c).to_lowercase().contains(&needle)
+        })
+        .collect();
+    if targets.is_empty() {
+        ui.label(RichText::new(tr("No conversation matches.")).color(color(p.text_secondary)));
+    }
+    egui::ScrollArea::vertical()
+        .id_salt("forward-targets")
+        .max_height(300.0)
+        .show(ui, |ui| {
+            for c in targets {
+                let name = crate::model::peer_name(c);
+                let row = nodalia_theme::enterprise::Row::new(&name);
+                let row = match &c.peer {
+                    Some(peer) => row.avatar(people::seed_of(peer), None),
+                    None if c.kind == agora_core::ChannelKind::Private => row.icon("lock"),
+                    None => row.icon("hash"),
+                };
+                let response = row.show(ui, look);
+                if let Some(peer) = &c.peer {
+                    let face = egui::Rect::from_center_size(
+                        egui::pos2(response.rect.left() + 18.0, response.rect.center().y),
+                        vec2(20.0, 20.0),
+                    );
+                    people::over(ui, look, peer, face, None);
+                }
+                if response.clicked() {
+                    actions.push(Action::Forward {
+                        body: body.to_string(),
+                        author: author.to_string(),
+                        to: c.id,
+                    });
+                }
+            }
+        });
+}
+
 #[allow(clippy::too_many_arguments)]
 fn body(
     ui: &mut Ui,
@@ -362,7 +429,7 @@ fn body(
                             let detail = action.map_or_else(String::new, |a| format!(" · {a}"));
                             ui.label(format!(
                                 "{title}{detail} · {}",
-                                view::date(event.received_at)
+                                crate::formats::date(event.received_at)
                             ));
                         }
                     });
@@ -690,8 +757,7 @@ fn body(
                     avatar(
                         ui,
                         look,
-                        member.user.id.0,
-                        &member.user.display_name,
+                        &member.user,
                         24.0,
                         Some(main.model.online.contains(&member.user.id)),
                     );
@@ -788,21 +854,19 @@ fn body(
             }
             *close |= cancel;
         }
-        Dialog::Profile { name, pending } => {
-            ui.label(
-                RichText::new(tr(
-                    "This is the name other people see next to your messages.",
-                ))
-                .color(color(p.text_secondary)),
-            );
-            label(ui, look, tr("Display name"));
-            field(ui, look, name, true);
-            let ok = !name.trim().is_empty() && name.trim().chars().count() <= 80 && !*pending;
-            let (confirm, cancel) = buttons(ui, look, tr("Save"), ok);
-            if ok && (confirm || enter) {
-                actions.push(Action::UpdateProfile(name.trim().to_owned()));
-            }
-            *close |= cancel;
+        Dialog::Profile(editor) => {
+            *close |= people::edit_profile(ui, main, look, editor, actions);
+        }
+        Dialog::Person(id) => people::view_profile(ui, main, look, *id, actions),
+        Dialog::Poll(draft) => *close |= crate::poll::edit(ui, look, draft, actions),
+        Dialog::Forward {
+            body,
+            author,
+            filter,
+        } => {
+            field(ui, look, filter, true);
+            ui.add_space(8.0);
+            forward_targets(ui, main, look, body, author, filter, actions);
         }
         Dialog::Invite {
             invite,
@@ -832,7 +896,7 @@ fn body(
                         "{}: {} · {}",
                         tr("Uses"),
                         invite.max_uses,
-                        view::date(invite.expires_at)
+                        crate::formats::date(invite.expires_at)
                     ))
                     .size(font_size::CAPTION)
                     .color(color(p.text_tertiary)),
@@ -907,8 +971,7 @@ fn body(
                             avatar(
                                 ui,
                                 look,
-                                m.user.id.0,
-                                &m.user.display_name,
+                                &m.user,
                                 24.0,
                                 Some(main.model.online.contains(&m.user.id)),
                             );
@@ -982,80 +1045,12 @@ fn body(
             }
             *close |= cancel || confirm;
         }
-        Dialog::Preferences => preferences(ui, settings, look, actions),
+        Dialog::Preferences => crate::prefs::show(ui, settings, look, actions),
         Dialog::About => about(ui, look),
-        Dialog::Shortcuts => shortcuts(ui, look),
+        Dialog::Shortcuts => shortcuts(ui, look, settings.command_to_send),
         Dialog::Switcher { query, selected } => {
             crate::switcher::show(ui, main, look, query, selected, actions, close)
         }
-    }
-}
-
-fn preferences(ui: &mut Ui, settings: &mut Settings, look: &Look, actions: &mut Vec<Action>) {
-    let p = &look.palette;
-    let before = settings.clone();
-    let heading = |ui: &mut Ui, t: &str| {
-        // The bundled face has no bold, so a section is told from its fields by size and air.
-        ui.add_space(16.0);
-        ui.label(
-            RichText::new(t)
-                .size(font_size::LARGE)
-                .color(color(p.text_primary)),
-        );
-    };
-    heading(ui, tr("Appearance"));
-    label(ui, look, tr("Theme"));
-    ui.horizontal(|ui| {
-        ui.selectable_value(&mut settings.theme, Theme::System, tr("System"));
-        ui.selectable_value(&mut settings.theme, Theme::Light, tr("Light"));
-        ui.selectable_value(&mut settings.theme, Theme::Dark, tr("Dark"));
-    });
-    ui.checkbox(&mut settings.high_contrast, tr("High contrast"));
-    ui.checkbox(&mut settings.reduced_motion, tr("Reduce motion"));
-    if chrome::NDL_CONTROLS_POSSIBLE {
-        heading(ui, tr("Window"));
-        label(ui, look, tr("The window buttons on Linux."));
-        ui.horizontal(|ui| {
-            ui.selectable_value(
-                &mut settings.window_controls,
-                WindowControls::Nodalia,
-                tr("Nodalia controls"),
-            );
-            ui.selectable_value(
-                &mut settings.window_controls,
-                WindowControls::System,
-                tr("System controls"),
-            );
-        });
-    }
-    heading(ui, tr("Language"));
-    {
-        let choices = [None, Some(Lang::Es), Some(Lang::En)];
-        let names = [tr("System"), Lang::Es.name(), Lang::En.name()];
-        let at = choices.iter().position(|c| *c == settings.language);
-        let current = at.and_then(|i| names.get(i)).copied().unwrap_or("");
-        if let Some(picked) =
-            nodalia_theme::enterprise::picker(ui, look, "language", current, &names, at, 220.0)
-        {
-            if let Some(choice) = choices.get(picked) {
-                settings.language = *choice;
-            }
-        }
-    }
-    heading(ui, tr("Account"));
-    ui.checkbox(
-        &mut settings.remember,
-        tr("Keep me signed in on this computer"),
-    );
-    ui.checkbox(&mut settings.context_panel, tr("The details panel"));
-    heading(ui, tr("Notifications"));
-    ui.checkbox(
-        &mut settings.notifications,
-        tr("Notify me about new messages"),
-    );
-    ui.label(tr("Notifications never include message text or sender."));
-    if *settings != before {
-        actions.push(Action::SettingsChanged);
     }
 }
 
@@ -1107,16 +1102,21 @@ fn about(ui: &mut Ui, look: &Look) {
     let _ = i18n::current();
 }
 
-fn shortcuts(ui: &mut Ui, look: &Look) {
+fn shortcuts(ui: &mut Ui, look: &Look, command_to_send: bool) {
     let p = &look.palette;
     let command = if cfg!(target_os = "macos") {
         "⌘"
     } else {
         "Ctrl"
     };
+    let (send, new_line) = if command_to_send {
+        (format!("{command}+Enter"), "Enter".to_string())
+    } else {
+        ("Enter".to_string(), "Shift+Enter".to_string())
+    };
     let rows = [
-        (tr("Send"), "Enter".to_string()),
-        (tr("New line"), "Shift+Enter".to_string()),
+        (tr("Send"), send),
+        (tr("New line"), new_line),
         (tr("Quick switcher"), format!("{command}+K")),
         (tr("Search messages"), format!("{command}+F")),
         (tr("Complete a mention"), "Tab".to_string()),
