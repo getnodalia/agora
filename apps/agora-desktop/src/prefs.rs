@@ -110,17 +110,18 @@ fn appearance(ui: &mut Ui, settings: &mut Settings, look: &Look) {
                 ],
             );
         }
-        if nodalia_app_icon::installed(ui.ctx()) {
-            let code = crate::i18n::current().code();
-            ui.label(
-                egui::RichText::new(nodalia_app_icon::texts(code).title)
-                    .font(egui::FontId::new(13.5, look.regular.clone()))
-                    .color(color(look.palette.text_primary)),
-            );
-            nodalia_app_icon::preferences(ui, code);
-            ui.end_row();
-        }
     });
+    if nodalia_app_icon::installed(ui.ctx()) {
+        let code = crate::i18n::current().code();
+        ui.add_space(12.0);
+        ui.label(
+            egui::RichText::new(nodalia_app_icon::texts(code).title)
+                .font(egui::FontId::new(13.5, look.regular.clone()))
+                .color(color(look.palette.text_primary)),
+        );
+        ui.add_space(4.0);
+        nodalia_app_icon::preferences(ui, code);
+    }
     ui.add_space(12.0);
     rows::toggle(
         ui,
