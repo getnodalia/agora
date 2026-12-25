@@ -6,7 +6,9 @@ use std::collections::HashMap;
 use std::path::PathBuf;
 
 use agora_client::{Client, ClientError, Realtime, RealtimeEvent, Secure};
-use agora_core::{ChannelId, ChannelKind, MessageId, OrganizationId, Role, UserId, WorkspaceId};
+use agora_core::{
+    validate, ChannelId, ChannelKind, MessageId, OrganizationId, Role, UserId, WorkspaceId,
+};
 use agora_protocol::{
     CallLeftReason, ClientFrame, CreateChannelRequest, CreateInviteRequest, Invite, Message,
     RegisterRequest, ServerEvent, ServerInfo, SessionResponse,
@@ -2181,11 +2183,16 @@ impl Main {
                 if body.trim().is_empty() {
                     return;
                 }
-                draft.clear();
-                let body = match self.quotes.remove(&(channel, thread)) {
+                let body = match self.quotes.get(&(channel, thread)) {
                     Some(q) => agora_core::content::quote(&q.author, &q.body) + &body,
                     None => body,
                 };
+                // Validate the complete message before consuming either the quote or the draft.
+                let Ok(body) = validate::message_body(&body) else {
+                    return;
+                };
+                draft.clear();
+                self.quotes.remove(&(channel, thread));
                 let pending = Pending {
                     channel,
                     thread_root: thread,

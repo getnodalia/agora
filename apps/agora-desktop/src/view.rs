@@ -2,11 +2,11 @@
 //! messages. Centre: the conversation and the composer. Right (optional): details, a thread or
 //! search results.
 
-use agora_core::{ChannelId, ChannelKind, MessageId, UserId};
+use agora_core::{limits::MESSAGE_MAX_CHARS, ChannelId, ChannelKind, MessageId, UserId};
 use agora_protocol::{Channel, IntegrationNotice, Message, Reaction, Timestamp};
 use egui::{
     pos2, vec2, Align, Color32, CornerRadius, Id, Key, Layout, Margin, Modifiers, Rect, RichText,
-    Sense, Stroke, TextEdit, Ui, UiBuilder,
+    ScrollArea, Sense, Stroke, TextEdit, Ui, UiBuilder,
 };
 use nodalia_theme::creator::{self as cr, Look};
 use nodalia_theme::enterprise::{self as ent, Account, Count, Panes, Row, Tone};
@@ -2290,6 +2290,7 @@ fn composer(
         }
     }
     let mut send = send_key;
+
     let mut frame = cr::field_frame(look).inner_margin(Margin::symmetric(12, 6));
     if hovering {
         frame = frame.stroke(egui::Stroke::new(2.0, color(look.palette.border_focus)));
@@ -2311,91 +2312,159 @@ fn composer(
             if let Some(quote) = &quoted {
                 unquote = quote_strip(ui, look, quote);
             }
-            ui.horizontal(|ui| {
-                // Three round buttons and the gaps between them.
-                let width = ui.available_width() - 3.0 * 28.0 - 3.0 * ui.spacing().item_spacing.x;
-                let response = ui.add(
-                    TextEdit::multiline(draft)
-                        .id(id)
-                        .frame(egui::Frame::NONE)
-                        .hint_text(hint)
-                        .desired_rows(1)
-                        .min_size(vec2(width, 28.0))
-                        .align(egui::Align2::LEFT_CENTER)
-                        .desired_width(width)
-                        .lock_focus(true)
-                        .return_key(Some(egui::KeyboardShortcut::new(
-                            if command_to_send {
-                                Modifiers::NONE
-                            } else {
-                                Modifiers::SHIFT
+            let (count, over_limit) = ui
+                .horizontal(|ui| {
+                    // Three round buttons and the gaps between them.
+                    let width =
+                        ui.available_width() - 3.0 * 28.0 - 3.0 * ui.spacing().item_spacing.x;
+                    let width = width.max(1.0);
+                    let response = ui
+                        .allocate_ui_with_layout(
+                            vec2(width, 28.0),
+                            Layout::top_down(Align::Min),
+                            |ui| {
+                                ui.set_width(width);
+                                ui.set_max_height(300.0);
+                                ScrollArea::vertical()
+                                    .id_salt(id.with("draft-scroll"))
+                                    .max_height(300.0)
+                                    .auto_shrink([false, true])
+                                    .show(ui, |ui| {
+                                        ui.add(
+                                            TextEdit::multiline(draft)
+                                                .id(id)
+                                                .frame(egui::Frame::NONE)
+                                                .hint_text(hint)
+                                                .desired_rows(1)
+                                                .min_size(vec2(ui.available_width(), 28.0))
+                                                .align(egui::Align2::LEFT_CENTER)
+                                                .desired_width(ui.available_width())
+                                                .lock_focus(true)
+                                                .return_key(Some(egui::KeyboardShortcut::new(
+                                                    if command_to_send {
+                                                        Modifiers::NONE
+                                                    } else {
+                                                        Modifiers::SHIFT
+                                                    },
+                                                    Key::Enter,
+                                                ))),
+                                        )
+                                    })
+                                    .inner
                             },
-                            Key::Enter,
-                        ))),
-                );
-                if response.changed() && !draft.trim().is_empty() {
-                    actions.push(Action::Typing { channel, thread });
-                }
-                if let Some(at) = move_cursor {
-                    set_cursor(&ctx, id, at);
-                    response.request_focus();
-                }
-                if !people.is_empty() {
-                    let mut clicked = None;
-                    mention_popup(ui, look, response.rect, &people, choice, &mut clicked);
-                    if let Some(i) = clicked {
-                        if let (Some((at, _)), Some(c), Some((username, _))) =
-                            (&typed, cursor, people.get(i))
-                        {
-                            let end = crate::mention::complete(draft, *at, c, username);
-                            set_cursor(&ctx, id, end);
-                            response.request_focus();
+                        )
+                        .inner;
+                    if response.changed() && !draft.trim().is_empty() {
+                        actions.push(Action::Typing { channel, thread });
+                    }
+                    if let Some(at) = move_cursor {
+                        set_cursor(&ctx, id, at);
+                        response.request_focus();
+                    }
+                    if !people.is_empty() {
+                        let mut clicked = None;
+                        mention_popup(ui, look, response.rect, &people, choice, &mut clicked);
+                        if let Some(i) = clicked {
+                            if let (Some((at, _)), Some(c), Some((username, _))) =
+                                (&typed, cursor, people.get(i))
+                            {
+                                let end = crate::mention::complete(draft, *at, c, username);
+                                set_cursor(&ctx, id, end);
+                                response.request_focus();
+                            }
                         }
                     }
-                }
-                let wants_focus = if thread.is_some() {
-                    false
-                } else {
-                    main.focus_composer
-                };
-                if wants_focus && main.dialog.is_none() {
-                    response.request_focus();
-                    main.focus_composer = false;
-                }
-                ui.with_layout(Layout::right_to_left(Align::Max), |ui| {
-                    // With nothing written there is nothing to send: the button records instead.
-                    if draft.trim().is_empty() && !main.recorder.is_some() {
-                        if icon_button(ui, look, "microphone", tr("Record a voice message"), false)
+                    let wants_focus = if thread.is_some() {
+                        false
+                    } else {
+                        main.focus_composer
+                    };
+                    if wants_focus && main.dialog.is_none() {
+                        response.request_focus();
+                        main.focus_composer = false;
+                    }
+                    let quote_len = quoted.as_ref().map_or(0, |q| {
+                        agora_core::content::quote(&q.author, &q.body)
+                            .chars()
+                            .count()
+                    });
+                    let count = draft.trim_end().chars().count() + quote_len;
+                    let over_limit = count > MESSAGE_MAX_CHARS;
+                    if over_limit {
+                        send = false;
+                    }
+                    ui.with_layout(Layout::right_to_left(Align::Max), |ui| {
+                        // With nothing written there is nothing to send: the button records instead.
+                        if draft.trim().is_empty() && !main.recorder.is_some() {
+                            if icon_button(
+                                ui,
+                                look,
+                                "microphone",
+                                tr("Record a voice message"),
+                                false,
+                            )
                             .clicked()
+                            {
+                                actions.push(Action::RecordVoice { channel, thread });
+                            }
+                        } else if ui
+                            .add_enabled_ui(!over_limit, |ui| {
+                                icon_button(ui, look, "send", tr("Send"), !draft.trim().is_empty())
+                                    .clicked()
+                            })
+                            .inner
                         {
-                            actions.push(Action::RecordVoice { channel, thread });
+                            send = true;
                         }
-                    } else if icon_button(ui, look, "send", tr("Send"), !draft.trim().is_empty())
-                        .clicked()
-                    {
-                        send = true;
-                    }
-                    let attach = icon_button(ui, look, "attach", tr("Attach"), false);
-                    egui::Popup::menu(&attach).show(|ui| {
-                        if ui.button(tr("Send files")).clicked() {
-                            actions.push(Action::AttachFiles { channel, thread });
-                        }
-                        if ui.button(tr("Create a poll")).clicked() {
-                            actions.push(Action::Dialog(Dialog::Poll(crate::poll::Draft::new(
-                                channel, thread,
-                            ))));
-                        }
+                        let attach = icon_button(ui, look, "attach", tr("Attach"), false);
+                        egui::Popup::menu(&attach).show(|ui| {
+                            if ui.button(tr("Send files")).clicked() {
+                                actions.push(Action::AttachFiles { channel, thread });
+                            }
+                            if ui.button(tr("Create a poll")).clicked() {
+                                actions.push(Action::Dialog(Dialog::Poll(
+                                    crate::poll::Draft::new(channel, thread),
+                                )));
+                            }
+                        });
+                        let smile = widgets::emoji_button(ui, look, tr("Add an emoji"), false);
+                        egui::Popup::menu(&smile).show(|ui| {
+                            if let Some(e) = crate::emoji::picker(ui, look) {
+                                let at = crate::mention::insert(draft, cursor, &e);
+                                set_cursor(&ctx, id, at);
+                                ui.close();
+                            }
+                        });
                     });
-                    let smile = widgets::emoji_button(ui, look, tr("Add an emoji"), false);
-                    egui::Popup::menu(&smile).show(|ui| {
-                        if let Some(e) = crate::emoji::picker(ui, look) {
-                            let at = crate::mention::insert(draft, cursor, &e);
-                            set_cursor(&ctx, id, at);
-                            ui.close();
-                        }
-                    });
-                });
-            });
+                    (count, over_limit)
+                })
+                .inner;
+            if count > 0 {
+                let near_limit = count >= MESSAGE_MAX_CHARS - 500;
+                let ink = if over_limit {
+                    look.palette.status_danger_fg
+                } else if near_limit {
+                    look.palette.status_warning_fg
+                } else {
+                    look.palette.text_tertiary
+                };
+                let counter = trf(
+                    "{} / {} characters",
+                    &[&count.to_string(), &MESSAGE_MAX_CHARS.to_string()],
+                );
+                ui.label(
+                    RichText::new(counter)
+                        .size(font_size::SMALL)
+                        .color(color(ink)),
+                );
+                if over_limit {
+                    ui.label(
+                        RichText::new(tr("Character limit exceeded. Edit to send."))
+                            .size(font_size::SMALL)
+                            .color(color(ink)),
+                    );
+                }
+            }
         })
     });
     if unquote {
