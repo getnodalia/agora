@@ -52,7 +52,7 @@ eframe = { version = "0.37", default-features = false, features = ["accesskit", 
 egui = "0.37"
 nodalia-app-icon = { git = "https://github.com/getnodalia/nodalia-design", rev = "39bd314b7a2cb09b6634251e7f200e9ddbad7ec3", features = ["egui"] }
 nodalia-caption = { git = "https://github.com/getnodalia/nodalia-design", rev = "e862fd8e6151bde3903a45d0f659fd0087652011" }
-nodalia-theme = { git = "https://github.com/getnodalia/nodalia-design", rev = "c5d6fa758d99dd209a10d31271021f1053bb43d5", features = ["egui", "creator", "enterprise"] }
+nodalia-theme = { git = "https://github.com/getnodalia/nodalia-design", rev = "1c522c3b3e2ba539c4cb0862f4303141004a6c69", features = ["egui", "creator", "enterprise"] }
 directories = "6"
 chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
 png = "0.17"
