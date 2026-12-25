@@ -67,12 +67,8 @@ fn round_button(ui: &mut Ui, look: &Look, name: &str, label: &str, size: f32) ->
     if name == PAUSE {
         pause(ui, rect.center(), size * 0.4, color(p.text_on_accent));
     } else if let Some(icon) = icons::get(name) {
-        icons::paint(
-            ui.painter(),
-            rect.shrink(size * 0.27),
-            icon,
-            icons::Style::bold(color(p.text_on_accent)),
-        );
+        let ink = color(p.text_on_accent);
+        icons::suite::paint_tool(ui.painter(), rect.shrink(size * 0.27), icon, ink, ink);
     }
     response.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, label));
     response
