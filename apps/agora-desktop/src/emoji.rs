@@ -70,9 +70,15 @@ pub fn picker(ui: &mut Ui, look: &Look) -> Option<String> {
                             ui.spacing_mut().item_spacing = vec2(2.0, 2.0);
                             for emoji in *list {
                                 // Framed only under the pointer, so each one answers a hover.
-                                let button = egui::Button::new(RichText::new(*emoji).size(18.0))
-                                    .frame_when_inactive(false)
-                                    .min_size(vec2(32.0, 32.0));
+                                let button = egui::Button::new(
+                                    RichText::new(*emoji)
+                                        .family(egui::FontFamily::Name(
+                                            nodalia_arco::EMOJI_NAME.into(),
+                                        ))
+                                        .size(18.0),
+                                )
+                                .frame_when_inactive(false)
+                                .min_size(vec2(32.0, 32.0));
                                 if ui.add(button).clicked() {
                                     picked = Some((*emoji).to_string());
                                 }
@@ -88,6 +94,33 @@ pub fn picker(ui: &mut Ui, look: &Look) -> Option<String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn picker_renders_color_and_keeps_math_as_text() {
+        let ctx = egui::Context::default();
+        let mut defs = egui::FontDefinitions::default();
+        nodalia_arco::install!(egui, defs, UI);
+        ctx.set_fonts(defs);
+        let mut frame = ctx.run_pass(egui::RawInput::default(), |ctx| {
+            ctx.fonts_mut(|fonts| {
+                let picker = egui::FontFamily::Name(nodalia_arco::EMOJI_NAME.into());
+                for emoji in ["🫰", "🙂‍↔️", "🙂‍↕️", "🤫", "🫢", "💅🏻", "❤️", "🇪🇸"]
+                {
+                    let id = egui::FontId::new(23.0, picker.clone());
+                    let row = fonts.layout_no_wrap(emoji.to_owned(), id, egui::Color32::WHITE);
+                    assert_eq!(
+                        row.rows[0].glyphs.iter().filter(|g| g.is_color).count(),
+                        1,
+                        "{emoji}"
+                    );
+                }
+                let id = egui::FontId::proportional(17.0);
+                let math = fonts.layout_no_wrap("1+1=2 ∑∫Δ√∞".to_owned(), id, egui::Color32::WHITE);
+                assert!(math.rows[0].glyphs.iter().all(|g| !g.is_color));
+            });
+        });
+        frame.textures_delta.clear();
+    }
 
     #[test]
     fn no_emoji_is_listed_twice_and_every_group_has_some() {
