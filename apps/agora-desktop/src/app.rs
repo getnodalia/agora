@@ -284,6 +284,9 @@ pub enum Action {
 
 impl App {
     pub fn new(cc: &eframe::CreationContext<'_>) -> std::io::Result<App> {
+        let mut fonts = egui::FontDefinitions::default();
+        nodalia_arco::install!(egui, fonts, UI);
+        cc.egui_ctx.set_fonts(fonts);
         let dir = settings::dir();
         let settings = Settings::load(dir.as_deref());
         i18n::set(settings.language.unwrap_or_else(i18n::Lang::system));
