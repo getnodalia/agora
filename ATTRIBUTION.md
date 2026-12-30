@@ -14,7 +14,8 @@ Every asset in this repository, with its author, source and licence. Code is `MI
 | `packaging/macos/dmg/dmg-layout.DS_Store` | Finder layout of the DMG window | Nodalia | written by `packaging/macos/dmg/generate.py` | MIT OR Apache-2.0 |
 
 Interface icons, colours and the window controls are drawn by `nodalia-theme`, from
-[nodalia-design](https://github.com/getnodalia/nodalia-design) (MIT). Text uses egui's default
-fonts (Ubuntu Light, Hack, Noto Emoji and emoji-icon-font, under their own open licences, inside
-the `epaint` crate). Characters those fonts lack, such as most emoji, are drawn with fonts
+[nodalia-design](https://github.com/getnodalia/nodalia-design) (MIT). Text uses Nodalia
+Arco, and code Nodalia Arco Mono, with their Korean, Arabic and Armenian faces, by Nodalia contributors ([OFL-1.1](https://openfontlicense.org),
+inside `nodalia-arco`), with egui's default fonts behind them (Ubuntu Light, Hack, Noto Emoji and
+emoji-icon-font, under their own open licences, inside the `epaint` crate). Characters those fonts lack, such as most emoji, are drawn with fonts
 already installed on the computer, read at run time and never shipped.
