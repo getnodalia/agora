@@ -93,6 +93,10 @@ pub enum Reply {
     Pins(ChannelId, Result<Vec<Pin>>),
     /// The messages saved in a workspace, their text decrypted.
     Saved(WorkspaceId, Result<Vec<Message>>),
+    /// The messages that name this person, among those this device has read.
+    Mentions(WorkspaceId, Result<Vec<Message>>),
+    /// The messages that carry a file, newest first.
+    Files(WorkspaceId, Result<Vec<Message>>),
     Edited(Result<Message>),
     Invite(Result<Invite>),
     Search(String, Result<SearchResults>),

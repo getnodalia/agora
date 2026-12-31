@@ -1,67 +1,45 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
-//! Preferences: the suite's shared page of panes ([`office_prefs`]), one pane per subject. Every
-//! row writes to [`Settings`]; the app applies and saves them when something changed.
+//! The preference panes, one per subject, shown as settings pages. Every row writes to
+//! [`Settings`]; the app applies and saves them when something changed.
 
-use egui::{Id, Ui};
+use egui::Ui;
 use nodalia_theme::creator;
 use nodalia_theme::for_egui::color;
 use nodalia_theme::office::{self, Look};
-use nodalia_theme::office_prefs::{self as rows, Pane};
+use nodalia_theme::office_prefs as rows;
 
 use crate::app::Action;
 use crate::chrome;
 use crate::i18n::{tr, Lang};
 use crate::settings::{DateFormat, NotifyAbout, Settings, Theme, WindowControls, UI_SCALES};
 
-/// How wide the dialog is, and how tall its body: every pane takes the same room and a long one
-/// scrolls, so the window never changes size under the pointer.
-pub const WIDTH: f32 = 660.0;
-const HEIGHT: f32 = 520.0;
-/// What the window keeps around the body: the dialog's title and margins.
-const AROUND: f32 = 150.0;
+/// The panes, as the settings sidebar lists them: id, name and icon.
+pub fn panes() -> [(&'static str, &'static str, &'static str); 5] {
+    [
+        ("appearance", tr("Appearance"), "palette"),
+        ("messages", tr("Messages"), "comment"),
+        ("notifications", tr("Notifications"), "bell"),
+        ("language", tr("Language and time"), "globe"),
+        ("account", tr("Sign-in"), "lock"),
+    ]
+}
 
-pub fn show(ui: &mut Ui, settings: &mut Settings, look: &creator::Look, actions: &mut Vec<Action>) {
+/// One pane's rows.
+pub fn show(
+    ui: &mut Ui,
+    pane: &str,
+    settings: &mut Settings,
+    look: &creator::Look,
+    actions: &mut Vec<Action>,
+) {
     let before = settings.clone();
     let look = Look::new(look.palette);
-    let panes = [
-        Pane::new("appearance", tr("Appearance"), "appearance"),
-        Pane::new("messages", tr("Messages"), "comment"),
-        Pane::new("notifications", tr("Notifications"), "bell"),
-        Pane::new("language", tr("Language and time"), "globe"),
-        Pane::new("account", tr("Account"), "lock"),
-    ];
-    let key = Id::unique("preferences-pane");
-    let selected: String = ui
-        .data(|d| d.get_temp(key))
-        .unwrap_or_else(|| "appearance".to_owned());
-    let height = (ui.ctx().content_rect().height() - AROUND).clamp(240.0, HEIGHT);
-    let body = egui::vec2(ui.available_width(), height);
-    let picked = ui
-        .allocate_ui(body, |ui| {
-            ui.set_min_size(body);
-            ui.set_max_size(body);
-            rows::preferences(ui, &look, &panes, &selected, |ui| {
-                egui::ScrollArea::vertical()
-                    .id_salt(("preferences", &selected))
-                    .max_height(height)
-                    .min_scrolled_height(height)
-                    .auto_shrink([false, false])
-                    .show(ui, |ui| {
-                        // Beside the scroll bar, not under it.
-                        ui.set_max_width(ui.available_width() - 14.0);
-                        match selected.as_str() {
-                            "messages" => messages(ui, settings, &look),
-                            "notifications" => notifications(ui, settings, &look),
-                            "language" => language(ui, settings, &look),
-                            "account" => account(ui, settings, &look),
-                            _ => appearance(ui, settings, &look),
-                        }
-                    });
-            })
-        })
-        .inner;
-    if let Some(pane) = picked {
-        ui.data_mut(|d| d.insert_temp(key, pane));
+    match pane {
+        "messages" => messages(ui, settings, &look),
+        "notifications" => notifications(ui, settings, &look),
+        "language" => language(ui, settings, &look),
+        "account" => account(ui, settings, &look),
+        _ => appearance(ui, settings, &look),
     }
     if *settings != before {
         actions.push(Action::SettingsChanged);
@@ -285,49 +263,47 @@ fn account(ui: &mut Ui, settings: &mut Settings, look: &Look) {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use nodalia_theme::enterprise::shell;
 
     #[test]
     fn every_pane_takes_the_same_room() {
         let look = creator::Look::new(*nodalia_theme::Mode::Light.palette());
-        let sizes: Vec<egui::Vec2> = [
-            "appearance",
-            "messages",
-            "notifications",
-            "language",
-            "account",
-        ]
-        .into_iter()
-        .map(|pane| {
-            let ctx = egui::Context::default();
-            let mut settings = Settings::default();
-            let mut actions = Vec::new();
-            let mut size = egui::Vec2::ZERO;
-            for _ in 0..3 {
-                let input = egui::RawInput {
-                    screen_rect: Some(egui::Rect::from_min_size(
-                        egui::Pos2::ZERO,
-                        egui::vec2(1176.0, 760.0),
-                    )),
-                    ..Default::default()
-                };
-                let mut output = ctx.run_ui(input, |ui| {
-                    ui.data_mut(|d| {
-                        d.insert_temp(Id::unique("preferences-pane"), pane.to_owned());
+        let columns: Vec<(f32, f32)> = panes()
+            .into_iter()
+            .map(|(pane, title, _)| {
+                let ctx = egui::Context::default();
+                let mut settings = Settings::default();
+                let mut actions = Vec::new();
+                let mut column = (0.0, 0.0);
+                for _ in 0..3 {
+                    let input = egui::RawInput {
+                        screen_rect: Some(egui::Rect::from_min_size(
+                            egui::Pos2::ZERO,
+                            egui::vec2(840.0, 700.0),
+                        )),
+                        ..Default::default()
+                    };
+                    let mut output = ctx.run_ui(input, |ui| {
+                        shell::page(ui, &look, pane, title, "", |ui| {
+                            column = (ui.max_rect().left(), ui.max_rect().width());
+                            shell::card(ui, &look, |ui| {
+                                show(ui, pane, &mut settings, &look, &mut actions);
+                            });
+                            // Nothing in a pane may spill out of the column.
+                            assert!(
+                                ui.min_rect().width() <= column.1 + 1.0,
+                                "{pane} is {} wide",
+                                ui.min_rect().width()
+                            );
+                        });
                     });
-                    ui.scope(|ui| {
-                        ui.set_width(WIDTH);
-                        show(ui, &mut settings, &look, &mut actions);
-                        size = ui.min_rect().size();
-                    });
-                });
-                output.textures_delta.clear();
-            }
-            size
-        })
-        .collect();
-        for size in &sizes {
-            assert_eq!(Some(size), sizes.first(), "{sizes:?}");
-            assert!((size.y - HEIGHT).abs() < 1.0, "{sizes:?}");
+                    output.textures_delta.clear();
+                }
+                column
+            })
+            .collect();
+        for column in &columns {
+            assert_eq!(Some(column), columns.first(), "{columns:?}");
         }
     }
 }

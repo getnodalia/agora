@@ -18,9 +18,11 @@ Add	Dodaj
 Add a reaction	Dodaj reakciju
 Add an emoji	Dodaj emoji
 Add an integration	Dodaj integraciju
+Add to the message	Dodaj u poruku
 Address	Adresa
 Admin	Administrator
 Alerts from your servers and services.	Obavještenja sa vaših servera i usluga.
+All conversations	Svi razgovori
 All messages	Sve poruke
 Another app	Druga aplikacija
 Another app or script	Druga aplikacija ili skripta
@@ -44,6 +46,7 @@ Build or check	Izgradite ili provjerite
 Build server	Server za izgradnju
 Builds	Izgradnje
 Builds and deployments: started, passed, failed.	Izgradnje i objave: pokrenute, uspješne, neuspješne.
+Calls	Pozivi
 Calls are end-to-end encrypted.	Pozivi su šifrovani od kraja do kraja.
 Cancel	Otkaži
 Cannot reach the server. Check the address and your connection.	Ne mogu dosegnuti server. Provjerite adresu i vezu.
@@ -55,6 +58,7 @@ Channel	Kanal
 Channel name	Naziv kanala
 Channels	Kanali
 Channels keep a conversation about one subject in one place.	Kanali drže razgovor o jednoj temi na jednom mjestu.
+Chat	Chat
 Check for updates…	Provjeri ažuriranja…
 Check it works	Provjerite da radi
 Choose new password	Odaberite novu lozinku
@@ -151,16 +155,20 @@ Every conversation	Svi razgovori
 Every device here supports post-quantum encryption, but this conversation still uses the classical one.	Svi uređaji ovdje podržavaju postkvantno šifrovanje, ali ovaj razgovor i dalje koristi klasično.
 Everyone in the workspace	Svi u radnom prostoru
 Everyone in the workspace can find it and join.	Svi u radnom prostoru mogu ga pronaći i pridružiti mu se.
+Everything new	Sve novo
 Everything that happens here stays on your server.	Sve što se ovdje dešava ostaje na vašem serveru.
 Exit full screen	Izađi iz cijelog ekrana
 Expires after	Ističe nakon
 Failed to send. Click to retry.	Slanje nije uspjelo. Kliknite da pokušate ponovo.
+File	Datoteka
+Files	Datoteke
 Finish in the other app	Završite u drugoj aplikaciji
 Forgot your password?	Zaboravili ste lozinku?
 Forward	Proslijedi
 Forward to…	Proslijedi…
 Forwarded.	Proslijeđeno.
 Full screen	Cijeli ekran
+General	Općenito
 GitHub activity	Aktivnost na GitHubu
 GitHub activity is visible to this workspace and the server. It is not end-to-end encrypted.	Aktivnost na GitHubu vidljiva je ovom radnom prostoru i serveru. Nije šifrovana od kraja do kraja.
 GitHub has to reach your server, so the address must be public and use https.	GitHub mora doći do vašeg servera, pa adresa mora biti javna i koristiti https.
@@ -170,6 +178,9 @@ Guest	Gost
 High contrast	Visok kontrast
 Hito in #{}	Hito u #{}
 How many messages	Koliko poruka
+How other people see you.	Ovako vas vide drugi.
+How you write and what others see while you do.	Kako pišete i šta drugi vide dok to radite.
+How Ágora looks on this computer.	Kako Ágora izgleda na ovom računaru.
 I have saved it	Sačuvao/la sam
 Images	Slike
 In Hito, open the project and go to its settings, then Integrations.	U Hitu otvorite projekat, idite na njegove postavke, pa na Integracije.
@@ -178,6 +189,7 @@ Integrations	Integracije
 Interface size	Veličina sučelja
 Invitation code	Kod za pozivnicu
 Invitation code (if you have one)	Kod za pozivnicu (ako ga imate)
+Invite	Pozovi
 Invite people	Pozovite ljude
 Invited members only	Samo pozvani članovi
 Issue	Problem
@@ -221,6 +233,7 @@ Message {}	Poruka {}
 Messages	Poruke
 Messages are encrypted for the people in a conversation when they are sent, so someone who joins later cannot read what came before. This sends a copy of the newest messages to everyone in it now.	Poruke se šifruju za ljude u razgovoru kad se pošalju, pa neko ko se pridruži kasnije ne može pročitati ono što je prije stiglo. Ovo sada šalje kopiju najnovijih poruka svima u razgovoru.
 Messages are end-to-end encrypted with MLS: the server stores only ciphertext. Use TLS (https) for any server outside your computer.	Poruke su šifrovane od kraja do kraja pomoću MLS-a: server čuva samo šifrovani tekst. Za svaki server van vašeg računara koristite TLS (https).
+Messages that name you, among those this computer has read.	Poruke koje vas spominju, među onima koje je ovaj računar pročitao.
 Minimize	Minimiziraj
 Monitoring	Praćenje
 More	Više
@@ -233,6 +246,7 @@ Nature	Priroda
 New device in this conversation: {}	Novi uređaj u ovom razgovoru: {}
 New direct message	Nova direktna poruka
 New line	Novi red
+New message	Nova poruka
 New messages	Nove poruke
 New password	Nova lozinka
 New recovery codes	Novi kodovi za oporavak
@@ -241,6 +255,7 @@ No GitHub activity yet, or the integration is not configured.	Još nema aktivnos
 No camera was found.	Kamera nije pronađena.
 No channel selected	Nije odabran kanal
 No conversation matches.	Nijedan razgovor ne odgovara.
+No files here yet.	Ovdje još nema datoteka.
 No integrations in this channel yet.	U ovom kanalu još nema integracija.
 No messages yet. Say hello.	Još nema poruka. Pozdravite.
 No microphone was found.	Mikrofon nije pronađen.
@@ -251,6 +266,8 @@ No speaker was found.	Zvučnik nije pronađen.
 No topic yet	Još nema teme
 No votes yet	Još nema glasova
 Nobody else is here yet. Invite someone first.	Još nikog nema ovdje. Prvo pozovite nekoga.
+Nobody has mentioned you here yet.	Ovdje vas još niko nije spomenuo.
+Nobody is in a call right now.	Trenutno niko nije u pozivu.
 Nodalia	Nodalia
 Nodalia controls	Nodalia kontrole
 Not end-to-end encrypted	Nije šifrovano od kraja do kraja
@@ -276,6 +293,7 @@ Only people with an invitation can register.	Registrovati se mogu samo ljudi s p
 Only the owner can manage this organization; other organization roles have the same permissions.	Samo vlasnik može upravljati ovom organizacijom; ostale uloge u organizaciji imaju ista prava.
 Only the people you add can see it and read it.	Samo ljudi koje dodate mogu to vidjeti i čitati.
 Only these devices can read what is said here. The server cannot. Compare fingerprints in person to be sure.	Samo ovi uređaji mogu čitati što se ovdje kaže. Server ne može. Lično uporedite otiske da budete sigurni.
+Only you can see this list.	Samo vi vidite ovu listu.
 Open	Otvori
 Open a thread	Otvori nit
 Open source, self-hosted team chat.	Timski chat otvorenog koda, koji sami hostujete.
@@ -298,8 +316,10 @@ Paste this key:	Nalijepite ovaj ključ:
 Pause	Pauza
 People	Ljudi
 People can choose several answers	Može se izabrati više odgovora
+Pick a conversation at the left to start a call there.	Odaberite razgovor lijevo da u njemu započnete poziv.
 Pick what to connect to this channel. Each one posts its notices here.	Odaberite šta da povežete s ovim kanalom. Svako od njih će ovdje objavljivati svoja obavještenja.
 Pin to channel	Prikači u kanal
+Pinned	Prikačene
 Pinned messages	Prikačene poruke
 Play	Reprodukuj
 Plugins	Dodaci
@@ -345,12 +365,14 @@ Review	Pregled
 Save	Sačuvaj
 Save file	Sačuvaj datoteku
 Save for later	Sačuvaj za kasnije
+Saved	Sačuvane
 Saved messages	Sačuvane poruke
 Saved {}.	Sačuvano: {}.
 Scan this code with an authenticator app (any app that supports TOTP), or type the key. Then enter the six digits it shows.	Skenirajte ovaj kod aplikacijom za autentifikaciju (bilo kojom koja podržava TOTP) ili unesite ključ. Zatim unesite šest cifara koje prikaže.
 Script	Skripta
 Search	Pretraga
 Search messages	Pretraži poruke
+Search messages and files	Pretraži poruke i datoteke
 Search results	Rezultati pretrage
 Security alert	Sigurnosno upozorenje
 Security and devices	Sigurnost i uređaji
@@ -371,6 +393,7 @@ Server	Server
 Sessions	Sesije
 Set up	Podesi
 Set up a web connection	Podesi web vezu
+Settings	Postavke
 Share	Podijeli
 Share earlier messages	Podijeli ranije poruke
 Shift+Enter starts a new line.	Shift+Enter počinje novi red.
@@ -384,6 +407,7 @@ Sign in	Prijava
 Sign in to Ágora	Prijava u Ágoru
 Sign out other sessions	Odjavi ostale sesije
 Sign the body with this key. Send the HMAC-SHA256 in hex as sha256=… in the X-Agora-Signature header:	Potpišite tijelo ovim ključem. Pošaljite HMAC-SHA256 u heksadecimalnom obliku kao sha256=… u zaglavlju X-Agora-Signature:
+Sign-in	Prijava
 Signed in	Prijavljeni ste
 Signed out	Odjavljeni ste
 Signed out. Sign in again.	Odjavljeni ste. Prijavite se ponovo.
@@ -393,6 +417,7 @@ Someone	Neko
 Someone who can read them can share them: Details, then Share earlier messages.	Mogu ih dijeliti oni koji ih mogu čitati: Detalji, zatim Podijeli ranije poruke.
 Speed	Brzina
 Start a call	Pokreni poziv
+Start a call in {}	Započni poziv u {}
 Status	Status
 Step {} of 3 · {}	Korak {} od 3 · {}
 Symbols	Simboli
@@ -407,11 +432,14 @@ That file cannot be used as a picture.	Ta datoteka ne može se koristiti kao sli
 That is not valid.	To nije valjano.
 That no longer exists, or you cannot see it.	To više ne postoji ili ga ne možete vidjeti.
 The camera cannot be used: {}	Kamera se ne može koristiti: {}
+The conversations with messages you have not read.	Razgovori s nepročitanim porukama.
 The desktop's own	Sistemski
 The details panel	Panel s detaljima
 The key is shown only now. If you lose it, remove the connection and make a new one.	Ključ se prikazuje samo sada. Ako ga izgubite, uklonite vezu i napravite novu.
+The language of the interface, and how times and dates are written.	Jezik interfejsa i način pisanja vremena i datuma.
 The microphone cannot be used: {}	Mikrofon se ne može koristiti: {}
 The name appears on every notice, so people know where it came from.	Naziv se pojavljuje u svakom obavještenju, da se zna odakle dolazi.
+The newest files among the messages this computer has read.	Najnovije datoteke iz poruka koje je ovaj računar pročitao.
 The password is not right.	Lozinka nije tačna.
 The server address is not valid.	Adresa servera nije valjana.
 The server answered something unexpected. Is it running a compatible version of Ágora?	Server je odgovorio nešto neočekivano. Radi li na njemu kompatibilna verzija Ágore?
@@ -419,6 +447,7 @@ The speaker cannot be used: {}	Zvučnik se ne može koristiti: {}
 The system notification service is unavailable.	Usluga sistemskih obavještenja nije dostupna.
 The voice message was too short to send.	Glasovna poruka je prekratka za slanje.
 The window buttons on Linux.	Dugmad prozora na Linuxu.
+The workspace's name and the people in it.	Naziv radnog prostora i ljudi u njemu.
 Theme	Tema
 There are no messages to share yet.	Još nema poruka za dijeljenje.
 This account uses two-step verification.	Ovaj račun koristi dvostepenu verifikaciju.
@@ -469,10 +498,12 @@ Website launch	Lansiranje sajta
 What are you up to?	Čime se bavite?
 What do you want to ask?	Šta želite da pitate?
 What do you want to connect?	Šta želite da povežete?
+What other services can post in this channel.	Šta druge usluge mogu objavljivati na ovom kanalu.
 What to connect	Šta povezati
 What you do	Čime se bavite
 What you do, in a few words	Čime se bavite, u nekoliko riječi
 When it is off, the session ends when the app closes.	Kad je isključeno, sesija se završava kad se aplikacija zatvori.
+When this computer tells you about new messages.	Kada vas ovaj računar obavještava o novim porukama.
 Who can see it	Ko to može vidjeti
 Window	Prozor
 Window buttons	Dugmad prozora
@@ -484,6 +515,7 @@ Workspace name	Naziv radnog prostora
 Workspaces	Radni prostori
 You are not a member of this channel.	Niste član ovog kanala.
 You are not allowed to do that.	Ne smijete to uraditi.
+You are up to date.	Sve ste pročitali.
 You can't join this call.	Ne možete se pridružiti ovom pozivu.
 You don't belong to any workspace yet.	Još ne pripadate nijednom radnom prostoru.
 You have a new message.	Imate novu poruku.
@@ -491,11 +523,14 @@ You have a recovery key. If you forget your password, it lets you choose a new o
 You have no recovery key yet. Without one, only whoever runs this server can help you if you forget your password.	Još nemate ključ za oporavak. Bez njega, ako zaboravite lozinku, može pomoći samo onaj ko upravlja ovim serverom.
 You joined this call from another device.	Pridružili ste se ovom pozivu s drugog uređaja.
 You will leave {} and lose access to its channels and messages. You can come back with a new invitation.	Napustićete {} i izgubiti pristup njegovim kanalima i porukama. Možete se vratiti novom pozivnicom.
+Your account	Vaš račun
 Your account was deleted.	Vaš račun je obrisan.
 Your devices	Vaši uređaji
+Your password, second factor and the devices that can read your messages.	Vaša lozinka, drugi faktor i uređaji koji mogu čitati vaše poruke.
 Your profile	Vaš profil
 Your profile and status are seen by the people in your workspaces and stored by the server. They are not end-to-end encrypted.	Vaš profil i status vide ljudi u vašim radnim prostorima, a čuva ih server. Nisu šifrovani od kraja do kraja.
 Your session ended. Sign in again.	Sesija vam je istekla. Prijavite se ponovo.
+Your session on this computer.	Vaša sesija na ovom računaru.
 Your username	Vaše korisničko ime
 added {}	dodao/la {}
 authentication failed	autentifikacija nije uspjela
@@ -529,6 +564,7 @@ wrong username or password	pogrešno korisničko ime ili lozinka
 {} members	{} članova
 {} mentions	{} spominjanja
 {} new messages	{} novih poruka
+{} notices	Obavijesti: {}
 {} people are typing…	{} ljudi kuca…
 {} people in the call	{} ljudi u pozivu
 {} people voted	{} ljudi je glasalo

@@ -18,9 +18,11 @@ Add	追加
 Add a reaction	リアクションを追加
 Add an emoji	絵文字を追加
 Add an integration	連携を追加
+Add to the message	メッセージに追加
 Address	アドレス
 Admin	管理者
 Alerts from your servers and services.	サーバーとサービスからのアラート。
+All conversations	すべての会話
 All messages	すべてのメッセージ
 Another app	別のアプリ
 Another app or script	別のアプリまたはスクリプト
@@ -44,6 +46,7 @@ Build or check	ビルドまたは確認
 Build server	ビルドサーバー
 Builds	ビルド
 Builds and deployments: started, passed, failed.	ビルドとデプロイ：開始、成功、失敗。
+Calls	通話
 Calls are end-to-end encrypted.	通話はエンドツーエンドで暗号化されています。
 Cancel	キャンセル
 Cannot reach the server. Check the address and your connection.	サーバーに接続できません。アドレスと接続を確認してください。
@@ -55,6 +58,7 @@ Channel	チャンネル
 Channel name	チャンネル名
 Channels	チャンネル
 Channels keep a conversation about one subject in one place.	チャンネルでは、1 つのテーマに関する会話を 1 か所にまとめられます。
+Chat	チャット
 Check for updates…	アップデートを確認…
 Check it works	動作を確認する
 Choose new password	新しいパスワードを設定
@@ -151,16 +155,20 @@ Every conversation	すべての会話
 Every device here supports post-quantum encryption, but this conversation still uses the classical one.	ここのすべてのデバイスは耐量子暗号に対応していますが、この会話は従来の暗号をまだ使用しています。
 Everyone in the workspace	ワークスペースの全員
 Everyone in the workspace can find it and join.	ワークスペースの全員が見つけて参加できます。
+Everything new	新着すべて
 Everything that happens here stays on your server.	ここで起きることはすべて、あなたのサーバーに残ります。
 Exit full screen	全画面表示を終了
 Expires after	有効期限
 Failed to send. Click to retry.	送信できませんでした。クリックして再試行してください。
+File	ファイル
+Files	ファイル
 Finish in the other app	別のアプリで完了
 Forgot your password?	パスワードをお忘れですか？
 Forward	転送
 Forward to…	転送先…
 Forwarded.	転送しました。
 Full screen	全画面表示
+General	一般
 GitHub activity	GitHub のアクティビティ
 GitHub activity is visible to this workspace and the server. It is not end-to-end encrypted.	GitHub のアクティビティは、このワークスペースとサーバーから閲覧できます。エンドツーエンド暗号化されていません。
 GitHub has to reach your server, so the address must be public and use https.	GitHub がサーバーに接続できる必要があるため、アドレスは公開されていて https を使う必要があります。
@@ -170,6 +178,9 @@ Guest	ゲスト
 High contrast	ハイコントラスト
 Hito in #{}	#{} の Hito
 How many messages	メッセージ数
+How other people see you.	ほかの人にはこのように表示されます。
+How you write and what others see while you do.	書き方と、その間にほかの人に見える内容。
+How Ágora looks on this computer.	このコンピューターでの Ágora の外観。
 I have saved it	保存しました
 Images	画像
 In Hito, open the project and go to its settings, then Integrations.	Hito でプロジェクトを開き、設定から「連携」に進んでください。
@@ -178,6 +189,7 @@ Integrations	連携
 Interface size	表示サイズ
 Invitation code	招待コード
 Invitation code (if you have one)	招待コード（お持ちの場合）
+Invite	招待
 Invite people	メンバーを招待
 Invited members only	招待されたメンバーのみ
 Issue	課題
@@ -221,6 +233,7 @@ Message {}	{} へのメッセージ
 Messages	メッセージ
 Messages are encrypted for the people in a conversation when they are sent, so someone who joins later cannot read what came before. This sends a copy of the newest messages to everyone in it now.	メッセージは送信時に会話の参加者向けに暗号化されるため、後から参加した人は以前のメッセージを読めません。この操作では、最新のメッセージのコピーを今の全員に送信します。
 Messages are end-to-end encrypted with MLS: the server stores only ciphertext. Use TLS (https) for any server outside your computer.	メッセージは MLS でエンドツーエンド暗号化されます。サーバーは暗号文のみを保存します。コンピューター外のサーバーには TLS（https）を使用してください。
+Messages that name you, among those this computer has read.	このコンピューターが読んだメッセージのうち、あなたの名前があるもの。
 Minimize	最小化
 Monitoring	監視
 More	その他
@@ -233,6 +246,7 @@ Nature	自然
 New device in this conversation: {}	この会話の新しいデバイス：{}
 New direct message	新しいダイレクトメッセージ
 New line	改行
+New message	新しいメッセージ
 New messages	新しいメッセージ
 New password	新しいパスワード
 New recovery codes	新しいリカバリーコード
@@ -241,6 +255,7 @@ No GitHub activity yet, or the integration is not configured.	GitHub のアク�
 No camera was found.	カメラが見つかりませんでした。
 No channel selected	チャンネルが選択されていません
 No conversation matches.	一致する会話はありません。
+No files here yet.	ここにはまだファイルがありません。
 No integrations in this channel yet.	このチャンネルにはまだ連携がありません。
 No messages yet. Say hello.	まだメッセージはありません。挨拶してみましょう。
 No microphone was found.	マイクが見つかりませんでした。
@@ -251,6 +266,8 @@ No speaker was found.	スピーカーが見つかりませんでした。
 No topic yet	まだトピックはありません
 No votes yet	まだ投票はありません
 Nobody else is here yet. Invite someone first.	ほかに誰もいません。まずメンバーを招待してください。
+Nobody has mentioned you here yet.	ここではまだ誰にもメンションされていません。
+Nobody is in a call right now.	現在、通話中の人はいません。
 Nodalia	Nodalia
 Nodalia controls	Nodalia のコントロール
 Not end-to-end encrypted	エンドツーエンド暗号化なし
@@ -276,6 +293,7 @@ Only people with an invitation can register.	招待された人のみ登録で�
 Only the owner can manage this organization; other organization roles have the same permissions.	この組織を管理できるのはオーナーのみです。他の組織ロールも同じ権限を持ちます。
 Only the people you add can see it and read it.	追加した人のみが閲覧して読めます。
 Only these devices can read what is said here. The server cannot. Compare fingerprints in person to be sure.	ここでの会話を読めるのはこれらのデバイスだけです。サーバーは読めません。確実に確認するため、直接会ってフィンガープリントを比較してください。
+Only you can see this list.	この一覧はあなただけに表示されます。
 Open	開く
 Open a thread	スレッドを開く
 Open source, self-hosted team chat.	オープンソースのセルフホスト型チームチャット。
@@ -298,8 +316,10 @@ Paste this key:	このキーを貼り付けてください：
 Pause	一時停止
 People	ユーザー
 People can choose several answers	複数の回答を選べます
+Pick a conversation at the left to start a call there.	左の会話を選ぶと、そこで通話を開始できます。
 Pick what to connect to this channel. Each one posts its notices here.	このチャンネルに接続するものを選んでください。それぞれの通知がここに投稿されます。
 Pin to channel	チャンネルに固定
+Pinned	ピン留め
 Pinned messages	固定されたメッセージ
 Play	再生
 Plugins	プラグイン
@@ -345,12 +365,14 @@ Review	レビュー
 Save	保存
 Save file	ファイルを保存
 Save for later	あとで読むために保存
+Saved	保存済み
 Saved messages	保存済みメッセージ
 Saved {}.	{} を保存しました。
 Scan this code with an authenticator app (any app that supports TOTP), or type the key. Then enter the six digits it shows.	認証アプリ（TOTP に対応したアプリなら何でも可）でこのコードを読み取るか、キーを入力してください。次に、表示された 6 桁の数字を入力してください。
 Script	スクリプト
 Search	検索
 Search messages	メッセージを検索
+Search messages and files	メッセージとファイルを検索
 Search results	検索結果
 Security alert	セキュリティ通知
 Security and devices	セキュリティとデバイス
@@ -371,6 +393,7 @@ Server	サーバー
 Sessions	セッション
 Set up	セットアップ
 Set up a web connection	Web 接続を設定
+Settings	設定
 Share	共有
 Share earlier messages	過去のメッセージを共有
 Shift+Enter starts a new line.	Shift+Enter で新しい行を開始します。
@@ -384,6 +407,7 @@ Sign in	サインイン
 Sign in to Ágora	Ágora にサインイン
 Sign out other sessions	他のセッションからサインアウト
 Sign the body with this key. Send the HMAC-SHA256 in hex as sha256=… in the X-Agora-Signature header:	このキーで本文に署名してください。HMAC-SHA256 を 16 進数で、X-Agora-Signature ヘッダーに sha256=… の形式で送信してください：
+Sign-in	サインイン
 Signed in	サインイン済み
 Signed out	サインアウト済み
 Signed out. Sign in again.	サインアウトしました。もう一度サインインしてください。
@@ -393,6 +417,7 @@ Someone	誰か
 Someone who can read them can share them: Details, then Share earlier messages.	読める人は共有できます：詳細、過去のメッセージを共有の順に選んでください。
 Speed	速度
 Start a call	通話を開始
+Start a call in {}	{} で通話を開始
 Status	ステータス
 Step {} of 3 · {}	ステップ {} / 3 · {}
 Symbols	記号
@@ -407,11 +432,14 @@ That file cannot be used as a picture.	そのファイルは画像として使�
 That is not valid.	無効です。
 That no longer exists, or you cannot see it.	存在しないか、閲覧できません。
 The camera cannot be used: {}	カメラを使用できません：{}
+The conversations with messages you have not read.	未読メッセージがある会話。
 The desktop's own	デスクトップの標準
 The details panel	詳細パネル
 The key is shown only now. If you lose it, remove the connection and make a new one.	キーは今だけ表示されます。紛失した場合は、接続を削除して新しく作成してください。
+The language of the interface, and how times and dates are written.	画面の言語と、時刻と日付の表記。
 The microphone cannot be used: {}	マイクを使用できません：{}
 The name appears on every notice, so people know where it came from.	名前はすべての通知に表示されるため、誰からの通知か分かります。
+The newest files among the messages this computer has read.	このコンピューターが読んだメッセージの中の最新ファイル。
 The password is not right.	パスワードが正しくありません。
 The server address is not valid.	サーバーのアドレスが無効です。
 The server answered something unexpected. Is it running a compatible version of Ágora?	サーバーから予期しない応答がありました。対応バージョンの Ágora が動作していますか？
@@ -419,6 +447,7 @@ The speaker cannot be used: {}	スピーカーを使用できません：{}
 The system notification service is unavailable.	システム通知サービスを利用できません。
 The voice message was too short to send.	ボイスメッセージが短すぎて送信できません。
 The window buttons on Linux.	Linux のウィンドウボタン。
+The workspace's name and the people in it.	ワークスペースの名前とメンバー。
 Theme	テーマ
 There are no messages to share yet.	共有できるメッセージはまだありません。
 This account uses two-step verification.	このアカウントは 2 段階認証を使用しています。
@@ -469,10 +498,12 @@ Website launch	ウェブサイトのリリース
 What are you up to?	最近どうですか？
 What do you want to ask?	何を質問しますか？
 What do you want to connect?	何を接続しますか？
+What other services can post in this channel.	ほかのサービスがこのチャンネルに投稿できる内容。
 What to connect	接続するもの
 What you do	担当業務
 What you do, in a few words	担当業務を一言で
 When it is off, the session ends when the app closes.	オフの場合、アプリを閉じるとセッションが終了します。
+When this computer tells you about new messages.	このコンピューターが新着メッセージを通知するタイミング。
 Who can see it	閲覧できる人
 Window	ウィンドウ
 Window buttons	ウィンドウボタン
@@ -484,6 +515,7 @@ Workspace name	ワークスペース名
 Workspaces	ワークスペース
 You are not a member of this channel.	あなたはこのチャンネルのメンバーではありません。
 You are not allowed to do that.	その操作は許可されていません。
+You are up to date.	すべて読みました。
 You can't join this call.	この通話には参加できません。
 You don't belong to any workspace yet.	まだどのワークスペースにも所属していません。
 You have a new message.	新しいメッセージがあります。
@@ -491,11 +523,14 @@ You have a recovery key. If you forget your password, it lets you choose a new o
 You have no recovery key yet. Without one, only whoever runs this server can help you if you forget your password.	リカバリーキーがまだありません。ない場合、パスワードを忘れたときはこのサーバーの運用者のみが対応できます。
 You joined this call from another device.	この通話には別のデバイスから参加しています。
 You will leave {} and lose access to its channels and messages. You can come back with a new invitation.	{} から退出し、そのチャンネルとメッセージへのアクセス権を失います。新しい招待で再び参加できます。
+Your account	あなたのアカウント
 Your account was deleted.	アカウントが削除されました。
 Your devices	お使いのデバイス
+Your password, second factor and the devices that can read your messages.	パスワード、二要素目、あなたのメッセージを読めるデバイス。
 Your profile	あなたのプロフィール
 Your profile and status are seen by the people in your workspaces and stored by the server. They are not end-to-end encrypted.	プロフィールとステータスは、ワークスペースのメンバーに表示され、サーバーに保存されます。エンドツーエンド暗号化されていません。
 Your session ended. Sign in again.	セッションが終了しました。もう一度サインインしてください。
+Your session on this computer.	このコンピューターでのセッション。
 Your username	あなたのユーザー名
 added {}	{} を追加しました
 authentication failed	認証に失敗しました
@@ -529,6 +564,7 @@ wrong username or password	ユーザー名またはパスワードが違いま�
 {} members	メンバー {} 人
 {} mentions	メンション {} 件
 {} new messages	新しいメッセージ {} 件
+{} notices	{} 件の通知
 {} people are typing…	{} 人が入力中…
 {} people in the call	通話中 {} 人
 {} people voted	{} 人が投票

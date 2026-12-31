@@ -42,6 +42,27 @@ pub fn matches(typed: &str, username: &str, display_name: &str) -> bool {
             .any(|w| w.starts_with(&typed))
 }
 
+/// Whether `text` names `username` with an `@`, as a whole word: `@ana.` names Ana and
+/// `@anabel` or `@ana.garcia` do not.
+pub fn names(text: &str, username: &str) -> bool {
+    if username.is_empty() {
+        return false;
+    }
+    let text = text.to_lowercase();
+    let needle = format!("@{}", username.to_lowercase());
+    text.match_indices(&needle).any(|(at, found)| {
+        let before = text.get(..at).and_then(|s| s.chars().next_back());
+        let mut after = text.get(at + found.len()..).unwrap_or_default().chars();
+        let ends = match after.next() {
+            None => true,
+            // A full stop ends the sentence unless the name goes on after it.
+            Some('.') => !after.next().is_some_and(char::is_alphanumeric),
+            Some(c) => !is_name_char(c),
+        };
+        ends && !before.is_some_and(is_name_char)
+    })
+}
+
 /// Replace the `@typed` that starts at character `at` and ends at `cursor` with `@username `.
 /// Returns the new cursor, after the name and its space.
 pub fn complete(text: &mut String, at: usize, cursor: usize, username: &str) -> usize {
@@ -79,6 +100,17 @@ pub fn insert(text: &mut String, cursor: Option<usize>, piece: &str) -> usize {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn names_a_person_only_as_a_whole_word() {
+        for text in ["@ana", "hola @Ana, ¿vienes?", "gracias @ana.", "(@ana)"] {
+            assert!(names(text, "ana"), "{text}");
+        }
+        for text in ["@anabel", "@ana.garcia", "correo@ana.es", "ana", "@an"] {
+            assert!(!names(text, "ana"), "{text}");
+        }
+        assert!(!names("@ana", ""));
+    }
 
     #[test]
     fn finds_the_mention_being_typed() {

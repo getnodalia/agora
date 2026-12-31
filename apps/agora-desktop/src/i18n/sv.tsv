@@ -18,9 +18,11 @@ Add	Lägg till
 Add a reaction	Lägg till en reaktion
 Add an emoji	Lägg till en emoji
 Add an integration	Lägg till en integration
+Add to the message	Lägg till i meddelandet
 Address	Adress
 Admin	Administratör
 Alerts from your servers and services.	Aviseringar från dina servrar och tjänster.
+All conversations	Alla konversationer
 All messages	Alla meddelanden
 Another app	En annan app
 Another app or script	En annan app eller ett skript
@@ -44,6 +46,7 @@ Build or check	Bygg eller kontrollera
 Build server	Byggserver
 Builds	Byggen
 Builds and deployments: started, passed, failed.	Byggen och driftsättningar: startade, godkända, misslyckade.
+Calls	Samtal
 Calls are end-to-end encrypted.	Samtal är krypterade från början till slut.
 Cancel	Avbryt
 Cannot reach the server. Check the address and your connection.	Kan inte nå servern. Kontrollera adressen och din anslutning.
@@ -55,6 +58,7 @@ Channel	Kanal
 Channel name	Kanalnamn
 Channels	Kanaler
 Channels keep a conversation about one subject in one place.	Kanaler samlar ett samtal om ett ämne på ett ställe.
+Chat	Chatt
 Check for updates…	Sök efter uppdateringar…
 Check it works	Kontrollera att det fungerar
 Choose new password	Välj nytt lösenord
@@ -151,16 +155,20 @@ Every conversation	Varje konversation
 Every device here supports post-quantum encryption, but this conversation still uses the classical one.	Alla enheter här stödjer kvantssäker kryptering, men den här konversationen använder fortfarande den klassiska.
 Everyone in the workspace	Alla i arbetsytan
 Everyone in the workspace can find it and join.	Alla i arbetsytan kan hitta den och gå med.
+Everything new	Allt nytt
 Everything that happens here stays on your server.	Allt som händer här stannar på din server.
 Exit full screen	Avsluta helskärm
 Expires after	Upphör efter
 Failed to send. Click to retry.	Det gick inte att skicka. Klicka för att försöka igen.
+File	Fil
+Files	Filer
 Finish in the other app	Slutför i den andra appen
 Forgot your password?	Glömt ditt lösenord?
 Forward	Vidarebefordra
 Forward to…	Vidarebefordra till…
 Forwarded.	Vidarebefordrat.
 Full screen	Helskärm
+General	Allmänt
 GitHub activity	GitHub-aktivitet
 GitHub activity is visible to this workspace and the server. It is not end-to-end encrypted.	GitHub-aktivitet syns för den här arbetsytan och servern. Den är inte krypterad från början till slut.
 GitHub has to reach your server, so the address must be public and use https.	GitHub måste nå din server, så adressen måste vara offentlig och använda https.
@@ -170,6 +178,9 @@ Guest	Gäst
 High contrast	Hög kontrast
 Hito in #{}	Hito i #{}
 How many messages	Hur många meddelanden
+How other people see you.	Så ser andra dig.
+How you write and what others see while you do.	Hur du skriver och vad andra ser medan du gör det.
+How Ágora looks on this computer.	Så ser Ágora ut på den här datorn.
 I have saved it	Jag har sparat den
 Images	Bilder
 In Hito, open the project and go to its settings, then Integrations.	I Hito öppnar du projektet och går till dess inställningar och sedan Integrationer.
@@ -178,6 +189,7 @@ Integrations	Integrationer
 Interface size	Gränssnittsstorlek
 Invitation code	Inbjudningskod
 Invitation code (if you have one)	Inbjudningskod (om du har en)
+Invite	Bjud in
 Invite people	Bjud in personer
 Invited members only	Endast inbjudna medlemmar
 Issue	Problem
@@ -221,6 +233,7 @@ Message {}	Meddelande {}
 Messages	Meddelanden
 Messages are encrypted for the people in a conversation when they are sent, so someone who joins later cannot read what came before. This sends a copy of the newest messages to everyone in it now.	Meddelanden krypteras för personerna i en konversation när de skickas, så att någon som går med senare inte kan läsa det som skrivits före. Det här skickar en kopia av de senaste meddelandena till alla i konversationen nu.
 Messages are end-to-end encrypted with MLS: the server stores only ciphertext. Use TLS (https) for any server outside your computer.	Meddelanden är krypterade från början till slut med MLS: servern lagrar bara chiffertext. Använd TLS (https) för alla servrar utanför din dator.
+Messages that name you, among those this computer has read.	Meddelanden som nämner dig, bland dem den här datorn har läst.
 Minimize	Minimera
 Monitoring	Övervakning
 More	Mer
@@ -233,6 +246,7 @@ Nature	Natur
 New device in this conversation: {}	Ny enhet i den här konversationen: {}
 New direct message	Nytt direktmeddelande
 New line	Ny rad
+New message	Nytt meddelande
 New messages	Nya meddelanden
 New password	Nytt lösenord
 New recovery codes	Nya återställningskoder
@@ -241,6 +255,7 @@ No GitHub activity yet, or the integration is not configured.	Ingen GitHub-aktiv
 No camera was found.	Ingen kamera hittades.
 No channel selected	Ingen kanal vald
 No conversation matches.	Ingen konversation matchar.
+No files here yet.	Inga filer här ännu.
 No integrations in this channel yet.	Inga integrationer i den här kanalen än.
 No messages yet. Say hello.	Inga meddelanden än. Säg hej.
 No microphone was found.	Ingen mikrofon hittades.
@@ -251,6 +266,8 @@ No speaker was found.	Ingen högtalare hittades.
 No topic yet	Inget ämne än
 No votes yet	Inga röster än
 Nobody else is here yet. Invite someone first.	Ingen annan är här än. Bjud in någon först.
+Nobody has mentioned you here yet.	Ingen har nämnt dig här ännu.
+Nobody is in a call right now.	Ingen är i ett samtal just nu.
 Nodalia	Nodalia
 Nodalia controls	Nodalia-kontroller
 Not end-to-end encrypted	Inte krypterad från början till slut
@@ -276,6 +293,7 @@ Only people with an invitation can register.	Endast personer med en inbjudan kan
 Only the owner can manage this organization; other organization roles have the same permissions.	Endast ägaren kan hantera den här organisationen; andra organisationsroller har samma behörigheter.
 Only the people you add can see it and read it.	Endast de personer du lägger till kan se och läsa den.
 Only these devices can read what is said here. The server cannot. Compare fingerprints in person to be sure.	Endast de här enheterna kan läsa det som sägs här. Servern kan inte. Jämför fingeravtryck personligen för att vara säker.
+Only you can see this list.	Bara du ser den här listan.
 Open	Öppna
 Open a thread	Öppna en tråd
 Open source, self-hosted team chat.	Öppen källkod, självhostad teamchatt.
@@ -298,8 +316,10 @@ Paste this key:	Klistra in den här nyckeln:
 Pause	Pausa
 People	Personer
 People can choose several answers	Personer kan välja flera svar
+Pick a conversation at the left to start a call there.	Välj en konversation till vänster för att starta ett samtal där.
 Pick what to connect to this channel. Each one posts its notices here.	Välj vad som ska anslutas till den här kanalen. Var och en postar sina aviseringar här.
 Pin to channel	Fäst i kanalen
+Pinned	Fästa
 Pinned messages	Fästa meddelanden
 Play	Spela upp
 Plugins	Tillägg
@@ -345,12 +365,14 @@ Review	Granskning
 Save	Spara
 Save file	Spara fil
 Save for later	Spara till senare
+Saved	Sparade
 Saved messages	Sparade meddelanden
 Saved {}.	Sparat {}.
 Scan this code with an authenticator app (any app that supports TOTP), or type the key. Then enter the six digits it shows.	Skanna den här koden med en autentiseringsapp (valfri app som stöder TOTP), eller skriv av nyckeln. Ange sedan de sex siffror den visar.
 Script	Skript
 Search	Sök
 Search messages	Sök meddelanden
+Search messages and files	Sök meddelanden och filer
 Search results	Sökresultat
 Security alert	Säkerhetsvarning
 Security and devices	Säkerhet och enheter
@@ -371,6 +393,7 @@ Server	Server
 Sessions	Sessioner
 Set up	Konfigurera
 Set up a web connection	Konfigurera en webbanslutning
+Settings	Inställningar
 Share	Dela
 Share earlier messages	Dela tidigare meddelanden
 Shift+Enter starts a new line.	Shift+Enter startar en ny rad.
@@ -384,6 +407,7 @@ Sign in	Logga in
 Sign in to Ágora	Logga in i Ágora
 Sign out other sessions	Logga ut andra sessioner
 Sign the body with this key. Send the HMAC-SHA256 in hex as sha256=… in the X-Agora-Signature header:	Signera kroppen med den här nyckeln. Skicka HMAC-SHA256 i hex som sha256=… i headern X-Agora-Signature:
+Sign-in	Inloggning
 Signed in	Inloggad
 Signed out	Utloggad
 Signed out. Sign in again.	Utloggad. Logga in igen.
@@ -393,6 +417,7 @@ Someone	Någon
 Someone who can read them can share them: Details, then Share earlier messages.	Den som kan läsa dem kan dela dem: Detaljer, sedan Dela tidigare meddelanden.
 Speed	Hastighet
 Start a call	Starta ett samtal
+Start a call in {}	Starta ett samtal i {}
 Status	Status
 Step {} of 3 · {}	Steg {} av 3 · {}
 Symbols	Symboler
@@ -407,11 +432,14 @@ That file cannot be used as a picture.	Den filen kan inte användas som bild.
 That is not valid.	Det är inte giltigt.
 That no longer exists, or you cannot see it.	Det finns inte längre, eller så kan du inte se det.
 The camera cannot be used: {}	Kameran kan inte användas: {}
+The conversations with messages you have not read.	Konversationerna med olästa meddelanden.
 The desktop's own	Skrivbordets egen
 The details panel	Detaljpanelen
 The key is shown only now. If you lose it, remove the connection and make a new one.	Nyckeln visas bara nu. Om du tappar bort den, ta bort anslutningen och skapa en ny.
+The language of the interface, and how times and dates are written.	Gränssnittets språk och hur tider och datum skrivs.
 The microphone cannot be used: {}	Mikrofonen kan inte användas: {}
 The name appears on every notice, so people know where it came from.	Namnet visas på varje avisering, så att folk vet varifrån den kommer.
+The newest files among the messages this computer has read.	De nyaste filerna bland meddelandena den här datorn har läst.
 The password is not right.	Lösenordet är inte rätt.
 The server address is not valid.	Serveradressen är inte giltig.
 The server answered something unexpected. Is it running a compatible version of Ágora?	Servern svarade med något oväntat. Kör den en kompatibel version av Ágora?
@@ -419,6 +447,7 @@ The speaker cannot be used: {}	Högtalaren kan inte användas: {}
 The system notification service is unavailable.	Systemets aviseringstjänst är inte tillgänglig.
 The voice message was too short to send.	Röstmeddelandet var för kort för att skickas.
 The window buttons on Linux.	Fönsterknapparna på Linux.
+The workspace's name and the people in it.	Arbetsytans namn och personerna i den.
 Theme	Tema
 There are no messages to share yet.	Det finns inga meddelanden att dela än.
 This account uses two-step verification.	Det här kontot använder tvåstegsverifiering.
@@ -469,10 +498,12 @@ Website launch	Lansering av webbplats
 What are you up to?	Vad håller du på med?
 What do you want to ask?	Vad vill du fråga?
 What do you want to connect?	Vad vill du ansluta?
+What other services can post in this channel.	Vad andra tjänster får publicera i den här kanalen.
 What to connect	Vad som ska anslutas
 What you do	Vad du gör
 What you do, in a few words	Vad du gör, med några ord
 When it is off, the session ends when the app closes.	När den är av avslutas sessionen när appen stängs.
+When this computer tells you about new messages.	När den här datorn meddelar dig om nya meddelanden.
 Who can see it	Vem som kan se den
 Window	Fönster
 Window buttons	Fönsterknappar
@@ -484,6 +515,7 @@ Workspace name	Arbetsytans namn
 Workspaces	Arbetsytor
 You are not a member of this channel.	Du är inte medlem i den här kanalen.
 You are not allowed to do that.	Du får inte göra det.
+You are up to date.	Du är ikapp.
 You can't join this call.	Du kan inte gå med i det här samtalet.
 You don't belong to any workspace yet.	Du tillhör ingen arbetsyta än.
 You have a new message.	Du har ett nytt meddelande.
@@ -491,11 +523,14 @@ You have a recovery key. If you forget your password, it lets you choose a new o
 You have no recovery key yet. Without one, only whoever runs this server can help you if you forget your password.	Du har ingen återställningsnyckel än. Utan en kan bara den som kör servern hjälpa dig om du glömmer ditt lösenord.
 You joined this call from another device.	Du gick med i samtalet från en annan enhet.
 You will leave {} and lose access to its channels and messages. You can come back with a new invitation.	Du lämnar {} och förlorar åtkomsten till dess kanaler och meddelanden. Du kan komma tillbaka med en ny inbjudan.
+Your account	Ditt konto
 Your account was deleted.	Ditt konto togs bort.
 Your devices	Dina enheter
+Your password, second factor and the devices that can read your messages.	Ditt lösenord, den andra faktorn och enheterna som kan läsa dina meddelanden.
 Your profile	Din profil
 Your profile and status are seen by the people in your workspaces and stored by the server. They are not end-to-end encrypted.	Din profil och status ses av personerna i dina arbetsytor och lagras av servern. De är inte krypterade från början till slut.
 Your session ended. Sign in again.	Din session avslutades. Logga in igen.
+Your session on this computer.	Din session på den här datorn.
 Your username	Ditt användarnamn
 added {}	lade till {}
 authentication failed	autentiseringen misslyckades
@@ -529,6 +564,7 @@ wrong username or password	fel användarnamn eller lösenord
 {} members	{} medlemmar
 {} mentions	{} omnämnanden
 {} new messages	{} nya meddelanden
+{} notices	{} aviseringar
 {} people are typing…	{} personer skriver…
 {} people in the call	{} personer i samtalet
 {} people voted	{} personer har röstat

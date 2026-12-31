@@ -18,9 +18,11 @@ Add	Toevoegen
 Add a reaction	Een reactie toevoegen
 Add an emoji	Een emoji toevoegen
 Add an integration	Een integratie toevoegen
+Add to the message	Toevoegen aan bericht
 Address	Adres
 Admin	Beheerder
 Alerts from your servers and services.	Meldingen van je servers en diensten.
+All conversations	Alle gesprekken
 All messages	Alle berichten
 Another app	Een andere app
 Another app or script	Een andere app of een script
@@ -44,6 +46,7 @@ Build or check	Build of controle
 Build server	Buildserver
 Builds	Builds
 Builds and deployments: started, passed, failed.	Builds en implementaties: gestart, geslaagd, mislukt.
+Calls	Oproepen
 Calls are end-to-end encrypted.	Gesprekken zijn end-to-end versleuteld.
 Cancel	Annuleren
 Cannot reach the server. Check the address and your connection.	De server is niet bereikbaar. Controleer het adres en je verbinding.
@@ -55,6 +58,7 @@ Channel	Kanaal
 Channel name	Kanaalnaam
 Channels	Kanalen
 Channels keep a conversation about one subject in one place.	Kanalen houden een gesprek over één onderwerp op één plek.
+Chat	Chat
 Check for updates…	Controleren op updates…
 Check it works	Controleer of het werkt
 Choose new password	Nieuw wachtwoord kiezen
@@ -151,16 +155,20 @@ Every conversation	Elk gesprek
 Every device here supports post-quantum encryption, but this conversation still uses the classical one.	Elk apparaat hier ondersteunt post-quantumversleuteling, maar dit gesprek gebruikt nog de klassieke versleuteling.
 Everyone in the workspace	Iedereen in de werkruimte
 Everyone in the workspace can find it and join.	Iedereen in de werkruimte kan het vinden en er lid van worden.
+Everything new	Alles nieuw
 Everything that happens here stays on your server.	Alles wat hier gebeurt, blijft op je eigen server.
 Exit full screen	Volledig scherm verlaten
 Expires after	Verloopt na
 Failed to send. Click to retry.	Verzenden mislukt. Klik om opnieuw te proberen.
+File	Bestand
+Files	Bestanden
 Finish in the other app	Afronden in de andere app
 Forgot your password?	Wachtwoord vergeten?
 Forward	Doorsturen
 Forward to…	Doorsturen naar…
 Forwarded.	Doorgestuurd.
 Full screen	Volledig scherm
+General	Algemeen
 GitHub activity	GitHub-activiteit
 GitHub activity is visible to this workspace and the server. It is not end-to-end encrypted.	GitHub-activiteit is zichtbaar voor deze werkruimte en de server. Ze is niet eind-tot-eind versleuteld.
 GitHub has to reach your server, so the address must be public and use https.	GitHub moet je server kunnen bereiken, dus het adres moet openbaar zijn en https gebruiken.
@@ -170,6 +178,9 @@ Guest	Gast
 High contrast	Hoog contrast
 Hito in #{}	Hito in #{}
 How many messages	Hoeveel berichten
+How other people see you.	Hoe anderen je zien.
+How you write and what others see while you do.	Hoe je schrijft en wat anderen daarbij zien.
+How Ágora looks on this computer.	Hoe Ágora eruitziet op deze computer.
 I have saved it	Ik heb het opgeslagen
 Images	Afbeeldingen
 In Hito, open the project and go to its settings, then Integrations.	Open in Hito het project, ga naar de instellingen en daarna naar Integraties.
@@ -178,6 +189,7 @@ Integrations	Integraties
 Interface size	Grootte van de interface
 Invitation code	Uitnodigingscode
 Invitation code (if you have one)	Uitnodigingscode (als je er een hebt)
+Invite	Uitnodigen
 Invite people	Mensen uitnodigen
 Invited members only	Alleen uitgenodigde leden
 Issue	Probleem
@@ -221,6 +233,7 @@ Message {}	Bericht {}
 Messages	Berichten
 Messages are encrypted for the people in a conversation when they are sent, so someone who joins later cannot read what came before. This sends a copy of the newest messages to everyone in it now.	Berichten worden bij het verzenden versleuteld voor de mensen in een gesprek, zodat iemand die later meedoet niet kan lezen wat eerder kwam. Dit stuurt nu een kopie van de nieuwste berichten naar iedereen erin.
 Messages are end-to-end encrypted with MLS: the server stores only ciphertext. Use TLS (https) for any server outside your computer.	Berichten zijn eind-tot-eind versleuteld met MLS: de server bewaart alleen ciphertext. Gebruik TLS (https) voor elke server buiten je eigen computer.
+Messages that name you, among those this computer has read.	Berichten die je noemen, uit wat deze computer heeft gelezen.
 Minimize	Minimaliseren
 Monitoring	Monitoring
 More	Meer
@@ -233,6 +246,7 @@ Nature	Natuur
 New device in this conversation: {}	Nieuw apparaat in dit gesprek: {}
 New direct message	Nieuw direct bericht
 New line	Nieuwe regel
+New message	Nieuw bericht
 New messages	Nieuwe berichten
 New password	Nieuw wachtwoord
 New recovery codes	Nieuwe herstelcodes
@@ -241,6 +255,7 @@ No GitHub activity yet, or the integration is not configured.	Nog geen GitHub-ac
 No camera was found.	Geen camera gevonden.
 No channel selected	Geen kanaal geselecteerd
 No conversation matches.	Geen gesprek komt overeen.
+No files here yet.	Hier zijn nog geen bestanden.
 No integrations in this channel yet.	Nog geen integraties in dit kanaal.
 No messages yet. Say hello.	Nog geen berichten. Zeg hallo.
 No microphone was found.	Geen microfoon gevonden.
@@ -251,6 +266,8 @@ No speaker was found.	Geen luidspreker gevonden.
 No topic yet	Nog geen onderwerp
 No votes yet	Nog geen stemmen
 Nobody else is here yet. Invite someone first.	Er is hier nog niemand anders. Nodig eerst iemand uit.
+Nobody has mentioned you here yet.	Niemand heeft je hier al genoemd.
+Nobody is in a call right now.	Er is nu niemand in een oproep.
 Nodalia	Nodalia
 Nodalia controls	Nodalia-bediening
 Not end-to-end encrypted	Niet eind-tot-eind versleuteld
@@ -276,6 +293,7 @@ Only people with an invitation can register.	Alleen mensen met een uitnodiging k
 Only the owner can manage this organization; other organization roles have the same permissions.	Alleen de eigenaar kan deze organisatie beheren; andere organisatierollen hebben dezelfde rechten.
 Only the people you add can see it and read it.	Alleen de mensen die je toevoegt kunnen het zien en lezen.
 Only these devices can read what is said here. The server cannot. Compare fingerprints in person to be sure.	Alleen deze apparaten kunnen lezen wat hier wordt gezegd. De server niet. Vergelijk vingerafdrukken persoonlijk om zeker te zijn.
+Only you can see this list.	Alleen jij ziet deze lijst.
 Open	Openen
 Open a thread	Een thread openen
 Open source, self-hosted team chat.	Open-source, zelf gehoste teamchat.
@@ -298,8 +316,10 @@ Paste this key:	Plak deze sleutel:
 Pause	Pauzeren
 People	Mensen
 People can choose several answers	Mensen kunnen meerdere antwoorden kiezen
+Pick a conversation at the left to start a call there.	Kies links een gesprek om daar een oproep te starten.
 Pick what to connect to this channel. Each one posts its notices here.	Kies wat je aan dit kanaal wilt koppelen. Elk daarvan plaatst hier zijn meldingen.
 Pin to channel	Vastzetten in kanaal
+Pinned	Vastgemaakt
 Pinned messages	Vastgezette berichten
 Play	Afspelen
 Plugins	Plug-ins
@@ -345,12 +365,14 @@ Review	Beoordelen
 Save	Opslaan
 Save file	Bestand opslaan
 Save for later	Voor later opslaan
+Saved	Opgeslagen
 Saved messages	Opgeslagen berichten
 Saved {}.	{} opgeslagen.
 Scan this code with an authenticator app (any app that supports TOTP), or type the key. Then enter the six digits it shows.	Scan deze code met een authenticatie-app (elke app die TOTP ondersteunt), of typ de sleutel. Voer daarna de zes cijfers in die worden getoond.
 Script	Script
 Search	Zoeken
 Search messages	Berichten zoeken
+Search messages and files	Berichten en bestanden zoeken
 Search results	Zoekresultaten
 Security alert	Beveiligingswaarschuwing
 Security and devices	Beveiliging en apparaten
@@ -371,6 +393,7 @@ Server	Server
 Sessions	Sessies
 Set up	Instellen
 Set up a web connection	Een webverbinding instellen
+Settings	Instellingen
 Share	Delen
 Share earlier messages	Eerdere berichten delen
 Shift+Enter starts a new line.	Shift+Enter begint een nieuwe regel.
@@ -384,6 +407,7 @@ Sign in	Inloggen
 Sign in to Ágora	Inloggen bij Ágora
 Sign out other sessions	Andere sessies uitloggen
 Sign the body with this key. Send the HMAC-SHA256 in hex as sha256=… in the X-Agora-Signature header:	Onderteken de body met deze sleutel. Stuur de HMAC-SHA256 in hex als sha256=… in de header X-Agora-Signature:
+Sign-in	Aanmelden
 Signed in	Ingelogd
 Signed out	Uitgelogd
 Signed out. Sign in again.	Uitgelogd. Log opnieuw in.
@@ -393,6 +417,7 @@ Someone	Iemand
 Someone who can read them can share them: Details, then Share earlier messages.	Wie ze kan lezen, kan ze delen: Details, dan Eerdere berichten delen.
 Speed	Snelheid
 Start a call	Een gesprek starten
+Start a call in {}	Een oproep starten in {}
 Status	Status
 Step {} of 3 · {}	Stap {} van 3 · {}
 Symbols	Symbolen
@@ -407,11 +432,14 @@ That file cannot be used as a picture.	Dat bestand kan niet als afbeelding worde
 That is not valid.	Dat is niet geldig.
 That no longer exists, or you cannot see it.	Dat bestaat niet meer, of je kunt het niet zien.
 The camera cannot be used: {}	De camera kan niet worden gebruikt: {}
+The conversations with messages you have not read.	De gesprekken met ongelezen berichten.
 The desktop's own	Die van het bureaublad zelf
 The details panel	Het detailpaneel
 The key is shown only now. If you lose it, remove the connection and make a new one.	De sleutel wordt alleen nu getoond. Als je hem kwijtraakt, verwijder je de verbinding en maak je een nieuwe.
+The language of the interface, and how times and dates are written.	De taal van de interface en hoe tijden en datums worden geschreven.
 The microphone cannot be used: {}	De microfoon kan niet worden gebruikt: {}
 The name appears on every notice, so people know where it came from.	De naam verschijnt bij elke melding, zodat mensen weten waar hij vandaan komt.
+The newest files among the messages this computer has read.	De nieuwste bestanden uit de berichten die deze computer heeft gelezen.
 The password is not right.	Het wachtwoord klopt niet.
 The server address is not valid.	Het serveradres is niet geldig.
 The server answered something unexpected. Is it running a compatible version of Ágora?	De server antwoordde met iets onverwachts. Draait er een compatibele versie van Ágora?
@@ -419,6 +447,7 @@ The speaker cannot be used: {}	De luidspreker kan niet worden gebruikt: {}
 The system notification service is unavailable.	De systeemmeldingsdienst is niet beschikbaar.
 The voice message was too short to send.	Het spraakbericht was te kort om te versturen.
 The window buttons on Linux.	De vensterknoppen op Linux.
+The workspace's name and the people in it.	De naam van de werkruimte en de mensen erin.
 Theme	Thema
 There are no messages to share yet.	Er zijn nog geen berichten om te delen.
 This account uses two-step verification.	Dit account gebruikt tweestapsverificatie.
@@ -469,10 +498,12 @@ Website launch	Lancering van de website
 What are you up to?	Waar ben je mee bezig?
 What do you want to ask?	Wat wil je vragen?
 What do you want to connect?	Wat wil je verbinden?
+What other services can post in this channel.	Wat andere diensten in dit kanaal kunnen plaatsen.
 What to connect	Wat verbinden
 What you do	Wat je doet
 What you do, in a few words	Wat je doet, in een paar woorden
 When it is off, the session ends when the app closes.	Als dit uit staat, eindigt de sessie wanneer de app wordt gesloten.
+When this computer tells you about new messages.	Wanneer deze computer je over nieuwe berichten informeert.
 Who can see it	Wie het kan zien
 Window	Venster
 Window buttons	Vensterknoppen
@@ -484,6 +515,7 @@ Workspace name	Naam van de werkruimte
 Workspaces	Werkruimten
 You are not a member of this channel.	Je bent geen lid van dit kanaal.
 You are not allowed to do that.	Je mag dat niet doen.
+You are up to date.	Je bent helemaal bij.
 You can't join this call.	Je kunt niet deelnemen aan dit gesprek.
 You don't belong to any workspace yet.	Je hoort nog bij geen enkele werkruimte.
 You have a new message.	Je hebt een nieuw bericht.
@@ -491,11 +523,14 @@ You have a recovery key. If you forget your password, it lets you choose a new o
 You have no recovery key yet. Without one, only whoever runs this server can help you if you forget your password.	Je hebt nog geen herstelsleutel. Zonder die sleutel kan alleen degene die deze server beheert je helpen als je je wachtwoord vergeet.
 You joined this call from another device.	Je bent aan dit gesprek van een ander apparaat deelgenomen.
 You will leave {} and lose access to its channels and messages. You can come back with a new invitation.	Je verlaat {} en verliest de toegang tot de kanalen en berichten. Je kunt terugkomen met een nieuwe uitnodiging.
+Your account	Je account
 Your account was deleted.	Je account is verwijderd.
 Your devices	Je apparaten
+Your password, second factor and the devices that can read your messages.	Je wachtwoord, de tweede factor en de apparaten die je berichten kunnen lezen.
 Your profile	Je profiel
 Your profile and status are seen by the people in your workspaces and stored by the server. They are not end-to-end encrypted.	Je profiel en status zijn zichtbaar voor de mensen in je werkruimten en worden door de server opgeslagen. Ze zijn niet eind-tot-eind versleuteld.
 Your session ended. Sign in again.	Je sessie is beëindigd. Log opnieuw in.
+Your session on this computer.	Je sessie op deze computer.
 Your username	Je gebruikersnaam
 added {}	{} toegevoegd
 authentication failed	authenticatie mislukt
@@ -529,6 +564,7 @@ wrong username or password	verkeerde gebruikersnaam of wachtwoord
 {} members	{} leden
 {} mentions	{} vermeldingen
 {} new messages	{} nieuwe berichten
+{} notices	{} meldingen
 {} people are typing…	{} mensen zijn aan het typen…
 {} people in the call	{} mensen in het gesprek
 {} people voted	{} mensen hebben gestemd

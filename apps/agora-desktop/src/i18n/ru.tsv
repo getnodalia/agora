@@ -18,9 +18,11 @@ Add	Добавить
 Add a reaction	Добавить реакцию
 Add an emoji	Добавить эмодзи
 Add an integration	Добавить интеграцию
+Add to the message	Добавить в сообщение
 Address	Адрес
 Admin	Администратор
 Alerts from your servers and services.	Оповещения с ваших серверов и сервисов.
+All conversations	Все беседы
 All messages	Все сообщения
 Another app	Другое приложение
 Another app or script	Другое приложение или скрипт
@@ -44,6 +46,7 @@ Build or check	Собрать или проверить
 Build server	Сервер сборки
 Builds	Сборки
 Builds and deployments: started, passed, failed.	Сборки и развертывания: запущены, успешно, с ошибкой.
+Calls	Звонки
 Calls are end-to-end encrypted.	Звонки шифруются сквозным шифрованием.
 Cancel	Отмена
 Cannot reach the server. Check the address and your connection.	Не удалось связаться с сервером. Проверьте адрес и подключение.
@@ -55,6 +58,7 @@ Channel	Канал
 Channel name	Название канала
 Channels	Каналы
 Channels keep a conversation about one subject in one place.	В каналах беседа об одной теме хранится в одном месте.
+Chat	Чат
 Check for updates…	Проверить обновления…
 Check it works	Проверьте, что работает
 Choose new password	Выберите новый пароль
@@ -151,16 +155,20 @@ Every conversation	Все беседы
 Every device here supports post-quantum encryption, but this conversation still uses the classical one.	Все устройства здесь поддерживают постквантовое шифрование, но эта беседа всё ещё использует классическое.
 Everyone in the workspace	Все в рабочем пространстве
 Everyone in the workspace can find it and join.	Все в рабочем пространстве могут найти его и присоединиться.
+Everything new	Всё новое
 Everything that happens here stays on your server.	Всё, что здесь происходит, хранится на вашем сервере.
 Exit full screen	Выйти из полноэкранного режима
 Expires after	Истекает через
 Failed to send. Click to retry.	Не удалось отправить. Нажмите, чтобы повторить.
+File	Файл
+Files	Файлы
 Finish in the other app	Завершите в другом приложении
 Forgot your password?	Забыли пароль?
 Forward	Переслать
 Forward to…	Переслать…
 Forwarded.	Переслано.
 Full screen	Полноэкранный режим
+General	Общие
 GitHub activity	Активность GitHub
 GitHub activity is visible to this workspace and the server. It is not end-to-end encrypted.	Активность GitHub видна этому рабочему пространству и серверу. Она не защищена сквозным шифрованием.
 GitHub has to reach your server, so the address must be public and use https.	GitHub должен достучаться до вашего сервера, поэтому адрес должен быть публичным и использовать https.
@@ -170,6 +178,9 @@ Guest	Гость
 High contrast	Высокая контрастность
 Hito in #{}	Hito в #{}
 How many messages	Сколько сообщений
+How other people see you.	Так вас видят другие.
+How you write and what others see while you do.	Как вы пишете и что в это время видят другие.
+How Ágora looks on this computer.	Как Ágora выглядит на этом компьютере.
 I have saved it	Я сохранил(а)
 Images	Изображения
 In Hito, open the project and go to its settings, then Integrations.	В Hito откройте проект, перейдите в его настройки и затем в Интеграции.
@@ -178,6 +189,7 @@ Integrations	Интеграции
 Interface size	Размер интерфейса
 Invitation code	Код приглашения
 Invitation code (if you have one)	Код приглашения (если есть)
+Invite	Пригласить
 Invite people	Пригласить людей
 Invited members only	Только приглашённые участники
 Issue	Проблема
@@ -221,6 +233,7 @@ Message {}	Сообщение {}
 Messages	Сообщения
 Messages are encrypted for the people in a conversation when they are sent, so someone who joins later cannot read what came before. This sends a copy of the newest messages to everyone in it now.	Сообщения шифруются для людей в беседе в момент отправки, поэтому тот, кто присоединится позже, не прочитает прежние. Это отправит сейчас копию самых новых сообщений всем в беседе.
 Messages are end-to-end encrypted with MLS: the server stores only ciphertext. Use TLS (https) for any server outside your computer.	Сообщения шифруются сквозным шифрованием по MLS: сервер хранит только шифротекст. Для любого сервера вне вашего компьютера используйте TLS (https).
+Messages that name you, among those this computer has read.	Сообщения с вашим упоминанием среди прочитанных этим компьютером.
 Minimize	Свернуть
 Monitoring	Мониторинг
 More	Ещё
@@ -233,6 +246,7 @@ Nature	Природа
 New device in this conversation: {}	Новое устройство в этой беседе: {}
 New direct message	Новое личное сообщение
 New line	Новая строка
+New message	Новое сообщение
 New messages	Новые сообщения
 New password	Новый пароль
 New recovery codes	Новые коды восстановления
@@ -241,6 +255,7 @@ No GitHub activity yet, or the integration is not configured.	Активност
 No camera was found.	Камера не найдена.
 No channel selected	Канал не выбран
 No conversation matches.	Ни одна беседа не подходит.
+No files here yet.	Здесь пока нет файлов.
 No integrations in this channel yet.	В этом канале пока нет интеграций.
 No messages yet. Say hello.	Сообщений пока нет. Поздоровайтесь.
 No microphone was found.	Микрофон не найден.
@@ -251,6 +266,8 @@ No speaker was found.	Динамик не найден.
 No topic yet	Темы пока нет
 No votes yet	Голосов пока нет
 Nobody else is here yet. Invite someone first.	Здесь пока никого нет. Сначала пригласите кого-нибудь.
+Nobody has mentioned you here yet.	Здесь вас пока никто не упоминал.
+Nobody is in a call right now.	Сейчас никто не участвует в звонке.
 Nodalia	Nodalia
 Nodalia controls	Элементы управления Nodalia
 Not end-to-end encrypted	Не защищено сквозным шифрованием
@@ -276,6 +293,7 @@ Only people with an invitation can register.	Регистрироваться м
 Only the owner can manage this organization; other organization roles have the same permissions.	Управлять этой организацией может только владелец; остальные роли в организации имеют те же права.
 Only the people you add can see it and read it.	Видеть и читать это смогут только добавленные вами люди.
 Only these devices can read what is said here. The server cannot. Compare fingerprints in person to be sure.	Читать сказанное здесь могут только эти устройства. Сервер — нет. Для уверенности сверьте отпечатки лично.
+Only you can see this list.	Этот список видите только вы.
 Open	Открыть
 Open a thread	Открыть ветку
 Open source, self-hosted team chat.	Командный чат с открытым исходным кодом, который вы размещаете сами.
@@ -298,8 +316,10 @@ Paste this key:	Вставьте этот ключ:
 Pause	Пауза
 People	Люди
 People can choose several answers	Можно выбрать несколько ответов
+Pick a conversation at the left to start a call there.	Выберите беседу слева, чтобы начать в ней звонок.
 Pick what to connect to this channel. Each one posts its notices here.	Выберите, что подключить к этому каналу. Каждое из них будет публиковать здесь свои уведомления.
 Pin to channel	Закрепить в канале
+Pinned	Закреплённые
 Pinned messages	Закреплённые сообщения
 Play	Воспроизвести
 Plugins	Плагины
@@ -345,12 +365,14 @@ Review	Проверка
 Save	Сохранить
 Save file	Сохранить файл
 Save for later	Сохранить на потом
+Saved	Сохранённые
 Saved messages	Сохранённые сообщения
 Saved {}.	Сохранено: {}.
 Scan this code with an authenticator app (any app that supports TOTP), or type the key. Then enter the six digits it shows.	Отсканируйте этот код приложением-аутентификатором (любым, поддерживающим TOTP) или введите ключ. Затем введите шесть цифр, которые он покажет.
 Script	Скрипт
 Search	Поиск
 Search messages	Поиск сообщений
+Search messages and files	Поиск сообщений и файлов
 Search results	Результаты поиска
 Security alert	Предупреждение безопасности
 Security and devices	Безопасность и устройства
@@ -371,6 +393,7 @@ Server	Сервер
 Sessions	Сеансы
 Set up	Настроить
 Set up a web connection	Настроить веб-подключение
+Settings	Настройки
 Share	Поделиться
 Share earlier messages	Поделиться более ранними сообщениями
 Shift+Enter starts a new line.	Shift+Enter начинает новую строку.
@@ -384,6 +407,7 @@ Sign in	Войти
 Sign in to Ágora	Войти в Ágora
 Sign out other sessions	Выйти из других сеансов
 Sign the body with this key. Send the HMAC-SHA256 in hex as sha256=… in the X-Agora-Signature header:	Подпишите тело этим ключом. Передайте HMAC-SHA256 в шестнадцатеричном виде как sha256=… в заголовке X-Agora-Signature:
+Sign-in	Вход
 Signed in	Вход выполнен
 Signed out	Выход выполнен
 Signed out. Sign in again.	Вы вышли из системы. Войдите снова.
@@ -393,6 +417,7 @@ Someone	Кто-то
 Someone who can read them can share them: Details, then Share earlier messages.	Поделиться могут те, кто их видит: «Подробности», затем «Поделиться более ранними сообщениями».
 Speed	Скорость
 Start a call	Начать звонок
+Start a call in {}	Начать звонок в {}
 Status	Статус
 Step {} of 3 · {}	Шаг {} из 3 · {}
 Symbols	Символы
@@ -407,11 +432,14 @@ That file cannot be used as a picture.	Этот файл нельзя испол
 That is not valid.	Это недопустимо.
 That no longer exists, or you cannot see it.	Этого больше нет или вы не можете его видеть.
 The camera cannot be used: {}	Камера недоступна: {}
+The conversations with messages you have not read.	Беседы с непрочитанными сообщениями.
 The desktop's own	Системный
 The details panel	Панель подробностей
 The key is shown only now. If you lose it, remove the connection and make a new one.	Ключ показывается только сейчас. Если вы его потеряете, удалите подключение и создайте новое.
+The language of the interface, and how times and dates are written.	Язык интерфейса и формат времени и дат.
 The microphone cannot be used: {}	Микрофон недоступен: {}
 The name appears on every notice, so people know where it came from.	Название появляется в каждом уведомлении, чтобы было понятно, откуда оно пришло.
+The newest files among the messages this computer has read.	Самые новые файлы из сообщений, прочитанных этим компьютером.
 The password is not right.	Пароль неверный.
 The server address is not valid.	Адрес сервера недопустим.
 The server answered something unexpected. Is it running a compatible version of Ágora?	Сервер ответил неожиданно. Работает ли на нём совместимая версия Ágora?
@@ -419,6 +447,7 @@ The speaker cannot be used: {}	Динамик недоступен: {}
 The system notification service is unavailable.	Служба системных уведомлений недоступна.
 The voice message was too short to send.	Голосовое сообщение слишком короткое для отправки.
 The window buttons on Linux.	Кнопки окна в Linux.
+The workspace's name and the people in it.	Название рабочего пространства и его участники.
 Theme	Тема
 There are no messages to share yet.	Сообщений для показа пока нет.
 This account uses two-step verification.	У этой учетной записи включена двухэтапная проверка.
@@ -469,10 +498,12 @@ Website launch	Запуск сайта
 What are you up to?	Чем вы сейчас заняты?
 What do you want to ask?	Что вы хотите спросить?
 What do you want to connect?	Что вы хотите подключить?
+What other services can post in this channel.	Что другие сервисы могут публиковать в этом канале.
 What to connect	Что подключить
 What you do	Чем вы занимаетесь
 What you do, in a few words	Чем вы занимаетесь, в нескольких словах
 When it is off, the session ends when the app closes.	Если выключено, сеанс завершится при закрытии приложения.
+When this computer tells you about new messages.	Когда этот компьютер сообщает о новых сообщениях.
 Who can see it	Кто может это видеть
 Window	Окно
 Window buttons	Кнопки окна
@@ -484,6 +515,7 @@ Workspace name	Название рабочего пространства
 Workspaces	Рабочие пространства
 You are not a member of this channel.	Вы не участник этого канала.
 You are not allowed to do that.	Вам нельзя этого делать.
+You are up to date.	Всё прочитано.
 You can't join this call.	Вы не можете присоединиться к этому звонку.
 You don't belong to any workspace yet.	Вы пока не состоите ни в одном рабочем пространстве.
 You have a new message.	У вас новое сообщение.
@@ -491,11 +523,14 @@ You have a recovery key. If you forget your password, it lets you choose a new o
 You have no recovery key yet. Without one, only whoever runs this server can help you if you forget your password.	У вас пока нет ключа восстановления. Без него, если вы забудете пароль, помочь сможет только тот, кто управляет этим сервером.
 You joined this call from another device.	Вы присоединились к этому звонку с другого устройства.
 You will leave {} and lose access to its channels and messages. You can come back with a new invitation.	Вы покинете {} и потеряете доступ к его каналам и сообщениям. Вы можете вернуться по новому приглашению.
+Your account	Ваша учётная запись
 Your account was deleted.	Ваша учетная запись удалена.
 Your devices	Ваши устройства
+Your password, second factor and the devices that can read your messages.	Пароль, второй фактор и устройства, которые могут читать ваши сообщения.
 Your profile	Ваш профиль
 Your profile and status are seen by the people in your workspaces and stored by the server. They are not end-to-end encrypted.	Ваш профиль и статус видят люди в ваших рабочих пространствах, и их хранит сервер. Они не защищены сквозным шифрованием.
 Your session ended. Sign in again.	Ваш сеанс завершился. Войдите снова.
+Your session on this computer.	Ваш сеанс на этом компьютере.
 Your username	Ваше имя пользователя
 added {}	добавлен(а) {}
 authentication failed	ошибка аутентификации
@@ -529,6 +564,7 @@ wrong username or password	неверное имя пользователя ил
 {} members	{} участников
 {} mentions	{} упоминаний
 {} new messages	{} новых сообщений
+{} notices	Уведомления: {}
 {} people are typing…	{} человек печатают…
 {} people in the call	{} человек в звонке
 {} people voted	{} человек проголосовали

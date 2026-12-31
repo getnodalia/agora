@@ -18,9 +18,11 @@ Add	Thêm
 Add a reaction	Thêm biểu cảm
 Add an emoji	Thêm emoji
 Add an integration	Thêm tích hợp
+Add to the message	Thêm vào tin nhắn
 Address	Địa chỉ
 Admin	Quản trị viên
 Alerts from your servers and services.	Cảnh báo từ máy chủ và dịch vụ của bạn.
+All conversations	Tất cả cuộc trò chuyện
 All messages	Tất cả tin nhắn
 Another app	Ứng dụng khác
 Another app or script	Ứng dụng hoặc tập lệnh khác
@@ -44,6 +46,7 @@ Build or check	Build hoặc kiểm tra
 Build server	Máy chủ build
 Builds	Các bản build
 Builds and deployments: started, passed, failed.	Các bản build và triển khai: đã bắt đầu, đã thành công, đã thất bại.
+Calls	Cuộc gọi
 Calls are end-to-end encrypted.	Cuộc gọi được mã hóa đầu cuối.
 Cancel	Hủy
 Cannot reach the server. Check the address and your connection.	Không thể kết nối tới máy chủ. Hãy kiểm tra địa chỉ và kết nối của bạn.
@@ -55,6 +58,7 @@ Channel	Kênh
 Channel name	Tên kênh
 Channels	Kênh
 Channels keep a conversation about one subject in one place.	Kênh giữ một cuộc trò chuyện về một chủ đề ở cùng một chỗ.
+Chat	Trò chuyện
 Check for updates…	Kiểm tra cập nhật…
 Check it works	Kiểm tra xem hoạt động không
 Choose new password	Chọn mật khẩu mới
@@ -151,16 +155,20 @@ Every conversation	Mọi cuộc trò chuyện
 Every device here supports post-quantum encryption, but this conversation still uses the classical one.	Mọi thiết bị ở đây đều hỗ trợ mã hóa hậu lượng tử, nhưng cuộc trò chuyện này vẫn dùng mã hóa cổ điển.
 Everyone in the workspace	Mọi người trong không gian làm việc
 Everyone in the workspace can find it and join.	Mọi người trong không gian làm việc đều có thể tìm thấy và tham gia.
+Everything new	Mọi điều mới
 Everything that happens here stays on your server.	Mọi thứ diễn ra ở đây đều nằm trên máy chủ của bạn.
 Exit full screen	Thoát toàn màn hình
 Expires after	Hết hạn sau
 Failed to send. Click to retry.	Gửi thất bại. Nhấp để thử lại.
+File	Tệp
+Files	Tệp
 Finish in the other app	Hoàn tất trong ứng dụng khác
 Forgot your password?	Quên mật khẩu?
 Forward	Chuyển tiếp
 Forward to…	Chuyển tiếp đến…
 Forwarded.	Đã chuyển tiếp.
 Full screen	Toàn màn hình
+General	Chung
 GitHub activity	Hoạt động GitHub
 GitHub activity is visible to this workspace and the server. It is not end-to-end encrypted.	Hoạt động GitHub hiển thị với không gian làm việc này và máy chủ. Nội dung không được mã hóa đầu cuối.
 GitHub has to reach your server, so the address must be public and use https.	GitHub cần kết nối được tới máy chủ của bạn, nên địa chỉ phải công khai và dùng https.
@@ -170,6 +178,9 @@ Guest	Khách
 High contrast	Độ tương phản cao
 Hito in #{}	Hito trong #{}
 How many messages	Bao nhiêu tin nhắn
+How other people see you.	Người khác nhìn thấy bạn như thế này.
+How you write and what others see while you do.	Cách bạn viết và điều người khác thấy trong lúc đó.
+How Ágora looks on this computer.	Giao diện của Ágora trên máy tính này.
 I have saved it	Tôi đã lưu rồi
 Images	Hình ảnh
 In Hito, open the project and go to its settings, then Integrations.	Trong Hito, mở dự án rồi vào phần cài đặt, sau đó chọn Tích hợp.
@@ -178,6 +189,7 @@ Integrations	Tích hợp
 Interface size	Kích thước giao diện
 Invitation code	Mã mời
 Invitation code (if you have one)	Mã mời (nếu có)
+Invite	Mời
 Invite people	Mời mọi người
 Invited members only	Chỉ thành viên được mời
 Issue	Vấn đề
@@ -221,6 +233,7 @@ Message {}	Tin nhắn {}
 Messages	Tin nhắn
 Messages are encrypted for the people in a conversation when they are sent, so someone who joins later cannot read what came before. This sends a copy of the newest messages to everyone in it now.	Tin nhắn được mã hóa cho những người trong cuộc trò chuyện tại thời điểm gửi, nên người tham gia sau này không thể đọc những gì đã có trước đó. Thao tác này sẽ gửi một bản sao các tin nhắn mới nhất cho mọi người trong cuộc trò chuyện ngay bây giờ.
 Messages are end-to-end encrypted with MLS: the server stores only ciphertext. Use TLS (https) for any server outside your computer.	Tin nhắn được mã hóa đầu cuối bằng MLS: máy chủ chỉ lưu bản mã. Hãy dùng TLS (https) cho mọi máy chủ nằm ngoài máy tính của bạn.
+Messages that name you, among those this computer has read.	Tin nhắn nhắc đến bạn trong số những tin máy tính này đã đọc.
 Minimize	Thu nhỏ
 Monitoring	Giám sát
 More	Khác
@@ -233,6 +246,7 @@ Nature	Thiên nhiên
 New device in this conversation: {}	Thiết bị mới trong cuộc trò chuyện này: {}
 New direct message	Tin nhắn trực tiếp mới
 New line	Dòng mới
+New message	Tin nhắn mới
 New messages	Tin nhắn mới
 New password	Mật khẩu mới
 New recovery codes	Mã khôi phục mới
@@ -241,6 +255,7 @@ No GitHub activity yet, or the integration is not configured.	Chưa có hoạt �
 No camera was found.	Không tìm thấy camera.
 No channel selected	Chưa chọn kênh
 No conversation matches.	Không có cuộc trò chuyện nào khớp.
+No files here yet.	Chưa có tệp nào ở đây.
 No integrations in this channel yet.	Chưa có tích hợp nào trong kênh này.
 No messages yet. Say hello.	Chưa có tin nhắn nào. Hãy chào hỏi.
 No microphone was found.	Không tìm thấy micrô.
@@ -251,6 +266,8 @@ No speaker was found.	Không tìm thấy loa.
 No topic yet	Chưa có chủ đề nào
 No votes yet	Chưa có bình chọn nào
 Nobody else is here yet. Invite someone first.	Chưa có ai khác ở đây. Hãy mời ai đó trước.
+Nobody has mentioned you here yet.	Chưa ai nhắc đến bạn ở đây.
+Nobody is in a call right now.	Hiện không có ai đang gọi.
 Nodalia	Nodalia
 Nodalia controls	Điều khiển Nodalia
 Not end-to-end encrypted	Không được mã hóa đầu cuối
@@ -276,6 +293,7 @@ Only people with an invitation can register.	Chỉ những người có lời m�
 Only the owner can manage this organization; other organization roles have the same permissions.	Chỉ chủ sở hữu mới quản lý được tổ chức này; các vai trò khác trong tổ chức có cùng quyền.
 Only the people you add can see it and read it.	Chỉ những người bạn thêm mới thấy và đọc được.
 Only these devices can read what is said here. The server cannot. Compare fingerprints in person to be sure.	Chỉ các thiết bị này mới đọc được những gì được nói ở đây. Máy chủ thì không. Hãy so sánh dấu vân tay trực tiếp để chắc chắn.
+Only you can see this list.	Chỉ bạn thấy danh sách này.
 Open	Mở
 Open a thread	Mở luồng
 Open source, self-hosted team chat.	Chat nhóm mã nguồn mở, tự lưu trữ.
@@ -298,8 +316,10 @@ Paste this key:	Dán khóa này:
 Pause	Tạm dừng
 People	Mọi người
 People can choose several answers	Mọi người có thể chọn nhiều đáp án
+Pick a conversation at the left to start a call there.	Chọn một cuộc trò chuyện bên trái để bắt đầu gọi ở đó.
 Pick what to connect to this channel. Each one posts its notices here.	Chọn những gì sẽ kết nối với kênh này. Mỗi mục sẽ đăng thông báo của nó ở đây.
 Pin to channel	Ghim vào kênh
+Pinned	Đã ghim
 Pinned messages	Tin nhắn đã ghim
 Play	Phát
 Plugins	Plugin
@@ -345,12 +365,14 @@ Review	Đánh giá
 Save	Lưu
 Save file	Lưu tệp
 Save for later	Lưu để xem sau
+Saved	Đã lưu
 Saved messages	Tin nhắn đã lưu
 Saved {}.	Đã lưu {}.
 Scan this code with an authenticator app (any app that supports TOTP), or type the key. Then enter the six digits it shows.	Quét mã này bằng ứng dụng xác thực (bất kỳ ứng dụng nào hỗ trợ TOTP), hoặc nhập khóa. Sau đó nhập sáu chữ số hiển thị.
 Script	Tập lệnh
 Search	Tìm kiếm
 Search messages	Tìm tin nhắn
+Search messages and files	Tìm tin nhắn và tệp
 Search results	Kết quả tìm kiếm
 Security alert	Cảnh báo bảo mật
 Security and devices	Bảo mật và thiết bị
@@ -371,6 +393,7 @@ Server	Máy chủ
 Sessions	Phiên
 Set up	Thiết lập
 Set up a web connection	Thiết lập kết nối web
+Settings	Cài đặt
 Share	Chia sẻ
 Share earlier messages	Chia sẻ các tin nhắn trước đó
 Shift+Enter starts a new line.	Shift+Enter để bắt đầu dòng mới.
@@ -384,6 +407,7 @@ Sign in	Đăng nhập
 Sign in to Ágora	Đăng nhập vào Ágora
 Sign out other sessions	Đăng xuất các phiên khác
 Sign the body with this key. Send the HMAC-SHA256 in hex as sha256=… in the X-Agora-Signature header:	Ký nội dung bằng khóa này. Gửi HMAC-SHA256 dạng thập lục phân dưới dạng sha256=… trong tiêu đề X-Agora-Signature:
+Sign-in	Đăng nhập
 Signed in	Đã đăng nhập
 Signed out	Đã đăng xuất
 Signed out. Sign in again.	Đã đăng xuất. Hãy đăng nhập lại.
@@ -393,6 +417,7 @@ Someone	Ai đó
 Someone who can read them can share them: Details, then Share earlier messages.	Ai có thể đọc chúng cũng có thể chia sẻ: Chi tiết, rồi Chia sẻ các tin nhắn trước đó.
 Speed	Tốc độ
 Start a call	Bắt đầu cuộc gọi
+Start a call in {}	Bắt đầu cuộc gọi trong {}
 Status	Trạng thái
 Step {} of 3 · {}	Bước {} trên 3 · {}
 Symbols	Ký hiệu
@@ -407,11 +432,14 @@ That file cannot be used as a picture.	Tệp đó không thể dùng làm ảnh 
 That is not valid.	Điều đó không hợp lệ.
 That no longer exists, or you cannot see it.	Điều đó không còn tồn tại, hoặc bạn không thể xem.
 The camera cannot be used: {}	Không thể dùng camera: {}
+The conversations with messages you have not read.	Các cuộc trò chuyện có tin nhắn chưa đọc.
 The desktop's own	Của máy tính
 The details panel	Bảng chi tiết
 The key is shown only now. If you lose it, remove the connection and make a new one.	Khóa chỉ hiển thị lúc này. Nếu làm mất, hãy xóa kết nối và tạo kết nối mới.
+The language of the interface, and how times and dates are written.	Ngôn ngữ giao diện và cách viết giờ, ngày.
 The microphone cannot be used: {}	Không thể dùng micrô: {}
 The name appears on every notice, so people know where it came from.	Tên sẽ hiện trên mọi thông báo, để mọi người biết nó đến từ đâu.
+The newest files among the messages this computer has read.	Các tệp mới nhất trong những tin nhắn máy tính này đã đọc.
 The password is not right.	Mật khẩu không đúng.
 The server address is not valid.	Địa chỉ máy chủ không hợp lệ.
 The server answered something unexpected. Is it running a compatible version of Ágora?	Máy chủ trả về một phản hồi không mong đợi. Có phải máy chủ đang chạy phiên bản Ágora tương thích không?
@@ -419,6 +447,7 @@ The speaker cannot be used: {}	Không thể dùng loa: {}
 The system notification service is unavailable.	Dịch vụ thông báo của hệ thống không khả dụng.
 The voice message was too short to send.	Tin nhắn thoại quá ngắn để gửi.
 The window buttons on Linux.	Các nút cửa sổ trên Linux.
+The workspace's name and the people in it.	Tên không gian làm việc và những người trong đó.
 Theme	Giao diện
 There are no messages to share yet.	Chưa có tin nhắn nào để chia sẻ.
 This account uses two-step verification.	Tài khoản này đang dùng xác minh hai bước.
@@ -469,10 +498,12 @@ Website launch	Ra mắt trang web
 What are you up to?	Bạn đang làm gì vậy?
 What do you want to ask?	Bạn muốn hỏi điều gì?
 What do you want to connect?	Bạn muốn kết nối gì?
+What other services can post in this channel.	Những gì dịch vụ khác được đăng vào kênh này.
 What to connect	Những gì cần kết nối
 What you do	Bạn làm gì
 What you do, in a few words	Bạn làm gì, trong vài từ
 When it is off, the session ends when the app closes.	Khi tắt, phiên sẽ kết thúc khi ứng dụng đóng.
+When this computer tells you about new messages.	Khi nào máy tính này báo cho bạn về tin nhắn mới.
 Who can see it	Ai có thể xem
 Window	Cửa sổ
 Window buttons	Các nút cửa sổ
@@ -484,6 +515,7 @@ Workspace name	Tên không gian làm việc
 Workspaces	Không gian làm việc
 You are not a member of this channel.	Bạn không phải thành viên của kênh này.
 You are not allowed to do that.	Bạn không được phép làm điều đó.
+You are up to date.	Bạn đã đọc hết.
 You can't join this call.	Bạn không thể tham gia cuộc gọi này.
 You don't belong to any workspace yet.	Bạn chưa thuộc không gian làm việc nào.
 You have a new message.	Bạn có một tin nhắn mới.
@@ -491,11 +523,14 @@ You have a recovery key. If you forget your password, it lets you choose a new o
 You have no recovery key yet. Without one, only whoever runs this server can help you if you forget your password.	Bạn chưa có khóa khôi phục. Nếu không có khóa, khi quên mật khẩu chỉ người quản lý máy chủ này mới có thể giúp bạn.
 You joined this call from another device.	Bạn đã tham gia cuộc gọi này từ thiết bị khác.
 You will leave {} and lose access to its channels and messages. You can come back with a new invitation.	Bạn sẽ rời {} và mất quyền truy cập vào các kênh và tin nhắn của nơi đó. Bạn có thể quay lại bằng một lời mời mới.
+Your account	Tài khoản của bạn
 Your account was deleted.	Tài khoản của bạn đã bị xóa.
 Your devices	Thiết bị của bạn
+Your password, second factor and the devices that can read your messages.	Mật khẩu, yếu tố thứ hai và các thiết bị đọc được tin nhắn của bạn.
 Your profile	Hồ sơ của bạn
 Your profile and status are seen by the people in your workspaces and stored by the server. They are not end-to-end encrypted.	Hồ sơ và trạng thái của bạn được những người trong không gian làm việc của bạn thấy và được máy chủ lưu trữ. Chúng không được mã hóa đầu cuối.
 Your session ended. Sign in again.	Phiên của bạn đã kết thúc. Hãy đăng nhập lại.
+Your session on this computer.	Phiên của bạn trên máy tính này.
 Your username	Tên người dùng của bạn
 added {}	đã thêm {}
 authentication failed	xác thực thất bại
@@ -529,6 +564,7 @@ wrong username or password	sai tên người dùng hoặc mật khẩu
 {} members	{} thành viên
 {} mentions	{} lượt nhắc tên
 {} new messages	{} tin nhắn mới
+{} notices	{} thông báo
 {} people are typing…	{} người đang gõ…
 {} people in the call	{} người trong cuộc gọi
 {} people voted	{} người đã bình chọn
