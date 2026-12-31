@@ -13,10 +13,12 @@ use crate::chrome;
 use crate::i18n::{tr, Lang};
 use crate::settings::{DateFormat, NotifyAbout, Settings, Theme, WindowControls, UI_SCALES};
 
-/// How wide the dialog is, and the least height of its body: the window keeps its place when a
-/// shorter pane is picked.
+/// How wide the dialog is, and how tall its body: every pane takes the same room and a long one
+/// scrolls, so the window never changes size under the pointer.
 pub const WIDTH: f32 = 660.0;
-const MIN_HEIGHT: f32 = 360.0;
+const HEIGHT: f32 = 520.0;
+/// What the window keeps around the body: the dialog's title and margins.
+const AROUND: f32 = 150.0;
 
 pub fn show(ui: &mut Ui, settings: &mut Settings, look: &creator::Look, actions: &mut Vec<Action>) {
     let before = settings.clone();
@@ -32,14 +34,32 @@ pub fn show(ui: &mut Ui, settings: &mut Settings, look: &creator::Look, actions:
     let selected: String = ui
         .data(|d| d.get_temp(key))
         .unwrap_or_else(|| "appearance".to_owned());
-    ui.set_min_height(MIN_HEIGHT);
-    let picked = rows::preferences(ui, &look, &panes, &selected, |ui| match selected.as_str() {
-        "messages" => messages(ui, settings, &look),
-        "notifications" => notifications(ui, settings, &look),
-        "language" => language(ui, settings, &look),
-        "account" => account(ui, settings, &look),
-        _ => appearance(ui, settings, &look),
-    });
+    let height = (ui.ctx().content_rect().height() - AROUND).clamp(240.0, HEIGHT);
+    let body = egui::vec2(ui.available_width(), height);
+    let picked = ui
+        .allocate_ui(body, |ui| {
+            ui.set_min_size(body);
+            ui.set_max_size(body);
+            rows::preferences(ui, &look, &panes, &selected, |ui| {
+                egui::ScrollArea::vertical()
+                    .id_salt(("preferences", &selected))
+                    .max_height(height)
+                    .min_scrolled_height(height)
+                    .auto_shrink([false, false])
+                    .show(ui, |ui| {
+                        // Beside the scroll bar, not under it.
+                        ui.set_max_width(ui.available_width() - 14.0);
+                        match selected.as_str() {
+                            "messages" => messages(ui, settings, &look),
+                            "notifications" => notifications(ui, settings, &look),
+                            "language" => language(ui, settings, &look),
+                            "account" => account(ui, settings, &look),
+                            _ => appearance(ui, settings, &look),
+                        }
+                    });
+            })
+        })
+        .inner;
     if let Some(pane) = picked {
         ui.data_mut(|d| d.insert_temp(key, pane));
     }
@@ -260,4 +280,54 @@ fn account(ui: &mut Ui, settings: &mut Settings, look: &Look) {
         Some(tr("When it is off, the session ends when the app closes.")),
         &mut settings.remember,
     );
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn every_pane_takes_the_same_room() {
+        let look = creator::Look::new(*nodalia_theme::Mode::Light.palette());
+        let sizes: Vec<egui::Vec2> = [
+            "appearance",
+            "messages",
+            "notifications",
+            "language",
+            "account",
+        ]
+        .into_iter()
+        .map(|pane| {
+            let ctx = egui::Context::default();
+            let mut settings = Settings::default();
+            let mut actions = Vec::new();
+            let mut size = egui::Vec2::ZERO;
+            for _ in 0..3 {
+                let input = egui::RawInput {
+                    screen_rect: Some(egui::Rect::from_min_size(
+                        egui::Pos2::ZERO,
+                        egui::vec2(1176.0, 760.0),
+                    )),
+                    ..Default::default()
+                };
+                let mut output = ctx.run_ui(input, |ui| {
+                    ui.data_mut(|d| {
+                        d.insert_temp(Id::unique("preferences-pane"), pane.to_owned());
+                    });
+                    ui.scope(|ui| {
+                        ui.set_width(WIDTH);
+                        show(ui, &mut settings, &look, &mut actions);
+                        size = ui.min_rect().size();
+                    });
+                });
+                output.textures_delta.clear();
+            }
+            size
+        })
+        .collect();
+        for size in &sizes {
+            assert_eq!(Some(size), sizes.first(), "{sizes:?}");
+            assert!((size.y - HEIGHT).abs() < 1.0, "{sizes:?}");
+        }
+    }
 }

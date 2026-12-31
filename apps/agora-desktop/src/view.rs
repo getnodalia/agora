@@ -1387,8 +1387,25 @@ fn message_list(
     tops
 }
 
+/// Draws a row of a conversation in its own column, as wide as the room there is. Something in
+/// it too wide to wrap then overflows that row alone, instead of widening every row after it and
+/// pushing the column under the panel beside it.
+fn column_row(ui: &mut Ui, salt: Id, add: impl FnOnce(&mut Ui)) {
+    let room = ui.available_rect_before_wrap();
+    let mut row = ui.new_child(UiBuilder::new().id_salt(salt).max_rect(room));
+    add(&mut row);
+    let drawn = vec2(room.width(), row.min_rect().height());
+    ui.advance_cursor_after_rect(Rect::from_min_size(room.min, drawn));
+}
+
 /// A notice another app posted: its name, a link mark, and that the server can read it.
 fn notice_item(ui: &mut Ui, look: &Look, notice: &IntegrationNotice) {
+    column_row(ui, Id::unique(("notice-row", notice.id)), |ui| {
+        notice_row(ui, look, notice);
+    });
+}
+
+fn notice_row(ui: &mut Ui, look: &Look, notice: &IntegrationNotice) {
     let p = &look.palette;
     ui.add_space(8.0);
     ui.horizontal(|ui| {
@@ -1474,6 +1491,21 @@ fn message_gutter(ui: &mut Ui, grouped: bool, draw_avatar: impl FnOnce(&mut Ui))
 }
 
 fn message_item(
+    ui: &mut Ui,
+    main: &mut Main,
+    look: &Look,
+    message: &Message,
+    grouped: bool,
+    threads: bool,
+    actions: &mut Vec<Action>,
+) {
+    let salt = Id::unique(("message-row", message.id, threads));
+    column_row(ui, salt, |ui| {
+        message_row(ui, main, look, message, grouped, threads, actions);
+    });
+}
+
+fn message_row(
     ui: &mut Ui,
     main: &mut Main,
     look: &Look,
@@ -1962,14 +1994,19 @@ fn file_message(
         response
             .widget_info(|| egui::WidgetInfo::labeled(egui::Role::Image, true, &attachment.name));
         ui.horizontal(|ui| {
-            ui.add(
-                egui::Label::new(
-                    RichText::new(&attachment.name)
-                        .size(font_size::CAPTION)
-                        .color(color(p.text_secondary)),
-                )
-                .truncate(),
-            );
+            // The name is cut short, not the size after it.
+            let room = (ui.available_width() - 72.0).max(0.0);
+            ui.scope(|ui| {
+                ui.set_max_width(room);
+                ui.add(
+                    egui::Label::new(
+                        RichText::new(&attachment.name)
+                            .size(font_size::CAPTION)
+                            .color(color(p.text_secondary)),
+                    )
+                    .truncate(),
+                );
+            });
             ui.label(
                 RichText::new(agora_core::content::human_size(attachment.size))
                     .size(font_size::CAPTION)
@@ -2030,30 +2067,7 @@ fn message_content(
                 .show(ui, |ui| {
                     let id = Id::unique(("agora-history", body));
                     let mut open = ui.data(|d| d.get_temp::<bool>(id)).unwrap_or(false);
-                    let mut header = false;
-                    ui.horizontal(|ui| {
-                        icon(ui, "history", 14.0, color(p.text_secondary));
-                        let label = trf(
-                            "Earlier messages shared with new members ({})",
-                            &[&messages.len().to_string()],
-                        );
-                        header |= ui
-                            .add(
-                                egui::Button::new(
-                                    RichText::new(label)
-                                        .size(font_size::SMALL)
-                                        .strong()
-                                        .color(color(p.text_secondary)),
-                                )
-                                .frame(false),
-                            )
-                            .on_hover_cursor(egui::CursorIcon::PointingHand)
-                            .clicked();
-                        let chevron = if open { "chevron-up" } else { "chevron-down" };
-                        header |=
-                            icon_button(ui, look, chevron, tr("Show or hide"), false).clicked();
-                    });
-                    if header {
+                    if history_header(ui, look, messages.len(), open) {
                         open = !open;
                         ui.data_mut(|d| d.insert_temp(id, open));
                     }
@@ -2062,7 +2076,7 @@ fn message_content(
                     }
                     for shared in &messages {
                         ui.add_space(6.0);
-                        ui.horizontal(|ui| {
+                        ui.horizontal_wrapped(|ui| {
                             ui.label(
                                 RichText::new(&shared.author)
                                     .strong()
@@ -2094,6 +2108,41 @@ fn message_content(
                 });
         }
     }
+}
+
+/// The line that opens and closes the history a newcomer was given. Wraps, so it is never wider
+/// than the bubble it sits in. Returns whether it was clicked.
+fn history_header(ui: &mut Ui, look: &Look, count: usize, open: bool) -> bool {
+    let p = &look.palette;
+    let mut clicked = false;
+    ui.horizontal(|ui| {
+        icon(ui, "history", 14.0, color(p.text_secondary));
+        let label = trf(
+            "Earlier messages shared with new members ({})",
+            &[&count.to_string()],
+        );
+        let room = (ui.available_width() - ent::layout::ICON_BUTTON - ui.spacing().item_spacing.x)
+            .max(0.0);
+        ui.scope(|ui| {
+            ui.set_max_width(room);
+            clicked |= ui
+                .add(
+                    egui::Button::new(
+                        RichText::new(label)
+                            .size(font_size::SMALL)
+                            .strong()
+                            .color(color(p.text_secondary)),
+                    )
+                    .wrap()
+                    .frame(false),
+                )
+                .on_hover_cursor(egui::CursorIcon::PointingHand)
+                .clicked();
+        });
+        let chevron = if open { "chevron-up" } else { "chevron-down" };
+        clicked |= icon_button(ui, look, chevron, tr("Show or hide"), false).clicked();
+    });
+    clicked
 }
 
 /// One line for lists and notifications, in the person's language.
@@ -3313,5 +3362,37 @@ mod tests {
         output.textures_delta.clear();
         assert_eq!(positions.len(), 2);
         assert_eq!(positions.first(), positions.last());
+    }
+
+    #[test]
+    fn a_row_too_wide_to_wrap_does_not_widen_the_rows_after_it() {
+        let ctx = egui::Context::default();
+        let mut widths = Vec::new();
+        let mut output = ctx.run_ui(egui::RawInput::default(), |ui| {
+            ui.set_max_width(400.0);
+            let room = ui.available_width();
+            column_row(ui, Id::unique("wide"), |ui| {
+                ui.allocate_exact_size(vec2(room + 300.0, 20.0), egui::Sense::hover());
+            });
+            widths = vec![room, ui.available_width()];
+        });
+        output.textures_delta.clear();
+        assert_eq!(widths.first(), widths.last());
+    }
+
+    #[test]
+    fn the_shared_history_line_wraps_inside_a_narrow_bubble() {
+        let look = Look::new(*Mode::Light.palette());
+        let ctx = egui::Context::default();
+        let mut used = 0.0;
+        let mut output = ctx.run_ui(egui::RawInput::default(), |ui| {
+            ui.scope(|ui| {
+                ui.set_max_width(200.0);
+                history_header(ui, &look, 12, false);
+                used = ui.min_rect().width();
+            });
+        });
+        output.textures_delta.clear();
+        assert!(used <= 200.5, "{used}");
     }
 }
