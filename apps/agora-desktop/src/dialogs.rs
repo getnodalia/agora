@@ -199,8 +199,7 @@ pub fn show(
             ui.add_space(12.0);
             if matches!(
                 dialog,
-                Dialog::Preferences
-                    | Dialog::Organizations(_)
+                Dialog::Organizations(_)
                     | Dialog::Security(_)
                     | Dialog::Integrations(_)
                     | Dialog::Workspace { .. }
