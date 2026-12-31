@@ -11,6 +11,8 @@
 
 - Los avisos de GitHub y otras integraciones ya no salen cortados por la derecha, ni se pierde el hueco con el panel de detalles. La causa era la línea de "mensajes anteriores compartidos", que no saltaba de línea y ensanchaba la conversación.
 - Una foto ancha ya no se sale de la conversación cuando los dos paneles laterales están abiertos.
+- La tarjeta de inicio de sesión ya no se corta cuando la cuenta pide un código de verificación.
+- En ventanas estrechas, los archivos adjuntos y la huella de este dispositivo ya no se cortan, y el nombre del canal se ve entero.
 
 ## English
 
@@ -25,3 +27,5 @@
 
 - GitHub and other integration notices are no longer cut off on the right, and the gap to the details panel stays. The cause was the "earlier messages shared" line, which did not wrap and widened the conversation.
 - A wide picture no longer runs out of the conversation when both side panels are open.
+- The sign-in card is no longer cut off when the account asks for a verification code.
+- In narrow windows, attached files and this device's fingerprint are no longer cut off, and the channel name shows in full.

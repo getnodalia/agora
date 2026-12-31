@@ -60,6 +60,16 @@ impl Form {
     }
 }
 
+/// The room to centre the card in: creating an account, recovering one and the second step add
+/// fields to it. Too little and a short window cuts the sign-in button off under an empty top.
+fn card_height(form: &Form) -> f32 {
+    if form.register || form.recover || form.mfa {
+        720.0
+    } else {
+        600.0
+    }
+}
+
 pub fn show(ui: &mut Ui, app: &mut App) -> Vec<Action> {
     let mut actions = Vec::new();
     let ctx = ui.ctx().clone();
@@ -76,8 +86,10 @@ pub fn show(ui: &mut Ui, app: &mut App) -> Vec<Action> {
     }
 
     let mut remember = app.settings.remember;
-    let tall = matches!(&app.screen, Screen::SignIn(form) if form.register || form.recover);
-    let card_height = if tall { 720.0 } else { 600.0 };
+    let card_height = match &app.screen {
+        Screen::SignIn(form) => card_height(form),
+        _ => 600.0,
+    };
     let body = egui::Rect::from_min_max(egui::pos2(full.left(), bar.bottom()), full.max);
     ent::sign_in_page(ui, body, card_height, |ui| match &mut app.screen {
         Screen::Restoring => {
@@ -317,5 +329,50 @@ fn server_status(ui: &mut Ui, look: &Look, form: &Form) {
         }
         Some(Err(e)) => status_line(ui, look, e, true),
         None => {}
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_card_is_no_taller_than_the_room_it_is_centred_in() {
+        let look = Look::new(*nodalia_theme::Mode::Dark.palette());
+        for (register, mfa) in [(false, false), (false, true), (true, false)] {
+            let mut form = Form::new(&Settings::default());
+            form.register = register;
+            form.mfa = mfa;
+            // With the app's fonts and spacing: egui's own are smaller.
+            let ctx = egui::Context::default();
+            ctx.set_fonts(crate::app::fonts());
+            nodalia_theme::for_egui::apply(
+                &ctx,
+                &nodalia_theme::for_egui::Appearance {
+                    mode: nodalia_theme::Mode::Dark,
+                    accent: nodalia_theme::Accent::Agora,
+                    reduced_motion: true,
+                    density: nodalia_theme::Density::REGULAR,
+                },
+            );
+            let mut used = 0.0;
+            for _ in 0..2 {
+                let input = egui::RawInput {
+                    screen_rect: Some(egui::Rect::from_min_size(
+                        egui::Pos2::ZERO,
+                        egui::vec2(1000.0, 2000.0),
+                    )),
+                    ..Default::default()
+                };
+                let mut output = ctx.run_ui(input, |ui| {
+                    ui.scope(|ui| {
+                        form_card(ui, &look, &mut form, &mut true, &mut Vec::new());
+                        used = ui.min_rect().height();
+                    });
+                });
+                output.textures_delta.clear();
+            }
+            assert!(used <= card_height(&form), "{register} {mfa}: {used}");
+        }
     }
 }
