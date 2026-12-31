@@ -18,9 +18,11 @@ Add	დამატება
 Add a reaction	რეაქციის დამატება
 Add an emoji	ემოჯის დამატება
 Add an integration	ინტეგრაციის დამატება
+Add to the message	შეტყობინებაში დამატება
 Address	მისამართი
 Admin	ადმინისტრატორი
 Alerts from your servers and services.	შეტყობინებები თქვენი სერვერებისა და სერვისებიდან.
+All conversations	ყველა საუბარი
 All messages	ყველა შეტყობინება
 Another app	სხვა აპლიკაცია
 Another app or script	სხვა აპლიკაცია ან სკრიპტი
@@ -44,6 +46,7 @@ Build or check	build ან შემოწმება
 Build server	build სერვერი
 Builds	build-ები
 Builds and deployments: started, passed, failed.	build-ები და დეპლოიმენტები: დაწყებული, წარმატებული, წარუმატებელი.
+Calls	ზარები
 Calls are end-to-end encrypted.	ზარები დაშიფრულია ბოლომდე.
 Cancel	გაუქმება
 Cannot reach the server. Check the address and your connection.	სერვერთან კავშირი ვერ მოხერხდა. შეამოწმეთ მისამართი და კავშირი.
@@ -55,6 +58,7 @@ Channel	არხი
 Channel name	არხის სახელი
 Channels	არხები
 Channels keep a conversation about one subject in one place.	არხები ერთ ადგილას ინახავს საუბარს ერთ თემაზე.
+Chat	ჩატი
 Check for updates…	განახლებების შემოწმება…
 Check it works	შეამოწმეთ, რომ მუშაობს
 Choose new password	აირჩიეთ ახალი პაროლი
@@ -151,16 +155,20 @@ Every conversation	ყოველი საუბარი
 Every device here supports post-quantum encryption, but this conversation still uses the classical one.	ამ მოწყობილობებიდან ყველა მხარს უჭერს პოსტ-კვანტურ დაშიფვრას, მაგრამ ეს საუბარი ჯერ კიდევ კლასიკურს იყენებს.
 Everyone in the workspace	სამუშაო სივრცის ყველა წევრი
 Everyone in the workspace can find it and join.	სამუშაო სივრცის ყველა წევრს შეუძლია მისი პოვნა და შეერთება.
+Everything new	ყველა სიახლე
 Everything that happens here stays on your server.	აქ მომხდარი ყველაფერი თქვენს სერვერზე რჩება.
 Exit full screen	სრულ ეკრანიდან გასვლა
 Expires after	ვადა გაუვა შემდეგ
 Failed to send. Click to retry.	გაგზავნა ვერ მოხერხდა. დააწკაპუნეთ ხელახლა საცდელად.
+File	ფაილი
+Files	ფაილები
 Finish in the other app	დაასრულეთ სხვა აპლიკაციაში
 Forgot your password?	დაგავიწყდათ პაროლი?
 Forward	გადაგზავნა
 Forward to…	გადაგზავნა…
 Forwarded.	გადაგზავნილია.
 Full screen	სრული ეკრანი
+General	ზოგადი
 GitHub activity	GitHub-ის აქტივობა
 GitHub activity is visible to this workspace and the server. It is not end-to-end encrypted.	GitHub-ის აქტივობა ხილულია ამ სამუშაო სივრცისა და სერვერისთვის. ის არ არის დაშიფრული ბოლომდე.
 GitHub has to reach your server, so the address must be public and use https.	GitHub-მა უნდა მიაღწიოს თქვენს სერვერს, ამიტომ მისამართი საჯარო უნდა იყოს და https გამოიყენოს.
@@ -170,6 +178,9 @@ Guest	სტუმარი
 High contrast	მაღალი კონტრასტი
 Hito in #{}	Hito #{}-ში
 How many messages	რამდენი შეტყობინება
+How other people see you.	ასე გხედავენ სხვები.
+How you write and what others see while you do.	როგორ წერთ და რას ხედავენ ამ დროს სხვები.
+How Ágora looks on this computer.	როგორ გამოიყურება Ágora ამ კომპიუტერზე.
 I have saved it	შევინახე
 Images	სურათები
 In Hito, open the project and go to its settings, then Integrations.	Hito-ში გახსენით პროექტი, გადადით მის პარამეტრებში და შემდეგ ინტეგრაციებში.
@@ -178,6 +189,7 @@ Integrations	ინტეგრაციები
 Interface size	ინტერფეისის ზომა
 Invitation code	მოწვევის კოდი
 Invitation code (if you have one)	მოწვევის კოდი (თუ გაქვთ)
+Invite	მოწვევა
 Invite people	მოიწვიეთ ადამიანები
 Invited members only	მხოლოდ მოწვეული წევრები
 Issue	პრობლემა
@@ -221,6 +233,7 @@ Message {}	შეტყობინება {}
 Messages	შეტყობინებები
 Messages are encrypted for the people in a conversation when they are sent, so someone who joins later cannot read what came before. This sends a copy of the newest messages to everyone in it now.	შეტყობინებები იშიფრება საუბრის ადამიანებისთვის გაგზავნისას, ამიტომ ვინც მოგვიანებით შემოუერთდება, ვერ წაიკითხავს ადრინდელს. ეს ახლავე უგზავნის უახლესი შეტყობინებების ასლს ყველას საუბარში.
 Messages are end-to-end encrypted with MLS: the server stores only ciphertext. Use TLS (https) for any server outside your computer.	შეტყობინებები დაშიფრულია ბოლომდე MLS-ით: სერვერი ინახავს მხოლოდ შიფრტექსტს. გამოიყენეთ TLS (https) ნებისმიერი სერვერისთვის თქვენი კომპიუტერის გარეთ.
+Messages that name you, among those this computer has read.	შეტყობინებები, რომლებშიც მოხსენიებული ხართ, ამ კომპიუტერის წაკითხულთა შორის.
 Minimize	ჩაკეცვა
 Monitoring	მონიტორინგი
 More	მეტი
@@ -233,6 +246,7 @@ Nature	ბუნება
 New device in this conversation: {}	ახალი მოწყობილობა ამ საუბარში: {}
 New direct message	ახალი პირდაპირი შეტყობინება
 New line	ახალი ხაზი
+New message	ახალი შეტყობინება
 New messages	ახალი შეტყობინებები
 New password	ახალი პაროლი
 New recovery codes	ახალი აღდგენის კოდები
@@ -241,6 +255,7 @@ No GitHub activity yet, or the integration is not configured.	GitHub-ის ა�
 No camera was found.	კამერა ვერ მოიძებნა.
 No channel selected	არხი არ არის არჩეული
 No conversation matches.	შესაბამისი საუბარი არ არის.
+No files here yet.	აქ ჯერ ფაილები არ არის.
 No integrations in this channel yet.	ამ არხზე ჯერ ინტეგრაციები არ არის.
 No messages yet. Say hello.	ჯერ შეტყობინებები არ არის. თქვით გამარჯობა.
 No microphone was found.	მიკროფონი ვერ მოიძებნა.
@@ -251,6 +266,8 @@ No speaker was found.	დინამიკი ვერ მოიძებნ�
 No topic yet	ჯერ თემა არ არის
 No votes yet	ჯერ ხმები არ არის
 Nobody else is here yet. Invite someone first.	აქ ჯერ სხვა არავინ არის. ჯერ ვინმე მოიწვიეთ.
+Nobody has mentioned you here yet.	აქ ჯერ არავის მოუხსენიებიხართ.
+Nobody is in a call right now.	ახლა არავინ არის ზარში.
 Nodalia	Nodalia
 Nodalia controls	Nodalia-ს მართვის ელემენტები
 Not end-to-end encrypted	არ არის დაშიფრული ბოლომდე
@@ -276,6 +293,7 @@ Only people with an invitation can register.	მხოლოდ მოწვე�
 Only the owner can manage this organization; other organization roles have the same permissions.	მხოლოდ მფლობელს შეუძლია ამ ორგანიზაციის მართვა; სხვა ორგანიზაციულ როლებს იგივე უფლებები აქვთ.
 Only the people you add can see it and read it.	მხოლოდ თქვენ მიერ დამატებულ ადამიანებს შეუძლიათ მისი ნახვა და წაკითხვა.
 Only these devices can read what is said here. The server cannot. Compare fingerprints in person to be sure.	მხოლოდ ეს მოწყობილობები კითხულობენ აქ ნათქვამს. სერვერს არ შეუძლია. შეადარეთ ანაბეჭდები პირადად, რომ დარწმუნდეთ.
+Only you can see this list.	ამ სიას მხოლოდ თქვენ ხედავთ.
 Open	ღია
 Open a thread	ძაფის გახსნა
 Open source, self-hosted team chat.	ღია კოდის, თვითჰოსტირებადი გუნდური ჩატი.
@@ -298,8 +316,10 @@ Paste this key:	ჩასვით ეს გასაღები:
 Pause	პაუზა
 People	ადამიანები
 People can choose several answers	ადამიანებს შეუძლიათ რამდენიმე პასუხის არჩევა
+Pick a conversation at the left to start a call there.	აირჩიეთ საუბარი მარცხნივ, რომ იქ ზარი დაიწყოთ.
 Pick what to connect to this channel. Each one posts its notices here.	აირჩიეთ, რა დააკავშიროთ ამ არხთან. თითოეული მათგანი აქ აქვეყნებს თავის შეტყობინებებს.
 Pin to channel	არხზე დამაგრება
+Pinned	მიმაგრებული
 Pinned messages	დამაგრებული შეტყობინებები
 Play	დაკვრა
 Plugins	მოდულები
@@ -345,12 +365,14 @@ Review	მიმოხილვა
 Save	შენახვა
 Save file	ფაილის შენახვა
 Save for later	მოგვიანებით შენახვა
+Saved	შენახული
 Saved messages	შენახული შეტყობინებები
 Saved {}.	შენახულია: {}.
 Scan this code with an authenticator app (any app that supports TOTP), or type the key. Then enter the six digits it shows.	ამ კოდის ავთენტიფიკატორის აპით (ნებისმიერი TOTP-მხარდამჭერი აპი) დასკანირება, ან გასაღების აკრეფა. შემდეგ შეიყვანეთ ის ექვსი ციფრი, რომელსაც ის აჩვენებს.
 Script	სკრიპტი
 Search	ძებნა
 Search messages	შეტყობინებების ძებნა
+Search messages and files	შეტყობინებებისა და ფაილების ძებნა
 Search results	ძიების შედეგები
 Security alert	უსაფრთხოების გაფრთხილება
 Security and devices	უსაფრთხოება და მოწყობილობები
@@ -371,6 +393,7 @@ Server	სერვერი
 Sessions	სესიები
 Set up	დაყენება
 Set up a web connection	ვებ-კავშირის დაყენება
+Settings	პარამეტრები
 Share	გაზიარება
 Share earlier messages	ადრინდელი შეტყობინებების გაზიარება
 Shift+Enter starts a new line.	Shift+Enter იწყებს ახალ ხაზს.
@@ -384,6 +407,7 @@ Sign in	სისტემაში შესვლა
 Sign in to Ágora	სისტემაში შესვლა Ágora-ში
 Sign out other sessions	სხვა სესიებიდან გამოსვლა
 Sign the body with this key. Send the HMAC-SHA256 in hex as sha256=… in the X-Agora-Signature header:	ხელი მოაწერეთ სხეულს ამ გასაღებით. გაგზავნეთ HMAC-SHA256 თექვსმეტობითად, როგორც sha256=… X-Agora-Signature სათაურში:
+Sign-in	შესვლა
 Signed in	სისტემაში შესული
 Signed out	სისტემიდან გამოსული
 Signed out. Sign in again.	სისტემიდან გამოხვედით. შედით ხელახლა.
@@ -393,6 +417,7 @@ Someone	ვიღაც
 Someone who can read them can share them: Details, then Share earlier messages.	ვისაც შეუძლია მათი წაკითხვა, შეუძლია მათი გაზიარებაც: დეტალები, შემდეგ ადრინდელი შეტყობინებების გაზიარება.
 Speed	სიჩქარე
 Start a call	ზარის დაწყება
+Start a call in {}	ზარის დაწყება: {}
 Status	სტატუსი
 Step {} of 3 · {}	ნაბიჯი {} 3-დან · {}
 Symbols	სიმბოლოები
@@ -407,11 +432,14 @@ That file cannot be used as a picture.	ამ ფაილის გამოყ
 That is not valid.	ეს არასწორია.
 That no longer exists, or you cannot see it.	ეს აღარ არსებობს, ან თქვენ ვერ ხედავთ მას.
 The camera cannot be used: {}	კამერის გამოყენება შეუძლებელია: {}
+The conversations with messages you have not read.	საუბრები წაუკითხავი შეტყობინებებით.
 The desktop's own	სამუშაო მაგიდის საკუთარი
 The details panel	დეტალების პანელი
 The key is shown only now. If you lose it, remove the connection and make a new one.	გასაღები მხოლოდ ახლა გამოჩნდება. თუ დაკარგავთ, წაშალეთ კავშირი და შექმენით ახალი.
+The language of the interface, and how times and dates are written.	ინტერფეისის ენა და დროისა და თარიღის ჩაწერის წესი.
 The microphone cannot be used: {}	მიკროფონის გამოყენება შეუძლებელია: {}
 The name appears on every notice, so people know where it came from.	სახელი ყველა შეტყობინებაში ჩანს, რომ ადამიანებმა იცოდნენ, საიდან მოვიდა.
+The newest files among the messages this computer has read.	უახლესი ფაილები ამ კომპიუტერის წაკითხულ შეტყობინებებში.
 The password is not right.	პაროლი არასწორია.
 The server address is not valid.	სერვერის მისამართი არასწორია.
 The server answered something unexpected. Is it running a compatible version of Ágora?	სერვერმა მოულოდნელი პასუხი გასცა. ეშვება თუ არა Ágora-ს თავსებადი ვერსია?
@@ -419,6 +447,7 @@ The speaker cannot be used: {}	დინამიკის გამოყენ
 The system notification service is unavailable.	სისტემის შეტყობინებების სერვისი მიუწვდომელია.
 The voice message was too short to send.	ხმოვანი შეტყობინება გასაგზავნად ძალიან მოკლე იყო.
 The window buttons on Linux.	ფანჯრის ღილაკები Linux-ზე.
+The workspace's name and the people in it.	სამუშაო სივრცის სახელი და მისი წევრები.
 Theme	თემა
 There are no messages to share yet.	გასაზიარებლად ჯერ შეტყობინებები არ არის.
 This account uses two-step verification.	ამ ანგარიშზე ჩართულია ორსაფეხურიანი დადასტურება.
@@ -469,10 +498,12 @@ Website launch	ვებსაიტის გაშვება
 What are you up to?	რით ხარ დაკავებული?
 What do you want to ask?	რის შეკითხვა გსურს?
 What do you want to connect?	რისი დაკავშირება გსურს?
+What other services can post in this channel.	რის გამოქვეყნება შეუძლიათ სხვა სერვისებს ამ არხში.
 What to connect	რა უნდა დავაკავშიროთ
 What you do	რას აკეთებ
 What you do, in a few words	რას აკეთებ, რამდენიმე სიტყვით
 When it is off, the session ends when the app closes.	როცა გამორთულია, სესია მთავრდება აპლიკაციის დახურვისას.
+When this computer tells you about new messages.	როდის გატყობინებთ ეს კომპიუტერი ახალ შეტყობინებებს.
 Who can see it	ვის შეუძლია მისი ნახვა
 Window	ფანჯარა
 Window buttons	ფანჯრის ღილაკები
@@ -484,6 +515,7 @@ Workspace name	სამუშაო სივრცის სახელი
 Workspaces	სამუშაო სივრცეები
 You are not a member of this channel.	თქვენ ამ არხის წევრი არ ხართ.
 You are not allowed to do that.	ამის გაკეთება არ გაქვთ უფლება.
+You are up to date.	ყველაფერი წაკითხულია.
 You can't join this call.	ამ ზარს ვერ შეუერთდებით.
 You don't belong to any workspace yet.	ჯერ არცერთ სამუშაო სივრცეს არ მიეკუთვნებით.
 You have a new message.	გაქვთ ახალი შეტყობინება.
@@ -491,11 +523,14 @@ You have a recovery key. If you forget your password, it lets you choose a new o
 You have no recovery key yet. Without one, only whoever runs this server can help you if you forget your password.	ჯერ არ გაქვთ აღდგენის გასაღები. მის გარეშე, მხოლოდ ამ სერვერის მმართველს შეუძლია დაგეხმაროთ, თუ დაგავიწყდებათ პაროლი.
 You joined this call from another device.	ამ ზარს სხვა მოწყობილობიდან შეუერთდით.
 You will leave {} and lose access to its channels and messages. You can come back with a new invitation.	ტოვებთ {}-ს და დაკარგავთ წვდომას მის არხებსა და შეტყობინებებზე. შეგიძლიათ დაბრუნდეთ ახალი მოწვევით.
+Your account	თქვენი ანგარიში
 Your account was deleted.	თქვენი ანგარიში წაიშალა.
 Your devices	თქვენი მოწყობილობები
+Your password, second factor and the devices that can read your messages.	პაროლი, მეორე ფაქტორი და მოწყობილობები, რომლებსაც თქვენი შეტყობინებების წაკითხვა შეუძლიათ.
 Your profile	თქვენი პროფილი
 Your profile and status are seen by the people in your workspaces and stored by the server. They are not end-to-end encrypted.	თქვენს პროფილსა და სტატუსს ხედავენ თქვენს სამუშაო სივრცეებში მყოფი ადამიანები და ინახავს სერვერი. ისინი დაშიფრული არ არის ბოლომდე.
 Your session ended. Sign in again.	თქვენი სესია დასრულდა. შედით ხელახლა.
+Your session on this computer.	თქვენი სესია ამ კომპიუტერზე.
 Your username	თქვენი მომხმარებლის სახელი
 added {}	დაემატა {}
 authentication failed	ავთენტიფიკაცია ვერ მოხერხდა
@@ -529,6 +564,7 @@ wrong username or password	არასწორი მომხმარებ�
 {} members	{} წევრი
 {} mentions	{} ხსენება
 {} new messages	{} ახალი შეტყობინება
+{} notices	შეტყობინებები: {}
 {} people are typing…	{} ადამიანი წერს…
 {} people in the call	{} ადამიანი ზარში
 {} people voted	{} ადამიანმა მისცა ხმა

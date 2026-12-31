@@ -125,7 +125,7 @@ impl Dialog {
         }
     }
 
-    fn title(&self) -> &'static str {
+    pub fn title(&self) -> &'static str {
         match self {
             Dialog::GitHubEvents { .. } => tr("GitHub activity"),
             Dialog::CreateWorkspace { .. } => tr("Create a workspace"),
@@ -162,6 +162,10 @@ pub fn show(
     look: &Look,
     actions: &mut Vec<Action>,
 ) {
+    // Settings are drawn as a page of the window, not over it.
+    if crate::settings_page::open(main) {
+        return;
+    }
     let Some(mut dialog) = main.dialog.take() else {
         return;
     };
@@ -174,9 +178,7 @@ pub fn show(
         .frame(frame)
         .show(ctx, |ui| {
             ui.set_width(match dialog {
-                Dialog::Integrations(_) | Dialog::Workspace { .. } | Dialog::Profile(_) => 460.0,
                 Dialog::Person(_) | Dialog::Poll(_) => 420.0,
-                Dialog::Preferences => crate::prefs::WIDTH.min(ctx.content_rect().width() - 60.0),
                 _ => 380.0,
             });
             ui.horizontal(|ui| {
@@ -197,35 +199,7 @@ pub fn show(
                 });
             });
             ui.add_space(12.0);
-            if matches!(
-                dialog,
-                Dialog::Organizations(_)
-                    | Dialog::Security(_)
-                    | Dialog::Integrations(_)
-                    | Dialog::Workspace { .. }
-                    | Dialog::Profile(_)
-            ) {
-                let max_height = (ctx.content_rect().height() - 140.0).max(120.0);
-                // The body is as tall as it needs, up to the window. egui sizes the scroller from
-                // the previous frame and can come up a few points short, which clips the last
-                // button, so ask for the height the content had.
-                let key = Id::unique("dialog-body-height");
-                let known: f32 = ctx.data(|d| d.get_temp(key)).unwrap_or(0.0);
-                let out = egui::ScrollArea::vertical()
-                    .id_salt("organization-dialog-body")
-                    .max_height(max_height)
-                    .min_scrolled_height(known.min(max_height))
-                    .show(ui, |ui| {
-                        // Beside the scroll bar, not under it.
-                        if known > max_height {
-                            ui.set_max_width(ui.available_width() - 14.0);
-                        }
-                        body(ui, main, settings, look, &mut dialog, actions, &mut close);
-                    });
-                ctx.data_mut(|d| d.insert_temp(key, out.content_size.y));
-            } else {
-                body(ui, main, settings, look, &mut dialog, actions, &mut close);
-            }
+            body(ui, main, settings, look, &mut dialog, actions, &mut close);
         });
     if response.should_close() {
         close = true;
@@ -387,7 +361,7 @@ fn forward_targets(
 }
 
 #[allow(clippy::too_many_arguments)]
-fn body(
+pub fn body(
     ui: &mut Ui,
     main: &Main,
     settings: &mut Settings,
@@ -1044,7 +1018,8 @@ fn body(
             }
             *close |= cancel || confirm;
         }
-        Dialog::Preferences => crate::prefs::show(ui, settings, look, actions),
+        // Drawn by the settings page.
+        Dialog::Preferences => {}
         Dialog::About => about(ui, look),
         Dialog::Shortcuts => shortcuts(ui, look, settings.command_to_send),
         Dialog::Switcher { query, selected } => {

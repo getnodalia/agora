@@ -18,9 +18,11 @@ Add	Lisää
 Add a reaction	Lisää reaktio
 Add an emoji	Lisää emoji
 Add an integration	Lisää integraatio
+Add to the message	Lisää viestiin
 Address	Osoite
 Admin	Ylläpitäjä
 Alerts from your servers and services.	Ilmoituksia palvelimiltasi ja palveluistasi.
+All conversations	Kaikki keskustelut
 All messages	Kaikki viestit
 Another app	Toinen sovellus
 Another app or script	Toinen sovellus tai komentosarja
@@ -44,6 +46,7 @@ Build or check	Rakenna tai tarkista
 Build server	Rakennuspalvelin
 Builds	Rakennukset
 Builds and deployments: started, passed, failed.	Rakennukset ja julkaisut: aloitettu, onnistui, epäonnistui.
+Calls	Puhelut
 Calls are end-to-end encrypted.	Puhelut ovat päästä päähän salattuja.
 Cancel	Peruuta
 Cannot reach the server. Check the address and your connection.	Palvelimeen ei saada yhteyttä. Tarkista osoite ja yhteys.
@@ -55,6 +58,7 @@ Channel	Kanava
 Channel name	Kanavan nimi
 Channels	Kanavat
 Channels keep a conversation about one subject in one place.	Kanavat pitävät yhden aiheen keskustelun yhdessä paikassa.
+Chat	Keskustelu
 Check for updates…	Tarkista päivitykset…
 Check it works	Tarkista, että toimii
 Choose new password	Valitse uusi salasana
@@ -151,16 +155,20 @@ Every conversation	Jokainen keskustelu
 Every device here supports post-quantum encryption, but this conversation still uses the classical one.	Kaikki tämän laitteet tukevat kvanttiturvallista salausta, mutta tämä keskustelu käyttää yhä klassista.
 Everyone in the workspace	Kaikki työtilassa
 Everyone in the workspace can find it and join.	Kaikki työtilassa voivat löytää sen ja liittyä.
+Everything new	Kaikki uusi
 Everything that happens here stays on your server.	Kaikki, mitä täällä tapahtuu, pysyy omalla palvelimellasi.
 Exit full screen	Poistu koko näytöstä
 Expires after	Vanhenee
 Failed to send. Click to retry.	Lähetys epäonnistui. Yritä uudelleen napsauttamalla.
+File	Tiedosto
+Files	Tiedostot
 Finish in the other app	Viimeistele toisessa sovelluksessa
 Forgot your password?	Unohditko salasanasi?
 Forward	Välitä
 Forward to…	Välitä henkilölle…
 Forwarded.	Välitetty.
 Full screen	Koko näyttö
+General	Yleiset
 GitHub activity	GitHub-toiminta
 GitHub activity is visible to this workspace and the server. It is not end-to-end encrypted.	GitHub-toiminta näkyy tälle työtilalle ja palvelimelle. Sitä ei ole salattu päästä päähän.
 GitHub has to reach your server, so the address must be public and use https.	GitHubin on päästävä palvelimellesi, joten osoitteen on oltava julkinen ja käytettävä https-protokollaa.
@@ -170,6 +178,9 @@ Guest	Vieras
 High contrast	Korkea kontrasti
 Hito in #{}	Hito kanavassa #{}
 How many messages	Kuinka monta viestiä
+How other people see you.	Näin muut näkevät sinut.
+How you write and what others see while you do.	Miten kirjoitat ja mitä muut näkevät sillä aikaa.
+How Ágora looks on this computer.	Miltä Ágora näyttää tällä tietokoneella.
 I have saved it	Olen tallentanut sen
 Images	Kuvat
 In Hito, open the project and go to its settings, then Integrations.	Avaa Hitossa projekti, siirry sen asetuksiin ja valitse Integraatiot.
@@ -178,6 +189,7 @@ Integrations	Integraatiot
 Interface size	Käyttöliittymän koko
 Invitation code	Kutsukoodi
 Invitation code (if you have one)	Kutsukoodi (jos sinulla on)
+Invite	Kutsu
 Invite people	Kutsu ihmisiä
 Invited members only	Vain kutsutut jäsenet
 Issue	Ongelma
@@ -221,6 +233,7 @@ Message {}	Viesti {}
 Messages	Viestit
 Messages are encrypted for the people in a conversation when they are sent, so someone who joins later cannot read what came before. This sends a copy of the newest messages to everyone in it now.	Viestit salataan keskustelun henkilöille, kun ne lähetetään, joten myöhemmin liittyvä ei voi lukea aiempia. Tämä lähettää kopion uusimmista viesteistä kaikille keskustelussa nyt.
 Messages are end-to-end encrypted with MLS: the server stores only ciphertext. Use TLS (https) for any server outside your computer.	Viestit ovat päästä päähän salattuja MLS-protokollalla: palvelin tallentaa vain salatekstin. Käytä TLS:ää (https) jokaisella palvelimella tietokoneesi ulkopuolella.
+Messages that name you, among those this computer has read.	Sinut mainitsevat viestit niistä, jotka tämä tietokone on lukenut.
 Minimize	Pienennä
 Monitoring	Valvonta
 More	Lisää
@@ -233,6 +246,7 @@ Nature	Luonto
 New device in this conversation: {}	Uusi laite tässä keskustelussa: {}
 New direct message	Uusi suora viesti
 New line	Uusi rivi
+New message	Uusi viesti
 New messages	Uudet viestit
 New password	Uusi salasana
 New recovery codes	Uudet palautuskoodit
@@ -241,6 +255,7 @@ No GitHub activity yet, or the integration is not configured.	Ei GitHub-toiminta
 No camera was found.	Kameraa ei löytynyt.
 No channel selected	Kanavaa ei ole valittu
 No conversation matches.	Yksikään keskustelu ei täsmää.
+No files here yet.	Täällä ei ole vielä tiedostoja.
 No integrations in this channel yet.	Tässä kanavassa ei ole vielä integraatioita.
 No messages yet. Say hello.	Ei viestejä vielä. Sano hei.
 No microphone was found.	Mikrofonia ei löytynyt.
@@ -251,6 +266,8 @@ No speaker was found.	Kaiutinta ei löytynyt.
 No topic yet	Ei aihetta vielä
 No votes yet	Ei ääniä vielä
 Nobody else is here yet. Invite someone first.	Täällä ei ole vielä ketään muuta. Kutsu ensin joku.
+Nobody has mentioned you here yet.	Kukaan ei ole vielä maininnut sinua täällä.
+Nobody is in a call right now.	Kukaan ei ole juuri nyt puhelussa.
 Nodalia	Nodalia
 Nodalia controls	Nodalia-säätimet
 Not end-to-end encrypted	Ei päästä päähän salattu
@@ -276,6 +293,7 @@ Only people with an invitation can register.	Vain kutsun saaneet voivat rekister
 Only the owner can manage this organization; other organization roles have the same permissions.	Vain omistaja voi hallita tätä organisaatiota; muilla organisaatiorooleilla on samat oikeudet.
 Only the people you add can see it and read it.	Vain lisäämäsi ihmiset voivat nähdä ja lukea sen.
 Only these devices can read what is said here. The server cannot. Compare fingerprints in person to be sure.	Vain nämä laitteet voivat lukea täällä sanotun. Palvelin ei voi. Vertaa sormenjälkiä henkilökohtaisesti varmistaaksesi.
+Only you can see this list.	Vain sinä näet tämän luettelon.
 Open	Avaa
 Open a thread	Avaa ketju
 Open source, self-hosted team chat.	Avoimen lähdekoodin, itse isännöity tiimichat.
@@ -298,8 +316,10 @@ Paste this key:	Liitä tämä avain:
 Pause	Keskeytä
 People	Ihmiset
 People can choose several answers	Ihmiset voivat valita useita vastauksia
+Pick a conversation at the left to start a call there.	Valitse vasemmalta keskustelu aloittaaksesi puhelun siinä.
 Pick what to connect to this channel. Each one posts its notices here.	Valitse, mitä tähän kanavaan yhdistetään. Jokainen julkaisee ilmoituksensa tänne.
 Pin to channel	Kiinnitä kanavaan
+Pinned	Kiinnitetyt
 Pinned messages	Kiinnitetyt viestit
 Play	Toista
 Plugins	Liitännäiset
@@ -345,12 +365,14 @@ Review	Tarkistus
 Save	Tallenna
 Save file	Tallenna tiedosto
 Save for later	Tallenna myöhempää varten
+Saved	Tallennetut
 Saved messages	Tallennetut viestit
 Saved {}.	Tallennettu {}.
 Scan this code with an authenticator app (any app that supports TOTP), or type the key. Then enter the six digits it shows.	Skannaa tämä koodi todennussovelluksella (mikä tahansa TOTP-tukea tukeva sovellus) tai kirjoita avain. Anna sitten sen näyttämät kuusi numeroa.
 Script	Komentosarja
 Search	Hae
 Search messages	Hae viestejä
+Search messages and files	Hae viestejä ja tiedostoja
 Search results	Hakutulokset
 Security alert	Turvallisuushälytys
 Security and devices	Turvallisuus ja laitteet
@@ -371,6 +393,7 @@ Server	Palvelin
 Sessions	Istunnot
 Set up	Määritä
 Set up a web connection	Määritä verkkoyhteys
+Settings	Asetukset
 Share	Jaa
 Share earlier messages	Jaa aiemmat viestit
 Shift+Enter starts a new line.	Shift+Enter aloittaa uuden rivin.
@@ -384,6 +407,7 @@ Sign in	Kirjaudu sisään
 Sign in to Ágora	Kirjaudu sisään Ágoraan
 Sign out other sessions	Kirjaa muut istunnot ulos
 Sign the body with this key. Send the HMAC-SHA256 in hex as sha256=… in the X-Agora-Signature header:	Allekirjoita runko tällä avaimella. Lähetä HMAC-SHA256 heksadesimaalina muodossa sha256=… X-Agora-Signature-otsakkeessa:
+Sign-in	Kirjautuminen
 Signed in	Kirjautunut sisään
 Signed out	Kirjautunut ulos
 Signed out. Sign in again.	Kirjauduttu ulos. Kirjaudu uudelleen sisään.
@@ -393,6 +417,7 @@ Someone	Joku
 Someone who can read them can share them: Details, then Share earlier messages.	Ne, jotka voivat lukea ne, voivat jakaa ne: Tiedot ja sitten Jaa aiemmat viestit.
 Speed	Nopeus
 Start a call	Aloita puhelu
+Start a call in {}	Aloita puhelu: {}
 Status	Tila
 Step {} of 3 · {}	Vaihe {} / 3 · {}
 Symbols	Symbolit
@@ -407,11 +432,14 @@ That file cannot be used as a picture.	Tiedostoa ei voi käyttää kuvana.
 That is not valid.	Se ei kelpaa.
 That no longer exists, or you cannot see it.	Sitä ei enää ole tai et voi nähdä sitä.
 The camera cannot be used: {}	Kameraa ei voi käyttää: {}
+The conversations with messages you have not read.	Keskustelut, joissa on lukemattomia viestejä.
 The desktop's own	Työpöydän oma
 The details panel	Tietopaneeli
 The key is shown only now. If you lose it, remove the connection and make a new one.	Avain näytetään vain nyt. Jos menetät sen, poista yhteys ja luo uusi.
+The language of the interface, and how times and dates are written.	Käyttöliittymän kieli sekä kellonaikojen ja päivämäärien esitystapa.
 The microphone cannot be used: {}	Mikrofonia ei voi käyttää: {}
 The name appears on every notice, so people know where it came from.	Nimi näkyy jokaisessa ilmoituksessa, jotta ihmiset tietävät, mistä se tuli.
+The newest files among the messages this computer has read.	Uusimmat tiedostot viesteistä, jotka tämä tietokone on lukenut.
 The password is not right.	Salasana ei ole oikein.
 The server address is not valid.	Palvelimen osoite ei kelpaa.
 The server answered something unexpected. Is it running a compatible version of Ágora?	Palvelin vastasi jotain odottamatonta. Käykö siinä Ágora-yhteensopiva versio?
@@ -419,6 +447,7 @@ The speaker cannot be used: {}	Kaiutinta ei voi käyttää: {}
 The system notification service is unavailable.	Järjestelmän ilmoituspalvelu ei ole käytettävissä.
 The voice message was too short to send.	Ääniviesti oli liian lyhyt lähetettäväksi.
 The window buttons on Linux.	Ikkunan painikkeet Linuxissa.
+The workspace's name and the people in it.	Työtilan nimi ja sen jäsenet.
 Theme	Teema
 There are no messages to share yet.	Jaettavia viestejä ei ole vielä.
 This account uses two-step verification.	Tässä tilissä on kaksivaiheinen vahvistus.
@@ -469,10 +498,12 @@ Website launch	Verkkosivuston julkaisu
 What are you up to?	Mitä puuhailet?
 What do you want to ask?	Mitä haluat kysyä?
 What do you want to connect?	Mitä haluat yhdistää?
+What other services can post in this channel.	Mitä muut palvelut voivat julkaista tällä kanavalla.
 What to connect	Mitä yhdistetään
 What you do	Mitä teet
 What you do, in a few words	Mitä teet, muutamalla sanalla
 When it is off, the session ends when the app closes.	Kun tämä on pois päältä, istunto päättyy sovelluksen sulkeutuessa.
+When this computer tells you about new messages.	Milloin tämä tietokone ilmoittaa uusista viesteistä.
 Who can see it	Kuka voi nähdä sen
 Window	Ikkuna
 Window buttons	Ikkunan painikkeet
@@ -484,6 +515,7 @@ Workspace name	Työtilan nimi
 Workspaces	Työtilat
 You are not a member of this channel.	Et ole tämän kanavan jäsen.
 You are not allowed to do that.	Et saa tehdä sitä.
+You are up to date.	Olet ajan tasalla.
 You can't join this call.	Et voi liittyä tähän puheluun.
 You don't belong to any workspace yet.	Et kuulu vielä mihinkään työtilaan.
 You have a new message.	Sinulla on uusi viesti.
@@ -491,11 +523,14 @@ You have a recovery key. If you forget your password, it lets you choose a new o
 You have no recovery key yet. Without one, only whoever runs this server can help you if you forget your password.	Sinulla ei ole vielä palautusavainta. Ilman sitä vain tämän palvelimen ylläpitäjä voi auttaa, jos unohdat salasanasi.
 You joined this call from another device.	Liityit tähän puheluun toiselta laitteelta.
 You will leave {} and lose access to its channels and messages. You can come back with a new invitation.	Poistut kohteesta {} ja menetät pääsyn sen kanaviin ja viesteihin. Voit palata uudella kutsulla.
+Your account	Tilisi
 Your account was deleted.	Tilisi poistettiin.
 Your devices	Laitteesi
+Your password, second factor and the devices that can read your messages.	Salasanasi, toinen tunnistustekijä ja laitteet, jotka voivat lukea viestejäsi.
 Your profile	Profiilisi
 Your profile and status are seen by the people in your workspaces and stored by the server. They are not end-to-end encrypted.	Profiilisi ja tilasi näkyvät työtilojesi ihmisille, ja palvelin tallentaa ne. Niitä ei ole salattu päästä päähän.
 Your session ended. Sign in again.	Istuntosi päättyi. Kirjaudu uudelleen sisään.
+Your session on this computer.	Istuntosi tällä tietokoneella.
 Your username	Käyttäjätunnuksesi
 added {}	lisäsi {}
 authentication failed	todennus epäonnistui
@@ -529,6 +564,7 @@ wrong username or password	väärä käyttäjätunnus tai salasana
 {} members	{} jäsentä
 {} mentions	{} mainintaa
 {} new messages	{} uutta viestiä
+{} notices	{} ilmoitusta
 {} people are typing…	{} ihmistä kirjoittaa…
 {} people in the call	{} ihmistä puhelussa
 {} people voted	{} ihmistä äänesti

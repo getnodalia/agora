@@ -18,9 +18,11 @@ Add	Ajouter
 Add a reaction	Ajouter une réaction
 Add an emoji	Ajouter un emoji
 Add an integration	Ajouter une intégration
+Add to the message	Ajouter au message
 Address	Adresse
 Admin	Administrateur
 Alerts from your servers and services.	Alertes de vos serveurs et services.
+All conversations	Toutes les conversations
 All messages	Tous les messages
 Another app	Une autre application
 Another app or script	Une autre application ou un autre script
@@ -44,6 +46,7 @@ Build or check	Build ou vérification
 Build server	Serveur de build
 Builds	Builds
 Builds and deployments: started, passed, failed.	Builds et déploiements : démarrés, réussis, échoués.
+Calls	Appels
 Calls are end-to-end encrypted.	Les appels sont chiffrés de bout en bout.
 Cancel	Annuler
 Cannot reach the server. Check the address and your connection.	Impossible de joindre le serveur. Vérifiez l'adresse et votre connexion.
@@ -55,6 +58,7 @@ Channel	Canal
 Channel name	Nom du canal
 Channels	Canaux
 Channels keep a conversation about one subject in one place.	Les canaux regroupent une conversation sur un même sujet, au même endroit.
+Chat	Chat
 Check for updates…	Rechercher des mises à jour…
 Check it works	Vérifier que ça fonctionne
 Choose new password	Choisir un nouveau mot de passe
@@ -151,16 +155,20 @@ Every conversation	Toutes les conversations
 Every device here supports post-quantum encryption, but this conversation still uses the classical one.	Chaque appareil ici prend en charge le chiffrement post-quantique, mais cette conversation utilise encore le chiffrement classique.
 Everyone in the workspace	Tous les membres de l'espace de travail
 Everyone in the workspace can find it and join.	Tous les membres de l'espace de travail peuvent le trouver et le rejoindre.
+Everything new	Tout ce qui est nouveau
 Everything that happens here stays on your server.	Tout ce qui se passe ici reste sur votre serveur.
 Exit full screen	Quitter le plein écran
 Expires after	Expire après
 Failed to send. Click to retry.	Échec de l'envoi. Cliquez pour réessayer.
+File	Fichier
+Files	Fichiers
 Finish in the other app	Terminer dans l'autre application
 Forgot your password?	Mot de passe oublié ?
 Forward	Transférer
 Forward to…	Transférer à…
 Forwarded.	Transféré.
 Full screen	Plein écran
+General	Général
 GitHub activity	Activité GitHub
 GitHub activity is visible to this workspace and the server. It is not end-to-end encrypted.	L'activité GitHub est visible par cet espace de travail et par le serveur. Elle n'est pas chiffrée de bout en bout.
 GitHub has to reach your server, so the address must be public and use https.	GitHub doit pouvoir joindre votre serveur : l'adresse doit donc être publique et utiliser https.
@@ -170,6 +178,9 @@ Guest	Invité
 High contrast	Contraste élevé
 Hito in #{}	Hito dans #{}
 How many messages	Nombre de messages
+How other people see you.	Comment les autres vous voient.
+How you write and what others see while you do.	Votre façon d'écrire et ce que les autres voient pendant ce temps.
+How Ágora looks on this computer.	L'apparence d'Ágora sur cet ordinateur.
 I have saved it	J'ai bien enregistré
 Images	Images
 In Hito, open the project and go to its settings, then Integrations.	Dans Hito, ouvrez le projet, allez dans ses paramètres, puis Intégrations.
@@ -178,6 +189,7 @@ Integrations	Intégrations
 Interface size	Taille de l'interface
 Invitation code	Code d'invitation
 Invitation code (if you have one)	Code d'invitation (si vous en avez un)
+Invite	Inviter
 Invite people	Inviter des personnes
 Invited members only	Membres invités uniquement
 Issue	Problème
@@ -221,6 +233,7 @@ Message {}	Message {}
 Messages	Messages
 Messages are encrypted for the people in a conversation when they are sent, so someone who joins later cannot read what came before. This sends a copy of the newest messages to everyone in it now.	Les messages sont chiffrés pour les personnes d'une conversation au moment de leur envoi : une personne qui arrive plus tard ne peut donc pas lire ce qui précède. Cette action envoie maintenant une copie des derniers messages à tous les membres.
 Messages are end-to-end encrypted with MLS: the server stores only ciphertext. Use TLS (https) for any server outside your computer.	Les messages sont chiffrés de bout en bout avec MLS : le serveur ne stocke que du texte chiffré. Utilisez TLS (https) pour tout serveur situé hors de votre ordinateur.
+Messages that name you, among those this computer has read.	Les messages qui vous citent, parmi ceux que cet ordinateur a lus.
 Minimize	Réduire
 Monitoring	Surveillance
 More	Plus
@@ -233,6 +246,7 @@ Nature	Nature
 New device in this conversation: {}	Nouvel appareil dans cette conversation : {}
 New direct message	Nouveau message direct
 New line	Nouvelle ligne
+New message	Nouveau message
 New messages	Nouveaux messages
 New password	Nouveau mot de passe
 New recovery codes	Nouveaux codes de récupération
@@ -241,6 +255,7 @@ No GitHub activity yet, or the integration is not configured.	Aucune activité G
 No camera was found.	Aucune caméra détectée.
 No channel selected	Aucun canal sélectionné
 No conversation matches.	Aucune conversation ne correspond.
+No files here yet.	Aucun fichier ici pour l'instant.
 No integrations in this channel yet.	Aucune intégration dans ce canal pour l'instant.
 No messages yet. Say hello.	Aucun message pour l'instant. Dites bonjour.
 No microphone was found.	Aucun microphone détecté.
@@ -251,6 +266,8 @@ No speaker was found.	Aucun haut-parleur détecté.
 No topic yet	Aucun sujet pour l'instant
 No votes yet	Aucun vote pour l'instant
 Nobody else is here yet. Invite someone first.	Personne d'autre n'est encore ici. Invitez d'abord quelqu'un.
+Nobody has mentioned you here yet.	Personne ne vous a encore mentionné ici.
+Nobody is in a call right now.	Personne n'est en appel pour le moment.
 Nodalia	Nodalia
 Nodalia controls	Commandes Nodalia
 Not end-to-end encrypted	Non chiffré de bout en bout
@@ -276,6 +293,7 @@ Only people with an invitation can register.	Seules les personnes invitées peuv
 Only the owner can manage this organization; other organization roles have the same permissions.	Seul le propriétaire peut gérer cette organisation ; les autres rôles de l'organisation ont les mêmes droits.
 Only the people you add can see it and read it.	Seule la personne que vous ajoutez peut la voir et la lire.
 Only these devices can read what is said here. The server cannot. Compare fingerprints in person to be sure.	Seuls ces appareils peuvent lire ce qui est dit ici. Le serveur ne le peut pas. Comparez les empreintes en personne pour en être sûr.
+Only you can see this list.	Vous seul voyez cette liste.
 Open	Ouvrir
 Open a thread	Ouvrir un fil
 Open source, self-hosted team chat.	Logiciel libre de messagerie d'équipe, auto-hébergé.
@@ -298,8 +316,10 @@ Paste this key:	Collez cette clé :
 Pause	Pause
 People	Personnes
 People can choose several answers	Les personnes peuvent choisir plusieurs réponses
+Pick a conversation at the left to start a call there.	Choisissez une conversation à gauche pour y démarrer un appel.
 Pick what to connect to this channel. Each one posts its notices here.	Choisissez ce que vous connectez à ce canal. Chacun y publiera ses notifications.
 Pin to channel	Épingler dans le canal
+Pinned	Épinglés
 Pinned messages	Messages épinglés
 Play	Lecture
 Plugins	Plugins
@@ -345,12 +365,14 @@ Review	Revoir
 Save	Enregistrer
 Save file	Enregistrer le fichier
 Save for later	Enregistrer pour plus tard
+Saved	Enregistrés
 Saved messages	Messages enregistrés
 Saved {}.	{} enregistré.
 Scan this code with an authenticator app (any app that supports TOTP), or type the key. Then enter the six digits it shows.	Scannez ce code avec une application d'authentification (toute application compatible TOTP), ou saisissez la clé. Saisissez ensuite les six chiffres affichés.
 Script	Script
 Search	Rechercher
 Search messages	Rechercher des messages
+Search messages and files	Rechercher des messages et des fichiers
 Search results	Résultats de recherche
 Security alert	Alerte de sécurité
 Security and devices	Sécurité et appareils
@@ -371,6 +393,7 @@ Server	Serveur
 Sessions	Sessions
 Set up	Configurer
 Set up a web connection	Configurer une connexion web
+Settings	Réglages
 Share	Partager
 Share earlier messages	Partager les messages précédents
 Shift+Enter starts a new line.	Maj+Entrée démarre une nouvelle ligne.
@@ -384,6 +407,7 @@ Sign in	Se connecter
 Sign in to Ágora	Se connecter à Ágora
 Sign out other sessions	Déconnecter les autres sessions
 Sign the body with this key. Send the HMAC-SHA256 in hex as sha256=… in the X-Agora-Signature header:	Signez le corps avec cette clé. Envoyez le HMAC-SHA256 en hexadécimal sous la forme sha256=… dans l'en-tête X-Agora-Signature :
+Sign-in	Connexion
 Signed in	Connecté
 Signed out	Déconnecté
 Signed out. Sign in again.	Déconnecté. Reconnectez-vous.
@@ -393,6 +417,7 @@ Someone	Quelqu'un
 Someone who can read them can share them: Details, then Share earlier messages.	Quiconque peut les lire peut les partager : Détails, puis Partager les messages précédents.
 Speed	Vitesse
 Start a call	Démarrer un appel
+Start a call in {}	Démarrer un appel dans {}
 Status	Statut
 Step {} of 3 · {}	Étape {} sur 3 · {}
 Symbols	Symboles
@@ -407,11 +432,14 @@ That file cannot be used as a picture.	Ce fichier ne peut pas servir d'image.
 That is not valid.	Ce n'est pas valide.
 That no longer exists, or you cannot see it.	Cela n'existe plus, ou vous ne pouvez pas le voir.
 The camera cannot be used: {}	La caméra ne peut pas être utilisée : {}
+The conversations with messages you have not read.	Les conversations avec des messages non lus.
 The desktop's own	Celui du bureau
 The details panel	Le panneau de détails
 The key is shown only now. If you lose it, remove the connection and make a new one.	La clé n'est affichée que maintenant. Si vous la perdez, retirez la connexion et créez-en une nouvelle.
+The language of the interface, and how times and dates are written.	La langue de l'interface et l'écriture des heures et des dates.
 The microphone cannot be used: {}	Le microphone ne peut pas être utilisé : {}
 The name appears on every notice, so people know where it came from.	Le nom apparaît dans chaque notification, pour que l'on sache d'où elle vient.
+The newest files among the messages this computer has read.	Les fichiers les plus récents parmi les messages que cet ordinateur a lus.
 The password is not right.	Le mot de passe n'est pas correct.
 The server address is not valid.	L'adresse du serveur n'est pas valide.
 The server answered something unexpected. Is it running a compatible version of Ágora?	Le serveur a renvoyé une réponse inattendue. Exécute-t-il une version compatible d'Ágora ?
@@ -419,6 +447,7 @@ The speaker cannot be used: {}	Le haut-parleur ne peut pas être utilisé : {}
 The system notification service is unavailable.	Le service de notifications du système n'est pas disponible.
 The voice message was too short to send.	Le message vocal était trop court pour être envoyé.
 The window buttons on Linux.	Les boutons de fenêtre sous Linux.
+The workspace's name and the people in it.	Le nom de l'espace de travail et les personnes qui s'y trouvent.
 Theme	Thème
 There are no messages to share yet.	Il n'y a encore aucun message à partager.
 This account uses two-step verification.	Ce compte utilise la validation en deux étapes.
@@ -469,10 +498,12 @@ Website launch	Lancement du site web
 What are you up to?	Quoi de neuf ?
 What do you want to ask?	Que voulez-vous demander ?
 What do you want to connect?	Que voulez-vous connecter ?
+What other services can post in this channel.	Ce que d'autres services peuvent publier dans ce canal.
 What to connect	Quoi connecter
 What you do	Votre activité
 What you do, in a few words	Votre activité, en quelques mots
 When it is off, the session ends when the app closes.	Lorsqu'elle est désactivée, la session prend fin à la fermeture de l'application.
+When this computer tells you about new messages.	Quand cet ordinateur vous avertit des nouveaux messages.
 Who can see it	Qui peut la voir
 Window	Fenêtre
 Window buttons	Boutons de fenêtre
@@ -484,6 +515,7 @@ Workspace name	Nom de l'espace de travail
 Workspaces	Espaces de travail
 You are not a member of this channel.	Vous n'êtes pas membre de ce canal.
 You are not allowed to do that.	Vous n'êtes pas autorisé à faire cela.
+You are up to date.	Vous êtes à jour.
 You can't join this call.	Vous ne pouvez pas rejoindre cet appel.
 You don't belong to any workspace yet.	Vous n'appartenez encore à aucun espace de travail.
 You have a new message.	Vous avez un nouveau message.
@@ -491,11 +523,14 @@ You have a recovery key. If you forget your password, it lets you choose a new o
 You have no recovery key yet. Without one, only whoever runs this server can help you if you forget your password.	Vous n'avez pas encore de clé de récupération. Sans elle, seule la personne qui gère ce serveur pourra vous aider si vous oubliez votre mot de passe.
 You joined this call from another device.	Vous avez rejoint cet appel depuis un autre appareil.
 You will leave {} and lose access to its channels and messages. You can come back with a new invitation.	Vous allez quitter {} et perdre l'accès à ses canaux et messages. Vous pourrez revenir avec une nouvelle invitation.
+Your account	Votre compte
 Your account was deleted.	Votre compte a été supprimé.
 Your devices	Vos appareils
+Your password, second factor and the devices that can read your messages.	Votre mot de passe, le second facteur et les appareils qui peuvent lire vos messages.
 Your profile	Votre profil
 Your profile and status are seen by the people in your workspaces and stored by the server. They are not end-to-end encrypted.	Votre profil et votre statut sont visibles par les personnes de vos espaces de travail et stockés par le serveur. Ils ne sont pas chiffrés de bout en bout.
 Your session ended. Sign in again.	Votre session a pris fin. Reconnectez-vous.
+Your session on this computer.	Votre session sur cet ordinateur.
 Your username	Votre nom d'utilisateur
 added {}	ajouté {}
 authentication failed	échec de l'authentification
@@ -529,6 +564,7 @@ wrong username or password	nom d'utilisateur ou mot de passe incorrect
 {} members	{} membres
 {} mentions	{} mentions
 {} new messages	{} nouveaux messages
+{} notices	{} notifications
 {} people are typing…	{} personnes écrivent…
 {} people in the call	{} personnes dans l'appel
 {} people voted	{} personnes ont voté

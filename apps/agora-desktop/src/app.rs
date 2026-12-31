@@ -74,6 +74,18 @@ pub struct Main {
     pub search: String,
     pub results: Option<(String, Vec<Message>)>,
     pub panel: Panel,
+    /// The rail's section on screen.
+    pub section: crate::sections::Section,
+    /// The chat section shows everything unread instead of a conversation.
+    pub inbox: bool,
+    /// The conversation a section is narrowed to.
+    pub filter: Option<ChannelId>,
+    /// The preference pane last shown.
+    pub pane: &'static str,
+    /// Messages that name this person; `None` while they are looked for.
+    pub mentions: Option<Vec<Message>>,
+    /// Messages that carry a file; `None` while they are looked for.
+    pub files: Option<Vec<Message>>,
     /// The message under the pointer, and whether it is in the main list (not the thread panel).
     pub hovered: Option<(MessageId, bool)>,
     pub last_typing: f64,
@@ -116,8 +128,8 @@ pub enum Panel {
     Search,
     /// The open channel's pinned messages.
     Pins,
-    /// The messages this person saved for later.
-    Saved,
+    /// The files of the open conversation.
+    Files,
 }
 
 /// Something a screen asked for.
@@ -175,7 +187,16 @@ pub enum Action {
     /// Save a message for later, or take it off the saved list.
     SetSaved(MessageId, bool),
     OpenPins,
-    OpenSaved,
+    /// Go to one of the rail's sections.
+    ShowSection(crate::sections::Section),
+    /// Show everything unread.
+    ShowInbox,
+    /// Narrow the section on screen to one conversation.
+    Filter(Option<ChannelId>),
+    /// Show one of the preference panes.
+    ShowPane(&'static str),
+    /// The files of the open conversation, in the details island.
+    OpenChannelFiles,
     SaveEdit(MessageId, String),
     Delete(MessageId),
     OpenDirect(UserId),
@@ -762,6 +783,12 @@ impl App {
             call_fullscreen: false,
             window_fullscreen: false,
             panel: Panel::Details,
+            section: crate::sections::Section::Chat,
+            inbox: false,
+            filter: None,
+            pane: "appearance",
+            mentions: None,
+            files: None,
             hovered: None,
             last_typing: 0.0,
             last_notification: None,
@@ -1322,6 +1349,19 @@ impl Main {
             Reply::Pins(channel, result) => {
                 self.model.pins.insert(channel, result?);
             }
+            Reply::Mentions(ws, result) => {
+                if self.model.workspace == Some(ws) {
+                    // A failed search shows as an empty list, with the error beside it.
+                    self.mentions = Some(Vec::new());
+                    self.mentions = Some(result?);
+                }
+            }
+            Reply::Files(ws, result) => {
+                if self.model.workspace == Some(ws) {
+                    self.files = Some(Vec::new());
+                    self.files = Some(result?);
+                }
+            }
             Reply::Saved(ws, result) => {
                 if self.model.workspace == Some(ws) {
                     self.model.saved = result?;
@@ -1733,12 +1773,73 @@ impl Main {
         self.model.thread = None;
         self.model.saved.clear();
         self.results = None;
+        self.filter = None;
+        self.mentions = None;
+        self.files = None;
         if self.panel != Panel::Details {
             self.panel = Panel::Details;
         }
         self.load_channels(net, ws);
         self.load_members(net, ws);
         self.load_saved(net, ws);
+        if self.section != crate::sections::Section::Chat {
+            self.show_section(net, self.section);
+        }
+    }
+
+    /// Show one of the rail's sections, loading what it lists.
+    pub fn show_section(&mut self, net: &Net, section: crate::sections::Section) {
+        use crate::sections::Section;
+        if self.section != section {
+            self.filter = None;
+        }
+        self.section = section;
+        self.inbox = false;
+        self.dialog = None;
+        let Some(ws) = self.model.workspace else {
+            return;
+        };
+        match section {
+            Section::Mentions => {
+                self.mentions = None;
+                let secure = self.secure.clone();
+                let me = self.model.me.clone();
+                net.run(async move {
+                    let result = secure
+                        .search(ws, &format!("@{}", me.username))
+                        .await
+                        .map(|r| {
+                            r.messages
+                                .into_iter()
+                                .filter(|m| {
+                                    m.author.id != me.id
+                                        && !m.deleted
+                                        && crate::mention::names(&m.body, &me.username)
+                                })
+                                .collect()
+                        });
+                    Reply::Mentions(ws, result)
+                });
+            }
+            Section::Saved => self.load_saved(net, ws),
+            Section::Files => self.load_files(net),
+            Section::Chat | Section::Calls => {}
+        }
+    }
+
+    fn load_files(&mut self, net: &Net) {
+        let Some(ws) = self.model.workspace else {
+            return;
+        };
+        self.files = None;
+        let secure = self.secure.clone();
+        net.run(async move {
+            let result = secure
+                .search(ws, agora_core::content::FILE_PREFIX)
+                .await
+                .map(|r| r.messages);
+            Reply::Files(ws, result)
+        });
     }
 
     pub fn select_channel(&mut self, net: &Net, id: ChannelId) {
@@ -2162,7 +2263,11 @@ impl Main {
                 self.select_workspace(net, ws);
             }
             Action::SelectWorkspace(ws) => self.select_workspace(net, ws),
-            Action::SelectChannel(id) => self.select_channel(net, id),
+            Action::SelectChannel(id) => {
+                self.section = crate::sections::Section::Chat;
+                self.inbox = false;
+                self.select_channel(net, id);
+            }
             Action::JoinChannel(id) => {
                 let client = self.client.clone();
                 net.run(async move { Reply::ChannelOpened(client.join_channel(id).await) });
@@ -2327,11 +2432,21 @@ impl Main {
                     self.load_pins(net, channel);
                 }
             }
-            Action::OpenSaved => {
-                self.panel = Panel::Saved;
-                if let Some(ws) = self.model.workspace {
-                    self.load_saved(net, ws);
-                }
+            Action::ShowSection(section) => {
+                self.show_section(net, section);
+            }
+            Action::ShowInbox => {
+                self.show_section(net, crate::sections::Section::Chat);
+                self.inbox = true;
+            }
+            Action::Filter(channel) => self.filter = channel,
+            Action::ShowPane(pane) => {
+                self.pane = pane;
+                self.dialog = Some(dialogs::Dialog::Preferences);
+            }
+            Action::OpenChannelFiles => {
+                self.panel = Panel::Files;
+                self.load_files(net);
             }
             Action::SaveEdit(id, body) => {
                 self.dialog = None;
@@ -2696,6 +2811,8 @@ impl Main {
                 });
             }
             Action::OpenResult(message) => {
+                self.section = crate::sections::Section::Chat;
+                self.inbox = false;
                 self.select_channel(net, message.channel_id);
                 if let Some(root) = message.thread_root_id {
                     self.panel = Panel::Thread;

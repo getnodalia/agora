@@ -18,9 +18,11 @@ Add	Добави
 Add a reaction	Добави реакция
 Add an emoji	Добави емоджи
 Add an integration	Добави интеграция
+Add to the message	Добавяне към съобщението
 Address	Адрес
 Admin	Администратор
 Alerts from your servers and services.	Известия от вашите сървъри и услуги.
+All conversations	Всички разговори
 All messages	Всички съобщения
 Another app	Друго приложение
 Another app or script	Друго приложение или скрипт
@@ -44,6 +46,7 @@ Build or check	Сглоби или провери
 Build server	Сървър за сглобяване
 Builds	Сглобявания
 Builds and deployments: started, passed, failed.	Сглобявания и внедрявания: стартирани, успешни, неуспешни.
+Calls	Обаждания
 Calls are end-to-end encrypted.	Разговорите са криптирани от край до край.
 Cancel	Отказ
 Cannot reach the server. Check the address and your connection.	Не може да се свърже със сървъра. Проверете адреса и връзката.
@@ -55,6 +58,7 @@ Channel	Канал
 Channel name	Име на канала
 Channels	Канали
 Channels keep a conversation about one subject in one place.	Каналите съхраняват разговор за една тема на едно място.
+Chat	Чат
 Check for updates…	Провери за актуализации…
 Check it works	Проверете дали работи
 Choose new password	Изберете нова парола
@@ -151,16 +155,20 @@ Every conversation	Всички разговори
 Every device here supports post-quantum encryption, but this conversation still uses the classical one.	Всички устройства тук поддържат постквантово криптиране, но този разговор все още използва класическото.
 Everyone in the workspace	Всички в работното пространство
 Everyone in the workspace can find it and join.	Всеки в работното пространство може да го намери и да се присъедини.
+Everything new	Всичко ново
 Everything that happens here stays on your server.	Всичко, което се случва тук, остава на вашия сървър.
 Exit full screen	Излез от цял екран
 Expires after	Изтича след
 Failed to send. Click to retry.	Неуспешно изпращане. Щракнете, за да опитате отново.
+File	Файл
+Files	Файлове
 Finish in the other app	Завършете в другото приложение
 Forgot your password?	Забравихте паролата?
 Forward	Препрати
 Forward to…	Препрати до…
 Forwarded.	Препратено.
 Full screen	Цял екран
+General	Общи
 GitHub activity	Активност в GitHub
 GitHub activity is visible to this workspace and the server. It is not end-to-end encrypted.	Активността в GitHub се вижда от това работно пространство и от сървъра. Не е криптирана от край до край.
 GitHub has to reach your server, so the address must be public and use https.	GitHub трябва да достига до вашия сървър, затова адресът трябва да е публичен и да използва https.
@@ -170,6 +178,9 @@ Guest	Гост
 High contrast	Висок контраст
 Hito in #{}	Hito в #{}
 How many messages	Колко съобщения
+How other people see you.	Така ви виждат другите.
+How you write and what others see while you do.	Как пишете и какво виждат другите през това време.
+How Ágora looks on this computer.	Как изглежда Ágora на този компютър.
 I have saved it	Запазих го
 Images	Изображения
 In Hito, open the project and go to its settings, then Integrations.	В Hito отворете проекта, влезте в настройките му, после в Интеграции.
@@ -178,6 +189,7 @@ Integrations	Интеграции
 Interface size	Размер на интерфейса
 Invitation code	Код за покана
 Invitation code (if you have one)	Код за покана (ако имате)
+Invite	Покани
 Invite people	Поканете хора
 Invited members only	Само поканени членове
 Issue	Проблем
@@ -221,6 +233,7 @@ Message {}	Съобщение {}
 Messages	Съобщения
 Messages are encrypted for the people in a conversation when they are sent, so someone who joins later cannot read what came before. This sends a copy of the newest messages to everyone in it now.	Съобщенията се криптират за хората в разговора при изпращане, така че някой, който се присъедини по-късно, не може да прочете предишните. Това сега изпраща копие на най-новите съобщения до всички в разговора.
 Messages are end-to-end encrypted with MLS: the server stores only ciphertext. Use TLS (https) for any server outside your computer.	Съобщенията са криптирани от край до край чрез MLS: сървърът съхранява само шифротекст. За всеки сървър извън вашия компютър използвайте TLS (https).
+Messages that name you, among those this computer has read.	Съобщения, в които сте споменати, сред прочетените от този компютър.
 Minimize	Минимизирай
 Monitoring	Мониторинг
 More	Още
@@ -233,6 +246,7 @@ Nature	Природа
 New device in this conversation: {}	Ново устройство в този разговор: {}
 New direct message	Нов директен разговор
 New line	Нов ред
+New message	Ново съобщение
 New messages	Нови съобщения
 New password	Нова парола
 New recovery codes	Нови кодове за възстановяване
@@ -241,6 +255,7 @@ No GitHub activity yet, or the integration is not configured.	Все още ня
 No camera was found.	Не е открита камера.
 No channel selected	Няма избран канал
 No conversation matches.	Няма съвпадащ разговор.
+No files here yet.	Тук още няма файлове.
 No integrations in this channel yet.	В този канал все още няма интеграции.
 No messages yet. Say hello.	Все още няма съобщения. Поздравете.
 No microphone was found.	Не е открит микрофон.
@@ -251,6 +266,8 @@ No speaker was found.	Не е открит високоговорител.
 No topic yet	Все още няма тема
 No votes yet	Все още няма гласове
 Nobody else is here yet. Invite someone first.	Още никой не е тук. Първо поканете някого.
+Nobody has mentioned you here yet.	Тук още никой не ви е споменавал.
+Nobody is in a call right now.	В момента никой не е в разговор.
 Nodalia	Nodalia
 Nodalia controls	Контроли на Nodalia
 Not end-to-end encrypted	Не е криптирано от край до край
@@ -276,6 +293,7 @@ Only people with an invitation can register.	Регистрация могат �
 Only the owner can manage this organization; other organization roles have the same permissions.	Само собственикът може да управлява тази организация; другите роли в организацията имат същите права.
 Only the people you add can see it and read it.	Само хората, които добавите, могат да го виждат и четат.
 Only these devices can read what is said here. The server cannot. Compare fingerprints in person to be sure.	Само тези устройства могат да четат казаното тук. Сървърът не може. Сверете отпечатъците лично, за да сте сигурни.
+Only you can see this list.	Само вие виждате този списък.
 Open	Отвори
 Open a thread	Отвори нишка
 Open source, self-hosted team chat.	Отворен код, самостоятелно хостван екипен чат.
@@ -298,8 +316,10 @@ Paste this key:	Поставете този ключ:
 Pause	Пауза
 People	Хора
 People can choose several answers	Може да се изберат няколко отговора
+Pick a conversation at the left to start a call there.	Изберете разговор отляво, за да започнете обаждане там.
 Pick what to connect to this channel. Each one posts its notices here.	Изберете какво да свържете към този канал. Всяко от тях ще публикува тук известията си.
 Pin to channel	Закачи в канала
+Pinned	Закачени
 Pinned messages	Закачени съобщения
 Play	Възпроизведи
 Plugins	Приставки
@@ -345,12 +365,14 @@ Review	Преглед
 Save	Запази
 Save file	Запази файла
 Save for later	Запази за по-късно
+Saved	Запазени
 Saved messages	Запазени съобщения
 Saved {}.	Запазено: {}.
 Scan this code with an authenticator app (any app that supports TOTP), or type the key. Then enter the six digits it shows.	Сканирайте този код с приложение за удостоверяване (всяко, което поддържа TOTP), или въведете ключа. После въведете шестте цифри, които показва.
 Script	Скрипт
 Search	Търсене
 Search messages	Търси в съобщенията
+Search messages and files	Търсене на съобщения и файлове
 Search results	Резултати от търсенето
 Security alert	Сигнал за сигурност
 Security and devices	Сигурност и устройства
@@ -371,6 +393,7 @@ Server	Сървър
 Sessions	Сесии
 Set up	Настрой
 Set up a web connection	Настрой уеб връзка
+Settings	Настройки
 Share	Сподели
 Share earlier messages	Сподели по-ранни съобщения
 Shift+Enter starts a new line.	Shift+Enter започва нов ред.
@@ -384,6 +407,7 @@ Sign in	Вход
 Sign in to Ágora	Вход в Ágora
 Sign out other sessions	Изведи другите сесии
 Sign the body with this key. Send the HMAC-SHA256 in hex as sha256=… in the X-Agora-Signature header:	Подпишете тялото с този ключ. Изпратете HMAC-SHA256 в шестнадесетичен вид като sha256=… в заглавието X-Agora-Signature:
+Sign-in	Вход
 Signed in	Влязохте
 Signed out	Излязохте
 Signed out. Sign in again.	Излязохте. Влезте отново.
@@ -393,6 +417,7 @@ Someone	Някой
 Someone who can read them can share them: Details, then Share earlier messages.	Могат да я споделят онези, които я виждат: Подробности, после Сподели по-ранни съобщения.
 Speed	Скорост
 Start a call	Започни разговор
+Start a call in {}	Започване на обаждане в {}
 Status	Състояние
 Step {} of 3 · {}	Стъпка {} от 3 · {}
 Symbols	Символи
@@ -407,11 +432,14 @@ That file cannot be used as a picture.	Този файл не може да се
 That is not valid.	Това не е валидно.
 That no longer exists, or you cannot see it.	Това вече го няма или не можете да го видите.
 The camera cannot be used: {}	Камерата не може да се използва: {}
+The conversations with messages you have not read.	Разговорите с непрочетени съобщения.
 The desktop's own	Собственият на компютъра
 The details panel	Панелът с подробности
 The key is shown only now. If you lose it, remove the connection and make a new one.	Ключът се показва само сега. Ако го загубите, премахнете връзката и създайте нова.
+The language of the interface, and how times and dates are written.	Езикът на интерфейса и изписването на часове и дати.
 The microphone cannot be used: {}	Микрофонът не може да се използва: {}
 The name appears on every notice, so people know where it came from.	Името се появява във всяко известие, за да се знае откъде идва.
+The newest files among the messages this computer has read.	Най-новите файлове сред съобщенията, прочетени от този компютър.
 The password is not right.	Паролата не е правилна.
 The server address is not valid.	Адресът на сървъра не е валиден.
 The server answered something unexpected. Is it running a compatible version of Ágora?	Сървърът отговори неочаквано. Работи ли на него съвместима версия на Ágora?
@@ -419,6 +447,7 @@ The speaker cannot be used: {}	Високоговорителят не може 
 The system notification service is unavailable.	Системната услуга за известия не е налична.
 The voice message was too short to send.	Гласовото съобщение е твърде кратко за изпращане.
 The window buttons on Linux.	Бутоните на прозореца в Linux.
+The workspace's name and the people in it.	Името на работното пространство и хората в него.
 Theme	Тема
 There are no messages to share yet.	Все още няма съобщения за споделяне.
 This account uses two-step verification.	Този акаунт използва двуетапно удостоверяване.
@@ -469,10 +498,12 @@ Website launch	Старт на сайт
 What are you up to?	Какво правите?
 What do you want to ask?	Какво искате да попитате?
 What do you want to connect?	Какво искате да свържете?
+What other services can post in this channel.	Какво могат да публикуват други услуги в този канал.
 What to connect	Какво да се свърже
 What you do	С какво се занимавате
 What you do, in a few words	С какво се занимавате, с няколко думи
 When it is off, the session ends when the app closes.	Когато е изключено, сесията приключва при затваряне на приложението.
+When this computer tells you about new messages.	Кога този компютър ви уведомява за нови съобщения.
 Who can see it	Кой може да го види
 Window	Прозорец
 Window buttons	Бутони на прозореца
@@ -484,6 +515,7 @@ Workspace name	Име на работното пространство
 Workspaces	Работни пространства
 You are not a member of this channel.	Не сте член на този канал.
 You are not allowed to do that.	Нямате право да направите това.
+You are up to date.	Всичко е прочетено.
 You can't join this call.	Не можете да се присъедините към този разговор.
 You don't belong to any workspace yet.	Още не принадлежите към никое работно пространство.
 You have a new message.	Имате ново съобщение.
@@ -491,11 +523,14 @@ You have a recovery key. If you forget your password, it lets you choose a new o
 You have no recovery key yet. Without one, only whoever runs this server can help you if you forget your password.	Още нямате ключ за възстановяване. Без него, ако забравите паролата си, може да помогне само този, който управлява сървъра.
 You joined this call from another device.	Присъединихте се към този разговор от друго устройство.
 You will leave {} and lose access to its channels and messages. You can come back with a new invitation.	Ще напуснете {} и ще загубите достъп до каналите и съобщенията му. Можете да се върнете с нова покана.
+Your account	Вашият акаунт
 Your account was deleted.	Акаунтът ви е изтрит.
 Your devices	Вашите устройства
+Your password, second factor and the devices that can read your messages.	Паролата, вторият фактор и устройствата, които могат да четат съобщенията ви.
 Your profile	Вашият профил
 Your profile and status are seen by the people in your workspaces and stored by the server. They are not end-to-end encrypted.	Профилът и статусът ви се виждат от хората във вашите работни пространства и се съхраняват от сървъра. Не са криптирани от край до край.
 Your session ended. Sign in again.	Сесията ви приключи. Влезте отново.
+Your session on this computer.	Вашата сесия на този компютър.
 Your username	Вашето потребителско име
 added {}	добави {}
 authentication failed	удостоверяването се провали
@@ -529,6 +564,7 @@ wrong username or password	грешно потребителско име или
 {} members	{} членове
 {} mentions	{} споменавания
 {} new messages	{} нови съобщения
+{} notices	Известия: {}
 {} people are typing…	{} души пишат…
 {} people in the call	{} души в разговора
 {} people voted	{} души гласуваха

@@ -35,7 +35,7 @@ designed, and nothing may weaken the encrypted mode to get these features.
 | Capability | Reference | Level | Evidence | Limits | Next |
 |---|---|---|---|---|---|
 | Workspaces, public and private channels, direct messages | Slack, Mattermost | 3 | `tests/mvp.rs` | No group DMs verified in this audit, no teams or departments, no shared channels between organizations | Group DMs check, teams (metadata) |
-| Threads, reactions, edits, deletions, mentions | Slack | 3 | `tests/mvp.rs`, `agora-storage` tests | Reactions are plain emoji and visible to the server; no custom emoji, no user-group mentions | Custom emoji (needs encrypted media), group mentions |
+| Threads, reactions, edits, deletions, mentions | Slack | 3 | `tests/mvp.rs`, `agora-storage` tests; desktop `mention` tests for the Mentions section | Reactions are plain emoji and visible to the server; no custom emoji, no user-group mentions | Custom emoji (needs encrypted media), group mentions |
 | Unread counts, read and delivered receipts | Slack, Teams | 3 | `tests/receipts.rs` | Receipts visible to every member; no setting to hide them | Per-workspace receipt policy |
 | Pins and saved messages | Slack | 3 | `tests/pins.rs` | | |
 | Rich text: Markdown subset, code, math | Slack, Teams | 1 | desktop renderer (small Markdown subset) | No syntax highlighting or formulas | Code highlighting |
@@ -54,7 +54,7 @@ designed, and nothing may weaken the encrypted mode to get these features.
 
 | Capability | Reference | Level | Evidence | Limits | Next |
 |---|---|---|---|---|---|
-| Search over messages | Slack | 2 | device-local search over the decrypted copy; server search respects access (`agora-storage` `search_respects_what_a_user_can_read`) | Only what the device has decrypted and kept; a new device searches nothing before it joined; no saved searches or operators verified | Local index with filters and operators |
+| Search over messages | Slack | 2 | device-local search over the decrypted copy; server search respects access (`agora-storage` `search_respects_what_a_user_can_read`) | Only what the device has decrypted and kept (the same holds for the Mentions and Files sections, which read from it, newest 50); a new device searches nothing before it joined; no saved searches or operators verified | Local index with filters and operators |
 | File and document search, OCR, semantic search | Slack, Teams | 0 | none | | |
 | Wikis, canvases, shared documents, CRDT editing | Slack Canvas, Teams | 0 | none | | Evaluate CRDT with Letra and Celdas |
 
@@ -69,7 +69,7 @@ designed, and nothing may weaken the encrypted mode to get these features.
 
 | Capability | Reference | Level | Evidence | Limits | Next |
 |---|---|---|---|---|---|
-| Encrypted files and image previews | Slack | 3 | `tests/files.rs`, desktop | 100 MB default, stored in the database; no resumable transfer, versioning, retention, quotas by organization or malware scanning (the server cannot scan ciphertext; scanning would be on devices) | Files outside the database, resumable upload |
+| Encrypted files and image previews | Slack | 3 | `tests/files.rs`, desktop; a Files section lists what this device has decrypted | 100 MB default, stored in the database; no resumable transfer, versioning, retention, quotas by organization or malware scanning (the server cannot scan ciphertext; scanning would be on devices) | Files outside the database, resumable upload |
 
 ## Automation and integrations
 

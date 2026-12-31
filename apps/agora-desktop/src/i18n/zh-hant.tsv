@@ -18,9 +18,11 @@ Add	新增
 Add a reaction	新增回應
 Add an emoji	新增表情符號
 Add an integration	新增整合
+Add to the message	加入訊息
 Address	位址
 Admin	管理員
 Alerts from your servers and services.	來自你的伺服器和服務的警示。
+All conversations	所有對話
 All messages	所有訊息
 Another app	其他應用程式
 Another app or script	其他應用程式或指令碼
@@ -44,6 +46,7 @@ Build or check	建置或檢查
 Build server	建置伺服器
 Builds	建置
 Builds and deployments: started, passed, failed.	建置與部署：已開始、已通過、失敗。
+Calls	通話
 Calls are end-to-end encrypted.	通話採用端對端加密。
 Cancel	取消
 Cannot reach the server. Check the address and your connection.	無法連線到伺服器。請檢查位址和網路連線。
@@ -55,6 +58,7 @@ Channel	頻道
 Channel name	頻道名稱
 Channels	頻道
 Channels keep a conversation about one subject in one place.	頻道會將同一主題的討論集中在一處。
+Chat	聊天
 Check for updates…	檢查更新…
 Check it works	檢查是否正常運作
 Choose new password	設定新密碼
@@ -151,16 +155,20 @@ Every conversation	所有對話
 Every device here supports post-quantum encryption, but this conversation still uses the classical one.	此處的所有裝置都支援抗量子加密，但此對話仍在使用傳統加密。
 Everyone in the workspace	工作區中的所有人
 Everyone in the workspace can find it and join.	工作區中的所有人都可以找到並加入。
+Everything new	所有新內容
 Everything that happens here stays on your server.	這裡發生的一切都保存在你的伺服器上。
 Exit full screen	結束全螢幕
 Expires after	有效期限
 Failed to send. Click to retry.	傳送失敗。點選即可重試。
+File	檔案
+Files	檔案
 Finish in the other app	在其他應用程式中完成
 Forgot your password?	忘記密碼？
 Forward	轉寄
 Forward to…	轉寄給…
 Forwarded.	已轉寄。
 Full screen	全螢幕
+General	一般
 GitHub activity	GitHub 活動
 GitHub activity is visible to this workspace and the server. It is not end-to-end encrypted.	GitHub 活動對此工作區和伺服器可見，未進行端對端加密。
 GitHub has to reach your server, so the address must be public and use https.	GitHub 需要連線到你的伺服器，因此位址必須公開並使用 https。
@@ -170,6 +178,9 @@ Guest	訪客
 High contrast	高對比
 Hito in #{}	#{} 中的 Hito
 How many messages	訊息數量
+How other people see you.	其他人看到的你。
+How you write and what others see while you do.	你如何書寫，以及期間其他人看到什麼。
+How Ágora looks on this computer.	Ágora 在這台電腦上的外觀。
 I have saved it	我已儲存
 Images	圖片
 In Hito, open the project and go to its settings, then Integrations.	在 Hito 中開啟專案，進入其設定，然後選擇「整合」。
@@ -178,6 +189,7 @@ Integrations	整合
 Interface size	介面大小
 Invitation code	邀請碼
 Invitation code (if you have one)	邀請碼（如有）
+Invite	邀請
 Invite people	邀請成員
 Invited members only	僅限受邀成員
 Issue	問題
@@ -221,6 +233,7 @@ Message {}	與 {} 的訊息
 Messages	訊息
 Messages are encrypted for the people in a conversation when they are sent, so someone who joins later cannot read what came before. This sends a copy of the newest messages to everyone in it now.	訊息在傳送時就會為對話中的成員加密，因此之後加入的人無法讀取先前的訊息。此操作會立即將最新訊息的副本傳送給對話中的所有人。
 Messages are end-to-end encrypted with MLS: the server stores only ciphertext. Use TLS (https) for any server outside your computer.	訊息使用 MLS 進行端對端加密：伺服器只儲存密文。若使用你電腦以外的伺服器，請使用 TLS（https）。
+Messages that name you, among those this computer has read.	這台電腦讀過的訊息中提到你的內容。
 Minimize	最小化
 Monitoring	監控
 More	更多
@@ -233,6 +246,7 @@ Nature	自然
 New device in this conversation: {}	此對話中的新裝置：{}
 New direct message	新私訊
 New line	新行
+New message	新訊息
 New messages	新訊息
 New password	新密碼
 New recovery codes	新復原碼
@@ -241,6 +255,7 @@ No GitHub activity yet, or the integration is not configured.	目前沒有 GitHu
 No camera was found.	找不到攝影機。
 No channel selected	未選取頻道
 No conversation matches.	沒有符合的對話。
+No files here yet.	這裡還沒有檔案。
 No integrations in this channel yet.	此頻道目前沒有整合。
 No messages yet. Say hello.	還沒有訊息。打個招呼吧。
 No microphone was found.	找不到麥克風。
@@ -251,6 +266,8 @@ No speaker was found.	找不到喇叭。
 No topic yet	目前沒有討論主題
 No votes yet	目前沒有投票
 Nobody else is here yet. Invite someone first.	這裡還沒有其他人。請先邀請成員。
+Nobody has mentioned you here yet.	這裡還沒有人提到你。
+Nobody is in a call right now.	目前沒有人在通話。
 Nodalia	Nodalia
 Nodalia controls	Nodalia 控制項
 Not end-to-end encrypted	未端對端加密
@@ -276,6 +293,7 @@ Only people with an invitation can register.	只有持有邀請的人才能註�
 Only the owner can manage this organization; other organization roles have the same permissions.	只有擁有者可以管理此組織；其他組織角色擁有相同的權限。
 Only the people you add can see it and read it.	只有你加入的人可以看到並閱讀。
 Only these devices can read what is said here. The server cannot. Compare fingerprints in person to be sure.	只有這些裝置能讀取此處的內容，伺服器無法讀取。請當面比對指紋以確認。
+Only you can see this list.	只有你看得到這份清單。
 Open	開啟
 Open a thread	開啟討論串
 Open source, self-hosted team chat.	開放原始碼、可自架的團隊聊天。
@@ -298,8 +316,10 @@ Paste this key:	貼上此金鑰：
 Pause	暫停
 People	人員
 People can choose several answers	可以選擇多個答案
+Pick a conversation at the left to start a call there.	在左側選擇一個對話，即可在其中發起通話。
 Pick what to connect to this channel. Each one posts its notices here.	選擇要連接到此頻道的項目。每個項目都會在此發布通知。
 Pin to channel	釘選到頻道
+Pinned	已釘選
 Pinned messages	釘選的訊息
 Play	播放
 Plugins	外掛程式
@@ -345,12 +365,14 @@ Review	審查
 Save	儲存
 Save file	儲存檔案
 Save for later	稍後再看
+Saved	已儲存
 Saved messages	已儲存的訊息
 Saved {}.	已儲存 {}。
 Scan this code with an authenticator app (any app that supports TOTP), or type the key. Then enter the six digits it shows.	使用驗證器應用程式（任何支援 TOTP 的應用程式）掃描此代碼，或輸入金鑰。然後輸入它顯示的六位數字。
 Script	指令碼
 Search	搜尋
 Search messages	搜尋訊息
+Search messages and files	搜尋訊息和檔案
 Search results	搜尋結果
 Security alert	安全性警示
 Security and devices	安全性與裝置
@@ -371,6 +393,7 @@ Server	伺服器
 Sessions	工作階段
 Set up	設定
 Set up a web connection	設定網路連線
+Settings	設定
 Share	分享
 Share earlier messages	分享較早的訊息
 Shift+Enter starts a new line.	Shift+Enter 開始新的一行。
@@ -384,6 +407,7 @@ Sign in	登入
 Sign in to Ágora	登入 Ágora
 Sign out other sessions	登出其他工作階段
 Sign the body with this key. Send the HMAC-SHA256 in hex as sha256=… in the X-Agora-Signature header:	以此金鑰為內容簽章。將內容的 HMAC-SHA256 十六進位值以 sha256=… 形式放入 X-Agora-Signature 標頭傳送：
+Sign-in	登入
 Signed in	已登入
 Signed out	已登出
 Signed out. Sign in again.	已登出。請重新登入。
@@ -393,6 +417,7 @@ Someone	某人
 Someone who can read them can share them: Details, then Share earlier messages.	能讀取這些訊息的人可以分享它們：點選「詳細資料」，然後選擇「分享較早的訊息」。
 Speed	速度
 Start a call	發起通話
+Start a call in {}	在 {} 中發起通話
 Status	狀態
 Step {} of 3 · {}	第 {} 步，共 3 步 · {}
 Symbols	符號
@@ -407,11 +432,14 @@ That file cannot be used as a picture.	此檔案無法用作圖片。
 That is not valid.	無效。
 That no longer exists, or you cannot see it.	已不存在，或你無權查看。
 The camera cannot be used: {}	無法使用攝影機：{}
+The conversations with messages you have not read.	有未讀訊息的對話。
 The desktop's own	桌面預設設定
 The details panel	詳細資料面板
 The key is shown only now. If you lose it, remove the connection and make a new one.	金鑰只會顯示這一次。如果遺失，請刪除此連線並重新建立。
+The language of the interface, and how times and dates are written.	介面語言，以及時間和日期的寫法。
 The microphone cannot be used: {}	無法使用麥克風：{}
 The name appears on every notice, so people know where it came from.	名稱會顯示在每則通知中，讓人們知道通知的來源。
+The newest files among the messages this computer has read.	這台電腦讀過的訊息中最新的檔案。
 The password is not right.	密碼不正確。
 The server address is not valid.	伺服器位址無效。
 The server answered something unexpected. Is it running a compatible version of Ágora?	伺服器傳回了非預期的回應。執行的是相容版本的 Ágora 嗎？
@@ -419,6 +447,7 @@ The speaker cannot be used: {}	無法使用喇叭：{}
 The system notification service is unavailable.	系統通知服務無法使用。
 The voice message was too short to send.	語音訊息太短，無法傳送。
 The window buttons on Linux.	Linux 上的視窗按鈕。
+The workspace's name and the people in it.	工作區名稱和其中的成員。
 Theme	主題
 There are no messages to share yet.	目前沒有可分享的訊息。
 This account uses two-step verification.	此帳號已啟用兩步驟驗證。
@@ -469,10 +498,12 @@ Website launch	網站上線
 What are you up to?	最近在忙什麼？
 What do you want to ask?	你想問什麼？
 What do you want to connect?	你想連接什麼？
+What other services can post in this channel.	其他服務可以在此頻道發布什麼。
 What to connect	要連接的項目
 What you do	你的工作內容
 What you do, in a few words	用幾句話描述你的工作
 When it is off, the session ends when the app closes.	關閉時，應用程式關閉後工作階段即結束。
+When this computer tells you about new messages.	這台電腦何時提醒你有新訊息。
 Who can see it	誰可以看到
 Window	視窗
 Window buttons	視窗按鈕
@@ -484,6 +515,7 @@ Workspace name	工作區名稱
 Workspaces	工作區
 You are not a member of this channel.	你不是此頻道的成員。
 You are not allowed to do that.	你沒有權限執行此操作。
+You are up to date.	已全部讀完。
 You can't join this call.	你無法加入此通話。
 You don't belong to any workspace yet.	你尚未加入任何工作區。
 You have a new message.	你有一則新訊息。
@@ -491,11 +523,14 @@ You have a recovery key. If you forget your password, it lets you choose a new o
 You have no recovery key yet. Without one, only whoever runs this server can help you if you forget your password.	你尚未建立復原金鑰。沒有它的話，忘記密碼後只能由管理此伺服器的人協助你。
 You joined this call from another device.	你已從其他裝置加入此通話。
 You will leave {} and lose access to its channels and messages. You can come back with a new invitation.	你將離開 {}，並失去其頻道和訊息的存取權限。你可以憑新的邀請重新加入。
+Your account	你的帳戶
 Your account was deleted.	你的帳號已被刪除。
 Your devices	你的裝置
+Your password, second factor and the devices that can read your messages.	密碼、第二驗證因素以及能讀取你訊息的裝置。
 Your profile	你的個人資料
 Your profile and status are seen by the people in your workspaces and stored by the server. They are not end-to-end encrypted.	你的個人資料和狀態對你所在工作區的成員可見，並由伺服器儲存。它們未進行端對端加密。
 Your session ended. Sign in again.	你的工作階段已結束。請重新登入。
+Your session on this computer.	你在這台電腦上的工作階段。
 Your username	你的使用者名稱
 added {}	已新增 {}
 authentication failed	驗證失敗
@@ -529,6 +564,7 @@ wrong username or password	使用者名稱或密碼錯誤
 {} members	{} 位成員
 {} mentions	{} 則提及
 {} new messages	{} 則新訊息
+{} notices	{} 則通知
 {} people are typing…	{} 人正在輸入…
 {} people in the call	通話中 {} 人
 {} people voted	{} 人已投票
