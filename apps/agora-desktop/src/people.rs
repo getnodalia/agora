@@ -559,11 +559,12 @@ fn camera_button(ui: &mut Ui, look: &Look, at: egui::Pos2, id: Id, label: &str) 
             .circle_filled(at, 15.0, color(p.control_bg_hover));
     }
     if let Some(icon) = nodalia_theme::icons::get("camera") {
-        nodalia_theme::icons::paint(
+        nodalia_theme::icons::suite::paint_tool(
             ui.painter(),
             rect.shrink(6.5),
             icon,
-            nodalia_theme::icons::Style::bold(color(p.text_primary)),
+            color(p.text_primary),
+            color(p.accent_text),
         );
     }
     response.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, label));

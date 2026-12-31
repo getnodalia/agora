@@ -14,6 +14,7 @@ use nodalia_theme::for_egui::color;
 use nodalia_theme::{font_size, Mode};
 
 use crate::app::{Action, App, Main, Panel, Screen};
+use crate::bubbles;
 use crate::chrome;
 use crate::dialogs::{self, Dialog};
 use crate::formats::{clock, date};
@@ -1176,7 +1177,7 @@ fn history(
                 anchor: memo.first.map(|(id, _)| id),
             };
             let tops = message_list(ui, main, look, feed, true, actions);
-            pending_list(ui, look, &main.model, &pending, actions);
+            pending_list(ui, look, &pending, actions);
             ui.add_space(8.0);
             // Older messages arrived above: keep what was being read where it was, instead of
             // leaving the view on the oldest of them.
@@ -1481,45 +1482,99 @@ fn message_item(
     threads: bool,
     actions: &mut Vec<Action>,
 ) {
-    let p = &look.palette;
     let me = main.model.me.clone();
-    let background = ui.painter().add(egui::Shape::Noop);
+    let own = message.author.id == me.id;
     let top = ui.cursor().min.y;
     ui.add_space(match (grouped, main.behaviour.compact) {
         (true, _) => 1.0,
-        (false, true) => 3.0,
-        (false, false) => 8.0,
+        (false, true) => 4.0,
+        (false, false) => 9.0,
     });
-    // Your own messages carry ticks at the right edge; the text stops before them.
-    let ticks_room = if main.model.status(message).is_some() {
-        28.0
-    } else {
-        0.0
-    };
-    ui.horizontal(|ui| {
-        ui.add_space(16.0);
-        message_gutter(ui, grouped, |ui| {
-            avatar_button(ui, look, &message.author, 36.0, actions);
+    let status = main.model.status(message);
+    let key = ui.scope_id().with(("bubble", message.id, threads));
+    let bubble = if own {
+        let right = ui.max_rect().right() - 16.0;
+        let cap = bubbles::cap(ui.max_rect().width() - 32.0, true);
+        let shown = bubbles::at_right(ui, key, right, cap, |ui| {
+            bubble(ui, main, look, message, grouped, status, threads, actions)
         });
-        ui.add_space(10.0);
-        ui.vertical(|ui| {
-            ui.set_max_width(ui.available_width() - 16.0 - ticks_room);
+        let under = key.with("reactions");
+        if has_reactions(message) {
+            bubbles::at_right(ui, under, right, cap, |ui| {
+                reactions(ui, look, message, me.id, actions);
+            });
+        }
+        if threads && message.reply_count > 0 {
+            bubbles::at_right(ui, key.with("replies"), right, cap, |ui| {
+                reply_link(ui, look, message, actions);
+            });
+        }
+        shown.inner
+    } else {
+        ui.horizontal(|ui| {
+            ui.add_space(16.0);
+            message_gutter(ui, grouped, |ui| {
+                avatar_button(ui, look, &message.author, 36.0, actions);
+            });
+            ui.add_space(10.0);
+            let cap = bubbles::cap(ui.available_width() - 16.0, false);
+            ui.vertical(|ui| {
+                ui.set_max_width(cap);
+                ui.spacing_mut().item_spacing.y = 2.0;
+                let rect = bubble(ui, main, look, message, grouped, status, threads, actions);
+                reactions(ui, look, message, me.id, actions);
+                if threads && message.reply_count > 0 {
+                    reply_link(ui, look, message, actions);
+                }
+                rect
+            })
+            .inner
+        })
+        .inner
+    };
+    ui.add_space(2.0);
+    let rect = Rect::from_min_max(
+        pos2(ui.max_rect().left(), top),
+        pos2(ui.max_rect().right(), ui.cursor().min.y),
+    );
+    let popup_open = egui::Popup::is_any_open(ui.ctx());
+    if ui.rect_contains_pointer(rect) && !popup_open {
+        main.hovered = Some((message.id, threads));
+    }
+    if main.hovered == Some((message.id, threads)) {
+        if !ui.rect_contains_pointer(rect) && !popup_open {
+            main.hovered = None;
+        } else if !message.deleted {
+            toolbar(ui, main, look, message, (rect, bubble), threads, actions);
+        }
+    }
+}
+
+/// One message's bubble: who wrote it on the first of their run, what it carries, and its time.
+/// Returns where it was drawn.
+#[allow(clippy::too_many_arguments)]
+fn bubble(
+    ui: &mut Ui,
+    main: &mut Main,
+    look: &Look,
+    message: &Message,
+    grouped: bool,
+    status: Option<crate::model::Status>,
+    threads: bool,
+    actions: &mut Vec<Action>,
+) -> Rect {
+    let p = &look.palette;
+    let own = message.author.id == main.model.me.id;
+    let username = main.model.me.username.clone();
+    bubbles::frame(look, own, !grouped)
+        .show(ui, |ui| {
             ui.spacing_mut().item_spacing.y = 2.0;
-            if !grouped {
-                ui.horizontal(|ui| {
-                    ui.spacing_mut().item_spacing.x = 8.0;
-                    ui.label(
-                        RichText::new(&message.author.display_name)
-                            .size(font_size::LARGE)
-                            .strong()
-                            .color(color(p.text_primary)),
-                    );
-                    ui.label(
-                        RichText::new(clock(message.created_at))
-                            .size(font_size::CAPTION)
-                            .color(color(p.text_tertiary)),
-                    );
-                });
+            if !grouped && !own {
+                ui.label(
+                    RichText::new(&message.author.display_name)
+                        .strong()
+                        .color(color(p.accent_text)),
+                );
             }
             if message.deleted {
                 ui.label(
@@ -1539,77 +1594,68 @@ fn message_item(
                     );
                 });
             } else {
-                message_content(ui, main, look, message, &me.username, actions);
-                if message.edited_at.is_some() {
-                    ui.label(
-                        RichText::new(tr("(edited)"))
-                            .size(font_size::CAPTION)
-                            .color(color(p.text_tertiary)),
-                    );
-                }
+                message_content(ui, main, look, message, &username, actions);
             }
-            reactions(ui, look, message, me.id, actions);
-            if threads && message.reply_count > 0 {
-                let text = if message.reply_count == 1 {
-                    tr("1 reply").to_string()
-                } else {
-                    trf("{} replies", &[&message.reply_count.to_string()])
-                };
-                if ui
-                    .link(RichText::new(text).strong().color(color(p.accent_text)))
-                    .clicked()
-                {
-                    actions.push(Action::OpenThread(message.id));
-                }
-            }
-        });
-    });
-    ui.add_space(2.0);
-    let rect = Rect::from_min_max(
-        pos2(ui.max_rect().left(), top),
-        pos2(ui.max_rect().right(), ui.cursor().min.y),
+            let ticks = status.map(|s| (message.id, threads, s));
+            bubble_foot(ui, look, message, ticks);
+        })
+        .response
+        .rect
+}
+
+/// The time at the foot of a bubble, with whether it was edited and, on this person's own, how
+/// far it got.
+fn bubble_foot(
+    ui: &mut Ui,
+    look: &Look,
+    message: &Message,
+    ticks: Option<(MessageId, bool, crate::model::Status)>,
+) {
+    let p = &look.palette;
+    let mut text = clock(message.created_at);
+    if message.edited_at.is_some() && !message.deleted {
+        text = format!("{} {text}", tr("(edited)"));
+    }
+    let galley = ui.painter().layout_no_wrap(
+        text,
+        egui::FontId::proportional(font_size::CAPTION),
+        color(p.text_tertiary),
     );
-    let popup_open = egui::Popup::is_any_open(ui.ctx());
-    if ui.rect_contains_pointer(rect) && !popup_open {
-        main.hovered = Some((message.id, threads));
-    }
-    if let Some(status) = main.model.status(message) {
-        let anchor = pos2(rect.right() - 20.0, rect.bottom() - 12.0);
-        let tick = Rect::from_center_size(anchor, vec2(20.0, 14.0));
+    let room = if ticks.is_some() { 24.0 } else { 0.0 };
+    let width = ui.min_rect().width().max(galley.size().x + room);
+    let (rect, _) = ui.allocate_exact_size(vec2(width, 14.0), Sense::hover());
+    let at = pos2(
+        rect.right() - room - galley.size().x,
+        rect.center().y - galley.size().y / 2.0,
+    );
+    ui.painter().galley(at, galley, color(p.text_tertiary));
+    if let Some((id, threads, status)) = ticks {
+        let anchor = pos2(rect.right() - 9.0, rect.center().y);
         widgets::ticks(ui.painter(), look, anchor, status.delivery);
-        let response = ui.interact(
-            tick,
-            ui.scope_id().with(("ticks", message.id, threads)),
+        ui.interact(
+            Rect::from_center_size(anchor, vec2(20.0, 14.0)),
+            ui.scope_id().with(("ticks", id, threads)),
             egui::Sense::hover(),
-        );
-        response.on_hover_text(status_text(status));
+        )
+        .on_hover_text(status_text(status));
     }
-    if main.hovered == Some((message.id, threads)) {
-        if !ui.rect_contains_pointer(rect) && !popup_open {
-            main.hovered = None;
-        } else {
-            ui.painter().set(
-                background,
-                egui::Shape::rect_filled(
-                    rect.shrink2(vec2(6.0, 0.0)),
-                    CornerRadius::same(10),
-                    color(p.control_bg_hover).gamma_multiply(0.5),
-                ),
-            );
-            if grouped {
-                // A run of messages from one person shows each one's time while it is pointed at.
-                ui.painter().text(
-                    pos2(rect.left() + 16.0 + 36.0, rect.top() + 11.0),
-                    egui::Align2::RIGHT_CENTER,
-                    clock(message.created_at),
-                    egui::FontId::proportional(font_size::CAPTION),
-                    color(p.text_tertiary),
-                );
-            }
-            if !message.deleted {
-                toolbar(ui, main, look, message, rect, threads, actions);
-            }
-        }
+}
+
+fn reply_link(ui: &mut Ui, look: &Look, message: &Message, actions: &mut Vec<Action>) {
+    let text = if message.reply_count == 1 {
+        tr("1 reply").to_string()
+    } else {
+        trf("{} replies", &[&message.reply_count.to_string()])
+    };
+    if ui
+        .link(
+            RichText::new(text)
+                .strong()
+                .color(color(look.palette.accent_text)),
+        )
+        .clicked()
+    {
+        actions.push(Action::OpenThread(message.id));
     }
 }
 
@@ -1690,20 +1736,33 @@ fn toolbar(
     main: &Main,
     look: &Look,
     message: &Message,
-    rect: Rect,
+    (row, bubble): (Rect, Rect),
     threads: bool,
     actions: &mut Vec<Action>,
 ) {
     let p = &look.palette;
+    let own = message.author.id == main.model.me.id;
     // Text this device cannot read cannot be edited from it either.
     let mine = message.author.id == main.model.me.id && !unreadable(message);
     // Reply in a thread is not offered inside one.
     let count = 4 + usize::from(threads);
     let width = count as f32 * 30.0 + 8.0;
-    let bar = Rect::from_min_size(
-        pos2(rect.right() - width - 16.0, rect.top() - 10.0),
-        vec2(width, 34.0),
+    // Beside the bubble, on the side with room; over its top edge when the window is too narrow.
+    let beside = if own {
+        bubble.left() - width - 8.0
+    } else {
+        bubble.right() + 8.0
+    };
+    let x = beside.clamp(
+        row.left() + 8.0,
+        (row.right() - width - 16.0).max(row.left() + 8.0),
     );
+    let y = if (x - beside).abs() < 0.5 {
+        bubble.top()
+    } else {
+        row.top() - 10.0
+    };
+    let bar = Rect::from_min_size(pos2(x, y), vec2(width, 34.0));
     let mut child = ui.new_child(
         UiBuilder::new()
             .max_rect(bar)
@@ -1817,18 +1876,26 @@ fn more_menu(
     }
 }
 
-fn reactions(ui: &mut Ui, look: &Look, message: &Message, me: UserId, actions: &mut Vec<Action>) {
-    let p = &look.palette;
-    // A poll shows its votes itself.
+/// The reactions to show under a message: a poll shows its votes itself.
+fn shown_reactions(message: &Message) -> Vec<&Reaction> {
     let poll = agora_core::content::Poll::parse(&message.body);
-    let shown: Vec<&Reaction> = message
+    message
         .reactions
         .iter()
         .filter(|r| {
             poll.as_ref()
                 .is_none_or(|p| crate::poll::answer(p, &r.emoji).is_none())
         })
-        .collect();
+        .collect()
+}
+
+fn has_reactions(message: &Message) -> bool {
+    !shown_reactions(message).is_empty()
+}
+
+fn reactions(ui: &mut Ui, look: &Look, message: &Message, me: UserId, actions: &mut Vec<Action>) {
+    let p = &look.palette;
+    let shown = shown_reactions(message);
     if shown.is_empty() {
         return;
     }
@@ -2050,26 +2117,15 @@ pub fn preview(body: &str, max: usize) -> String {
     }
 }
 
-fn pending_list(
-    ui: &mut Ui,
-    look: &Look,
-    model: &Model,
-    pending: &[Pending],
-    actions: &mut Vec<Action>,
-) {
+fn pending_list(ui: &mut Ui, look: &Look, pending: &[Pending], actions: &mut Vec<Action>) {
     let p = &look.palette;
     for item in pending {
         ui.add_space(4.0);
-        ui.horizontal(|ui| {
-            ui.add_space(16.0);
-            avatar(ui, look, &model.me, 36.0, None);
-            ui.add_space(10.0);
-            ui.vertical(|ui| {
-                ui.label(
-                    RichText::new(&model.me.display_name)
-                        .strong()
-                        .color(color(p.text_secondary)),
-                );
+        let right = ui.max_rect().right() - 16.0;
+        let cap = bubbles::cap(ui.max_rect().width() - 32.0, true);
+        let key = ui.scope_id().with(("pending", &item.nonce));
+        bubbles::at_right(ui, key, right, cap, |ui| {
+            bubbles::frame(look, true, true).show(ui, |ui| {
                 ui.label(RichText::new(preview(&item.body, 300)).color(color(p.text_secondary)));
                 if item.failed {
                     ui.horizontal(|ui| {
@@ -2605,7 +2661,7 @@ fn thread_panel(ui: &mut Ui, main: &mut Main, look: &Look, now: f64, actions: &m
                         anchor: None,
                     };
                     message_list(ui, main, look, feed, false, actions);
-                    pending_list(ui, look, &main.model, &pending, actions);
+                    pending_list(ui, look, &pending, actions);
                     if follow {
                         ui.scroll_to_cursor(Some(Align::BOTTOM));
                     }

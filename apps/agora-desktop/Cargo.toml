@@ -14,7 +14,6 @@ name = "agora"
 path = "src/main.rs"
 
 [dependencies]
-nodalia-arco = { git = "https://github.com/getnodalia/nodalia-design", rev = "48b31a2c56e357e1d02616ac48fe7f03220eba20", features = ["color-emoji"] }
 agora-core.workspace = true
 agora-protocol.workspace = true
 agora-client.workspace = true
@@ -23,6 +22,7 @@ eframe.workspace = true
 egui.workspace = true
 nodalia-app-icon.workspace = true
 nodalia-caption.workspace = true
+nodalia-arco = { workspace = true }
 nodalia-theme.workspace = true
 nodalia-update = { git = "https://github.com/getnodalia/nodalia-design", rev = "72971eb707c52d8ee30e0658f11269bb4a4eeef3", features = ["egui"] }
 tokio = { workspace = true, features = ["fs"] }

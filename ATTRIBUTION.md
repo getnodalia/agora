@@ -14,14 +14,15 @@ Every asset in this repository, with its author, source and licence. Code is `MI
 | `packaging/macos/dmg/dmg-layout.DS_Store` | Finder layout of the DMG window | Nodalia | written by `packaging/macos/dmg/generate.py` | MIT OR Apache-2.0 |
 
 Interface icons, colours and the window controls are drawn by `nodalia-theme`, from
-[nodalia-design](https://github.com/getnodalia/nodalia-design) (MIT). Text uses egui's default
-fonts (Ubuntu Light, Hack, Noto Emoji and emoji-icon-font, under their own open licences, inside
-the `epaint` crate). Characters those fonts lack, such as most emoji, are drawn with fonts
+[nodalia-design](https://github.com/getnodalia/nodalia-design) (MIT). Text uses Nodalia
+Arco, and code Nodalia Arco Mono, with their Korean, Arabic and Armenian faces, by Nodalia contributors ([OFL-1.1](https://openfontlicense.org),
+inside `nodalia-arco`), with egui's default fonts behind them (Ubuntu Light, Hack, Noto Emoji and
+emoji-icon-font, under their own open licences, inside the `epaint` crate). Characters those fonts lack, such as most emoji, are drawn with fonts
 already installed on the computer, read at run time and never shipped.
 
-## Nodalia Arco 1.250
+## Nodalia Arco 1.250, Arco Mono 1.320
 
-Interface typefaces by The Nodalia Project Authors. [Foundation](https://github.com/getnodalia/foundation/tree/230b07dc968cd1d6dcfa50edc93f8310b3ea815a/fonts) supplies the static UI and monospace fonts under SIL OFL 1.1. Include the following licence with redistributed application assets.
+Interface typefaces by The Nodalia Project Authors. [Foundation](https://github.com/getnodalia/foundation/tree/0c41421d1a217f16a18f9a32880b49d112cf9420/fonts) supplies the static UI and monospace fonts under SIL OFL 1.1. Include the following licence with redistributed application assets.
 
 Copyright 2026 The Nodalia Project Authors (https://github.com/getnodalia/foundation)
 
@@ -119,7 +120,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 ## Nodalia Emoji 1.0
 
-Nodalia Emoji 1.0 by The Nodalia Project Authors uses the same SIL OFL 1.1 licence as Arco. The [Nodalia Design adapter](https://github.com/getnodalia/nodalia-design/tree/48b31a2c56e357e1d02616ac48fe7f03220eba20/packages/gtk/crate/fonts/nodalia-emoji) bundles the Foundation colour font. Keep the OFL and Unicode data notices with the distributed fonts.
+Nodalia Emoji 1.0 by The Nodalia Project Authors uses the same SIL OFL 1.1 licence as Arco. The [Nodalia Design adapter](https://github.com/getnodalia/nodalia-design/tree/9b0cbafc101ee15a931d1e24282c58ba44459e0b/packages/gtk/crate/fonts/nodalia-emoji) bundles the Foundation colour font. Keep the OFL and Unicode data notices with the distributed fonts.
 
 UNICODE LICENSE V3
 

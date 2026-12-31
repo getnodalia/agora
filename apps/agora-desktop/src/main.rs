@@ -15,6 +15,7 @@
 )]
 
 mod app;
+mod bubbles;
 mod call;
 mod chrome;
 mod dialogs;
