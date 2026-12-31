@@ -54,7 +54,7 @@ nodalia-app-icon = { git = "https://github.com/getnodalia/nodalia-design", rev =
 nodalia-caption = { git = "https://github.com/getnodalia/nodalia-design", rev = "e862fd8e6151bde3903a45d0f659fd0087652011" }
 # Nodalia's own typefaces: the interface is drawn in Nodalia Arco.
 nodalia-arco = { git = "https://github.com/getnodalia/nodalia-design", rev = "9b0cbafc101ee15a931d1e24282c58ba44459e0b", features = ["color-emoji"] }
-nodalia-theme = { git = "https://github.com/getnodalia/nodalia-design", rev = "90f75b1e9d223e01e1070f2cababceed72c8f004", features = ["egui", "creator", "enterprise"] }
+nodalia-theme = { git = "https://github.com/getnodalia/nodalia-design", rev = "b2988ea4a7f1054b3919a1d0076f5a4d00253446", features = ["egui", "creator", "enterprise"] }
 directories = "6"
 chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
 png = "0.17"

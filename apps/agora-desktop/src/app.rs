@@ -305,7 +305,7 @@ pub enum Action {
 
 /// The interface's fonts: Nodalia Arco (Arco Mono for code), with egui's own behind them for the
 /// signs they lack.
-fn fonts() -> egui::FontDefinitions {
+pub(crate) fn fonts() -> egui::FontDefinitions {
     let mut fonts = egui::FontDefinitions::default();
     nodalia_arco::install!(egui, fonts, UI);
     fonts

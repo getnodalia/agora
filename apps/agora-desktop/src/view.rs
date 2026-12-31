@@ -576,7 +576,6 @@ fn conversation(
     panel_open: bool,
     actions: &mut Vec<Action>,
 ) {
-    let p = &look.palette;
     if main.model.workspaces.is_empty() {
         empty_state(
             ui,
@@ -606,15 +605,6 @@ fn conversation(
     };
 
     conversation_header(ui, main, look, &channel, panel_open, actions);
-    let line_y = ui.min_rect().bottom();
-    ui.painter().line_segment(
-        [
-            pos2(ui.max_rect().left(), line_y),
-            pos2(ui.max_rect().right(), line_y),
-        ],
-        Stroke::new(1.0, color(p.border_subtle)),
-    );
-
     call_bar(ui, main, look, &channel, actions);
 
     let hint = if channel.kind == ChannelKind::Direct {
@@ -807,13 +797,32 @@ fn header_actions(
         } else {
             trf("{} members", &[&channel.member_count.to_string()])
         };
-        ui.label(
-            RichText::new(count)
-                .size(font_size::SMALL)
-                .color(color(p.text_secondary)),
-        );
+        // The count gives way before the channel's name is cut short.
+        let name_width = ui
+            .painter()
+            .layout_no_wrap(
+                channel.name.clone(),
+                egui::FontId::proportional(font_size::TITLE),
+                color(p.text_primary),
+            )
+            .size()
+            .x;
+        if shows_member_count(ui.available_width(), name_width) {
+            ui.label(
+                RichText::new(count)
+                    .size(font_size::SMALL)
+                    .color(color(p.text_secondary)),
+            );
+        }
         member_faces(ui, main, look, channel.id);
     }
+}
+
+/// Whether "N members" fits beside the faces and still leaves the channel's name whole.
+fn shows_member_count(room: f32, name_width: f32) -> bool {
+    /// The words, the three faces and the spacing around them.
+    const COUNT_AND_FACES: f32 = 150.0;
+    room - COUNT_AND_FACES >= name_width
 }
 
 /// Up to three of the people whose devices are in the channel's encryption group.
@@ -3385,25 +3394,30 @@ fn encryption(ui: &mut Ui, main: &Main, look: &Look, channel: ChannelId) {
                     .size(font_size::SMALL)
                     .color(color(p.text_tertiary)),
                 );
-                for (name, prints) in &people {
-                    ui.add_space(8.0);
-                    ui.label(RichText::new(name).strong().color(color(p.text_primary)));
-                    for print in prints {
-                        ui.horizontal(|ui| {
-                            ui.label(
-                                RichText::new(print)
-                                    .monospace()
-                                    .size(font_size::CAPTION)
-                                    .color(color(p.text_secondary)),
-                            );
-                            if *print == mine {
-                                text_chip(ui, look, tr("This device"));
-                            }
-                        });
-                    }
-                }
+                fingerprint_list(ui, look, &people, &mine);
             });
         });
+}
+
+/// Each person's device fingerprints. "This device" sits under its print: the two side by side
+/// are wider than the details panel.
+fn fingerprint_list(ui: &mut Ui, look: &Look, people: &[(String, Vec<String>)], mine: &str) {
+    let p = &look.palette;
+    for (name, prints) in people {
+        ui.add_space(8.0);
+        ui.label(RichText::new(name).strong().color(color(p.text_primary)));
+        for print in prints {
+            ui.label(
+                RichText::new(print)
+                    .monospace()
+                    .size(font_size::CAPTION)
+                    .color(color(p.text_secondary)),
+            );
+            if print == mine {
+                text_chip(ui, look, tr("This device"));
+            }
+        }
+    }
 }
 
 /// What the conversation's key agreement is, and a warning when it should be better than it is.
@@ -3521,6 +3535,30 @@ mod tests {
         });
         output.textures_delta.clear();
         assert_eq!(widths.first(), widths.last());
+    }
+
+    #[test]
+    fn the_member_count_gives_way_to_the_channel_name() {
+        assert!(shows_member_count(400.0, 80.0));
+        assert!(!shows_member_count(200.0, 80.0));
+    }
+
+    #[test]
+    fn this_devices_fingerprint_fits_a_narrow_details_panel() {
+        let look = Look::new(*Mode::Light.palette());
+        let ctx = egui::Context::default();
+        let print = "F54E 99D0 FE4C 7818 4D99 76F3".to_string();
+        let people = vec![("Ana".to_string(), vec![print.clone()])];
+        let mut used = 0.0;
+        let mut output = ctx.run_ui(egui::RawInput::default(), |ui| {
+            ui.scope(|ui| {
+                ui.set_max_width(240.0);
+                fingerprint_list(ui, &look, &people, &print);
+                used = ui.min_rect().width();
+            });
+        });
+        output.textures_delta.clear();
+        assert!(used <= 240.5, "{used}");
     }
 
     #[test]

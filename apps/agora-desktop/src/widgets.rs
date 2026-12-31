@@ -45,6 +45,9 @@ pub fn emoji_button(ui: &mut Ui, look: &Look, label: &str, active: bool) -> egui
     response.on_hover_text(label)
 }
 
+/// What the save button and the space before it take on a file card.
+const SAVE_ROOM: f32 = 44.0;
+
 /// A file in a message: its kind, name and size, and a button to save it. True when the person
 /// asked to save it.
 pub fn file_card(ui: &mut Ui, look: &Look, attachment: &agora_core::content::Attachment) -> bool {
@@ -55,7 +58,8 @@ pub fn file_card(ui: &mut Ui, look: &Look, attachment: &agora_core::content::Att
         .corner_radius(10)
         .inner_margin(Margin::symmetric(10, 8))
         .show(ui, |ui| {
-            ui.set_max_width(360.0);
+            // Never wider than the bubble: a bare set_max_width also widens a narrower one.
+            ui.set_max_width(ui.available_width().min(360.0));
             ui.horizontal(|ui| {
                 let kind = if attachment.mime.starts_with("image/") {
                     "image"
@@ -65,7 +69,9 @@ pub fn file_card(ui: &mut Ui, look: &Look, attachment: &agora_core::content::Att
                 icon(ui, kind, 28.0, color(p.accent_text));
                 ui.add_space(4.0);
                 ui.vertical(|ui| {
-                    ui.set_max_width(250.0);
+                    // The name is cut short to leave room for the save button.
+                    let room = ui.available_width() - SAVE_ROOM;
+                    ui.set_max_width(room.clamp(0.0, 250.0));
                     ui.add(
                         egui::Label::new(
                             RichText::new(&attachment.name)
@@ -320,5 +326,34 @@ pub fn ticks(
             check(-2.5);
             check(2.5);
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_file_card_stays_inside_a_narrow_bubble() {
+        let look = Look::new(*nodalia_theme::Mode::Light.palette());
+        let file = agora_core::content::Attachment {
+            file: 1,
+            name: "release-checklist-for-the-public-launch.txt".into(),
+            mime: "text/plain".into(),
+            size: 47,
+            key: String::new(),
+            voice: None,
+        };
+        let ctx = egui::Context::default();
+        let mut used = 0.0;
+        let mut output = ctx.run_ui(egui::RawInput::default(), |ui| {
+            ui.scope(|ui| {
+                ui.set_max_width(240.0);
+                file_card(ui, &look, &file);
+                used = ui.min_rect().width();
+            });
+        });
+        output.textures_delta.clear();
+        assert!(used <= 240.5, "{used}");
     }
 }
