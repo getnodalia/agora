@@ -18,9 +18,11 @@ Add	추가
 Add a reaction	반응 추가
 Add an emoji	이모지 추가
 Add an integration	연동 추가
+Add to the message	메시지에 추가
 Address	주소
 Admin	관리자
 Alerts from your servers and services.	서버와 서비스의 알림이에요.
+All conversations	모든 대화
 All messages	모든 메시지
 Another app	다른 앱
 Another app or script	다른 앱 또는 스크립트
@@ -44,6 +46,7 @@ Build or check	빌드 또는 확인
 Build server	빌드 서버
 Builds	빌드
 Builds and deployments: started, passed, failed.	빌드와 배포: 시작됨, 성공, 실패.
+Calls	통화
 Calls are end-to-end encrypted.	통화는 종단간 암호화돼요.
 Cancel	취소
 Cannot reach the server. Check the address and your connection.	서버에 연결할 수 없어요. 주소와 연결 상태를 확인하세요.
@@ -55,6 +58,7 @@ Channel	채널
 Channel name	채널 이름
 Channels	채널
 Channels keep a conversation about one subject in one place.	채널은 한 주제에 대한 대화를 한곳에 모아 둬요.
+Chat	채팅
 Check for updates…	업데이트 확인…
 Check it works	작동하는지 확인하기
 Choose new password	새 비밀번호 설정
@@ -151,16 +155,20 @@ Every conversation	모든 대화
 Every device here supports post-quantum encryption, but this conversation still uses the classical one.	여기 있는 모든 기기는 양자내성 암호를 지원하지만, 이 대화는 여전히 기존 방식을 사용해요.
 Everyone in the workspace	워크스페이스의 모든 사람
 Everyone in the workspace can find it and join.	워크스페이스의 모든 사람이 찾아서 참여할 수 있어요.
+Everything new	모든 새 소식
 Everything that happens here stays on your server.	여기서 일어나는 모든 일은 내 서버에 남아요.
 Exit full screen	전체 화면 종료
 Expires after	만료 기간
 Failed to send. Click to retry.	보내지 못했어요. 클릭해서 다시 시도하세요.
+File	파일
+Files	파일
 Finish in the other app	다른 앱에서 마치기
 Forgot your password?	비밀번호를 잊으셨나요?
 Forward	전달
 Forward to…	다음으로 전달…
 Forwarded.	전달했어요.
 Full screen	전체 화면
+General	일반
 GitHub activity	GitHub 활동
 GitHub activity is visible to this workspace and the server. It is not end-to-end encrypted.	GitHub 활동은 이 워크스페이스와 서버에서 볼 수 있어요. 종단간 암호화되지 않아요.
 GitHub has to reach your server, so the address must be public and use https.	GitHub가 서버에 접속할 수 있어야 하므로 주소는 공개되어 있고 https를 사용해야 해요.
@@ -170,6 +178,9 @@ Guest	게스트
 High contrast	고대비
 Hito in #{}	#{}의 Hito
 How many messages	메시지 수
+How other people see you.	다른 사람에게 이렇게 보입니다.
+How you write and what others see while you do.	작성 방식과 그동안 다른 사람에게 보이는 것.
+How Ágora looks on this computer.	이 컴퓨터에서 Ágora가 보이는 모습.
 I have saved it	저장했어요
 Images	이미지
 In Hito, open the project and go to its settings, then Integrations.	Hito에서 프로젝트를 열고 설정으로 가서 연동을 선택하세요.
@@ -178,6 +189,7 @@ Integrations	연동
 Interface size	인터페이스 크기
 Invitation code	초대 코드
 Invitation code (if you have one)	초대 코드(있는 경우)
+Invite	초대
 Invite people	사람 초대
 Invited members only	초대받은 멤버만
 Issue	이슈
@@ -221,6 +233,7 @@ Message {}	{} 메시지
 Messages	메시지
 Messages are encrypted for the people in a conversation when they are sent, so someone who joins later cannot read what came before. This sends a copy of the newest messages to everyone in it now.	메시지는 보낼 때 대화의 사람들을 위해 암호화되므로, 나중에 참여한 사람은 이전 메시지를 읽을 수 없어요. 이 작업은 최신 메시지 사본을 지금 대화의 모든 사람에게 보내요.
 Messages are end-to-end encrypted with MLS: the server stores only ciphertext. Use TLS (https) for any server outside your computer.	메시지는 MLS 방식으로 종단간 암호화돼요. 서버는 암호문만 저장해요. 내 컴퓨터 밖의 서버에는 TLS(https)를 사용하세요.
+Messages that name you, among those this computer has read.	이 컴퓨터가 읽은 메시지 중 나를 언급한 메시지.
 Minimize	최소화
 Monitoring	모니터링
 More	더보기
@@ -233,6 +246,7 @@ Nature	자연
 New device in this conversation: {}	이 대화의 새 기기: {}
 New direct message	새 다이렉트 메시지
 New line	줄 바꿈
+New message	새 메시지
 New messages	새 메시지
 New password	새 비밀번호
 New recovery codes	새 복구 코드
@@ -241,6 +255,7 @@ No GitHub activity yet, or the integration is not configured.	아직 GitHub 활�
 No camera was found.	카메라를 찾을 수 없어요.
 No channel selected	선택된 채널 없음
 No conversation matches.	일치하는 대화가 없어요.
+No files here yet.	아직 파일이 없습니다.
 No integrations in this channel yet.	이 채널에는 아직 연동이 없어요.
 No messages yet. Say hello.	아직 메시지가 없어요. 인사를 건네 보세요.
 No microphone was found.	마이크를 찾을 수 없어요.
@@ -251,6 +266,8 @@ No speaker was found.	스피커를 찾을 수 없어요.
 No topic yet	아직 주제가 없어요
 No votes yet	아직 투표가 없어요
 Nobody else is here yet. Invite someone first.	아직 다른 사람이 없어요. 먼저 사람을 초대하세요.
+Nobody has mentioned you here yet.	아직 여기에서 나를 언급한 사람이 없습니다.
+Nobody is in a call right now.	지금 통화 중인 사람이 없습니다.
 Nodalia	Nodalia
 Nodalia controls	Nodalia 컨트롤
 Not end-to-end encrypted	종단간 암호화되지 않음
@@ -276,6 +293,7 @@ Only people with an invitation can register.	초대받은 사람만 가입할 �
 Only the owner can manage this organization; other organization roles have the same permissions.	이 조직은 소유자만 관리할 수 있어요. 다른 조직 역할도 같은 권한을 가져요.
 Only the people you add can see it and read it.	내가 추가한 사람만 보고 읽을 수 있어요.
 Only these devices can read what is said here. The server cannot. Compare fingerprints in person to be sure.	여기서 오가는 내용은 이 기기들만 읽을 수 있어요. 서버는 읽을 수 없어요. 확실히 하려면 직접 만나서 지문을 비교하세요.
+Only you can see this list.	이 목록은 나만 볼 수 있습니다.
 Open	열기
 Open a thread	스레드 열기
 Open source, self-hosted team chat.	오픈 소스 자체 호스팅 팀 채팅.
@@ -298,8 +316,10 @@ Paste this key:	이 키를 붙여 넣으세요:
 Pause	일시정지
 People	사람
 People can choose several answers	여러 답변을 선택할 수 있어요
+Pick a conversation at the left to start a call there.	왼쪽에서 대화를 골라 통화를 시작하세요.
 Pick what to connect to this channel. Each one posts its notices here.	이 채널에 연결할 항목을 선택하세요. 각 항목의 알림이 여기에 게시돼요.
 Pin to channel	채널에 고정
+Pinned	고정됨
 Pinned messages	고정된 메시지
 Play	재생
 Plugins	플러그인
@@ -345,12 +365,14 @@ Review	검토
 Save	저장
 Save file	파일 저장
 Save for later	나중에 보려고 저장
+Saved	저장됨
 Saved messages	저장된 메시지
 Saved {}.	{} 저장됨.
 Scan this code with an authenticator app (any app that supports TOTP), or type the key. Then enter the six digits it shows.	인증 앱(TOTP를 지원하는 앱이면 무엇이든)으로 이 코드를 스캔하거나 키를 입력하세요. 그런 다음 표시된 6자리 숫자를 입력하세요.
 Script	스크립트
 Search	검색
 Search messages	메시지 검색
+Search messages and files	메시지와 파일 검색
 Search results	검색 결과
 Security alert	보안 알림
 Security and devices	보안 및 기기
@@ -371,6 +393,7 @@ Server	서버
 Sessions	세션
 Set up	설정
 Set up a web connection	웹 연결 설정하기
+Settings	설정
 Share	공유
 Share earlier messages	이전 메시지 공유
 Shift+Enter starts a new line.	Shift+Enter를 누르면 새 줄이 시작돼요.
@@ -384,6 +407,7 @@ Sign in	로그인
 Sign in to Ágora	Ágora에 로그인
 Sign out other sessions	다른 세션에서 로그아웃
 Sign the body with this key. Send the HMAC-SHA256 in hex as sha256=… in the X-Agora-Signature header:	이 키로 본문에 서명하세요. 본문의 HMAC-SHA256을 16진수로 계산해 X-Agora-Signature 헤더에 sha256=… 형식으로 보내세요:
+Sign-in	로그인
 Signed in	로그인됨
 Signed out	로그아웃됨
 Signed out. Sign in again.	로그아웃했어요. 다시 로그인하세요.
@@ -393,6 +417,7 @@ Someone	누군가
 Someone who can read them can share them: Details, then Share earlier messages.	읽을 수 있는 사람은 공유할 수 있어요: 세부 정보, 그다음 이전 메시지 공유.
 Speed	속도
 Start a call	통화 시작
+Start a call in {}	{}에서 통화 시작
 Status	상태
 Step {} of 3 · {}	단계 {}/3 · {}
 Symbols	기호
@@ -407,11 +432,14 @@ That file cannot be used as a picture.	이 파일은 사진으로 사용할 수 
 That is not valid.	유효하지 않아요.
 That no longer exists, or you cannot see it.	더 이상 존재하지 않거나 볼 수 없어요.
 The camera cannot be used: {}	카메라를 사용할 수 없어요: {}
+The conversations with messages you have not read.	읽지 않은 메시지가 있는 대화.
 The desktop's own	데스크톱 기본 설정
 The details panel	세부 정보 패널
 The key is shown only now. If you lose it, remove the connection and make a new one.	키는 지금만 표시돼요. 잃어버리면 연결을 제거하고 새로 만드세요.
+The language of the interface, and how times and dates are written.	인터페이스 언어와 시간 및 날짜 표기 방식.
 The microphone cannot be used: {}	마이크를 사용할 수 없어요: {}
 The name appears on every notice, so people know where it came from.	이름은 모든 알림에 표시되어 사람들이 출처를 알 수 있어요.
+The newest files among the messages this computer has read.	이 컴퓨터가 읽은 메시지의 최신 파일.
 The password is not right.	비밀번호가 맞지 않아요.
 The server address is not valid.	서버 주소가 유효하지 않아요.
 The server answered something unexpected. Is it running a compatible version of Ágora?	서버가 예상치 못한 응답을 보냈어요. 호환되는 버전의 Ágora가 실행 중인가요?
@@ -419,6 +447,7 @@ The speaker cannot be used: {}	스피커를 사용할 수 없어요: {}
 The system notification service is unavailable.	시스템 알림 서비스를 사용할 수 없어요.
 The voice message was too short to send.	음성 메시지가 너무 짧아서 보낼 수 없어요.
 The window buttons on Linux.	Linux의 창 버튼.
+The workspace's name and the people in it.	워크스페이스 이름과 구성원.
 Theme	테마
 There are no messages to share yet.	아직 공유할 메시지가 없어요.
 This account uses two-step verification.	이 계정은 2단계 인증을 사용해요.
@@ -469,10 +498,12 @@ Website launch	웹사이트 출시
 What are you up to?	무엇을 하고 있나요?
 What do you want to ask?	무엇을 묻고 싶으세요?
 What do you want to connect?	무엇을 연결하고 싶으세요?
+What other services can post in this channel.	다른 서비스가 이 채널에 게시할 수 있는 내용.
 What to connect	연결할 항목
 What you do	하는 일
 What you do, in a few words	하는 일을 간단히
 When it is off, the session ends when the app closes.	끄면 앱을 닫을 때 세션이 끝나요.
+When this computer tells you about new messages.	이 컴퓨터가 새 메시지를 알려 주는 시점.
 Who can see it	볼 수 있는 사람
 Window	창
 Window buttons	창 버튼
@@ -484,6 +515,7 @@ Workspace name	워크스페이스 이름
 Workspaces	워크스페이스
 You are not a member of this channel.	이 채널의 멤버가 아니에요.
 You are not allowed to do that.	그 작업은 허용되지 않아요.
+You are up to date.	모두 읽었습니다.
 You can't join this call.	이 통화에 참여할 수 없어요.
 You don't belong to any workspace yet.	아직 어떤 워크스페이스에도 속해 있지 않아요.
 You have a new message.	새 메시지가 있어요.
@@ -491,11 +523,14 @@ You have a recovery key. If you forget your password, it lets you choose a new o
 You have no recovery key yet. Without one, only whoever runs this server can help you if you forget your password.	아직 복구 키가 없어요. 없으면 비밀번호를 잊었을 때 이 서버를 운영하는 사람만 도와줄 수 있어요.
 You joined this call from another device.	다른 기기에서 이 통화에 참여했어요.
 You will leave {} and lose access to its channels and messages. You can come back with a new invitation.	{}에서 나가게 되며 채널과 메시지에 대한 접근 권한을 잃어요. 새 초대를 받으면 다시 참여할 수 있어요.
+Your account	내 계정
 Your account was deleted.	계정이 삭제되었어요.
 Your devices	내 기기
+Your password, second factor and the devices that can read your messages.	비밀번호, 2단계 인증, 내 메시지를 읽을 수 있는 기기.
 Your profile	내 프로필
 Your profile and status are seen by the people in your workspaces and stored by the server. They are not end-to-end encrypted.	프로필과 상태는 워크스페이스의 사람들에게 보이고 서버에 저장돼요. 종단간 암호화되지 않아요.
 Your session ended. Sign in again.	세션이 종료되었어요. 다시 로그인하세요.
+Your session on this computer.	이 컴퓨터의 내 세션.
 Your username	내 사용자 이름
 added {}	{} 추가됨
 authentication failed	인증 실패
@@ -529,6 +564,7 @@ wrong username or password	사용자 이름 또는 비밀번호가 틀렸어요
 {} members	멤버 {}명
 {} mentions	멘션 {}개
 {} new messages	새 메시지 {}개
+{} notices	알림 {}개
 {} people are typing…	{}명이 입력 중…
 {} people in the call	통화 중 {}명
 {} people voted	{}명이 투표함

@@ -57,10 +57,10 @@ stores only ciphertext.
 <table>
   <tr>
     <td width="50%"><img src="docs/screenshots/light.png" alt="Ágora in its light theme, with a channel, its details and its people"></td>
-    <td width="50%"><img src="docs/screenshots/encrypted.png" alt="Two clients in an end-to-end encrypted channel; the details panel lists the devices that can read it with their fingerprints"></td>
+    <td width="50%"><img src="docs/screenshots/encrypted.png" alt="An end-to-end encrypted channel; the details panel says how many devices can read it and lists their fingerprints"></td>
   </tr>
   <tr>
-    <td><sub><b>Light theme</b>: the same islands in light; the theme is chosen in Preferences.</sub></td>
+    <td><sub><b>Light theme</b>: the same islands in light; the theme is chosen in Settings.</sub></td>
     <td><sub><b>End-to-end encryption</b>: the details panel lists the devices that can read a conversation, with fingerprints to compare in person.</sub></td>
   </tr>
   <tr>
@@ -70,10 +70,10 @@ stores only ciphertext.
     <td colspan="2"><img src="docs/screenshots/image-previews.png" alt="A picture sent to a channel shows as a preview in the message, with its name, size and caption"><br><sub><b>Image previews</b>: a picture is decrypted on your device and drawn in the message; a click saves the original.</sub></td>
   </tr>
   <tr>
-    <td colspan="2"><img src="docs/screenshots/voice-message.png" alt="A voice message playing in a direct conversation, beside the other person's profile with their picture, banner and status"><br><sub><b>Voice messages and profiles</b>: record from the composer, listen in the conversation; each person has a picture, a banner and a status.</sub></td>
+    <td colspan="2"><img src="docs/screenshots/voice-message.png" alt="A voice message in a direct conversation, beside the other person's profile with their picture, banner and status"><br><sub><b>Voice messages and profiles</b>: record from the composer, listen in the conversation; each person has a picture, a banner and a status.</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/screenshots/profile.png" alt="The Your profile window with picture, banner, name, title, about, colour and status"></td>
+    <td width="50%"><img src="docs/screenshots/profile.png" alt="Your profile in Settings, with picture, banner, name, title, about, colour and status"></td>
     <td width="50%"><img src="docs/screenshots/poll.png" alt="A poll with three answers and their votes in a channel"></td>
   </tr>
   <tr>
@@ -89,18 +89,18 @@ stores only ciphertext.
     <td><sub><b>Mentions</b>: typing <code>@</code> offers the people of the workspace; Up and Down choose, Enter or Tab complete.</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/screenshots/pins.png" alt="The pinned messages of a channel in the side panel, with the pin and bookmark buttons in the channel header"></td>
-    <td width="50%"><img src="docs/screenshots/workspace-admin.png" alt="The Manage this workspace window with the workspace name and each person's role"></td>
+    <td width="50%"><img src="docs/screenshots/pins.png" alt="The pinned messages of a channel in the side panel, opened from the pin button in the channel header"></td>
+    <td width="50%"><img src="docs/screenshots/workspace-admin.png" alt="Workspace settings with the workspace name and each person's role"></td>
   </tr>
   <tr>
-    <td><sub><b>Pinned messages</b>: pin what the channel should not lose; saved messages sit behind the bookmark.</sub></td>
+    <td><sub><b>Pinned messages</b>: pin what the channel should not lose; your saved messages have their own place on the left.</sub></td>
     <td><sub><b>Administration</b>: rename the workspace, change roles and remove people from the app.</sub></td>
   </tr>
   <tr>
     <td colspan="2"><img src="docs/screenshots/integrations.png" alt="Notices from a Hito project between the messages of a channel, marked as not end-to-end encrypted"><br><sub><b>Integrations</b>: a Hito project posts its milestones and finished tasks to the team's channel.</sub></td>
   </tr>
   <tr>
-    <td colspan="2"><img src="docs/screenshots/new-device.png" alt="A laptop signed in later: what was said before it joined stays encrypted, what follows it reads"><br><sub><b>A new device</b>: what was said before it joined stays encrypted, what follows it reads.</sub></td>
+    <td colspan="2"><img src="docs/screenshots/new-device.png" alt="A device signed in later: the earlier messages stay encrypted, with a note on how to have them shared"><br><sub><b>A new device</b>: what was said before it joined stays encrypted until a member who can read it shares it.</sub></td>
   </tr>
 </table>
 

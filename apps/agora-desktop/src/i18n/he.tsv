@@ -18,9 +18,11 @@ Add	הוסף
 Add a reaction	הוסף תגובה
 Add an emoji	הוסף אימוג׳י
 Add an integration	הוסף אינטגרציה
+Add to the message	הוספה להודעה
 Address	כתובת
 Admin	מנהל
 Alerts from your servers and services.	התראות מהשרתים והשירותים שלך.
+All conversations	כל השיחות
 All messages	כל ההודעות
 Another app	יישום אחר
 Another app or script	יישום אחר או סקריפט
@@ -44,6 +46,7 @@ Build or check	בנייה או בדיקה
 Build server	שרת בנייה
 Builds	בניות
 Builds and deployments: started, passed, failed.	בניות ופריסות: התחילו, עברו, נכשלו.
+Calls	שיחות קוליות
 Calls are end-to-end encrypted.	השיחות מוצפנות מקצה לקצה.
 Cancel	ביטול
 Cannot reach the server. Check the address and your connection.	לא ניתן להגיע לשרת. בדוק את הכתובת ואת החיבור שלך.
@@ -55,6 +58,7 @@ Channel	ערוץ
 Channel name	שם הערוץ
 Channels	ערוצים
 Channels keep a conversation about one subject in one place.	ערוצים שומרים שיחה על נושא אחד במקום אחד.
+Chat	צ'אט
 Check for updates…	בדוק עדכונים…
 Check it works	בדוק שזה עובד
 Choose new password	בחר סיסמה חדשה
@@ -151,16 +155,20 @@ Every conversation	כל שיחה
 Every device here supports post-quantum encryption, but this conversation still uses the classical one.	כל מכשיר כאן תומך בהצפנה פוסט-קוונטית, אבל השיחה הזו עדיין משתמשת בהצפנה הקלאסית.
 Everyone in the workspace	כל מי שבסביבת העבודה
 Everyone in the workspace can find it and join.	כל מי שבסביבת העבודה יכול למצוא אותו ולהצטרף.
+Everything new	כל החדש
 Everything that happens here stays on your server.	כל מה שקורה כאן נשאר בשרת שלך.
 Exit full screen	צא ממסך מלא
 Expires after	פג תוקף אחרי
 Failed to send. Click to retry.	השליחה נכשלה. לחץ כדי לנסות שוב.
+File	קובץ
+Files	קבצים
 Finish in the other app	סיים באפליקציה האחרת
 Forgot your password?	שכחת את הסיסמה?
 Forward	העבר הלאה
 Forward to…	העבר אל…
 Forwarded.	הועבר.
 Full screen	מסך מלא
+General	כללי
 GitHub activity	פעילות GitHub
 GitHub activity is visible to this workspace and the server. It is not end-to-end encrypted.	פעילות GitHub גלויה לסביבת העבודה ולשרת. היא אינה מוצפנת מקצה לקצה.
 GitHub has to reach your server, so the address must be public and use https.	GitHub צריך להגיע לשרת שלך, לכן הכתובת חייבת להיות ציבורית ולהשתמש ב-https.
@@ -170,6 +178,9 @@ Guest	אורח
 High contrast	ניגודיות גבוהה
 Hito in #{}	Hito ב-#{}
 How many messages	כמה הודעות
+How other people see you.	כך אחרים רואים אותך.
+How you write and what others see while you do.	איך כותבים, ומה אחרים רואים בזמן הכתיבה.
+How Ágora looks on this computer.	כך Ágora נראית במחשב הזה.
 I have saved it	שמרתי אותו
 Images	תמונות
 In Hito, open the project and go to its settings, then Integrations.	ב-Hito, פתח את הפרויקט ועבור להגדרותיו, ואז לאינטגרציות.
@@ -178,6 +189,7 @@ Integrations	אינטגרציות
 Interface size	גודל ממשק
 Invitation code	קוד הזמנה
 Invitation code (if you have one)	קוד הזמנה (אם יש לך)
+Invite	הזמנה
 Invite people	הזמן אנשים
 Invited members only	חברים מוזמנים בלבד
 Issue	בעיה
@@ -221,6 +233,7 @@ Message {}	הודעה {}
 Messages	הודעות
 Messages are encrypted for the people in a conversation when they are sent, so someone who joins later cannot read what came before. This sends a copy of the newest messages to everyone in it now.	הודעות מוצפנות לאנשים בשיחה בזמן השליחה, כך שמי שמצטרף מאוחר לא יכול לקרוא את מה שקדם לו. פעולה זו שולחת כעת עותק של ההודעות האחרונות לכולם בשיחה.
 Messages are end-to-end encrypted with MLS: the server stores only ciphertext. Use TLS (https) for any server outside your computer.	הודעות מוצפנות מקצה לקצה באמצעות MLS: השרת שומר רק טקסט מוצפן. השתמש ב-TLS (https) לכל שרת מחוץ למחשב שלך.
+Messages that name you, among those this computer has read.	הודעות שמזכירות אותך, מבין אלה שהמחשב הזה קרא.
 Minimize	מזער
 Monitoring	ניטור
 More	עוד
@@ -233,6 +246,7 @@ Nature	טבע
 New device in this conversation: {}	מכשיר חדש בשיחה הזו: {}
 New direct message	הודעה ישירה חדשה
 New line	שורה חדשה
+New message	הודעה חדשה
 New messages	הודעות חדשות
 New password	סיסמה חדשה
 New recovery codes	קודי שחזור חדשים
@@ -241,6 +255,7 @@ No GitHub activity yet, or the integration is not configured.	עדיין אין 
 No camera was found.	לא נמצאה מצלמה.
 No channel selected	לא נבחר ערוץ
 No conversation matches.	אין שיחה תואמת.
+No files here yet.	אין כאן קבצים עדיין.
 No integrations in this channel yet.	עדיין אין אינטגרציות בערוץ הזה.
 No messages yet. Say hello.	עדיין אין הודעות. אמור שלום.
 No microphone was found.	לא נמצא מיקרופון.
@@ -251,6 +266,8 @@ No speaker was found.	לא נמצא רמקול.
 No topic yet	עדיין אין נושא
 No votes yet	עדיין אין הצבעות
 Nobody else is here yet. Invite someone first.	עדיין אין אף אחד אחר כאן. הזמן מישהו קודם.
+Nobody has mentioned you here yet.	עוד לא הזכירו אותך כאן.
+Nobody is in a call right now.	אף אחד לא נמצא בשיחה כרגע.
 Nodalia	Nodalia
 Nodalia controls	פקדי Nodalia
 Not end-to-end encrypted	לא מוצפן מקצה לקצה
@@ -276,6 +293,7 @@ Only people with an invitation can register.	רק אנשים עם הזמנה י�
 Only the owner can manage this organization; other organization roles have the same permissions.	רק הבעלים יכול לנהל את הארגון הזה; לתפקידים אחרים בארגון יש אותן הרשאות.
 Only the people you add can see it and read it.	רק האנשים שאתה מוסיף יכולים לראות ולקרוא אותו.
 Only these devices can read what is said here. The server cannot. Compare fingerprints in person to be sure.	רק המכשירים האלה יכולים לקרוא מה נאמר כאן. השרת לא יכול. השווה טביעות אצבע פנים מול פנים כדי לוודא.
+Only you can see this list.	רק לך הרשימה הזאת מוצגת.
 Open	פתח
 Open a thread	פתח שרשור
 Open source, self-hosted team chat.	צ׳אט צוות בקוד פתוח, שמתארח עצמאית.
@@ -298,8 +316,10 @@ Paste this key:	הדבק את המפתח הזה:
 Pause	השהה
 People	אנשים
 People can choose several answers	אנשים יכולים לבחור כמה תשובות
+Pick a conversation at the left to start a call there.	בחרו שיחה משמאל כדי להתחיל בה שיחה קולית.
 Pick what to connect to this channel. Each one posts its notices here.	בחר מה לחבר לערוץ הזה. כל אחד מהם מפרסם כאן את ההודעות שלו.
 Pin to channel	הצמד לערוץ
+Pinned	נעוצות
 Pinned messages	הודעות מוצמדות
 Play	נגן
 Plugins	תוספים
@@ -345,12 +365,14 @@ Review	סקירה
 Save	שמור
 Save file	שמור קובץ
 Save for later	שמור לאחר כך
+Saved	שמורות
 Saved messages	הודעות שמורות
 Saved {}.	נשמר {}.
 Scan this code with an authenticator app (any app that supports TOTP), or type the key. Then enter the six digits it shows.	סרוק את הקוד הזה באפליקציית אימות (כל אפליקציה התומכת ב-TOTP), או הקלד את המפתח. ואז הזן את שש הספרות שהיא מציגה.
 Script	סקריפט
 Search	חיפוש
 Search messages	חפש הודעות
+Search messages and files	חיפוש הודעות וקבצים
 Search results	תוצאות חיפוש
 Security alert	התראת אבטחה
 Security and devices	אבטחה ומכשירים
@@ -371,6 +393,7 @@ Server	שרת
 Sessions	הפעלות
 Set up	הגדר
 Set up a web connection	הגדר חיבור רשת
+Settings	הגדרות
 Share	שתף
 Share earlier messages	שתף הודעות קודמות
 Shift+Enter starts a new line.	Shift+Enter מתחיל שורה חדשה.
@@ -384,6 +407,7 @@ Sign in	התחבר
 Sign in to Ágora	התחבר ל-Ágora
 Sign out other sessions	נתק הפעלות אחרות
 Sign the body with this key. Send the HMAC-SHA256 in hex as sha256=… in the X-Agora-Signature header:	חתום על הגוף במפתח הזה. שלח את ה-HMAC-SHA256 בהקסה בתור sha256=… בכותרת X-Agora-Signature:
+Sign-in	כניסה
 Signed in	מחובר
 Signed out	מנותק
 Signed out. Sign in again.	נותקת. התחבר שוב.
@@ -393,6 +417,7 @@ Someone	מישהו
 Someone who can read them can share them: Details, then Share earlier messages.	מי שיכול לקרוא אותן יכול לשתף אותן: פרטים, ואז שתף הודעות קודמות.
 Speed	מהירות
 Start a call	התחל שיחה
+Start a call in {}	התחלת שיחה ב-{}
 Status	סטטוס
 Step {} of 3 · {}	שלב {} מתוך 3 · {}
 Symbols	סמלים
@@ -407,11 +432,14 @@ That file cannot be used as a picture.	לא ניתן להשתמש בקובץ ה�
 That is not valid.	זה אינו תקף.
 That no longer exists, or you cannot see it.	זה כבר לא קיים, או שאינך יכול לראות אותו.
 The camera cannot be used: {}	לא ניתן להשתמש במצלמה: {}
+The conversations with messages you have not read.	שיחות עם הודעות שלא נקראו.
 The desktop's own	הגדרה של שולחן העבודה עצמו
 The details panel	לוח פרטים
 The key is shown only now. If you lose it, remove the connection and make a new one.	המפתח מוצג רק עכשיו. אם תאבד אותו, הסר את החיבור וצור חיבור חדש.
+The language of the interface, and how times and dates are written.	שפת הממשק ואופן כתיבת שעות ותאריכים.
 The microphone cannot be used: {}	לא ניתן להשתמש במיקרופון: {}
 The name appears on every notice, so people know where it came from.	השם מופיע בכל התראה, כדי שאנשים ידעו מאיפה היא הגיעה.
+The newest files among the messages this computer has read.	הקבצים החדשים ביותר מבין ההודעות שהמחשב הזה קרא.
 The password is not right.	הסיסמה אינה נכונה.
 The server address is not valid.	כתובת השרת אינה תקינה.
 The server answered something unexpected. Is it running a compatible version of Ágora?	השרת ענה משהו בלתי צפוי. האם הוא מריץ גרסה תואמת של Ágora?
@@ -419,6 +447,7 @@ The speaker cannot be used: {}	לא ניתן להשתמש ברמקול: {}
 The system notification service is unavailable.	שירות ההתראות של המערכת אינו זמין.
 The voice message was too short to send.	הודעה קולית קצרה מכדי לשלוח.
 The window buttons on Linux.	כפתורי החלון ב-Linux.
+The workspace's name and the people in it.	שם סביבת העבודה והאנשים שבה.
 Theme	ערכת נושא
 There are no messages to share yet.	אין עדיין הודעות לשיתוף.
 This account uses two-step verification.	לחשבון הזה יש אימות דו-שלבי.
@@ -469,10 +498,12 @@ Website launch	השקת אתר
 What are you up to?	במה אתה עסוק?
 What do you want to ask?	מה אתה רוצה לשאול?
 What do you want to connect?	מה אתה רוצה לחבר?
+What other services can post in this channel.	מה שירותים אחרים יכולים לפרסם בערוץ הזה.
 What to connect	מה לחבר
 What you do	מה אתה עושה
 What you do, in a few words	מה אתה עושה, במשפט או שניים
 When it is off, the session ends when the app closes.	כשזה כבוי, ההפעלה מסתיימת כשהאפליקציה נסגרת.
+When this computer tells you about new messages.	מתי המחשב הזה מודיע על הודעות חדשות.
 Who can see it	מי יכול לראות את זה
 Window	חלון
 Window buttons	כפתורי חלון
@@ -484,6 +515,7 @@ Workspace name	שם סביבת העבודה
 Workspaces	סביבות עבודה
 You are not a member of this channel.	אינך חבר בערוץ הזה.
 You are not allowed to do that.	אין לך הרשאה לעשות את זה.
+You are up to date.	הכול נקרא.
 You can't join this call.	אינך יכול להצטרף לשיחה הזו.
 You don't belong to any workspace yet.	אינך חבר בשום סביבת עבודה עדיין.
 You have a new message.	יש לך הודעה חדשה.
@@ -491,11 +523,14 @@ You have a recovery key. If you forget your password, it lets you choose a new o
 You have no recovery key yet. Without one, only whoever runs this server can help you if you forget your password.	עדיין אין לך מפתח שחזור. בלעדיו, רק מי שמפעיל את השרת יכול לעזור לך אם תשכח את הסיסמה.
 You joined this call from another device.	הצטרפת לשיחה הזו ממכשיר אחר.
 You will leave {} and lose access to its channels and messages. You can come back with a new invitation.	תעזוב את {} ותאבד את הגישה לערוצים ולהודעות שלה. תוכל לחזור עם הזמנה חדשה.
+Your account	החשבון שלך
 Your account was deleted.	החשבון שלך נמחק.
 Your devices	המכשירים שלך
+Your password, second factor and the devices that can read your messages.	הסיסמה, הגורם השני והמכשירים שיכולים לקרוא את ההודעות שלך.
 Your profile	הפרופיל שלך
 Your profile and status are seen by the people in your workspaces and stored by the server. They are not end-to-end encrypted.	הפרופיל והסטטוס שלך נראים לאנשים בסביבות העבודה שלך ונשמרים בשרת. הם אינם מוצפנים מקצה לקצה.
 Your session ended. Sign in again.	ההפעלה שלך הסתיימה. התחבר שוב.
+Your session on this computer.	ההפעלה שלך במחשב הזה.
 Your username	שם המשתמש שלך
 added {}	נוסף {}
 authentication failed	האימות נכשל
@@ -529,6 +564,7 @@ wrong username or password	שם משתמש או סיסמה שגויים
 {} members	{} חברים
 {} mentions	{} אזכורים
 {} new messages	{} הודעות חדשות
+{} notices	התראות: {}
 {} people are typing…	{} אנשים מקלידים…
 {} people in the call	{} אנשים בשיחה
 {} people voted	{} אנשים הצביעו

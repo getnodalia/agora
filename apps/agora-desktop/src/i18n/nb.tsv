@@ -18,9 +18,11 @@ Add	Legg til
 Add a reaction	Legg til en reaksjon
 Add an emoji	Legg til en emoji
 Add an integration	Legg til en integrasjon
+Add to the message	Legg til i meldingen
 Address	Adresse
 Admin	Administrator
 Alerts from your servers and services.	Varsler fra serverne og tjenestene dine.
+All conversations	Alle samtaler
 All messages	Alle meldinger
 Another app	En annen app
 Another app or script	En annen app eller et skript
@@ -44,6 +46,7 @@ Build or check	Bygg eller kontroller
 Build server	Byggserver
 Builds	Bygg
 Builds and deployments: started, passed, failed.	Bygg og utrullinger: startet, bestått, mislyktes.
+Calls	Anrop
 Calls are end-to-end encrypted.	Samtaler er ende-til-ende-kryptert.
 Cancel	Avbryt
 Cannot reach the server. Check the address and your connection.	Får ikke kontakt med serveren. Sjekk adressen og tilkoblingen din.
@@ -55,6 +58,7 @@ Channel	Kanal
 Channel name	Kanalnavn
 Channels	Kanaler
 Channels keep a conversation about one subject in one place.	Kanaler samler en samtale om ett emne på ett sted.
+Chat	Chat
 Check for updates…	Se etter oppdateringer…
 Check it works	Kontroller at det fungerer
 Choose new password	Velg nytt passord
@@ -151,16 +155,20 @@ Every conversation	Hver samtale
 Every device here supports post-quantum encryption, but this conversation still uses the classical one.	Alle enheter her støtter post-kvantekryptering, men denne samtalen bruker fortsatt den klassiske.
 Everyone in the workspace	Alle i arbeidsområdet
 Everyone in the workspace can find it and join.	Alle i arbeidsområdet kan finne den og bli med.
+Everything new	Alt nytt
 Everything that happens here stays on your server.	Alt som skjer her, blir på serveren din.
 Exit full screen	Avslutt fullskjerm
 Expires after	Utløper etter
 Failed to send. Click to retry.	Sending mislyktes. Klikk for å prøve igjen.
+File	Fil
+Files	Filer
 Finish in the other app	Fullfør i den andre appen
 Forgot your password?	Glemt passordet?
 Forward	Videresend
 Forward to…	Videresend til…
 Forwarded.	Videresendt.
 Full screen	Fullskjerm
+General	Generelt
 GitHub activity	GitHub-aktivitet
 GitHub activity is visible to this workspace and the server. It is not end-to-end encrypted.	GitHub-aktivitet er synlig for dette arbeidsområdet og serveren. Den er ikke ende-til-ende-kryptert.
 GitHub has to reach your server, so the address must be public and use https.	GitHub må nå serveren din, så adressen må være offentlig og bruke https.
@@ -170,6 +178,9 @@ Guest	Gjest
 High contrast	Høy kontrast
 Hito in #{}	Hito i #{}
 How many messages	Hvor mange meldinger
+How other people see you.	Slik ser andre deg.
+How you write and what others see while you do.	Hvordan du skriver, og hva andre ser imens.
+How Ágora looks on this computer.	Slik ser Ágora ut på denne datamaskinen.
 I have saved it	Jeg har lagret den
 Images	Bilder
 In Hito, open the project and go to its settings, then Integrations.	I Hito åpner du prosjektet, går til innstillingene og velger Integrasjoner.
@@ -178,6 +189,7 @@ Integrations	Integrasjoner
 Interface size	Grensesnittstørrelse
 Invitation code	Invitasjonskode
 Invitation code (if you have one)	Invitasjonskode (hvis du har en)
+Invite	Inviter
 Invite people	Inviter personer
 Invited members only	Kun inviterte medlemmer
 Issue	Sak
@@ -221,6 +233,7 @@ Message {}	Melding {}
 Messages	Meldinger
 Messages are encrypted for the people in a conversation when they are sent, so someone who joins later cannot read what came before. This sends a copy of the newest messages to everyone in it now.	Meldinger krypteres for personene i en samtale når de sendes, så noen som blir med senere, ikke kan lese det som ble skrevet før. Dette sender en kopi av de nyeste meldingene til alle i samtalen nå.
 Messages are end-to-end encrypted with MLS: the server stores only ciphertext. Use TLS (https) for any server outside your computer.	Meldinger er ende-til-ende-kryptert med MLS: serveren lagrer bare chiffertekst. Bruk TLS (https) for enhver server utenfor datamaskinen din.
+Messages that name you, among those this computer has read.	Meldinger som nevner deg, blant dem denne datamaskinen har lest.
 Minimize	Minimer
 Monitoring	Overvåking
 More	Mer
@@ -233,6 +246,7 @@ Nature	Natur
 New device in this conversation: {}	Ny enhet i denne samtalen: {}
 New direct message	Ny direktemelding
 New line	Ny linje
+New message	Ny melding
 New messages	Nye meldinger
 New password	Nytt passord
 New recovery codes	Nye gjenopprettingskoder
@@ -241,6 +255,7 @@ No GitHub activity yet, or the integration is not configured.	Ingen GitHub-aktiv
 No camera was found.	Fant ingen kamera.
 No channel selected	Ingen kanal valgt
 No conversation matches.	Ingen samtaler samsvarer.
+No files here yet.	Det er ingen filer her ennå.
 No integrations in this channel yet.	Ingen integrasjoner i denne kanalen ennå.
 No messages yet. Say hello.	Ingen meldinger ennå. Si hei.
 No microphone was found.	Fant ingen mikrofon.
@@ -251,6 +266,8 @@ No speaker was found.	Fant ingen høyttaler.
 No topic yet	Ingen emne ennå
 No votes yet	Ingen stemmer ennå
 Nobody else is here yet. Invite someone first.	Ingen andre er her ennå. Inviter noen først.
+Nobody has mentioned you here yet.	Ingen har nevnt deg her ennå.
+Nobody is in a call right now.	Ingen er i en samtale akkurat nå.
 Nodalia	Nodalia
 Nodalia controls	Nodalia-kontroller
 Not end-to-end encrypted	Ikke ende-til-ende-kryptert
@@ -276,6 +293,7 @@ Only people with an invitation can register.	Bare personer med en invitasjon kan
 Only the owner can manage this organization; other organization roles have the same permissions.	Bare eieren kan administrere denne organisasjonen; andre organisasjonsroller har de samme rettighetene.
 Only the people you add can see it and read it.	Bare personene du legger til kan se og lese den.
 Only these devices can read what is said here. The server cannot. Compare fingerprints in person to be sure.	Bare disse enhetene kan lese det som sies her. Serveren kan ikke. Sammenlign fingeravtrykk personlig for å være sikker.
+Only you can see this list.	Bare du ser denne listen.
 Open	Åpne
 Open a thread	Åpne en tråd
 Open source, self-hosted team chat.	Åpen kildekode, selvhostet teamchat.
@@ -298,8 +316,10 @@ Paste this key:	Lim inn denne nøkkelen:
 Pause	Pause
 People	Personer
 People can choose several answers	Personer kan velge flere svar
+Pick a conversation at the left to start a call there.	Velg en samtale til venstre for å starte et anrop der.
 Pick what to connect to this channel. Each one posts its notices here.	Velg hva som skal kobles til denne kanalen. Hver enkelt legger ut varslene sine her.
 Pin to channel	Fest til kanal
+Pinned	Festet
 Pinned messages	Festede meldinger
 Play	Spill av
 Plugins	Tillegg
@@ -345,12 +365,14 @@ Review	Gjennomgang
 Save	Lagre
 Save file	Lagre fil
 Save for later	Lagre til senere
+Saved	Lagret
 Saved messages	Lagrede meldinger
 Saved {}.	Lagret {}.
 Scan this code with an authenticator app (any app that supports TOTP), or type the key. Then enter the six digits it shows.	Skann denne koden med en autentiseringsapp (en hvilken som helst app som støtter TOTP), eller skriv av nøkkelen. Skriv deretter inn de seks sifrene den viser.
 Script	Skript
 Search	Søk
 Search messages	Søk i meldinger
+Search messages and files	Søk i meldinger og filer
 Search results	Søkeresultater
 Security alert	Sikkerhetsvarsel
 Security and devices	Sikkerhet og enheter
@@ -371,6 +393,7 @@ Server	Server
 Sessions	Økter
 Set up	Sett opp
 Set up a web connection	Sett opp en nettilkobling
+Settings	Innstillinger
 Share	Del
 Share earlier messages	Del tidligere meldinger
 Shift+Enter starts a new line.	Shift+Enter starter en ny linje.
@@ -384,6 +407,7 @@ Sign in	Logg inn
 Sign in to Ágora	Logg inn i Ágora
 Sign out other sessions	Logg ut andre økter
 Sign the body with this key. Send the HMAC-SHA256 in hex as sha256=… in the X-Agora-Signature header:	Signer innholdet med denne nøkkelen. Send HMAC-SHA256 i hex som sha256=… i headeren X-Agora-Signature:
+Sign-in	Pålogging
 Signed in	Innlogget
 Signed out	Logget ut
 Signed out. Sign in again.	Logget ut. Logg inn igjen.
@@ -393,6 +417,7 @@ Someone	Noen
 Someone who can read them can share them: Details, then Share earlier messages.	Den som kan lese dem, kan dele dem: Detaljer, og deretter Del tidligere meldinger.
 Speed	Hastighet
 Start a call	Start et anrop
+Start a call in {}	Start et anrop i {}
 Status	Status
 Step {} of 3 · {}	Steg {} av 3 · {}
 Symbols	Symboler
@@ -407,11 +432,14 @@ That file cannot be used as a picture.	Den filen kan ikke brukes som bilde.
 That is not valid.	Det er ikke gyldig.
 That no longer exists, or you cannot see it.	Det finnes ikke lenger, eller du kan ikke se det.
 The camera cannot be used: {}	Kameraet kan ikke brukes: {}
+The conversations with messages you have not read.	Samtalene med uleste meldinger.
 The desktop's own	Skrivebordets egen
 The details panel	Detaljpanelet
 The key is shown only now. If you lose it, remove the connection and make a new one.	Nøkkelen vises bare nå. Hvis du mister den, fjern tilkoblingen og lag en ny.
+The language of the interface, and how times and dates are written.	Språket i grensesnittet og hvordan klokkeslett og datoer skrives.
 The microphone cannot be used: {}	Mikrofonen kan ikke brukes: {}
 The name appears on every notice, so people know where it came from.	Navnet vises på hvert varsel, så folk vet hvor det kommer fra.
+The newest files among the messages this computer has read.	De nyeste filene blant meldingene denne datamaskinen har lest.
 The password is not right.	Passordet er ikke riktig.
 The server address is not valid.	Serveradressen er ikke gyldig.
 The server answered something unexpected. Is it running a compatible version of Ágora?	Serveren svarte med noe uventet. Kjører den en kompatibel versjon av Ágora?
@@ -419,6 +447,7 @@ The speaker cannot be used: {}	Høyttaleren kan ikke brukes: {}
 The system notification service is unavailable.	Varslingstjenesten i systemet er utilgjengelig.
 The voice message was too short to send.	Talemeldingen var for kort til å sendes.
 The window buttons on Linux.	Vindusknappene på Linux.
+The workspace's name and the people in it.	Navnet på arbeidsområdet og personene i det.
 Theme	Tema
 There are no messages to share yet.	Det finnes ingen meldinger å dele ennå.
 This account uses two-step verification.	Denne kontoen bruker tofaktorautentisering.
@@ -469,10 +498,12 @@ Website launch	Lansering av nettsted
 What are you up to?	Hva driver du med?
 What do you want to ask?	Hva vil du spørre om?
 What do you want to connect?	Hva vil du koble til?
+What other services can post in this channel.	Hva andre tjenester kan poste i denne kanalen.
 What to connect	Hva som skal kobles til
 What you do	Hva du gjør
 What you do, in a few words	Hva du gjør, med noen få ord
 When it is off, the session ends when the app closes.	Når den er av, avsluttes økten når appen lukkes.
+When this computer tells you about new messages.	Når denne datamaskinen varsler deg om nye meldinger.
 Who can see it	Hvem som kan se den
 Window	Vindu
 Window buttons	Vindusknapper
@@ -484,6 +515,7 @@ Workspace name	Navn på arbeidsområdet
 Workspaces	Arbeidsområder
 You are not a member of this channel.	Du er ikke medlem av denne kanalen.
 You are not allowed to do that.	Du har ikke lov til å gjøre det.
+You are up to date.	Du er à jour.
 You can't join this call.	Du kan ikke bli med i dette anropet.
 You don't belong to any workspace yet.	Du tilhører ikke et arbeidsområde ennå.
 You have a new message.	Du har en ny melding.
@@ -491,11 +523,14 @@ You have a recovery key. If you forget your password, it lets you choose a new o
 You have no recovery key yet. Without one, only whoever runs this server can help you if you forget your password.	Du har ingen gjenopprettingsnøkkel ennå. Uten en kan bare den som driver denne serveren hjelpe deg hvis du glemmer passordet.
 You joined this call from another device.	Du ble med i dette anropet fra en annen enhet.
 You will leave {} and lose access to its channels and messages. You can come back with a new invitation.	Du forlater {} og mister tilgangen til kanalene og meldingene. Du kan komme tilbake med en ny invitasjon.
+Your account	Kontoen din
 Your account was deleted.	Kontoen din ble slettet.
 Your devices	Enhetene dine
+Your password, second factor and the devices that can read your messages.	Passordet ditt, den andre faktoren og enhetene som kan lese meldingene dine.
 Your profile	Profilen din
 Your profile and status are seen by the people in your workspaces and stored by the server. They are not end-to-end encrypted.	Profilen og statusen din sees av personene i arbeidsområdene dine og lagres av serveren. De er ikke ende-til-ende-kryptert.
 Your session ended. Sign in again.	Økten din er avsluttet. Logg inn igjen.
+Your session on this computer.	Økten din på denne datamaskinen.
 Your username	Brukernavnet ditt
 added {}	la til {}
 authentication failed	autentisering mislyktes
@@ -529,6 +564,7 @@ wrong username or password	feil brukernavn eller passord
 {} members	{} medlemmer
 {} mentions	{} omtaler
 {} new messages	{} nye meldinger
+{} notices	{} varsler
 {} people are typing…	{} personer skriver…
 {} people in the call	{} personer i anropet
 {} people voted	{} personer stemte

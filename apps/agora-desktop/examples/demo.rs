@@ -374,6 +374,19 @@ async fn main() -> Result<()> {
     marta.client.react(hi, "👍").await?;
     luis.client.react(welcome, "👍").await?;
     marta.client.react(welcome, "🔥").await?;
+    // A file, so the demo has one to save: it travels encrypted like any message.
+    luis.secure
+        .send_file(
+            general,
+            "release-checklist.txt",
+            "text/plain",
+            b"Feature freeze\nRelease candidate\nPublic launch\n",
+            "The checklist for this week.",
+            &new_nonce(),
+            None,
+            None,
+        )
+        .await?;
 
     // Launch, with a thread.
     let question = say(

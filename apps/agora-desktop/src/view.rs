@@ -9,7 +9,7 @@ use egui::{
     Sense, Stroke, TextEdit, Ui, UiBuilder,
 };
 use nodalia_theme::creator::{self as cr, Look};
-use nodalia_theme::enterprise::{self as ent, Account, Count, Panes, Row, Tone};
+use nodalia_theme::enterprise::{self as ent, shell, shell::Panes, Account, Count, Row, Tone};
 use nodalia_theme::for_egui::color;
 use nodalia_theme::{font_size, Mode};
 
@@ -21,6 +21,8 @@ use crate::formats::{clock, date};
 use crate::i18n::{tr, trf};
 use crate::model::{peer_name, Connection, Model, Pending};
 use crate::people::{self, avatar, avatar_button};
+use crate::sections::{self, Section};
+use crate::settings_page;
 use crate::widgets::{self, badge, icon, icon_button};
 
 /// Messages by the same person closer than this share one header.
@@ -64,23 +66,35 @@ pub fn show(ui: &mut Ui, app: &mut App, now: f64) -> Vec<Action> {
         }
         shortcuts(&ctx, main, &mut actions);
 
-        let panes = Panes::new(full, panel_open.then_some(ent::layout::DETAIL));
-        top_bar(
-            ui,
-            panes.bar,
-            main,
-            &look,
-            mode,
-            ndl,
-            panel_open,
-            &mut actions,
-        );
-
-        ent::island(ui, &look, panes.side, "sidebar", |ui| {
-            sidebar(ui, main, &look, &mut actions)
+        let in_settings = settings_page::open(main);
+        let conversing = main.section == Section::Chat && !main.inbox && !in_settings;
+        let panes = Panes::new(full, true, panel_open && conversing);
+        top_bar(ui, panes.bar, main, &look, mode, ndl, &mut actions);
+        ent::island(ui, &look, panes.rail, "rail", |ui| {
+            rail(ui, main, &look, &mut actions)
         });
+        if let Some(side) = panes.side {
+            ent::island(ui, &look, side, "sidebar", |ui| {
+                if in_settings {
+                    settings_page::sidebar(ui, main, &look, &mut actions);
+                } else if main.section == Section::Chat {
+                    sidebar(ui, main, &look, &mut actions);
+                } else {
+                    sections::sidebar(ui, main, &look, &mut actions);
+                }
+            });
+        }
         ent::island(ui, &look, panes.center, "center", |ui| {
-            conversation(ui, main, &look, now, &mut actions)
+            if in_settings {
+                settings_page::page(ui, main, settings, &look, &mut actions);
+            } else if !conversing {
+                sections::page(ui, main, &look, &mut actions);
+            } else if panes.squeezed && main.panel != Panel::Details {
+                // Too narrow for both: what was asked for takes the conversation's place.
+                context_panel(ui, main, &look, now, &mut actions);
+            } else {
+                conversation(ui, main, &look, now, panel_open, &mut actions);
+            }
         });
         if let Some(detail) = panes.detail {
             ent::island(ui, &look, detail, "context", |ui| {
@@ -107,7 +121,7 @@ fn shortcuts(ctx: &egui::Context, main: &mut Main, actions: &mut Vec<Action>) {
             i.key_pressed(Key::Escape),
         )
     });
-    if switcher && main.dialog.is_none() {
+    if switcher && main.dialog.as_ref().is_none_or(settings_page::is_page) {
         actions.push(Action::Dialog(Dialog::Switcher {
             query: String::new(),
             selected: 0,
@@ -135,6 +149,10 @@ fn shortcuts(ctx: &egui::Context, main: &mut Main, actions: &mut Vec<Action>) {
             actions.push(Action::SelectChannel(*id));
         }
     }
+    let typing = ctx.memory(|m| m.focused().is_some()) || egui::Popup::is_any_open(ctx);
+    if escape && settings_page::open(main) && !typing {
+        actions.push(Action::CloseDialog);
+    }
     if escape && main.dialog.is_none() && main.panel != Panel::Details {
         actions.push(Action::ClosePanel);
     }
@@ -142,7 +160,6 @@ fn shortcuts(ctx: &egui::Context, main: &mut Main, actions: &mut Vec<Action>) {
 
 // --- Top bar -----------------------------------------------------------------------------------
 
-#[allow(clippy::too_many_arguments)]
 fn top_bar(
     ui: &mut Ui,
     bar: Rect,
@@ -150,7 +167,6 @@ fn top_bar(
     look: &Look,
     mode: Mode,
     ndl: bool,
-    panel_open: bool,
     actions: &mut Vec<Action>,
 ) {
     chrome::top_bar(ui, look, mode, ndl, bar, |ui| {
@@ -198,8 +214,35 @@ fn top_bar(
             }
         });
         ent::brand(ui, look, &crate::icon::texture(ui.ctx(), 22.0), "Ágora");
+        let workspace = main
+            .model
+            .current_workspace()
+            .map_or(tr("Workspaces").to_string(), |w| w.name.clone());
+        shell::bar_workspace(ui, look, &workspace, tr("Workspaces"), |ui| {
+            workspace_menu(ui, &main.model, look, actions)
+        });
 
-        let response = ent::bar_search(ui, look, &mut main.search, tr("Search messages"), 220.0);
+        if settings_page::open(main) {
+            ent::trailing(ui, |ui| {
+                ui.add_space(10.0);
+                settings_page::done(ui, look, actions);
+                ui.add_space(8.0);
+                connection_pill(ui, look, &main.model.connection);
+            });
+            return;
+        }
+
+        let keys = ui
+            .ctx()
+            .format_shortcut(&egui::KeyboardShortcut::new(Modifiers::COMMAND, Key::F));
+        let response = shell::bar_search(
+            ui,
+            look,
+            &mut main.search,
+            tr("Search messages and files"),
+            &keys,
+            300.0,
+        );
         if main.focus_search {
             response.request_focus();
             main.focus_search = false;
@@ -209,17 +252,15 @@ fn top_bar(
         }
 
         ent::trailing(ui, |ui| {
-            let toggle = icon_button(
-                ui,
-                look,
-                "panel-right",
-                tr("Show or hide the details panel"),
-                panel_open,
-            );
-            if toggle.clicked() {
-                actions.push(Action::TogglePanel);
+            // Clear of the window buttons.
+            ui.add_space(10.0);
+            if cr::primary_button(ui, look, tr("New message"), true).clicked() {
+                actions.push(Action::Dialog(Dialog::Switcher {
+                    query: String::new(),
+                    selected: 0,
+                }));
             }
-            ui.add_space(4.0);
+            ui.add_space(8.0);
             connection_pill(ui, look, &main.model.connection);
         });
     });
@@ -244,129 +285,141 @@ pub fn logo(ui: &mut Ui, _look: &Look, size: f32) {
 
 // --- Sidebar -----------------------------------------------------------------------------------
 
-fn sidebar(ui: &mut Ui, main: &mut Main, look: &Look, actions: &mut Vec<Action>) {
-    let me = main.model.me.clone();
+/// The sections of the window, with settings and the person at the foot.
+fn rail(ui: &mut Ui, main: &Main, look: &Look, actions: &mut Vec<Action>) {
+    let me = &main.model.me;
     let online = main.model.connection == Connection::Connected;
-    let detail = match people::status_line(&me).filter(|_| online) {
-        Some(status) => status,
-        None => {
-            let state = if online { tr("Online") } else { tr("Offline") };
-            format!("@{} · {state}", me.username)
-        }
+    let items = sections::rail_items(&main.model);
+    let selected = Section::ALL.iter().position(|s| *s == main.section);
+    let foot = shell::RailFoot {
+        settings: tr("Settings"),
+        in_settings: settings_page::open(main),
+        account: Account {
+            seed: people::seed_of(me),
+            name: &me.display_name,
+            detail: "",
+            online: Some(online),
+        },
+        account_label: tr("Your profile"),
     };
-    let whole = ui.max_rect();
-    let account = Account {
-        seed: people::seed_of(&me),
-        name: &me.display_name,
-        detail: &detail,
-        online: Some(online),
-    };
-    ent::sidebar(ui, look, &account, |ui| {
-        workspace_switcher(ui, &main.model, look, actions);
-        ui.add_space(6.0);
-        let Some(ws) = main.model.current_workspace().cloned() else {
-            return;
-        };
-        egui::ScrollArea::vertical()
-            .id_salt(("sidebar", ws.id.0))
-            .auto_shrink([false, false])
-            .show(ui, |ui| {
-                let (rooms, direct) = main.model.sidebar();
-                let create = if ws.role.can_create_channel() {
-                    Some(tr("Create a channel"))
-                } else {
-                    None
-                };
-                if ent::section_heading(ui, look, tr("Channels"), create) {
-                    actions.push(Action::Dialog(Dialog::create_channel()));
-                }
-                for c in rooms {
-                    let kind = if c.kind == ChannelKind::Private {
-                        "lock"
-                    } else {
-                        "hash"
-                    };
-                    let selected = main.model.channel == Some(c.id);
-                    let r = channel_row(
-                        ui,
-                        look,
-                        Row::new(&c.name).icon(kind).muted(muted(c)),
-                        selected,
-                        c.unread,
-                        c.mentions,
-                    );
-                    if r.clicked() {
-                        actions.push(Action::SelectChannel(c.id));
-                    }
-                }
-                for c in main.model.browsable() {
-                    if main.model.channel == Some(c.id) {
-                        continue;
-                    }
-                    let r = channel_row(
-                        ui,
-                        look,
-                        Row::new(&c.name).icon("hash").muted(true),
-                        false,
-                        0,
-                        0,
-                    );
-                    if r.clicked() {
-                        actions.push(Action::SelectChannel(c.id));
-                    }
-                }
-                ui.add_space(10.0);
-                if ent::section_heading(
-                    ui,
-                    look,
-                    tr("Direct messages"),
-                    Some(tr("New direct message")),
-                ) {
-                    actions.push(Action::Dialog(Dialog::NewDirect {
-                        filter: String::new(),
-                    }));
-                }
-                for c in direct {
-                    let peer = c.peer.as_ref();
-                    let online = peer.map(|u| main.model.online.contains(&u.id));
-                    let seed = peer.map_or(c.id.0, people::seed_of);
-                    let name = peer_name(c);
-                    let selected = main.model.channel == Some(c.id);
-                    let r = channel_row(
-                        ui,
-                        look,
-                        Row::new(&name).avatar(seed, online).muted(muted(c)),
-                        selected,
-                        c.unread,
-                        c.mentions,
-                    );
-                    if let Some(peer) = peer {
-                        let face = Rect::from_center_size(
-                            pos2(r.rect.left() + 18.0, r.rect.center().y),
-                            vec2(20.0, 20.0),
-                        );
-                        people::over(ui, look, peer, face, online);
-                    }
-                    if r.clicked() {
-                        actions.push(Action::SelectChannel(c.id));
-                    }
-                }
-            });
-    });
-    // The account card at the foot opens the profile it shows.
-    let foot = Rect::from_min_max(
-        pos2(whole.left(), whole.bottom() - ent::layout::ACCOUNT),
-        whole.max,
-    );
-    let face = Rect::from_center_size(pos2(foot.left() + 27.0, foot.center().y), vec2(30.0, 30.0));
-    people::over(ui, look, &me, face, Some(online));
-    let open = ui
-        .interact(foot, Id::unique("account-card"), Sense::click())
-        .on_hover_text(tr("Your profile"));
-    open.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, tr("Your profile")));
-    if open.clicked() {
+    let out = shell::rail(ui, look, &items, selected, &foot);
+    if let Some(face) = out.face {
+        people::over(ui, look, me, face, Some(online));
+    }
+    if let Some(section) = out.item.and_then(|i| Section::ALL.get(i)) {
+        actions.push(Action::ShowSection(*section));
+    }
+    if out.settings {
+        actions.push(Action::Dialog(Dialog::Preferences));
+    }
+    if out.account {
         actions.push(Action::EditProfile);
     }
+}
+
+fn sidebar(ui: &mut Ui, main: &mut Main, look: &Look, actions: &mut Vec<Action>) {
+    if shell::side_title(ui, look, tr("Chat"), Some(tr("New direct message"))) {
+        actions.push(Action::Dialog(Dialog::NewDirect {
+            filter: String::new(),
+        }));
+    }
+    let Some(ws) = main.model.current_workspace().cloned() else {
+        return;
+    };
+    egui::ScrollArea::vertical()
+        .id_salt(("sidebar", ws.id.0))
+        .auto_shrink([false, false])
+        .show(ui, |ui| {
+            let waiting = sections::unread(&main.model).len();
+            let everything = Row::new(tr("Everything new"))
+                .icon("inbox")
+                .selected(main.inbox)
+                .count(Count::Quiet(u32::try_from(waiting).unwrap_or(u32::MAX)))
+                .show(ui, look);
+            if everything.clicked() {
+                actions.push(Action::ShowInbox);
+            }
+            ui.add_space(10.0);
+            let open = (!main.inbox).then_some(main.model.channel).flatten();
+            let (rooms, direct) = main.model.sidebar();
+            let create = if ws.role.can_create_channel() {
+                Some(tr("Create a channel"))
+            } else {
+                None
+            };
+            if ent::section_heading(ui, look, tr("Channels"), create) {
+                actions.push(Action::Dialog(Dialog::create_channel()));
+            }
+            for c in rooms {
+                let kind = if c.kind == ChannelKind::Private {
+                    "lock"
+                } else {
+                    "hash"
+                };
+                let r = channel_row(
+                    ui,
+                    look,
+                    Row::new(&c.name).icon(kind).muted(muted(c)),
+                    open == Some(c.id),
+                    c.unread,
+                    c.mentions,
+                );
+                if r.clicked() {
+                    actions.push(Action::SelectChannel(c.id));
+                }
+            }
+            for c in main.model.browsable() {
+                if main.model.channel == Some(c.id) {
+                    continue;
+                }
+                let r = channel_row(
+                    ui,
+                    look,
+                    Row::new(&c.name).icon("hash").muted(true),
+                    false,
+                    0,
+                    0,
+                );
+                if r.clicked() {
+                    actions.push(Action::SelectChannel(c.id));
+                }
+            }
+            ui.add_space(10.0);
+            if ent::section_heading(
+                ui,
+                look,
+                tr("Direct messages"),
+                Some(tr("New direct message")),
+            ) {
+                actions.push(Action::Dialog(Dialog::NewDirect {
+                    filter: String::new(),
+                }));
+            }
+            for c in direct {
+                let peer = c.peer.as_ref();
+                let online = peer.map(|u| main.model.online.contains(&u.id));
+                let seed = peer.map_or(c.id.0, people::seed_of);
+                let name = peer_name(c);
+                let r = channel_row(
+                    ui,
+                    look,
+                    Row::new(&name).avatar(seed, online).muted(muted(c)),
+                    open == Some(c.id),
+                    c.unread,
+                    c.mentions,
+                );
+                if let Some(peer) = peer {
+                    let face = Rect::from_center_size(
+                        pos2(r.rect.left() + 18.0, r.rect.center().y),
+                        vec2(20.0, 20.0),
+                    );
+                    people::over(ui, look, peer, face, online);
+                }
+                if r.clicked() {
+                    actions.push(Action::SelectChannel(c.id));
+                }
+            }
+        });
 }
 
 /// A conversation that never asks for attention is drawn quietly.
@@ -374,130 +427,122 @@ fn muted(c: &Channel) -> bool {
     c.notify == agora_protocol::Notify::Nothing
 }
 
-fn workspace_switcher(ui: &mut Ui, model: &Model, look: &Look, actions: &mut Vec<Action>) {
+fn workspace_menu(ui: &mut Ui, model: &Model, look: &Look, actions: &mut Vec<Action>) {
     let p = &look.palette;
-    let name = model
-        .current_workspace()
-        .map_or(tr("Workspaces").to_string(), |w| w.name.clone());
-    ent::workspace_switcher(ui, look, &name, tr("Workspaces"), |ui| {
-        ui.label(
-            RichText::new(tr("Workspaces"))
-                .size(font_size::CAPTION)
-                .color(color(p.text_secondary)),
+    ui.label(
+        RichText::new(tr("Workspaces"))
+            .size(font_size::CAPTION)
+            .color(color(p.text_secondary)),
+    );
+    for w in &model.workspaces {
+        let (unread, mentions) = model.workspace_unread(w.id);
+        let selected = model.workspace == Some(w.id);
+        let (row, response) = ui.allocate_exact_size(
+            vec2((ent::layout::SIDEBAR - 40.0).max(200.0), 36.0),
+            Sense::click(),
         );
-        for w in &model.workspaces {
-            let (unread, mentions) = model.workspace_unread(w.id);
-            let selected = model.workspace == Some(w.id);
-            let (row, response) = ui.allocate_exact_size(
-                vec2((ent::layout::SIDEBAR - 40.0).max(200.0), 36.0),
-                Sense::click(),
-            );
-            let fill = if selected {
-                color(p.accent_subtle)
-            } else if response.hovered() {
-                color(p.control_bg_hover)
-            } else {
-                Color32::TRANSPARENT
-            };
-            ui.painter().rect_filled(row, CornerRadius::same(8), fill);
-            let tile = Rect::from_min_size(row.min + vec2(6.0, 6.0), vec2(24.0, 24.0));
-            ui.painter()
-                .rect_filled(tile, CornerRadius::same(7), color(p.accent_default));
-            ui.painter().text(
-                tile.center(),
-                egui::Align2::CENTER_CENTER,
-                w.name
-                    .chars()
-                    .next()
-                    .map(|c| c.to_uppercase().to_string())
-                    .unwrap_or_default(),
-                egui::FontId::proportional(13.0),
-                color(p.text_on_accent),
-            );
-            ui.painter().text(
-                pos2(tile.right() + 8.0, row.center().y - 6.0),
-                egui::Align2::LEFT_CENTER,
-                &w.name,
-                egui::FontId::proportional(font_size::BODY),
-                color(p.text_primary),
-            );
-            ui.painter().text(
-                pos2(tile.right() + 8.0, row.center().y + 8.0),
-                egui::Align2::LEFT_CENTER,
-                crate::dialogs::organization_role_label(w.role),
-                egui::FontId::proportional(font_size::CAPTION),
-                color(p.text_secondary),
-            );
-            if mentions > 0 || unread > 0 {
-                let badge_rect = Rect::from_center_size(
-                    pos2(row.right() - 22.0, row.center().y),
-                    vec2(28.0, 22.0),
-                );
-                ui.scope_builder(egui::UiBuilder::new().max_rect(badge_rect), |ui| {
-                    if mentions > 0 {
-                        badge(ui, look, mentions, true);
-                    } else {
-                        badge(ui, look, unread, false);
-                    }
-                });
-            }
-            if response.clicked() {
-                actions.push(Action::SelectWorkspace(w.id));
-            }
+        let fill = if selected {
+            color(p.accent_subtle)
+        } else if response.hovered() {
+            color(p.control_bg_hover)
+        } else {
+            Color32::TRANSPARENT
+        };
+        ui.painter().rect_filled(row, CornerRadius::same(8), fill);
+        let tile = Rect::from_min_size(row.min + vec2(6.0, 6.0), vec2(24.0, 24.0));
+        ui.painter()
+            .rect_filled(tile, CornerRadius::same(7), color(p.accent_default));
+        ui.painter().text(
+            tile.center(),
+            egui::Align2::CENTER_CENTER,
+            w.name
+                .chars()
+                .next()
+                .map(|c| c.to_uppercase().to_string())
+                .unwrap_or_default(),
+            egui::FontId::proportional(13.0),
+            color(p.text_on_accent),
+        );
+        ui.painter().text(
+            pos2(tile.right() + 8.0, row.center().y - 6.0),
+            egui::Align2::LEFT_CENTER,
+            &w.name,
+            egui::FontId::proportional(font_size::BODY),
+            color(p.text_primary),
+        );
+        ui.painter().text(
+            pos2(tile.right() + 8.0, row.center().y + 8.0),
+            egui::Align2::LEFT_CENTER,
+            crate::dialogs::organization_role_label(w.role),
+            egui::FontId::proportional(font_size::CAPTION),
+            color(p.text_secondary),
+        );
+        if mentions > 0 || unread > 0 {
+            let badge_rect =
+                Rect::from_center_size(pos2(row.right() - 22.0, row.center().y), vec2(28.0, 22.0));
+            ui.scope_builder(egui::UiBuilder::new().max_rect(badge_rect), |ui| {
+                if mentions > 0 {
+                    badge(ui, look, mentions, true);
+                } else {
+                    badge(ui, look, unread, false);
+                }
+            });
         }
+        if response.clicked() {
+            actions.push(Action::SelectWorkspace(w.id));
+        }
+    }
+    ui.separator();
+    if model.workspace.is_some() && ui.button(tr("GitHub activity")).clicked() {
+        actions.push(Action::OpenGitHubEvents);
+    }
+    if ui.button(tr("Organizations")).clicked() {
+        actions.push(Action::OpenOrganizations);
+    }
+    if ui.button(tr("Create a workspace")).clicked() {
+        actions.push(Action::Dialog(Dialog::CreateWorkspace {
+            name: String::new(),
+        }));
+    }
+    if ui.button(tr("Join a workspace")).clicked() {
+        actions.push(Action::Dialog(Dialog::JoinWorkspace {
+            code: String::new(),
+        }));
+    }
+    if let Some(w) = model.current_workspace() {
         ui.separator();
-        if model.workspace.is_some() && ui.button(tr("GitHub activity")).clicked() {
-            actions.push(Action::OpenGitHubEvents);
-        }
-        if ui.button(tr("Organizations")).clicked() {
-            actions.push(Action::OpenOrganizations);
-        }
-        if ui.button(tr("Create a workspace")).clicked() {
-            actions.push(Action::Dialog(Dialog::CreateWorkspace {
-                name: String::new(),
+        if w.role.can_invite() && ui.button(tr("Manage this workspace…")).clicked() {
+            actions.push(Action::Dialog(Dialog::Workspace {
+                id: w.id,
+                name: w.name.clone(),
+                pending: false,
+                remove: None,
             }));
         }
-        if ui.button(tr("Join a workspace")).clicked() {
-            actions.push(Action::Dialog(Dialog::JoinWorkspace {
-                code: String::new(),
+        if w.role != agora_core::Role::Owner && ui.button(tr("Leave this workspace…")).clicked() {
+            actions.push(Action::Dialog(Dialog::LeaveWorkspace {
+                id: w.id,
+                name: w.name.clone(),
+                pending: false,
             }));
         }
-        if let Some(w) = model.current_workspace() {
-            ui.separator();
-            if w.role.can_invite() && ui.button(tr("Manage this workspace…")).clicked() {
-                actions.push(Action::Dialog(Dialog::Workspace {
-                    id: w.id,
-                    name: w.name.clone(),
-                    pending: false,
-                    remove: None,
-                }));
-            }
-            if w.role != agora_core::Role::Owner && ui.button(tr("Leave this workspace…")).clicked()
-            {
-                actions.push(Action::Dialog(Dialog::LeaveWorkspace {
-                    id: w.id,
-                    name: w.name.clone(),
-                    pending: false,
-                }));
-            }
+    }
+    if let Some(w) = model
+        .current_workspace()
+        .filter(|w| w.role == agora_core::Role::Owner)
+    {
+        let delete = ui.add(egui::Button::new(
+            RichText::new(tr("Delete this workspace…")).color(color(p.status_danger_fg)),
+        ));
+        if delete.clicked() {
+            actions.push(Action::Dialog(Dialog::DeleteWorkspace {
+                id: w.id,
+                name: w.name.clone(),
+                typed: String::new(),
+                pending: false,
+            }));
         }
-        if let Some(w) = model
-            .current_workspace()
-            .filter(|w| w.role == agora_core::Role::Owner)
-        {
-            let delete = ui.add(egui::Button::new(
-                RichText::new(tr("Delete this workspace…")).color(color(p.status_danger_fg)),
-            ));
-            if delete.clicked() {
-                actions.push(Action::Dialog(Dialog::DeleteWorkspace {
-                    id: w.id,
-                    name: w.name.clone(),
-                    typed: String::new(),
-                    pending: false,
-                }));
-            }
-        }
-    });
+    }
 }
 
 /// A sidebar row for a channel or a direct message: the name in the strong face when something
@@ -523,8 +568,14 @@ fn channel_row(
 
 // --- Conversation ------------------------------------------------------------------------------
 
-fn conversation(ui: &mut Ui, main: &mut Main, look: &Look, now: f64, actions: &mut Vec<Action>) {
-    let p = &look.palette;
+fn conversation(
+    ui: &mut Ui,
+    main: &mut Main,
+    look: &Look,
+    now: f64,
+    panel_open: bool,
+    actions: &mut Vec<Action>,
+) {
     if main.model.workspaces.is_empty() {
         empty_state(
             ui,
@@ -552,164 +603,8 @@ fn conversation(ui: &mut Ui, main: &mut Main, look: &Look, now: f64, actions: &m
         empty_state(ui, look, tr("No channel selected"), |_| {});
         return;
     };
-    let role = main.model.current_workspace().map(|w| w.role);
 
-    // Header.
-    ui.scope_builder(
-        UiBuilder::new().max_rect(ui.max_rect().shrink2(vec2(16.0, 0.0))),
-        |ui| {
-            ui.set_height(56.0);
-            ui.horizontal_centered(|ui| {
-                let direct = channel.kind == ChannelKind::Direct;
-                if direct {
-                    if let Some(peer) = &channel.peer {
-                        let online = main.model.online.contains(&peer.id);
-                        let face = avatar(ui, look, peer, 28.0, Some(online));
-                        if face.interact(Sense::click()).clicked() {
-                            actions.push(Action::OpenProfile(peer.id));
-                        }
-                    }
-                } else {
-                    icon(
-                        ui,
-                        if channel.kind == ChannelKind::Private {
-                            "lock"
-                        } else {
-                            "hash"
-                        },
-                        20.0,
-                        color(p.text_secondary),
-                    );
-                }
-                ui.vertical(|ui| {
-                    // The icon is centred in the 56-point header. Leave room for the
-                    // smaller topic line when present and centre a single-line title.
-                    let presence = direct
-                        .then_some(channel.peer.as_ref())
-                        .flatten()
-                        .map(|u| main.model.online.contains(&u.id));
-                    ui.add_space(if channel.topic.is_empty() && presence.is_none() {
-                        16.0
-                    } else {
-                        4.0
-                    });
-                    let title = if direct {
-                        peer_name(&channel)
-                    } else {
-                        channel.name.clone()
-                    };
-                    ui.label(
-                        RichText::new(title)
-                            .size(font_size::TITLE)
-                            .strong()
-                            .color(color(p.text_primary)),
-                    );
-                    if let Some(online) = presence {
-                        let state = if online { tr("Online") } else { tr("Offline") };
-                        let line = channel
-                            .peer
-                            .as_ref()
-                            .and_then(people::status_line)
-                            .map_or_else(|| state.to_string(), |s| format!("{state} · {s}"));
-                        ui.label(RichText::new(line).size(font_size::SMALL).color(color(
-                            if online {
-                                p.status_success_fg
-                            } else {
-                                p.text_secondary
-                            },
-                        )));
-                    }
-                    if !channel.topic.is_empty() {
-                        ui.add(
-                            egui::Label::new(
-                                RichText::new(&channel.topic)
-                                    .size(font_size::SMALL)
-                                    .color(color(p.text_secondary)),
-                            )
-                            .truncate(),
-                        );
-                    }
-                });
-                ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-                    let calls_here = main.model.calls.contains_key(&channel.id)
-                        || main.call.as_ref().is_some_and(|c| c.channel == channel.id);
-                    if !calls_here
-                        && (channel.joined || channel.kind != ChannelKind::Public)
-                        && icon_button(ui, look, "headphones", tr("Start a call"), false).clicked()
-                    {
-                        actions.push(Action::JoinCall(channel.id));
-                    }
-                    let saved_open = main.panel == Panel::Saved;
-                    if icon_button(ui, look, "bookmark", tr("Saved messages"), saved_open).clicked()
-                    {
-                        actions.push(if saved_open {
-                            Action::ClosePanel
-                        } else {
-                            Action::OpenSaved
-                        });
-                    }
-                    let pins_open = main.panel == Panel::Pins;
-                    let pin_count = main.model.pins.get(&channel.id).map_or(0, Vec::len);
-                    if icon_button(ui, look, "pin", tr("Pinned messages"), pins_open).clicked() {
-                        actions.push(if pins_open {
-                            Action::ClosePanel
-                        } else {
-                            Action::OpenPins
-                        });
-                    }
-                    if pin_count > 0 {
-                        ui.label(
-                            RichText::new(pin_count.to_string())
-                                .size(font_size::CAPTION)
-                                .color(color(p.text_secondary)),
-                        );
-                    }
-                    if !channel.joined && channel.kind == ChannelKind::Public {
-                        if cr::primary_button(ui, look, tr("Join channel"), true).clicked() {
-                            actions.push(Action::JoinChannel(channel.id));
-                        }
-                    } else if role.is_some_and(|r| r.can_invite())
-                        && !direct
-                        && icon_button(ui, look, "users", tr("Invite people"), false).clicked()
-                    {
-                        actions.push(Action::Dialog(Dialog::Invite {
-                            invite: None,
-                            uses: 5,
-                            hours: 168,
-                        }));
-                    }
-                    if channel.archived {
-                        ui.label(
-                            RichText::new(tr("Archived"))
-                                .size(font_size::SMALL)
-                                .strong()
-                                .color(color(p.status_warning_fg)),
-                        );
-                    }
-                    if !direct {
-                        ui.label(
-                            RichText::new(if channel.member_count == 1 {
-                                tr("1 member").to_string()
-                            } else {
-                                trf("{} members", &[&channel.member_count.to_string()])
-                            })
-                            .size(font_size::SMALL)
-                            .color(color(p.text_secondary)),
-                        );
-                    }
-                });
-            });
-        },
-    );
-    let line_y = ui.min_rect().bottom();
-    ui.painter().line_segment(
-        [
-            pos2(ui.max_rect().left(), line_y),
-            pos2(ui.max_rect().right(), line_y),
-        ],
-        Stroke::new(1.0, color(p.border_subtle)),
-    );
-
+    conversation_header(ui, main, look, &channel, panel_open, actions);
     call_bar(ui, main, look, &channel, actions);
 
     let hint = if channel.kind == ChannelKind::Direct {
@@ -739,6 +634,226 @@ fn conversation(ui: &mut Ui, main: &mut Main, look: &Look, now: f64, actions: &m
             history(ui, main, look, &channel, actions);
         });
     });
+}
+
+/// Who and what the conversation is, then its people, calls, pins and the details switch.
+fn conversation_header(
+    ui: &mut Ui,
+    main: &mut Main,
+    look: &Look,
+    channel: &Channel,
+    panel_open: bool,
+    actions: &mut Vec<Action>,
+) {
+    let p = &look.palette;
+    let direct = channel.kind == ChannelKind::Direct;
+    let role = main.model.current_workspace().map(|w| w.role);
+    ui.scope_builder(
+        UiBuilder::new().max_rect(ui.max_rect().shrink2(vec2(16.0, 0.0))),
+        |ui| {
+            ui.set_height(52.0);
+            ui.horizontal_centered(|ui| {
+                if direct {
+                    if let Some(peer) = &channel.peer {
+                        let online = main.model.online.contains(&peer.id);
+                        let face = avatar(ui, look, peer, 28.0, Some(online));
+                        if face.interact(Sense::click()).clicked() {
+                            actions.push(Action::OpenProfile(peer.id));
+                        }
+                    }
+                } else {
+                    let kind = if channel.kind == ChannelKind::Private {
+                        "lock"
+                    } else {
+                        "hash"
+                    };
+                    icon(ui, kind, 18.0, color(p.text_secondary));
+                }
+                ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+                    header_actions(ui, main, look, channel, role, panel_open, actions);
+                    // The name and the topic take what the buttons leave.
+                    ui.with_layout(Layout::left_to_right(Align::Center), |ui| {
+                        let title = if direct {
+                            peer_name(channel)
+                        } else {
+                            channel.name.clone()
+                        };
+                        ui.add(
+                            egui::Label::new(
+                                RichText::new(title)
+                                    .size(font_size::TITLE)
+                                    .strong()
+                                    .color(color(p.text_primary)),
+                            )
+                            .truncate(),
+                        );
+                        let line = if direct {
+                            channel.peer.as_ref().map(|u| {
+                                let state = if main.model.online.contains(&u.id) {
+                                    tr("Online")
+                                } else {
+                                    tr("Offline")
+                                };
+                                people::status_line(u)
+                                    .map_or_else(|| state.to_string(), |s| format!("{state} · {s}"))
+                            })
+                        } else {
+                            (!channel.topic.is_empty()).then(|| channel.topic.clone())
+                        };
+                        // Left out rather than cut to a few dots.
+                        if let Some(line) = line.filter(|_| ui.available_width() > 96.0) {
+                            ui.add_space(6.0);
+                            ui.add(
+                                egui::Label::new(
+                                    RichText::new(line)
+                                        .size(font_size::SMALL)
+                                        .color(color(p.text_secondary)),
+                                )
+                                .truncate(),
+                            );
+                        }
+                    });
+                });
+            });
+        },
+    );
+}
+
+/// The header's buttons, laid out from the right.
+fn header_actions(
+    ui: &mut Ui,
+    main: &Main,
+    look: &Look,
+    channel: &Channel,
+    role: Option<agora_core::Role>,
+    panel_open: bool,
+    actions: &mut Vec<Action>,
+) {
+    let p = &look.palette;
+    let direct = channel.kind == ChannelKind::Direct;
+    let toggle = icon_button(
+        ui,
+        look,
+        "panel-right",
+        tr("Show or hide the details panel"),
+        panel_open,
+    );
+    if toggle.clicked() {
+        actions.push(Action::TogglePanel);
+    }
+    let pins_open = panel_open && main.panel == Panel::Pins;
+    let pin_count = main.model.pins.get(&channel.id).map_or(0, Vec::len);
+    if pin_count > 0 {
+        ui.label(
+            RichText::new(pin_count.to_string())
+                .size(font_size::CAPTION)
+                .color(color(p.text_secondary)),
+        );
+    }
+    if icon_button(ui, look, "pin", tr("Pinned messages"), pins_open).clicked() {
+        actions.push(if pins_open {
+            Action::ClosePanel
+        } else {
+            Action::OpenPins
+        });
+        if !panel_open {
+            actions.push(Action::TogglePanel);
+        }
+    }
+    let calls_here = main.model.calls.contains_key(&channel.id)
+        || main.call.as_ref().is_some_and(|c| c.channel == channel.id);
+    if !calls_here
+        && (channel.joined || channel.kind != ChannelKind::Public)
+        && icon_button(ui, look, "headphones", tr("Start a call"), false).clicked()
+    {
+        actions.push(Action::JoinCall(channel.id));
+    }
+    if !channel.joined && channel.kind == ChannelKind::Public {
+        if cr::primary_button(ui, look, tr("Join channel"), true).clicked() {
+            actions.push(Action::JoinChannel(channel.id));
+        }
+    } else if role.is_some_and(|r| r.can_invite())
+        && !direct
+        && icon_button(ui, look, "users", tr("Invite people"), false).clicked()
+    {
+        actions.push(Action::Dialog(Dialog::Invite {
+            invite: None,
+            uses: 5,
+            hours: 168,
+        }));
+    }
+    if channel.archived {
+        ui.label(
+            RichText::new(tr("Archived"))
+                .size(font_size::SMALL)
+                .strong()
+                .color(color(p.status_warning_fg)),
+        );
+    }
+    if !direct {
+        ui.add_space(6.0);
+        let count = if channel.member_count == 1 {
+            tr("1 member").to_string()
+        } else {
+            trf("{} members", &[&channel.member_count.to_string()])
+        };
+        // The count gives way before the channel's name is cut short.
+        let name_width = ui
+            .painter()
+            .layout_no_wrap(
+                channel.name.clone(),
+                egui::FontId::proportional(font_size::TITLE),
+                color(p.text_primary),
+            )
+            .size()
+            .x;
+        if shows_member_count(ui.available_width(), name_width) {
+            ui.label(
+                RichText::new(count)
+                    .size(font_size::SMALL)
+                    .color(color(p.text_secondary)),
+            );
+        }
+        member_faces(ui, main, look, channel.id);
+    }
+}
+
+/// Whether "N members" fits beside the faces and still leaves the channel's name whole.
+fn shows_member_count(room: f32, name_width: f32) -> bool {
+    /// The words, the three faces and the spacing around them.
+    const COUNT_AND_FACES: f32 = 150.0;
+    room - COUNT_AND_FACES >= name_width
+}
+
+/// Up to three of the people whose devices are in the channel's encryption group.
+fn member_faces(ui: &mut Ui, main: &Main, look: &Look, channel: ChannelId) {
+    let mut users: Vec<UserId> = Vec::new();
+    for leaf in main.model.devices.get(&channel).into_iter().flatten() {
+        if users.len() < 3 && !users.contains(&leaf.user) {
+            users.push(leaf.user);
+        }
+    }
+    let faces: Vec<_> = users.iter().filter_map(|u| main.model.person(*u)).collect();
+    if faces.is_empty() {
+        return;
+    }
+    const SIZE: f32 = 24.0;
+    const STEP: f32 = 17.0;
+    let width = SIZE + STEP * (faces.len() - 1) as f32;
+    let (rect, _) = ui.allocate_exact_size(vec2(width, SIZE), Sense::hover());
+    for (i, user) in faces.iter().enumerate() {
+        let at = Rect::from_min_size(
+            pos2(rect.left() + STEP * i as f32, rect.top()),
+            vec2(SIZE, SIZE),
+        );
+        ui.painter().circle_filled(
+            at.center(),
+            SIZE / 2.0 + 1.5,
+            color(look.palette.surface_panel),
+        );
+        let mut child = ui.new_child(UiBuilder::new().max_rect(at));
+        avatar(&mut child, look, user, SIZE, None);
+    }
 }
 
 /// The call going on in a channel: who is in it, with their pictures when their cameras are on,
@@ -1335,9 +1450,17 @@ fn message_list(
             skip -= 1;
             continue;
         }
-        while let Some(notice) = notices.next_if(|n| n.created_at < message.created_at) {
-            separate(ui, notice.created_at);
-            notice_item(ui, look, notice);
+        while let Some(head) = notices.next_if(|n| n.created_at < message.created_at) {
+            separate(ui, head.created_at);
+            let mut run = vec![head];
+            while let Some(next) = notices.next_if(|n| {
+                n.created_at < message.created_at
+                    && crate::notices::joins(head, n)
+                    && day(n.created_at) == day(head.created_at)
+            }) {
+                run.push(next);
+            }
+            notice_group(ui, look, &run);
             previous = None;
         }
         separate(ui, message.created_at);
@@ -1380,81 +1503,37 @@ fn message_list(
         message_item(ui, main, look, message, grouped, threads, actions);
         previous = Some(message);
     }
-    for notice in notices {
-        separate(ui, notice.created_at);
-        notice_item(ui, look, notice);
+    while let Some(head) = notices.next() {
+        separate(ui, head.created_at);
+        let mut run = vec![head];
+        while let Some(next) = notices.next_if(|n| {
+            crate::notices::joins(head, n) && day(n.created_at) == day(head.created_at)
+        }) {
+            run.push(next);
+        }
+        notice_group(ui, look, &run);
     }
     tops
 }
 
+/// Draws a row of a conversation in its own column, as wide as the room there is. Something in
+/// it too wide to wrap then overflows that row alone, instead of widening every row after it and
+/// pushing the column under the panel beside it.
+fn column_row(ui: &mut Ui, salt: Id, add: impl FnOnce(&mut Ui)) {
+    let room = ui.available_rect_before_wrap();
+    let mut row = ui.new_child(UiBuilder::new().id_salt(salt).max_rect(room));
+    add(&mut row);
+    let drawn = vec2(room.width(), row.min_rect().height());
+    ui.advance_cursor_after_rect(Rect::from_min_size(room.min, drawn));
+}
+
 /// A notice another app posted: its name, a link mark, and that the server can read it.
-fn notice_item(ui: &mut Ui, look: &Look, notice: &IntegrationNotice) {
-    let p = &look.palette;
-    ui.add_space(8.0);
-    ui.horizontal(|ui| {
-        ui.add_space(16.0);
-        let (rect, _) = ui.allocate_exact_size(vec2(36.0, 36.0), Sense::hover());
-        ui.painter()
-            .rect_filled(rect, 10.0, color(p.surface_sunken));
-        if let Some(i) = nodalia_theme::icons::get(crate::integrations::kind_icon(notice.kind)) {
-            nodalia_theme::icons::suite::paint_tool(
-                ui.painter(),
-                rect.shrink(9.0),
-                i,
-                color(p.text_secondary),
-                color(p.accent_default),
-            );
-        }
-        ui.add_space(10.0);
-        ui.vertical(|ui| {
-            ui.set_max_width(ui.available_width() - 16.0);
-            ui.horizontal(|ui| {
-                ui.label(
-                    RichText::new(&notice.integration_name)
-                        .strong()
-                        .color(color(p.text_primary)),
-                );
-                ui.label(
-                    RichText::new(crate::integrations::kind_label(notice.kind))
-                        .size(font_size::CAPTION)
-                        .color(color(p.text_secondary)),
-                );
-                ui.label(
-                    RichText::new(clock(notice.created_at))
-                        .size(font_size::CAPTION)
-                        .color(color(p.text_tertiary)),
-                );
-            });
-            cr::island(look)
-                .inner_margin(10)
-                .stroke(Stroke::new(1.0, color(p.border_subtle)))
-                .show(ui, |ui| {
-                    ui.set_width(ui.available_width().min(560.0));
-                    if let Some(title) = &notice.title {
-                        ui.add(
-                            egui::Label::new(
-                                RichText::new(title).strong().color(color(p.text_primary)),
-                            )
-                            .selectable(true),
-                        );
-                    }
-                    ui.add(
-                        egui::Label::new(RichText::new(&notice.text).color(color(p.text_primary)))
-                            .selectable(true),
-                    );
-                    if let Some(url) = &notice.url {
-                        ui.hyperlink_to(tr("Open"), url);
-                    }
-                    ui.horizontal(|ui| {
-                        icon(ui, "lock", 12.0, color(p.text_tertiary));
-                        ui.label(
-                            RichText::new(tr("Not end-to-end encrypted"))
-                                .size(font_size::CAPTION)
-                                .color(color(p.text_tertiary)),
-                        );
-                    });
-                });
-        });
+fn notice_group(ui: &mut Ui, look: &Look, run: &[&IntegrationNotice]) {
+    let Some(head) = run.first() else {
+        return;
+    };
+    column_row(ui, Id::unique(("notice-row", head.id)), |ui| {
+        crate::notices::card(ui, look, run);
     });
 }
 
@@ -1474,6 +1553,21 @@ fn message_gutter(ui: &mut Ui, grouped: bool, draw_avatar: impl FnOnce(&mut Ui))
 }
 
 fn message_item(
+    ui: &mut Ui,
+    main: &mut Main,
+    look: &Look,
+    message: &Message,
+    grouped: bool,
+    threads: bool,
+    actions: &mut Vec<Action>,
+) {
+    let salt = Id::unique(("message-row", message.id, threads));
+    column_row(ui, salt, |ui| {
+        message_row(ui, main, look, message, grouped, threads, actions);
+    });
+}
+
+fn message_row(
     ui: &mut Ui,
     main: &mut Main,
     look: &Look,
@@ -1949,8 +2043,7 @@ fn file_message(
     };
     if let Some(Preview::Ready(texture, [w, h])) = state {
         let p = &look.palette;
-        let scale = (360.0 / w as f32).min(270.0 / h as f32).min(1.0);
-        let size = egui::vec2(w as f32 * scale, h as f32 * scale);
+        let size = picture_size(w as f32, h as f32, ui.available_width());
         let response = ui
             .add(
                 egui::Image::new((texture.id(), size))
@@ -1962,14 +2055,19 @@ fn file_message(
         response
             .widget_info(|| egui::WidgetInfo::labeled(egui::Role::Image, true, &attachment.name));
         ui.horizontal(|ui| {
-            ui.add(
-                egui::Label::new(
-                    RichText::new(&attachment.name)
-                        .size(font_size::CAPTION)
-                        .color(color(p.text_secondary)),
-                )
-                .truncate(),
-            );
+            // The name is cut short, not the size after it.
+            let room = (ui.available_width() - 72.0).max(0.0);
+            ui.scope(|ui| {
+                ui.set_max_width(room);
+                ui.add(
+                    egui::Label::new(
+                        RichText::new(&attachment.name)
+                            .size(font_size::CAPTION)
+                            .color(color(p.text_secondary)),
+                    )
+                    .truncate(),
+                );
+            });
             ui.label(
                 RichText::new(agora_core::content::human_size(attachment.size))
                     .size(font_size::CAPTION)
@@ -2030,30 +2128,7 @@ fn message_content(
                 .show(ui, |ui| {
                     let id = Id::unique(("agora-history", body));
                     let mut open = ui.data(|d| d.get_temp::<bool>(id)).unwrap_or(false);
-                    let mut header = false;
-                    ui.horizontal(|ui| {
-                        icon(ui, "history", 14.0, color(p.text_secondary));
-                        let label = trf(
-                            "Earlier messages shared with new members ({})",
-                            &[&messages.len().to_string()],
-                        );
-                        header |= ui
-                            .add(
-                                egui::Button::new(
-                                    RichText::new(label)
-                                        .size(font_size::SMALL)
-                                        .strong()
-                                        .color(color(p.text_secondary)),
-                                )
-                                .frame(false),
-                            )
-                            .on_hover_cursor(egui::CursorIcon::PointingHand)
-                            .clicked();
-                        let chevron = if open { "chevron-up" } else { "chevron-down" };
-                        header |=
-                            icon_button(ui, look, chevron, tr("Show or hide"), false).clicked();
-                    });
-                    if header {
+                    if history_header(ui, look, messages.len(), open) {
                         open = !open;
                         ui.data_mut(|d| d.insert_temp(id, open));
                     }
@@ -2062,7 +2137,7 @@ fn message_content(
                     }
                     for shared in &messages {
                         ui.add_space(6.0);
-                        ui.horizontal(|ui| {
+                        ui.horizontal_wrapped(|ui| {
                             ui.label(
                                 RichText::new(&shared.author)
                                     .strong()
@@ -2094,6 +2169,48 @@ fn message_content(
                 });
         }
     }
+}
+
+/// A picture as it shows in a message: never larger than itself, 360 by 270, or the room the
+/// bubble has.
+fn picture_size(w: f32, h: f32, room: f32) -> egui::Vec2 {
+    let scale = (360.0 / w).min(270.0 / h).min(room.max(0.0) / w).min(1.0);
+    egui::vec2(w * scale, h * scale)
+}
+
+/// The line that opens and closes the history a newcomer was given. Wraps, so it is never wider
+/// than the bubble it sits in. Returns whether it was clicked.
+fn history_header(ui: &mut Ui, look: &Look, count: usize, open: bool) -> bool {
+    let p = &look.palette;
+    let mut clicked = false;
+    ui.horizontal(|ui| {
+        icon(ui, "history", 14.0, color(p.text_secondary));
+        let label = trf(
+            "Earlier messages shared with new members ({})",
+            &[&count.to_string()],
+        );
+        let room = (ui.available_width() - ent::layout::ICON_BUTTON - ui.spacing().item_spacing.x)
+            .max(0.0);
+        ui.scope(|ui| {
+            ui.set_max_width(room);
+            clicked |= ui
+                .add(
+                    egui::Button::new(
+                        RichText::new(label)
+                            .size(font_size::SMALL)
+                            .strong()
+                            .color(color(p.text_secondary)),
+                    )
+                    .wrap()
+                    .frame(false),
+                )
+                .on_hover_cursor(egui::CursorIcon::PointingHand)
+                .clicked();
+        });
+        let chevron = if open { "chevron-up" } else { "chevron-down" };
+        clicked |= icon_button(ui, look, chevron, tr("Show or hide"), false).clicked();
+    });
+    clicked
 }
 
 /// One line for lists and notifications, in the person's language.
@@ -2368,8 +2485,22 @@ fn composer(
                 unquote = quote_strip(ui, look, quote);
             }
             ui.horizontal(|ui| {
-                // Three round buttons and the gaps between them.
-                let width = ui.available_width() - 3.0 * 28.0 - 3.0 * ui.spacing().item_spacing.x;
+                let add = icon_button(ui, look, "new-item", tr("Add to the message"), false);
+                egui::Popup::menu(&add).show(|ui| {
+                    if ui.button(tr("Send files")).clicked() {
+                        actions.push(Action::AttachFiles { channel, thread });
+                    }
+                    if ui.button(tr("Create a poll")).clicked() {
+                        actions.push(Action::Dialog(Dialog::Poll(crate::poll::Draft::new(
+                            channel, thread,
+                        ))));
+                    }
+                });
+                // Four buttons after the field, and the gaps between them.
+                let width = ui.available_width()
+                    - 3.0 * 28.0
+                    - SEND_BUTTON
+                    - 4.0 * ui.spacing().item_spacing.x;
                 let response = ui.add(
                     TextEdit::multiline(draft)
                         .id(id)
@@ -2419,29 +2550,18 @@ fn composer(
                     main.focus_composer = false;
                 }
                 ui.with_layout(Layout::right_to_left(Align::Max), |ui| {
-                    // With nothing written there is nothing to send: the button records instead.
-                    if draft.trim().is_empty() && !main.recorder.is_some() {
-                        if icon_button(ui, look, "microphone", tr("Record a voice message"), false)
-                            .clicked()
-                        {
-                            actions.push(Action::RecordVoice { channel, thread });
-                        }
-                    } else if icon_button(ui, look, "send", tr("Send"), !draft.trim().is_empty())
-                        .clicked()
-                    {
+                    if send_button(ui, look, !draft.trim().is_empty()).clicked() {
                         send = true;
                     }
-                    let attach = icon_button(ui, look, "attach", tr("Attach"), false);
-                    egui::Popup::menu(&attach).show(|ui| {
-                        if ui.button(tr("Send files")).clicked() {
-                            actions.push(Action::AttachFiles { channel, thread });
-                        }
-                        if ui.button(tr("Create a poll")).clicked() {
-                            actions.push(Action::Dialog(Dialog::Poll(crate::poll::Draft::new(
-                                channel, thread,
-                            ))));
-                        }
-                    });
+                    if !main.recorder.is_some()
+                        && icon_button(ui, look, "microphone", tr("Record a voice message"), false)
+                            .clicked()
+                    {
+                        actions.push(Action::RecordVoice { channel, thread });
+                    }
+                    if icon_button(ui, look, "attach", tr("Attach"), false).clicked() {
+                        actions.push(Action::AttachFiles { channel, thread });
+                    }
                     let smile = widgets::emoji_button(ui, look, tr("Add an emoji"), false);
                     egui::Popup::menu(&smile).show(|ui| {
                         if let Some(e) = crate::emoji::picker(ui, look) {
@@ -2465,6 +2585,38 @@ fn composer(
     if send {
         actions.push(Action::Send { channel, thread });
     }
+}
+
+const SEND_BUTTON: f32 = 30.0;
+
+/// The send button: the accent while there is something to send.
+fn send_button(ui: &mut Ui, look: &Look, ready: bool) -> egui::Response {
+    let p = &look.palette;
+    let sense = if ready {
+        Sense::click()
+    } else {
+        Sense::hover()
+    };
+    let (rect, response) = ui.allocate_exact_size(vec2(SEND_BUTTON, SEND_BUTTON), sense);
+    let (fill, ink) = if !ready {
+        (p.control_bg_hover, p.text_tertiary)
+    } else if response.hovered() {
+        (p.accent_hover, p.text_on_accent)
+    } else {
+        (p.accent_default, p.text_on_accent)
+    };
+    ui.painter()
+        .rect_filled(rect, CornerRadius::same(9), color(fill));
+    if let Some(i) = nodalia_theme::icons::get("send") {
+        nodalia_theme::icons::paint(
+            ui.painter(),
+            rect.shrink(8.0),
+            i,
+            nodalia_theme::icons::Style::bold(color(ink)),
+        );
+    }
+    response.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, ready, tr("Send")));
+    response
 }
 
 /// The message being answered, above what is being written. True when it should go.
@@ -2586,7 +2738,7 @@ fn context_panel(ui: &mut Ui, main: &mut Main, look: &Look, now: f64, actions: &
         Panel::Thread if main.model.thread.is_some() => thread_panel(ui, main, look, now, actions),
         Panel::Search if main.results.is_some() => search_panel(ui, main, look, actions),
         Panel::Pins => pins_panel(ui, main, look, actions),
-        Panel::Saved => saved_panel(ui, main, look, actions),
+        Panel::Files => files_panel(ui, main, look, actions),
         _ => details_panel(ui, main, look, actions),
     }
 }
@@ -2691,7 +2843,7 @@ fn search_panel(ui: &mut Ui, main: &Main, look: &Look, actions: &mut Vec<Action>
 
 /// The messages pinned to the open channel.
 fn pins_panel(ui: &mut Ui, main: &Main, look: &Look, actions: &mut Vec<Action>) {
-    panel_header(ui, look, tr("Pinned messages"), true, actions);
+    panel_tabs(ui, look, 2, actions);
     let messages: Vec<Message> = main
         .model
         .channel
@@ -2715,29 +2867,59 @@ fn pins_panel(ui: &mut Ui, main: &Main, look: &Look, actions: &mut Vec<Action>) 
         });
 }
 
-/// The messages this person saved for later.
-fn saved_panel(ui: &mut Ui, main: &Main, look: &Look, actions: &mut Vec<Action>) {
-    panel_header(ui, look, tr("Saved messages"), true, actions);
+/// The tabs of the details island.
+fn panel_tabs(ui: &mut Ui, look: &Look, selected: usize, actions: &mut Vec<Action>) {
+    ui.add_space(8.0);
+    ui.scope_builder(
+        UiBuilder::new().max_rect(ui.available_rect_before_wrap().shrink2(vec2(10.0, 0.0))),
+        |ui| {
+            let labels = [tr("Details"), tr("Files"), tr("Pinned")];
+            match shell::tabs(ui, look, &labels, selected) {
+                Some(0) => actions.push(Action::ClosePanel),
+                Some(1) => actions.push(Action::OpenChannelFiles),
+                Some(_) => actions.push(Action::OpenPins),
+                None => {}
+            }
+        },
+    );
+    ui.add_space(4.0);
+}
+
+/// The files among the open conversation's newest messages.
+fn files_panel(ui: &mut Ui, main: &Main, look: &Look, actions: &mut Vec<Action>) {
+    panel_tabs(ui, look, 1, actions);
     egui::ScrollArea::vertical()
-        .id_salt("panel-saved")
+        .id_salt(("panel-files", main.model.channel.map(|c| c.0)))
         .auto_shrink([false, false])
         .show(ui, |ui| {
-            ui.add_space(6.0);
-            message_rows(
-                ui,
-                main,
-                look,
-                &main.model.saved,
-                tr("Nothing saved yet. Save a message to find it here, only you can see this list."),
-                Some((tr("Remove"), &|id| Action::SetSaved(id, false))),
-                actions,
-            );
+            let Some(files) = main.files.as_deref() else {
+                ui.horizontal(|ui| {
+                    ui.add_space(14.0);
+                    ui.spinner();
+                });
+                return;
+            };
+            let shown: Vec<&Message> = files
+                .iter()
+                .filter(|m| Some(m.channel_id) == main.model.channel)
+                .filter(|m| sections::attachment(m).is_some())
+                .collect();
+            if shown.is_empty() {
+                ui.horizontal(|ui| {
+                    ui.add_space(14.0);
+                    ui.label(
+                        RichText::new(tr("No files here yet."))
+                            .color(color(look.palette.text_tertiary)),
+                    );
+                });
+            }
+            sections::file_rows(ui, main, look, &shown, false, actions);
         });
 }
 
 /// A list of messages with where each one is, shared by search, pins and saved. `remove` adds a
 /// small button to each row.
-fn message_rows(
+pub fn message_rows(
     ui: &mut Ui,
     main: &Main,
     look: &Look,
@@ -2863,7 +3045,7 @@ fn action_row(ui: &mut Ui, look: &Look, name: &str, label: &str, danger: bool) -
 
 fn details_panel(ui: &mut Ui, main: &Main, look: &Look, actions: &mut Vec<Action>) {
     let p = &look.palette;
-    panel_header(ui, look, tr("Details"), false, actions);
+    panel_tabs(ui, look, 0, actions);
     let channel = main.model.current_channel().cloned();
     let ws = main.model.current_workspace().cloned();
     egui::ScrollArea::vertical()
@@ -3039,18 +3221,34 @@ fn channel_card(
                 text_chip(ui, look, who);
                 text_chip(ui, look, &trf("Created {}", &[&date(c.created_at)]));
             });
+            // On its own line: it is longer than what is left beside the others.
+            text_chip(ui, look, tr("Encrypted end to end"));
+            if ws.is_some_and(|w| w.role.can_invite()) {
+                ui.add_space(6.0);
+                if cr::primary_button(ui, look, tr("Invite"), true).clicked() {
+                    actions.push(Action::Dialog(Dialog::Invite {
+                        invite: None,
+                        uses: 5,
+                        hours: 168,
+                    }));
+                }
+            }
         });
+}
+
+fn notify_name(level: agora_protocol::Notify) -> &'static str {
+    use agora_protocol::Notify;
+    match level {
+        Notify::All => tr("All messages"),
+        Notify::Mentions => tr("Only mentions"),
+        Notify::Nothing => tr("Nothing"),
+    }
 }
 
 /// How far this conversation may call for attention.
 fn notify_row(ui: &mut Ui, look: &Look, c: &Channel, actions: &mut Vec<Action>) {
     use agora_protocol::Notify;
-    let name = |level: Notify| match level {
-        Notify::All => tr("All messages"),
-        Notify::Mentions => tr("Only mentions"),
-        Notify::Nothing => tr("Nothing"),
-    };
-    let label = format!("{}: {}", tr("Notifications"), name(c.notify));
+    let label = format!("{}: {}", tr("Notifications"), notify_name(c.notify));
     let row = action_row(ui, look, "bell", &label, false);
     egui::Popup::menu(&row).show(|ui| {
         // Everything in a direct conversation is for its two people.
@@ -3060,7 +3258,7 @@ fn notify_row(ui: &mut Ui, look: &Look, c: &Channel, actions: &mut Vec<Action>) 
             &[Notify::All, Notify::Mentions, Notify::Nothing]
         };
         for level in levels {
-            if ui.radio(c.notify == *level, name(*level)).clicked() {
+            if ui.radio(c.notify == *level, notify_name(*level)).clicked() {
                 actions.push(Action::SetNotify(c.id, *level));
                 ui.close();
             }
@@ -3077,16 +3275,6 @@ fn channel_actions(
     ws: Option<&agora_protocol::Workspace>,
     actions: &mut Vec<Action>,
 ) {
-    if ws.is_some_and(|w| w.role.can_invite())
-        && c.kind != ChannelKind::Direct
-        && action_row(ui, look, "users", tr("Invite people"), false).clicked()
-    {
-        actions.push(Action::Dialog(Dialog::Invite {
-            invite: None,
-            uses: 5,
-            hours: 168,
-        }));
-    }
     if c.joined && action_row(ui, look, "share", tr("Share earlier messages"), false).clicked() {
         actions.push(Action::Dialog(Dialog::ShareHistory {
             channel: c.id,
@@ -3206,25 +3394,30 @@ fn encryption(ui: &mut Ui, main: &Main, look: &Look, channel: ChannelId) {
                     .size(font_size::SMALL)
                     .color(color(p.text_tertiary)),
                 );
-                for (name, prints) in &people {
-                    ui.add_space(8.0);
-                    ui.label(RichText::new(name).strong().color(color(p.text_primary)));
-                    for print in prints {
-                        ui.horizontal(|ui| {
-                            ui.label(
-                                RichText::new(print)
-                                    .monospace()
-                                    .size(font_size::CAPTION)
-                                    .color(color(p.text_secondary)),
-                            );
-                            if *print == mine {
-                                text_chip(ui, look, tr("This device"));
-                            }
-                        });
-                    }
-                }
+                fingerprint_list(ui, look, &people, &mine);
             });
         });
+}
+
+/// Each person's device fingerprints. "This device" sits under its print: the two side by side
+/// are wider than the details panel.
+fn fingerprint_list(ui: &mut Ui, look: &Look, people: &[(String, Vec<String>)], mine: &str) {
+    let p = &look.palette;
+    for (name, prints) in people {
+        ui.add_space(8.0);
+        ui.label(RichText::new(name).strong().color(color(p.text_primary)));
+        for print in prints {
+            ui.label(
+                RichText::new(print)
+                    .monospace()
+                    .size(font_size::CAPTION)
+                    .color(color(p.text_secondary)),
+            );
+            if print == mine {
+                text_chip(ui, look, tr("This device"));
+            }
+        }
+    }
 }
 
 /// What the conversation's key agreement is, and a warning when it should be better than it is.
@@ -3293,6 +3486,19 @@ fn panel_header(ui: &mut Ui, look: &Look, title: &str, closable: bool, actions: 
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn a_picture_stays_inside_the_room_its_bubble_has() {
+        let narrow = super::picture_size(1600.0, 900.0, 280.0);
+        assert_eq!(narrow.x, 280.0);
+        assert!((narrow.y - 157.5).abs() < 0.01);
+        assert_eq!(super::picture_size(1600.0, 900.0, 800.0).x, 360.0);
+        assert_eq!(
+            super::picture_size(100.0, 50.0, 800.0),
+            egui::vec2(100.0, 50.0)
+        );
+        assert_eq!(super::picture_size(100.0, 50.0, -4.0), egui::Vec2::ZERO);
+    }
+
     use super::*;
 
     #[test]
@@ -3313,5 +3519,61 @@ mod tests {
         output.textures_delta.clear();
         assert_eq!(positions.len(), 2);
         assert_eq!(positions.first(), positions.last());
+    }
+
+    #[test]
+    fn a_row_too_wide_to_wrap_does_not_widen_the_rows_after_it() {
+        let ctx = egui::Context::default();
+        let mut widths = Vec::new();
+        let mut output = ctx.run_ui(egui::RawInput::default(), |ui| {
+            ui.set_max_width(400.0);
+            let room = ui.available_width();
+            column_row(ui, Id::unique("wide"), |ui| {
+                ui.allocate_exact_size(vec2(room + 300.0, 20.0), egui::Sense::hover());
+            });
+            widths = vec![room, ui.available_width()];
+        });
+        output.textures_delta.clear();
+        assert_eq!(widths.first(), widths.last());
+    }
+
+    #[test]
+    fn the_member_count_gives_way_to_the_channel_name() {
+        assert!(shows_member_count(400.0, 80.0));
+        assert!(!shows_member_count(200.0, 80.0));
+    }
+
+    #[test]
+    fn this_devices_fingerprint_fits_a_narrow_details_panel() {
+        let look = Look::new(*Mode::Light.palette());
+        let ctx = egui::Context::default();
+        let print = "F54E 99D0 FE4C 7818 4D99 76F3".to_string();
+        let people = vec![("Ana".to_string(), vec![print.clone()])];
+        let mut used = 0.0;
+        let mut output = ctx.run_ui(egui::RawInput::default(), |ui| {
+            ui.scope(|ui| {
+                ui.set_max_width(240.0);
+                fingerprint_list(ui, &look, &people, &print);
+                used = ui.min_rect().width();
+            });
+        });
+        output.textures_delta.clear();
+        assert!(used <= 240.5, "{used}");
+    }
+
+    #[test]
+    fn the_shared_history_line_wraps_inside_a_narrow_bubble() {
+        let look = Look::new(*Mode::Light.palette());
+        let ctx = egui::Context::default();
+        let mut used = 0.0;
+        let mut output = ctx.run_ui(egui::RawInput::default(), |ui| {
+            ui.scope(|ui| {
+                ui.set_max_width(200.0);
+                history_header(ui, &look, 12, false);
+                used = ui.min_rect().width();
+            });
+        });
+        output.textures_delta.clear();
+        assert!(used <= 200.5, "{used}");
     }
 }

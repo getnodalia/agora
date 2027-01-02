@@ -18,9 +18,11 @@ Add	Hozzáadás
 Add a reaction	Reakció hozzáadása
 Add an emoji	Emoji hozzáadása
 Add an integration	Integráció hozzáadása
+Add to the message	Hozzáadás az üzenethez
 Address	Cím
 Admin	Adminisztrátor
 Alerts from your servers and services.	Riasztások a szervereidről és szolgáltatásaidról.
+All conversations	Minden beszélgetés
 All messages	Minden üzenet
 Another app	Másik alkalmazás
 Another app or script	Másik alkalmazás vagy szkript
@@ -44,6 +46,7 @@ Build or check	Építés vagy ellenőrzés
 Build server	Buildszerver
 Builds	Buildek
 Builds and deployments: started, passed, failed.	Buildek és telepítések: elindult, sikeres, sikertelen.
+Calls	Hívások
 Calls are end-to-end encrypted.	A hívások végpontok közötti titkosítással működnek.
 Cancel	Mégse
 Cannot reach the server. Check the address and your connection.	Nem érhető el a szerver. Ellenőrizd a címet és a kapcsolatodat.
@@ -55,6 +58,7 @@ Channel	Csatorna
 Channel name	Csatorna neve
 Channels	Csatornák
 Channels keep a conversation about one subject in one place.	A csatornák egy témáról folytatott beszélgetést tartanak egy helyen.
+Chat	Csevegés
 Check for updates…	Frissítések keresése…
 Check it works	Ellenőrizd, hogy működik
 Choose new password	Új jelszó megadása
@@ -151,16 +155,20 @@ Every conversation	Minden beszélgetés
 Every device here supports post-quantum encryption, but this conversation still uses the classical one.	Az itt használt összes eszköz támogatja a kvantumbiztos titkosítást, de ez a beszélgetés még a klasszikust használja.
 Everyone in the workspace	A munkaterület minden tagja
 Everyone in the workspace can find it and join.	A munkaterület bármely tagja megtalálhatja és csatlakozhat.
+Everything new	Minden új
 Everything that happens here stays on your server.	Minden, ami itt történik, a te szerveredén marad.
 Exit full screen	Kilépés a teljes képernyőből
 Expires after	Lejár ennyi után
 Failed to send. Click to retry.	Nem sikerült elküldeni. Kattints az újrapróbálkozáshoz.
+File	Fájl
+Files	Fájlok
 Finish in the other app	Befejezés a másik alkalmazásban
 Forgot your password?	Elfelejtetted a jelszavad?
 Forward	Továbbítás
 Forward to…	Továbbítás ide…
 Forwarded.	Továbbítva.
 Full screen	Teljes képernyő
+General	Általános
 GitHub activity	GitHub-tevékenység
 GitHub activity is visible to this workspace and the server. It is not end-to-end encrypted.	A GitHub-tevékenység látható ennek a munkaterületnek és a szervernek. Nem végpontok közötti titkosítású.
 GitHub has to reach your server, so the address must be public and use https.	A GitHubnak el kell érnie a szerveredet, ezért a címnek nyilvánosnak kell lennie, és https-t kell használnia.
@@ -170,6 +178,9 @@ Guest	Vendég
 High contrast	Magas kontraszt
 Hito in #{}	Hito a #{} csatornában
 How many messages	Hány üzenet
+How other people see you.	Így látnak mások.
+How you write and what others see while you do.	Hogyan írsz, és mit látnak közben mások.
+How Ágora looks on this computer.	Így néz ki az Ágora ezen a számítógépen.
 I have saved it	Elmentettem
 Images	Képek
 In Hito, open the project and go to its settings, then Integrations.	A Hitóban nyisd meg a projektet, lépj a beállításaihoz, majd az Integrációkhoz.
@@ -178,6 +189,7 @@ Integrations	Integrációk
 Interface size	Felület mérete
 Invitation code	Meghívókód
 Invitation code (if you have one)	Meghívókód (ha van)
+Invite	Meghívás
 Invite people	Emberek meghívása
 Invited members only	Csak meghívott tagok
 Issue	Probléma
@@ -221,6 +233,7 @@ Message {}	Üzenet: {}
 Messages	Üzenetek
 Messages are encrypted for the people in a conversation when they are sent, so someone who joins later cannot read what came before. This sends a copy of the newest messages to everyone in it now.	Az üzenetek küldéskor a beszélgetés tagjaira nézve titkosítódnak, így aki később csatlakozik, nem olvashatja a korábbiakat. Ez most elküldi a legújabb üzenetek másolatát mindenkinek a beszélgetésben.
 Messages are end-to-end encrypted with MLS: the server stores only ciphertext. Use TLS (https) for any server outside your computer.	Az üzenetek végpontok közötti titkosítással, MLS-sel vannak védve: a szerver csak titkosított szöveget tárol. A számítógépeden kívüli szerverekhez használj TLS-t (https).
+Messages that name you, among those this computer has read.	Téged említő üzenetek azok közül, amelyeket ez a számítógép elolvasott.
 Minimize	Kis méret
 Monitoring	Figyelés
 More	Továbbiak
@@ -233,6 +246,7 @@ Nature	Természet
 New device in this conversation: {}	Új eszköz ebben a beszélgetésben: {}
 New direct message	Új közvetlen üzenet
 New line	Új sor
+New message	Új üzenet
 New messages	Új üzenetek
 New password	Új jelszó
 New recovery codes	Új helyreállítási kódok
@@ -241,6 +255,7 @@ No GitHub activity yet, or the integration is not configured.	Még nincs GitHub-
 No camera was found.	Nem található kamera.
 No channel selected	Nincs kiválasztott csatorna
 No conversation matches.	Nincs egyező beszélgetés.
+No files here yet.	Itt még nincsenek fájlok.
 No integrations in this channel yet.	Ebben a csatornában még nincs integráció.
 No messages yet. Say hello.	Még nincs üzenet. Köszönj!
 No microphone was found.	Nem található mikrofon.
@@ -251,6 +266,8 @@ No speaker was found.	Nem található hangszóró.
 No topic yet	Még nincs téma
 No votes yet	Még nincs szavazat
 Nobody else is here yet. Invite someone first.	Még senki más nincs itt. Előbb hívj meg valakit.
+Nobody has mentioned you here yet.	Itt még senki sem említett meg.
+Nobody is in a call right now.	Most senki sincs hívásban.
 Nodalia	Nodalia
 Nodalia controls	Nodalia vezérlők
 Not end-to-end encrypted	Nem végpontok közötti titkosítású
@@ -276,6 +293,7 @@ Only people with an invitation can register.	Csak meghívóval rendelkező szem�
 Only the owner can manage this organization; other organization roles have the same permissions.	Ezt a szervezetet csak a tulajdonos kezelheti; a többi szervezeti szerep azonos jogosultságokkal rendelkezik.
 Only the people you add can see it and read it.	Csak a hozzáadott személyek láthatják és olvashatják.
 Only these devices can read what is said here. The server cannot. Compare fingerprints in person to be sure.	Csak ezek az eszközök olvashatják, ami itt elhangzik. A szerver nem. Biztosság kedvéért személyesen hasonlítsd össze az ujjlenyomatokat.
+Only you can see this list.	Ezt a listát csak te látod.
 Open	Megnyitás
 Open a thread	Szál megnyitása
 Open source, self-hosted team chat.	Nyílt forráskódú, saját szerveren futtatható csapatcsevegés.
@@ -298,8 +316,10 @@ Paste this key:	Illeszd be ezt a kulcsot:
 Pause	Szünet
 People	Emberek
 People can choose several answers	Több választ is lehet választani
+Pick a conversation at the left to start a call there.	Válassz balról egy beszélgetést, hogy ott hívást indíts.
 Pick what to connect to this channel. Each one posts its notices here.	Válaszd ki, mit csatlakoztass ehhez a csatornához. Mindegyik ide küldi az értesítéseit.
 Pin to channel	Kitűzés a csatornára
+Pinned	Kitűzött
 Pinned messages	Kitűzött üzenetek
 Play	Lejátszás
 Plugins	Bővítmények
@@ -345,12 +365,14 @@ Review	Átnézés
 Save	Mentés
 Save file	Fájl mentése
 Save for later	Mentés későbbre
+Saved	Mentett
 Saved messages	Mentett üzenetek
 Saved {}.	Mentve: {}.
 Scan this code with an authenticator app (any app that supports TOTP), or type the key. Then enter the six digits it shows.	Olvasd be ezt a kódot egy hitelesítő alkalmazással (bármely TOTP-t támogató alkalmazással), vagy írd be a kulcsot. Ezután add meg a megjelenő hat számjegyet.
 Script	Szkript
 Search	Keresés
 Search messages	Üzenetek keresése
+Search messages and files	Keresés üzenetek és fájlok között
 Search results	Keresési eredmények
 Security alert	Biztonsági riasztás
 Security and devices	Biztonság és eszközök
@@ -371,6 +393,7 @@ Server	Szerver
 Sessions	Munkamenetek
 Set up	Beállítás
 Set up a web connection	Webes kapcsolat beállítása
+Settings	Beállítások
 Share	Megosztás
 Share earlier messages	Korábbi üzenetek megosztása
 Shift+Enter starts a new line.	A Shift+Enter új sort kezd.
@@ -384,6 +407,7 @@ Sign in	Bejelentkezés
 Sign in to Ágora	Bejelentkezés az Ágorába
 Sign out other sessions	Kijelentkezés a többi munkamenetből
 Sign the body with this key. Send the HMAC-SHA256 in hex as sha256=… in the X-Agora-Signature header:	Írd alá a törzset ezzel a kulccsal. Az HMAC-SHA256 értéket hexadecimálisan küldd sha256=… formában az X-Agora-Signature fejlécben:
+Sign-in	Bejelentkezés
 Signed in	Bejelentkezve
 Signed out	Kijelentkezve
 Signed out. Sign in again.	Kijelentkeztél. Jelentkezz be újra.
@@ -393,6 +417,7 @@ Someone	Valaki
 Someone who can read them can share them: Details, then Share earlier messages.	Aki olvashatja őket, meg is oszthatja: Részletek, majd Korábbi üzenetek megosztása.
 Speed	Sebesség
 Start a call	Hívás indítása
+Start a call in {}	Hívás indítása itt: {}
 Status	Állapot
 Step {} of 3 · {}	{} / 3. lépés · {}
 Symbols	Szimbólumok
@@ -407,11 +432,14 @@ That file cannot be used as a picture.	Ez a fájl nem használható képként.
 That is not valid.	Ez nem érvényes.
 That no longer exists, or you cannot see it.	Ez már nem létezik, vagy nem láthatod.
 The camera cannot be used: {}	A kamera nem használható: {}
+The conversations with messages you have not read.	Az olvasatlan üzeneteket tartalmazó beszélgetések.
 The desktop's own	Az asztal saját
 The details panel	A részletek panel
 The key is shown only now. If you lose it, remove the connection and make a new one.	A kulcs csak most jelenik meg. Ha elveszíted, töröld a kapcsolatot, és hozz létre újat.
+The language of the interface, and how times and dates are written.	A felület nyelve, valamint az időpontok és dátumok írásmódja.
 The microphone cannot be used: {}	A mikrofon nem használható: {}
 The name appears on every notice, so people know where it came from.	A név minden értesítésen megjelenik, hogy lássák, honnan jött.
+The newest files among the messages this computer has read.	A legújabb fájlok a számítógép által elolvasott üzenetekből.
 The password is not right.	A jelszó nem megfelelő.
 The server address is not valid.	A szerver címe nem érvényes.
 The server answered something unexpected. Is it running a compatible version of Ágora?	A szerver váratlan választ küldött. Kompatibilis Ágora-verziót futtat?
@@ -419,6 +447,7 @@ The speaker cannot be used: {}	A hangszóró nem használható: {}
 The system notification service is unavailable.	A rendszer értesítési szolgáltatása nem érhető el.
 The voice message was too short to send.	A hangüzenet túl rövid a küldéshez.
 The window buttons on Linux.	Az ablakgombok Linuxon.
+The workspace's name and the people in it.	A munkaterület neve és a tagjai.
 Theme	Téma
 There are no messages to share yet.	Még nincs megosztható üzenet.
 This account uses two-step verification.	Ennél a fióknál kétlépcsős azonosítás van bekapcsolva.
@@ -469,10 +498,12 @@ Website launch	Weboldal indítása
 What are you up to?	Min dolgozol éppen?
 What do you want to ask?	Mit szeretnél kérdezni?
 What do you want to connect?	Mit szeretnél csatlakoztatni?
+What other services can post in this channel.	Mit tehetnek közzé más szolgáltatások ebben a csatornában.
 What to connect	Mit csatlakoztassunk
 What you do	Mivel foglalkozol
 What you do, in a few words	Mivel foglalkozol, néhány szóban
 When it is off, the session ends when the app closes.	Ha ki van kapcsolva, a munkamenet az alkalmazás bezárásakor véget ér.
+When this computer tells you about new messages.	Mikor értesít ez a számítógép az új üzenetekről.
 Who can see it	Ki láthatja
 Window	Ablak
 Window buttons	Ablakgombok
@@ -484,6 +515,7 @@ Workspace name	Munkaterület neve
 Workspaces	Munkaterületek
 You are not a member of this channel.	Nem vagy tagja ennek a csatornának.
 You are not allowed to do that.	Ezt nem teheted meg.
+You are up to date.	Mindent elolvastál.
 You can't join this call.	Nem csatlakozhatsz ehhez a hívásához.
 You don't belong to any workspace yet.	Még nem tartozol egyetlen munkaterülethez sem.
 You have a new message.	Új üzeneted érkezett.
@@ -491,11 +523,14 @@ You have a recovery key. If you forget your password, it lets you choose a new o
 You have no recovery key yet. Without one, only whoever runs this server can help you if you forget your password.	Még nincs helyreállítási kulcsod. Ennek hiányában, ha elfelejted a jelszavad, csak a szerver üzemeltetője tud segíteni.
 You joined this call from another device.	Egy másik eszközről csatlakoztál ehhez a híváshoz.
 You will leave {} and lose access to its channels and messages. You can come back with a new invitation.	Elhagyod ezt: {} és elveszíted a csatornáihoz és üzeneteihez való hozzáférést. Új meghívóval visszatérhetsz.
+Your account	A fiókod
 Your account was deleted.	A fiókod törölve lett.
 Your devices	Eszközeid
+Your password, second factor and the devices that can read your messages.	A jelszavad, a második tényező és az üzeneteidet olvasni képes eszközök.
 Your profile	Profilod
 Your profile and status are seen by the people in your workspaces and stored by the server. They are not end-to-end encrypted.	A profilodat és állapotodat a munkaterületeid tagjai látják, és a szerver tárolja. Nem végpontok közötti titkosítású.
 Your session ended. Sign in again.	A munkameneted véget ért. Jelentkezz be újra.
+Your session on this computer.	A munkameneted ezen a számítógépen.
 Your username	Felhasználóneved
 added {}	hozzáadva: {}
 authentication failed	a hitelesítés sikertelen
@@ -529,6 +564,7 @@ wrong username or password	hibás felhasználónév vagy jelszó
 {} members	{} tag
 {} mentions	{} említés
 {} new messages	{} új üzenet
+{} notices	{} értesítés
 {} people are typing…	{} ember gépel…
 {} people in the call	{} ember van a hívásban
 {} people voted	{} ember szavazott

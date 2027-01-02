@@ -18,9 +18,11 @@ Add	Adicionar
 Add a reaction	Adicionar uma reação
 Add an emoji	Adicionar um emoji
 Add an integration	Adicionar uma integração
+Add to the message	Adicionar à mensagem
 Address	Endereço
 Admin	Administrador
 Alerts from your servers and services.	Alertas dos seus servidores e serviços.
+All conversations	Todas as conversas
 All messages	Todas as mensagens
 Another app	Outro app
 Another app or script	Outro app ou script
@@ -44,6 +46,7 @@ Build or check	Build ou verificação
 Build server	Servidor de build
 Builds	Builds
 Builds and deployments: started, passed, failed.	Builds e implantações: iniciados, aprovados, com falha.
+Calls	Chamadas
 Calls are end-to-end encrypted.	As chamadas são criptografadas de ponta a ponta.
 Cancel	Cancelar
 Cannot reach the server. Check the address and your connection.	Não foi possível acessar o servidor. Verifique o endereço e sua conexão.
@@ -55,6 +58,7 @@ Channel	Canal
 Channel name	Nome do canal
 Channels	Canais
 Channels keep a conversation about one subject in one place.	Os canais mantêm uma conversa sobre um assunto em um só lugar.
+Chat	Chat
 Check for updates…	Verificar atualizações…
 Check it works	Verifique se funciona
 Choose new password	Escolha uma nova senha
@@ -151,16 +155,20 @@ Every conversation	Todas as conversas
 Every device here supports post-quantum encryption, but this conversation still uses the classical one.	Todo dispositivo aqui é compatível com criptografia pós-quântica, mas esta conversa ainda usa a clássica.
 Everyone in the workspace	Todos no workspace
 Everyone in the workspace can find it and join.	Qualquer pessoa do workspace pode encontrá-lo e entrar.
+Everything new	Tudo de novo
 Everything that happens here stays on your server.	Tudo o que acontece aqui fica no seu servidor.
 Exit full screen	Sair da tela cheia
 Expires after	Expira após
 Failed to send. Click to retry.	Falha ao enviar. Clique para tentar novamente.
+File	Arquivo
+Files	Arquivos
 Finish in the other app	Concluir no outro app
 Forgot your password?	Esqueceu sua senha?
 Forward	Encaminhar
 Forward to…	Encaminhar para…
 Forwarded.	Encaminhado.
 Full screen	Tela cheia
+General	Geral
 GitHub activity	Atividade do GitHub
 GitHub activity is visible to this workspace and the server. It is not end-to-end encrypted.	A atividade do GitHub é visível para este workspace e para o servidor. Ela não é criptografada de ponta a ponta.
 GitHub has to reach your server, so the address must be public and use https.	O GitHub precisa alcançar seu servidor, então o endereço deve ser público e usar https.
@@ -170,6 +178,9 @@ Guest	Convidado
 High contrast	Alto contraste
 Hito in #{}	Hito em #{}
 How many messages	Quantas mensagens
+How other people see you.	Como as outras pessoas veem você.
+How you write and what others see while you do.	Como você escreve e o que os outros veem enquanto isso.
+How Ágora looks on this computer.	A aparência do Ágora neste computador.
 I have saved it	Eu salvei
 Images	Imagens
 In Hito, open the project and go to its settings, then Integrations.	No Hito, abra o projeto, vá até as configurações dele e depois em Integrações.
@@ -178,6 +189,7 @@ Integrations	Integrações
 Interface size	Tamanho da interface
 Invitation code	Código de convite
 Invitation code (if you have one)	Código de convite (se você tiver um)
+Invite	Convidar
 Invite people	Convidar pessoas
 Invited members only	Somente membros convidados
 Issue	Problema
@@ -221,6 +233,7 @@ Message {}	Mensagem {}
 Messages	Mensagens
 Messages are encrypted for the people in a conversation when they are sent, so someone who joins later cannot read what came before. This sends a copy of the newest messages to everyone in it now.	As mensagens são criptografadas para as pessoas de uma conversa no momento em que são enviadas; assim, quem entrar depois não pode ler o que veio antes. Isto envia agora uma cópia das mensagens mais recentes a todos na conversa.
 Messages are end-to-end encrypted with MLS: the server stores only ciphertext. Use TLS (https) for any server outside your computer.	As mensagens são criptografadas de ponta a ponta com MLS: o servidor guarda apenas texto cifrado. Use TLS (https) para qualquer servidor fora do seu computador.
+Messages that name you, among those this computer has read.	Mensagens que citam você, entre as que este computador já leu.
 Minimize	Minimizar
 Monitoring	Monitoramento
 More	Mais
@@ -233,6 +246,7 @@ Nature	Natureza
 New device in this conversation: {}	Novo dispositivo nesta conversa: {}
 New direct message	Nova mensagem direta
 New line	Nova linha
+New message	Nova mensagem
 New messages	Novas mensagens
 New password	Nova senha
 New recovery codes	Novos códigos de recuperação
@@ -241,6 +255,7 @@ No GitHub activity yet, or the integration is not configured.	Nenhuma atividade 
 No camera was found.	Nenhuma câmera encontrada.
 No channel selected	Nenhum canal selecionado
 No conversation matches.	Nenhuma conversa corresponde.
+No files here yet.	Ainda não há arquivos aqui.
 No integrations in this channel yet.	Nenhuma integração neste canal ainda.
 No messages yet. Say hello.	Nenhuma mensagem ainda. Diga olá.
 No microphone was found.	Nenhum microfone encontrado.
@@ -251,6 +266,8 @@ No speaker was found.	Nenhum alto-falante encontrado.
 No topic yet	Nenhum tópico ainda
 No votes yet	Nenhum voto ainda
 Nobody else is here yet. Invite someone first.	Ainda não há mais ninguém aqui. Convide alguém primeiro.
+Nobody has mentioned you here yet.	Ninguém mencionou você aqui ainda.
+Nobody is in a call right now.	Ninguém está em chamada agora.
 Nodalia	Nodalia
 Nodalia controls	Controles Nodalia
 Not end-to-end encrypted	Não criptografado de ponta a ponta
@@ -276,6 +293,7 @@ Only people with an invitation can register.	Somente pessoas com convite podem s
 Only the owner can manage this organization; other organization roles have the same permissions.	Somente o proprietário pode gerenciar esta organização; os outros papéis da organização têm as mesmas permissões.
 Only the people you add can see it and read it.	Somente as pessoas que você adicionar podem vê-lo e lê-lo.
 Only these devices can read what is said here. The server cannot. Compare fingerprints in person to be sure.	Somente estes dispositivos podem ler o que é dito aqui. O servidor não consegue. Comparem as impressões digitais pessoalmente para ter certeza.
+Only you can see this list.	Só você vê esta lista.
 Open	Abrir
 Open a thread	Abrir uma thread
 Open source, self-hosted team chat.	Chat de equipe de código aberto, hospedado por você mesmo.
@@ -298,8 +316,10 @@ Paste this key:	Cole esta chave:
 Pause	Pausar
 People	Pessoas
 People can choose several answers	Pessoas podem escolher várias respostas
+Pick a conversation at the left to start a call there.	Escolha uma conversa à esquerda para iniciar uma chamada nela.
 Pick what to connect to this channel. Each one posts its notices here.	Escolha o que conectar a este canal. Cada um publica seus avisos aqui.
 Pin to channel	Fixar no canal
+Pinned	Fixadas
 Pinned messages	Mensagens fixadas
 Play	Reproduzir
 Plugins	Plugins
@@ -345,12 +365,14 @@ Review	Revisar
 Save	Salvar
 Save file	Salvar arquivo
 Save for later	Salvar para depois
+Saved	Salvas
 Saved messages	Mensagens salvas
 Saved {}.	{} salvo.
 Scan this code with an authenticator app (any app that supports TOTP), or type the key. Then enter the six digits it shows.	Escaneie este código com um app autenticador (qualquer app que aceite TOTP), ou digite a chave. Depois, informe os seis dígitos que ele mostrar.
 Script	Script
 Search	Pesquisar
 Search messages	Pesquisar mensagens
+Search messages and files	Pesquisar mensagens e arquivos
 Search results	Resultados da pesquisa
 Security alert	Alerta de segurança
 Security and devices	Segurança e dispositivos
@@ -371,6 +393,7 @@ Server	Servidor
 Sessions	Sessões
 Set up	Configurar
 Set up a web connection	Configurar uma conexão web
+Settings	Ajustes
 Share	Compartilhar
 Share earlier messages	Compartilhar mensagens anteriores
 Shift+Enter starts a new line.	Shift+Enter inicia uma nova linha.
@@ -384,6 +407,7 @@ Sign in	Entrar
 Sign in to Ágora	Entrar no Ágora
 Sign out other sessions	Desconectar outras sessões
 Sign the body with this key. Send the HMAC-SHA256 in hex as sha256=… in the X-Agora-Signature header:	Assine o corpo com esta chave. Envie o HMAC-SHA256 em hexadecimal como sha256=… no cabeçalho X-Agora-Signature:
+Sign-in	Acesso
 Signed in	Conectado
 Signed out	Desconectado
 Signed out. Sign in again.	Desconectado. Entre novamente.
@@ -393,6 +417,7 @@ Someone	Alguém
 Someone who can read them can share them: Details, then Share earlier messages.	Quem puder lê-las pode compartilhá-las: Detalhes, depois Compartilhar mensagens anteriores.
 Speed	Velocidade
 Start a call	Iniciar uma chamada
+Start a call in {}	Iniciar uma chamada em {}
 Status	Status
 Step {} of 3 · {}	Passo {} de 3 · {}
 Symbols	Símbolos
@@ -407,11 +432,14 @@ That file cannot be used as a picture.	Este arquivo não pode ser usado como ima
 That is not valid.	Isso não é válido.
 That no longer exists, or you cannot see it.	Isso não existe mais, ou você não pode vê-lo.
 The camera cannot be used: {}	A câmera não pode ser usada: {}
+The conversations with messages you have not read.	As conversas com mensagens não lidas.
 The desktop's own	A do próprio computador
 The details panel	O painel de detalhes
 The key is shown only now. If you lose it, remove the connection and make a new one.	A chave só é mostrada agora. Se você a perder, remova a conexão e crie uma nova.
+The language of the interface, and how times and dates are written.	O idioma da interface e como horas e datas são escritas.
 The microphone cannot be used: {}	O microfone não pode ser usado: {}
 The name appears on every notice, so people know where it came from.	O nome aparece em todos os avisos, para que se saiba de onde vieram.
+The newest files among the messages this computer has read.	Os arquivos mais recentes entre as mensagens que este computador já leu.
 The password is not right.	A senha não está correta.
 The server address is not valid.	O endereço do servidor não é válido.
 The server answered something unexpected. Is it running a compatible version of Ágora?	O servidor respondeu com algo inesperado. Ele está executando uma versão compatível do Ágora?
@@ -419,6 +447,7 @@ The speaker cannot be used: {}	O alto-falante não pode ser usado: {}
 The system notification service is unavailable.	O serviço de notificações do sistema não está disponível.
 The voice message was too short to send.	A mensagem de voz era curta demais para ser enviada.
 The window buttons on Linux.	Os botões da janela no Linux.
+The workspace's name and the people in it.	O nome do espaço de trabalho e as pessoas que fazem parte dele.
 Theme	Tema
 There are no messages to share yet.	Ainda não há mensagens para compartilhar.
 This account uses two-step verification.	Esta conta usa verificação em duas etapas.
@@ -469,10 +498,12 @@ Website launch	Lançamento do site
 What are you up to?	No que você está trabalhando?
 What do you want to ask?	O que você quer perguntar?
 What do you want to connect?	O que você quer conectar?
+What other services can post in this channel.	O que outros serviços podem publicar neste canal.
 What to connect	O que conectar
 What you do	O que você faz
 What you do, in a few words	O que você faz, em poucas palavras
 When it is off, the session ends when the app closes.	Quando está desativada, a sessão termina ao fechar o app.
+When this computer tells you about new messages.	Quando este computador avisa você de mensagens novas.
 Who can see it	Quem pode ver
 Window	Janela
 Window buttons	Botões da janela
@@ -484,6 +515,7 @@ Workspace name	Nome do workspace
 Workspaces	Workspaces
 You are not a member of this channel.	Você não é membro deste canal.
 You are not allowed to do that.	Você não tem permissão para fazer isso.
+You are up to date.	Você está em dia.
 You can't join this call.	Você não pode entrar nesta chamada.
 You don't belong to any workspace yet.	Você ainda não pertence a nenhum workspace.
 You have a new message.	Você tem uma nova mensagem.
@@ -491,11 +523,14 @@ You have a recovery key. If you forget your password, it lets you choose a new o
 You have no recovery key yet. Without one, only whoever runs this server can help you if you forget your password.	Você ainda não tem uma chave de recuperação. Sem ela, só quem administra este servidor pode ajudar se você esquecer a senha.
 You joined this call from another device.	Você entrou nesta chamada a partir de outro dispositivo.
 You will leave {} and lose access to its channels and messages. You can come back with a new invitation.	Você vai sair de {} e perder o acesso aos canais e mensagens. Pode voltar com um novo convite.
+Your account	Sua conta
 Your account was deleted.	Sua conta foi excluída.
 Your devices	Seus dispositivos
+Your password, second factor and the devices that can read your messages.	Sua senha, o segundo fator e os dispositivos que podem ler suas mensagens.
 Your profile	Seu perfil
 Your profile and status are seen by the people in your workspaces and stored by the server. They are not end-to-end encrypted.	Seu perfil e seu status são vistos pelas pessoas dos seus workspaces e armazenados pelo servidor. Não são criptografados de ponta a ponta.
 Your session ended. Sign in again.	Sua sessão terminou. Entre novamente.
+Your session on this computer.	Sua sessão neste computador.
 Your username	Seu nome de usuário
 added {}	{} adicionado
 authentication failed	falha na autenticação
@@ -529,6 +564,7 @@ wrong username or password	nome de usuário ou senha incorretos
 {} members	{} membros
 {} mentions	{} menções
 {} new messages	{} novas mensagens
+{} notices	{} avisos
 {} people are typing…	{} pessoas estão digitando…
 {} people in the call	{} pessoas na chamada
 {} people voted	{} pessoas votaram
